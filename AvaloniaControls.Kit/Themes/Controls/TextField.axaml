@@ -11,9 +11,11 @@
     <Setter Property="Template">
       <ControlTemplate>
         <StackPanel Spacing="6">
-          <StackPanel Orientation="Horizontal" Spacing="4">
+          <!-- The rows above and below the field are hidden while empty. An empty row that is still visible
+               would add the panel's spacing and push the field out of line with its neighbors. -->
+          <StackPanel Name="PART_LabelRow" Orientation="Horizontal" Spacing="4" IsVisible="False">
             <TextBlock Name="PART_Label" Text="{TemplateBinding Label}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" IsVisible="False" />
-            <TextBlock Name="PART_Required" Text="{TemplateBinding RequiredMarker}" Foreground="{DynamicResource KitBrushDangerText}" IsVisible="False" />
+            <TextBlock Name="PART_Required" Text="{TemplateBinding RequiredMarker}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushDangerText}" IsVisible="False" />
           </StackPanel>
           <Border Name="PART_Field" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
             <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
@@ -25,12 +27,12 @@
               </ScrollViewer>
               </Panel>
               <ContentPresenter Name="PART_Trailing" Grid.Column="2" Content="{TemplateBinding TrailingContent}" ContentTemplate="{TemplateBinding TrailingContentTemplate}" VerticalAlignment="Center" />
-              <Button Grid.Column="3" Name="PART_ClearButton" Content="×" Width="20" Height="20" Margin="6,0,0,0" Padding="0" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" IsVisible="False" AutomationProperties.Name="Clear text" />
-              <Button Grid.Column="4" Name="PART_RevealButton" Content="Show" Margin="6,0,0,0" Padding="8,2" MinHeight="0" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource KitBrushPrimaryText}" VerticalAlignment="Center" Cursor="Hand" IsVisible="False" AutomationProperties.Name="Show password" />
+              <Button Grid.Column="3" Name="PART_ClearButton" Theme="{StaticResource KitQuietButton}" MinWidth="0" MinHeight="0" Content="×" Width="20" Height="20" Margin="6,0,0,0" Padding="0" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" IsVisible="False" AutomationProperties.Name="Clear text" />
+              <Button Grid.Column="4" Name="PART_RevealButton" Theme="{StaticResource KitQuietButton}" MinWidth="0" Content="Show" Margin="6,0,0,0" Padding="8,2" MinHeight="0" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource KitBrushPrimaryText}" VerticalAlignment="Center" Cursor="Hand" IsVisible="False" AutomationProperties.Name="Show password" />
             </Grid>
           </Border>
-          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-            <TextBlock Name="PART_Helper" Text="{TemplateBinding HelperText}" FontSize="{DynamicResource KitFontSizeSm}" TextWrapping="Wrap" Foreground="{DynamicResource KitBrushForegroundSubtle}" IsVisible="False" />
+          <Grid Name="PART_HelperRow" ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="False">
+            <TextBlock Name="PART_Helper" TextAlignment="Start" Text="{TemplateBinding HelperText}" FontSize="{DynamicResource KitFontSizeSm}" TextWrapping="Wrap" Foreground="{DynamicResource KitBrushForegroundSubtle}" IsVisible="False" />
             <TextBlock Name="PART_Counter" Grid.Column="1" Text="{TemplateBinding CharacterCountText}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushForegroundSubtle}" VerticalAlignment="Top" IsVisible="False" />
           </Grid>
         </StackPanel>
@@ -39,6 +41,8 @@
     <!-- A single line of text sits in the middle of the field, so it stays centered when something taller
          than the text, such as a step button, makes the field taller. -->
     <Style Selector="^ /template/ ScrollViewer#PART_ScrollViewer"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+    <Style Selector="^:has-label /template/ StackPanel#PART_LabelRow, ^:required /template/ StackPanel#PART_LabelRow"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-helper /template/ Grid#PART_HelperRow, ^:reserve-helper /template/ Grid#PART_HelperRow, ^:show-count /template/ Grid#PART_HelperRow"><Setter Property="IsVisible" Value="True" /></Style>
     <Style Selector="^:has-label /template/ TextBlock#PART_Label, ^:has-helper /template/ TextBlock#PART_Helper"><Setter Property="IsVisible" Value="True" /></Style>
     <Style Selector="^:required /template/ TextBlock#PART_Required"><Setter Property="IsVisible" Value="True" /></Style>
     <Style Selector="^:reserve-helper /template/ TextBlock#PART_Helper"><Setter Property="IsVisible" Value="True" /><Setter Property="MinHeight" Value="18" /></Style>
@@ -49,12 +53,12 @@
     <Style Selector="^:show-count /template/ TextBlock#PART_Counter"><Setter Property="IsVisible" Value="True" /></Style>
     <Style Selector="^:show-count:over-limit /template/ TextBlock#PART_Counter"><Setter Property="Foreground" Value="{DynamicResource KitBrushDangerText}" /></Style>
     <Style Selector="^:reveal-button /template/ Button#PART_RevealButton"><Setter Property="IsVisible" Value="True" /></Style>
-    <Style Selector="^:field-filled /template/ Border#PART_Field"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" /><Setter Property="BorderBrush" Value="Transparent" /></Style>
+    <Style Selector="^:field-filled"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" /><Setter Property="BorderBrush" Value="Transparent" /></Style>
     <Style Selector="^:focus-visible /template/ Border#PART_Field"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushFocusRing}" /><Setter Property="BorderThickness" Value="2" /></Style>
     <Style Selector="^:error /template/ Border#PART_Field"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" /></Style>
     <!-- Flushed: a line under the text and nothing else. It comes after the focus and error rules, and is more
          specific than them, so the line is what changes color and thickness. -->
-    <Style Selector="^:field-flushed /template/ Border#PART_Field">
+    <Style Selector="^:field-flushed">
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutlineStrong}" />
       <Setter Property="BorderThickness" Value="0,0,0,1" />

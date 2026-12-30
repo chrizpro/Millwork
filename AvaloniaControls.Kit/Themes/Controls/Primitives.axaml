@@ -11,15 +11,16 @@
             <ControlTemplate>
                 <Border Name="PART_Placeholder" Background="{TemplateBinding Background}"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        ClipToBounds="True">
+                        ClipToBounds="True" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                     <!-- The shimmer is a highlight band translated across the block. Translating a
                          narrow gradient is cheaper and far more reliable across backends than
                          animating gradient stop offsets. -->
                     <Border Name="PART_Shimmer"
                             Width="140"
                             HorizontalAlignment="Left"
-                            IsVisible="{TemplateBinding IsAnimated}"
-                            RenderTransform="translateX(-160px)">
+                            IsVisible="{TemplateBinding IsAnimated}">
+                        <!-- A transform object, not "translateX(…)": Avalonia cannot animate the text form. -->
+                        <Border.RenderTransform><TranslateTransform X="-160" /></Border.RenderTransform>
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
                                 <GradientStop Offset="0" Color="Transparent" />
@@ -44,5 +45,37 @@
         <Style Selector="^:circular"><Setter Property="CornerRadius" Value="9999" /></Style>
     </ControlTheme>
 
+
+    <!-- A quiet button for the parts inside other controls: clear, close, scroll and select-all. -->
+    <ControlTheme x:Key="KitQuietButton" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundMuted}" />
+        <Setter Property="FontSize" Value="{DynamicResource KitFontSizeSm}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusSm}" />
+        <Setter Property="Padding" Value="9,5" />
+        <Setter Property="MinWidth" Value="28" />
+        <Setter Property="MinHeight" Value="28" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
+                    <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Margin="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    <!-- Drawn over the button, so taking focus never changes its size. -->
+                    <Border Name="PART_FocusRing" IsHitTestVisible="False" CornerRadius="{TemplateBinding CornerRadius}" BorderThickness="2" BorderBrush="Transparent" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource KitBrushHover}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
+        <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource KitBrushPressed}" /></Style>
+        <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource KitBrushDisabledForeground}" /></Style>
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushFocusRing}" /></Style>
+    </ControlTheme>
 </ResourceDictionary>
 

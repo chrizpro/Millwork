@@ -24,9 +24,7 @@ public sealed class DropdownSelectionEventArgs(object? previousItem, object? ite
 /// two field treatments, a leading icon, a clear button and a loading state.
 /// </summary>
 /// <remarks>
-/// Derives from <see cref="ComboBox"/>, so item binding, selection, popup placement, keyboard
-/// navigation and virtualization are the framework's rather than a reimplementation. Only the
-/// template changes. Type-ahead search and multi-select are not in this version.
+/// Item binding, selection, the popup and keyboard navigation come from Avalonia's ComboBox. To let people type to find an item, or choose several, use <see cref="Autocomplete"/>.
 /// </remarks>
 [TemplatePart("PART_ClearButton", typeof(Avalonia.Controls.Button))]
 [PseudoClasses(":field-outlined", ":field-filled", ":field-flushed", ":small", ":medium", ":large",
@@ -43,16 +41,13 @@ public partial class Dropdown : ComboBox
         AvaloniaProperty.Register<Dropdown, ControlSize>(nameof(Size), ControlSize.Medium);
 
     /// <summary>Defines the <see cref="Label"/> property.</summary>
-    public static readonly StyledProperty<string?> LabelProperty =
-        AvaloniaProperty.Register<Dropdown, string?>(nameof(Label));
+    public static readonly StyledProperty<string?> LabelProperty = FieldProperties.LabelProperty.AddOwner<Dropdown>();
 
     /// <summary>Defines the <see cref="HelperText"/> property.</summary>
-    public static readonly StyledProperty<string?> HelperTextProperty =
-        AvaloniaProperty.Register<Dropdown, string?>(nameof(HelperText));
+    public static readonly StyledProperty<string?> HelperTextProperty = FieldProperties.HelperTextProperty.AddOwner<Dropdown>();
 
     /// <summary>Defines the <see cref="ErrorText"/> property.</summary>
-    public static readonly StyledProperty<string?> ErrorTextProperty =
-        AvaloniaProperty.Register<Dropdown, string?>(nameof(ErrorText));
+    public static readonly StyledProperty<string?> ErrorTextProperty = FieldProperties.ErrorTextProperty.AddOwner<Dropdown>();
 
     /// <summary>Defines the <see cref="Icon"/> property.</summary>
     public static readonly StyledProperty<object?> IconProperty =
@@ -120,7 +115,7 @@ public partial class Dropdown : ComboBox
         set => SetValue(ErrorTextProperty, value);
     }
 
-    /// <summary>Leading adornment inside the field.</summary>
+    /// <summary>A glyph, an image or any control at the start of the field.</summary>
     public object? Icon
     {
         get => GetValue(IconProperty);

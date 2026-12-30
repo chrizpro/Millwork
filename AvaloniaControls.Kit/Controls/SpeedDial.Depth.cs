@@ -5,7 +5,6 @@ using Avalonia.VisualTree;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides speed dial. depth.</summary>
 public partial class SpeedDial
 {
     /// <summary>Identifies the OpenIcon property.</summary>
@@ -14,11 +13,11 @@ public partial class SpeedDial
     public static readonly StyledProperty<bool> OpenOnHoverProperty = AvaloniaProperty.Register<SpeedDial, bool>(nameof(OpenOnHover));
     /// <summary>Identifies the OpenOnFocus property.</summary>
     public static readonly StyledProperty<bool> OpenOnFocusProperty = AvaloniaProperty.Register<SpeedDial, bool>(nameof(OpenOnFocus));
-    /// <summary>Provides open icon.</summary>
+    /// <summary>The icon on the button while the actions are shown. When null, the icon stays the same.</summary>
     public object? OpenIcon { get => GetValue(OpenIconProperty); set => SetValue(OpenIconProperty, value); }
-    /// <summary>Provides open on hover.</summary>
+    /// <summary>Shows the actions when the pointer is over the button.</summary>
     public bool OpenOnHover { get => GetValue(OpenOnHoverProperty); set => SetValue(OpenOnHoverProperty, value); }
-    /// <summary>Provides open on focus.</summary>
+    /// <summary>Shows the actions when the button gets the keyboard focus.</summary>
     public bool OpenOnFocus { get => GetValue(OpenOnFocusProperty); set => SetValue(OpenOnFocusProperty, value); }
     private void InitializeDialDepth()
     {

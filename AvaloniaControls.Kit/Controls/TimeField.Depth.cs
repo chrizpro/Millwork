@@ -7,7 +7,6 @@ using System.Globalization;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides time field. depth.</summary>
 public partial class TimeField
 {
     /// <summary>Identifies the RequireConfirmation property.</summary>
@@ -24,13 +23,13 @@ public partial class TimeField
     public static readonly DirectProperty<TimeField, bool> IsEditingProperty = AvaloniaProperty.RegisterDirect<TimeField, bool>(nameof(IsEditing), field => field.IsEditing);
     /// <summary>Identifies the ValidationReason property.</summary>
     public static readonly DirectProperty<TimeField, SelectionValidationReason> ValidationReasonProperty = AvaloniaProperty.RegisterDirect<TimeField, SelectionValidationReason>(nameof(ValidationReason), field => field.ValidationReason);
-    /// <summary>Provides require confirmation.</summary>
+    /// <summary>Keeps a new time as a draft until it is applied, with Apply and Cancel buttons in the picker.</summary>
     public bool RequireConfirmation { get => GetValue(RequireConfirmationProperty); set => SetValue(RequireConfirmationProperty, value); }
-    /// <summary>Provides use text entry.</summary>
+    /// <summary>Lets the time be typed as well as picked.</summary>
     public bool UseTextEntry { get => GetValue(UseTextEntryProperty); set => SetValue(UseTextEntryProperty, value); }
-    /// <summary>Provides preserve invalid value.</summary>
+    /// <summary>Keeps a value that breaks a rule and shows the error, rather than going back to the last valid one.</summary>
     public bool PreserveInvalidValue { get => GetValue(PreserveInvalidValueProperty); set => SetValue(PreserveInvalidValueProperty, value); }
-    /// <summary>Provides reference value.</summary>
+    /// <summary>Where the picker starts when nothing is chosen. It is not shown as the value.</summary>
     public TimeSpan? ReferenceValue { get => GetValue(ReferenceValueProperty); set => SetValue(ReferenceValueProperty, value); }
     private TimeSpan? _draftValue;
     private bool _isEditing;
@@ -41,24 +40,24 @@ public partial class TimeField
     private TextField? _textEntry;
     private Avalonia.Controls.Button? _acceptButton, _cancelButton;
     private Avalonia.Controls.StackPanel? _shortcutsPanel;
-    /// <summary>Provides draft value.</summary>
+    /// <summary>The time being chosen, before it is accepted.</summary>
     public TimeSpan? DraftValue { get => _draftValue; private set => SetAndRaise(DraftValueProperty, ref _draftValue, value); }
-    /// <summary>Provides is editing.</summary>
+    /// <summary>Whether a draft is in progress.</summary>
     public bool IsEditing { get => _isEditing; private set => SetAndRaise(IsEditingProperty, ref _isEditing, value); }
-    /// <summary>Provides validation reason.</summary>
+    /// <summary>Why the draft cannot be accepted, or <see cref="SelectionValidationReason.None"/>.</summary>
     public SelectionValidationReason ValidationReason { get => _validationReason; private set => SetAndRaise(ValidationReasonProperty, ref _validationReason, value); }
-    /// <summary>Provides shortcuts.</summary>
+    /// <summary>One-press choices such as Now or Noon, listed in the picker.</summary>
     public ObservableCollection<PickerShortcut<TimeSpan>> Shortcuts { get; } = [];
-    /// <summary>Provides preview changed.</summary>
+    /// <summary>Raised when the draft changes.</summary>
     public event EventHandler<PickerValueEventArgs<TimeSpan>>? PreviewChanged;
-    /// <summary>Provides accepted.</summary>
+    /// <summary>Raised when a draft becomes the time.</summary>
     public event EventHandler<PickerValueEventArgs<TimeSpan>>? Accepted;
-    /// <summary>Provides canceled.</summary>
+    /// <summary>Raised when a draft is abandoned.</summary>
     public event EventHandler? Canceled;
-    /// <summary>Provides validation changed.</summary>
+    /// <summary>Raised when the draft starts or stops breaking a rule.</summary>
     public event EventHandler<SelectionValidationEventArgs>? ValidationChanged;
 
-    /// <summary>Provides begin edit.</summary>
+    /// <summary>Starts a draft from the current time. Returns false when the field is read-only or disabled.</summary>
     public bool BeginEdit()
     {
         if (IsReadOnly || !IsEffectivelyEnabled) return false;
@@ -66,7 +65,7 @@ public partial class TimeField
         DraftValue = SelectedTime; IsEditing = true;
         UpdateSessionAppearance(); return true;
     }
-    /// <summary>Provides preview value.</summary>
+    /// <summary>Puts a time in the draft. Returns whether it could be accepted.</summary>
     public bool PreviewValue(TimeSpan? value, InputChangeSource source = InputChangeSource.Programmatic)
     {
         if (!BeginEdit()) return false;
@@ -77,7 +76,7 @@ public partial class TimeField
         UpdateSessionAppearance();
         return ValidationReason == SelectionValidationReason.None;
     }
-    /// <summary>Provides accept.</summary>
+    /// <summary>Takes the draft as the time. Returns false when it breaks a rule.</summary>
     public bool Accept()
     {
         if (!IsEditing || IsReadOnly || !IsEffectivelyEnabled || ValidationReason != SelectionValidationReason.None) return false;
@@ -90,7 +89,7 @@ public partial class TimeField
         _draftShortcut = null;
         UpdateSessionAppearance(); UpdateEntryText(); SyncTimePicker(); return true;
     }
-    /// <summary>Provides cancel.</summary>
+    /// <summary>Abandons the draft.</summary>
     public bool Cancel()
     {
         if (!IsEditing) return false;
@@ -99,7 +98,17 @@ public partial class TimeField
         UpdateSessionAppearance(); UpdateEntryText(); SyncTimePicker();
         Canceled?.Invoke(this, EventArgs.Empty); return true;
     }
-    /// <summary>Provides apply shortcut.</summary>
+    /// <summary>
+    /// Returns the picker to the accepted value and leaves the reason on show. Without a confirmation
+    /// step nobody can finish the draft, and an open one would hide every later <see cref="SelectedTime"/>.
+    /// </summary>
+    private void RejectPick()
+    {
+        if (!IsEditing || RequireConfirmation || UseTextEntry || PreserveInvalidValue) return;
+        IsEditing = false; DraftValue = SelectedTime; _draftShortcut = null;
+        UpdateSessionAppearance(); UpdateEntryText(); SyncTimePicker();
+    }
+    /// <summary>Puts a shortcut's time in the draft, and accepts it when the shortcut says so.</summary>
     public bool ApplyShortcut(PickerShortcut<TimeSpan> shortcut)
     {
         ArgumentNullException.ThrowIfNull(shortcut);
@@ -142,9 +151,10 @@ public partial class TimeField
     {
         if (_shortcutsPanel is null) return;
         _shortcutsPanel.Children.Clear();
+        _shortcutsPanel.IsVisible = Shortcuts.Count > 0;
         foreach (var shortcut in Shortcuts)
         {
-            var button = new Button { Content = shortcut.Label, IsEnabled = !IsReadOnly };
+            var button = new Button { Content = shortcut.Label, IsEnabled = !IsReadOnly, Variant = ButtonVariant.Outlined };
             button.Click += (_, _) => ApplyShortcut(shortcut);
             _shortcutsPanel.Children.Add(button);
         }
@@ -199,9 +209,9 @@ public partial class TimeField
     }
     /// <summary>Identifies the TimeFormat property.</summary>
     public static readonly StyledProperty<string?> TimeFormatProperty = AvaloniaProperty.Register<TimeField, string?>(nameof(TimeFormat));
-    /// <summary>Provides time format.</summary>
+    /// <summary>How the time is written, as a .NET format such as <c>HH:mm</c>. When null, it follows <see cref="Is24Hour"/>.</summary>
     public string? TimeFormat { get => GetValue(TimeFormatProperty); set => SetValue(TimeFormatProperty, value); }
-    /// <summary>Provides validate time.</summary>
+    /// <summary>Checks a time against every limit on the field.</summary>
     public SelectionValidationReason ValidateTime(TimeSpan time)
     {
         if (!IsTimeOfDay(time)) return SelectionValidationReason.InvalidRange;
@@ -227,6 +237,6 @@ public partial class TimeField
             if (IsReadOnly) Cancel();
             UpdateSessionAppearance(); RebuildShortcuts();
         }
-        if (change.Property == SelectedTimeProperty && !IsEditing) UpdateEntryText();
+        if (!IsEditing && (change.Property == SelectedTimeProperty || change.Property == TimeFormatProperty || change.Property == Is24HourProperty)) UpdateEntryText();
     }
 }

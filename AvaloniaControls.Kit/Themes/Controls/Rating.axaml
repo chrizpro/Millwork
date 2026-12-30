@@ -1,10 +1,14 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
   <ControlTheme x:Key="{x:Type kit:Rating}" TargetType="kit:Rating">
+    <!-- Not empty: the gaps between the stars take the pointer too. -->
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="MinHeight" Value="{DynamicResource KitControlHeightMd}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusSm}" />
+    <Setter Property="Padding" Value="2" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="PART_Root" Padding="2" CornerRadius="{DynamicResource KitRadiusSm}">
+        <Border Name="PART_Root" Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
           <StackPanel Name="PART_Stars" Orientation="Horizontal" Spacing="3" />
         </Border>
       </ControlTemplate>

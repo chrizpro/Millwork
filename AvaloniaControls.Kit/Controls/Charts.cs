@@ -2,72 +2,104 @@ using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
+using System.Globalization;
 
-#pragma warning disable CS1591
 namespace AvaloniaControls.Kit.Controls;
 
+/// <summary>One point of a <see cref="ScatterPlot"/>.</summary>
+/// <param name="X">Where the point is along the horizontal axis.</param>
+/// <param name="Y">Where the point is along the vertical axis.</param>
 public readonly record struct ChartPoint(double X, double Y);
-public enum ChartOrientation { Vertical, Horizontal }
+/// <summary>Which way a chart's bars run.</summary>
+public enum ChartOrientation
+{
+    /// <summary>The bars stand up.</summary>
+    Vertical,
+    /// <summary>The bars run across.</summary>
+    Horizontal,
+}
 
 public abstract partial class ChartBase : Control
 {
+    /// <summary>Defines the <see cref="Values"/> property.</summary>
     public static readonly StyledProperty<IReadOnlyList<double>> ValuesProperty = AvaloniaProperty.Register<ChartBase, IReadOnlyList<double>>(nameof(Values), Array.Empty<double>());
+    /// <summary>Defines the <see cref="Accent"/> property.</summary>
     public static readonly StyledProperty<IBrush?> AccentProperty = AvaloniaProperty.Register<ChartBase, IBrush?>(nameof(Accent));
-    public static readonly StyledProperty<bool> ShowGridLinesProperty = AvaloniaProperty.Register<ChartBase, bool>(nameof(ShowGridLines), true);
-    public static readonly StyledProperty<int> GridLineCountProperty = AvaloniaProperty.Register<ChartBase, int>(nameof(GridLineCount), 5, coerce: (_, v) => Math.Clamp(v, 2, 12));
-    public static readonly StyledProperty<IBrush?> GridLineBrushProperty = AvaloniaProperty.Register<ChartBase, IBrush?>(nameof(GridLineBrush));
-    public static readonly StyledProperty<double> GridLineThicknessProperty = AvaloniaProperty.Register<ChartBase, double>(nameof(GridLineThickness), 1, coerce: (_, v) => Math.Max(0, v));
+    /// <summary>Defines the <see cref="PlotPadding"/> property.</summary>
     public static readonly StyledProperty<Thickness> PlotPaddingProperty = AvaloniaProperty.Register<ChartBase, Thickness>(nameof(PlotPadding), new Thickness(12));
-    public static readonly StyledProperty<double> MinimumProperty = AvaloniaProperty.Register<ChartBase, double>(nameof(Minimum), double.NaN);
-    public static readonly StyledProperty<double> MaximumProperty = AvaloniaProperty.Register<ChartBase, double>(nameof(Maximum), double.NaN);
-    static ChartBase() => AffectsRender<ChartBase>(ValuesProperty, AccentProperty, ShowGridLinesProperty, GridLineCountProperty, GridLineBrushProperty, GridLineThicknessProperty, PlotPaddingProperty, MinimumProperty, MaximumProperty);
+    static ChartBase() => AffectsRender<ChartBase>(ValuesProperty, AccentProperty, PlotPaddingProperty, CategoryLabelsProperty);
+    /// <summary>Creates a <see cref="ChartBase"/>.</summary>
     protected ChartBase() { MinHeight = 180; InitializeChartDepth(); }
+    /// <summary>The numbers to draw. Replace the list to change them.</summary>
     public IReadOnlyList<double> Values { get => GetValue(ValuesProperty); set => SetValue(ValuesProperty, value); }
+    /// <summary>The main color of the chart. When null, the theme's primary color.</summary>
     public IBrush? Accent { get => GetValue(AccentProperty); set => SetValue(AccentProperty, value); }
-    public bool ShowGridLines { get => GetValue(ShowGridLinesProperty); set => SetValue(ShowGridLinesProperty, value); }
-    public int GridLineCount { get => GetValue(GridLineCountProperty); set => SetValue(GridLineCountProperty, value); }
-    public IBrush? GridLineBrush { get => GetValue(GridLineBrushProperty); set => SetValue(GridLineBrushProperty, value); }
-    public double GridLineThickness { get => GetValue(GridLineThicknessProperty); set => SetValue(GridLineThicknessProperty, value); }
+    /// <summary>The room kept around the plot for labels and captions.</summary>
     public Thickness PlotPadding { get => GetValue(PlotPaddingProperty); set => SetValue(PlotPaddingProperty, value); }
-    public double Minimum { get => GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
-    public double Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
+    /// <summary>Raised after the data the chart draws changes.</summary>
     public event EventHandler? DataChanged;
-    public void SetValues(IEnumerable<double>? values) { IReadOnlyList<double> collected = values?.ToList() ?? []; SetCurrentValue(ValuesProperty, collected); OnDataChanged(); }
+    /// <summary>Replaces the values.</summary>
+    public void SetValues(IEnumerable<double>? values) { IReadOnlyList<double> collected = values?.ToList() ?? []; SetCurrentValue(ValuesProperty, collected); }
+    /// <summary>Removes every value.</summary>
     public void ClearValues() => SetValues(null);
+    /// <summary>Reads a value by index. Returns false when the index is out of range.</summary>
     public bool TryGetValue(int index, out double value) { if (index >= 0 && index < Values.Count) { value = Values[index]; return true; } value = default; return false; }
+    /// <summary>Called after the data changes. Raises <see cref="DataChanged"/>.</summary>
     protected virtual void OnDataChanged() => DataChanged?.Invoke(this, EventArgs.Empty);
-    protected Rect Plot => InteractivePlot;
-    protected virtual double EffectiveMinimum => double.IsFinite(Minimum) ? Minimum : Math.Min(0, Values.Where(double.IsFinite).DefaultIfEmpty(0).Min());
-    protected virtual double EffectiveMaximum { get { var v = double.IsFinite(Maximum) ? Maximum : Math.Max(0, Values.Where(double.IsFinite).DefaultIfEmpty(1).Max()); return v <= EffectiveMinimum ? EffectiveMinimum + 1 : v; } }
+    /// <summary>The rectangle the data is drawn in, in the chart's coordinates.</summary>
+    protected virtual Rect Plot => ViewportPlot;
+    /// <summary>The brush the chart draws with: <see cref="Accent"/>, or the theme's primary color.</summary>
     protected IBrush Primary => Accent ?? ResourceBrush("KitBrushPrimary", Brushes.RoyalBlue);
+    /// <summary>The soft fill used under lines and behind boxes when no fill is set.</summary>
     protected IBrush DefaultFill => ResourceBrush("KitBrushPrimarySubtle", new SolidColorBrush(Color.FromArgb(48, 65, 105, 225)));
-    protected IBrush DefaultGrid => GridLineBrush ?? ResourceBrush("KitBrushOutline", Brushes.LightGray);
-    protected double Normalize(double value) => Math.Clamp(ValueAxis?.Normalize(value, EffectiveMinimum, EffectiveMaximum) ?? (value - EffectiveMinimum) / (EffectiveMaximum - EffectiveMinimum), 0, 1);
-    protected Point PointAt(int i, double value) { var p = Plot; return new Point(Values.Count <= 1 ? p.Center.X : p.X + p.Width * i / (Values.Count - 1), p.Bottom - p.Height * Normalize(value)); }
-    protected void DrawGrid(DrawingContext c, bool vertical = false) { if (!ShowGridLines || GridLineThickness <= 0) return; var p = Plot; var pen = new Pen(DefaultGrid, GridLineThickness); for (var i = 0; i < GridLineCount; i++) { var r = i / (double)(GridLineCount - 1); if (vertical) { var x = p.X + p.Width * r; c.DrawLine(pen, new Point(x, p.Y), new Point(x, p.Bottom)); } else { var y = p.Y + p.Height * r; c.DrawLine(pen, new Point(p.X, y), new Point(p.Right, y)); } } }
     // TryFindResource, not TryGetResource: the latter looks only at this control's own resources, so
     // the theme tokens were never found and every chart drew in the fallback colors.
+    /// <summary>Finds a theme brush by its resource key, or returns the fallback.</summary>
     protected IBrush ResourceBrush(string key, IBrush fallback) => this.TryFindResource(key, ActualThemeVariant, out var value) && value is IBrush brush ? brush : fallback;
 }
 
-public enum BarChartLayout { Grouped, Stacked }
+/// <summary>How a <see cref="BarChart"/> arranges several series in one category.</summary>
+public enum BarChartLayout
+{
+    /// <summary>The bars stand side by side.</summary>
+    Grouped,
+    /// <summary>The bars sit on top of each other. Positive and negative values stack away from zero separately.</summary>
+    Stacked,
+}
 
+/// <summary>Values as bars, for one series or several, upright or lying down.</summary>
 public sealed class BarChart : CategoryChartBase
 {
+    /// <summary>Defines the <see cref="Orientation"/> property.</summary>
     public static readonly StyledProperty<ChartOrientation> OrientationProperty = AvaloniaProperty.Register<BarChart, ChartOrientation>(nameof(Orientation));
+    /// <summary>Defines the <see cref="BarWidthRatio"/> property.</summary>
     public static readonly StyledProperty<double> BarWidthRatioProperty = AvaloniaProperty.Register<BarChart, double>(nameof(BarWidthRatio), .62, coerce: (_, v) => Math.Clamp(v, .05, 1));
+    /// <summary>Defines the <see cref="BarCornerRadius"/> property.</summary>
     public static readonly StyledProperty<double> BarCornerRadiusProperty = AvaloniaProperty.Register<BarChart, double>(nameof(BarCornerRadius), 4, coerce: (_, v) => Math.Max(0, v));
-    static BarChart() => AffectsRender<BarChart>(OrientationProperty, BarWidthRatioProperty, BarCornerRadiusProperty);
+    /// <inheritdoc />
+    protected override bool CentersCategories => true;
+    static BarChart() => AffectsRender<BarChart>(LayoutProperty, OrientationProperty, BarWidthRatioProperty, BarCornerRadiusProperty);
+    /// <summary>Whether the bars stand up or run across.</summary>
     public ChartOrientation Orientation { get => GetValue(OrientationProperty); set => SetValue(OrientationProperty, value); }
+    /// <summary>How much of its slot each bar fills, from 0.05 to 1.</summary>
     public double BarWidthRatio { get => GetValue(BarWidthRatioProperty); set => SetValue(BarWidthRatioProperty, value); }
+    /// <summary>How rounded the ends of the bars are.</summary>
     public double BarCornerRadius { get => GetValue(BarCornerRadiusProperty); set => SetValue(BarCornerRadiusProperty, value); }
+    /// <summary>Defines the <see cref="Layout"/> property.</summary>
     public static readonly StyledProperty<BarChartLayout> LayoutProperty = AvaloniaProperty.Register<BarChart, BarChartLayout>(nameof(Layout));
+    /// <summary>Whether several series stand side by side or on top of each other.</summary>
     public BarChartLayout Layout { get => GetValue(LayoutProperty); set => SetValue(LayoutProperty, value); }
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    /// <inheritdoc />
+    protected override ChartDataItem? HitTestItem(Point position, IReadOnlyList<ChartDataItem> points)
     {
-        base.OnPropertyChanged(change);
-        if (change.Property == LayoutProperty) InvalidateVisual();
+        foreach (var point in points)
+        {
+            var index = Series.ToList().FindIndex(series => (series.Id ?? Series.IndexOf(series).ToString(CultureInfo.InvariantCulture)) == point.SeriesId);
+            if (TryGetBarBounds(Math.Max(0, index), point.Index, out var bounds) && bounds.Contains(position)) return point;
+        }
+        return base.HitTestItem(position, points);
     }
+    /// <inheritdoc/>
     protected override IEnumerable<double> GetScaleValues(IReadOnlyList<RenderedSeries> series)
     {
         if (Layout != BarChartLayout.Stacked) return base.GetScaleValues(series);
@@ -119,12 +151,14 @@ public sealed class BarChart : CategoryChartBase
             }
         }
     }
+    /// <summary>Finds where a bar is drawn, in the chart's coordinates. Returns false when the series is hidden or has no value there.</summary>
     public bool TryGetBarBounds(int seriesIndex, int categoryIndex, out Rect bounds)
     {
         foreach (var bar in Bars())
             if (bar.Series == seriesIndex && bar.Category == categoryIndex) { bounds = bar.Bounds; return true; }
         bounds = default; return false;
     }
+    /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
         base.Render(c); using var plotClip = c.PushClip(ViewportPlot); DrawGrid(c, Orientation == ChartOrientation.Horizontal);
@@ -133,35 +167,78 @@ public sealed class BarChart : CategoryChartBase
      DrawInteractionOverlay(c); }
 }
 
-public sealed class Histogram : ChartBase
+/// <summary>How often values fall in each range, as bars that touch.</summary>
+public sealed class Histogram : CartesianChartBase
 {
+    /// <summary>Defines the <see cref="BinGap"/> property.</summary>
     public static readonly StyledProperty<double> BinGapProperty = AvaloniaProperty.Register<Histogram, double>(nameof(BinGap), 0, coerce: (_, v) => Math.Clamp(v, 0, .8));
+    /// <summary>Defines the <see cref="Outline"/> property.</summary>
     public static readonly StyledProperty<IBrush?> OutlineProperty = AvaloniaProperty.Register<Histogram, IBrush?>(nameof(Outline));
+    /// <summary>Defines the <see cref="OutlineThickness"/> property.</summary>
     public static readonly StyledProperty<double> OutlineThicknessProperty = AvaloniaProperty.Register<Histogram, double>(nameof(OutlineThickness), 1, coerce: (_, v) => Math.Max(0, v));
+    /// <inheritdoc/>
+    protected override bool CentersCategories => true;
     static Histogram() => AffectsRender<Histogram>(BinGapProperty, OutlineProperty, OutlineThicknessProperty);
+    /// <summary>How much of each bar's slot is left empty, from 0 to 0.8.</summary>
     public double BinGap { get => GetValue(BinGapProperty); set => SetValue(BinGapProperty, value); }
+    /// <summary>The color of the line around each bar.</summary>
     public IBrush? Outline { get => GetValue(OutlineProperty); set => SetValue(OutlineProperty, value); }
+    /// <summary>The width of the line around each bar.</summary>
     public double OutlineThickness { get => GetValue(OutlineThicknessProperty); set => SetValue(OutlineThicknessProperty, value); }
-    public override void Render(DrawingContext c) { base.Render(c); using var plotClip = c.PushClip(ViewportPlot); DrawGrid(c); if (Values.Count == 0) return; var p = Plot; var slot = p.Width / Values.Count; var gap = slot * BinGap; var pen = OutlineThickness > 0 ? new Pen(Outline ?? DefaultGrid, OutlineThickness) : null; for (var i = 0; i < Values.Count; i++) { var h = p.Height * Normalize(Values[i]); c.DrawRectangle(Primary, pen, new Rect(p.X + i * slot + gap / 2, p.Bottom - h, Math.Max(1, slot - gap), h)); }  DrawInteractionOverlay(c); }
+    private Rect BarAt(int index)
+    {
+        var p = Plot; var slot = p.Width / Values.Count; var gap = slot * BinGap; var height = p.Height * Normalize(Values[index]);
+        return new Rect(p.X + index * slot + gap / 2, p.Bottom - height, Math.Max(1, slot - gap), height);
+    }
+    /// <summary>One item per bin, in the middle of its bar.</summary>
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => DataItemsProvider?.Invoke() ??
+        Enumerable.Range(0, Values.Count).Where(index => double.IsFinite(Values[index])).Select(index => new ChartDataItem("values", index, CategoryLabel(index), Values[index], BarAt(index).Center)).ToArray();
+    /// <summary>Finds the bin whose bar is under the pointer.</summary>
+    protected override ChartDataItem? HitTestItem(Point position, IReadOnlyList<ChartDataItem> points) =>
+        (DataItemsProvider is null ? points.FirstOrDefault(point => BarAt(point.Index).Contains(position)) : null) ?? base.HitTestItem(position, points);
+    /// <inheritdoc/>
+    public override void Render(DrawingContext c)
+    {
+        base.Render(c); using var plotClip = c.PushClip(ViewportPlot); DrawGrid(c);
+        var pen = OutlineThickness > 0 ? new Pen(Outline ?? DefaultGrid, OutlineThickness) : null;
+        for (var i = 0; i < Values.Count; i++) if (double.IsFinite(Values[i])) c.DrawRectangle(Primary, pen, BarAt(i));
+        DrawInteractionOverlay(c);
+    }
 }
 
+/// <summary>Values joined by a line, for one series or several.</summary>
 public sealed class LineChart : TrendChartBase
 {
+    /// <summary>Defines the <see cref="StrokeThickness"/> property.</summary>
     public static readonly StyledProperty<double> StrokeThicknessProperty = AvaloniaProperty.Register<LineChart, double>(nameof(StrokeThickness), 3, coerce: (_, v) => Math.Max(0, v));
+    /// <summary>Defines the <see cref="ShowMarkers"/> property.</summary>
     public static readonly StyledProperty<bool> ShowMarkersProperty = AvaloniaProperty.Register<LineChart, bool>(nameof(ShowMarkers), true);
+    /// <summary>Defines the <see cref="MarkerSize"/> property.</summary>
     public static readonly StyledProperty<double> MarkerSizeProperty = AvaloniaProperty.Register<LineChart, double>(nameof(MarkerSize), 8, coerce: (_, v) => Math.Max(0, v));
+    /// <summary>Defines the <see cref="MarkerFill"/> property.</summary>
     public static readonly StyledProperty<IBrush?> MarkerFillProperty = AvaloniaProperty.Register<LineChart, IBrush?>(nameof(MarkerFill));
+    /// <summary>Defines the <see cref="MarkerOutline"/> property.</summary>
     public static readonly StyledProperty<IBrush?> MarkerOutlineProperty = AvaloniaProperty.Register<LineChart, IBrush?>(nameof(MarkerOutline));
+    /// <summary>Defines the <see cref="MarkerOutlineThickness"/> property.</summary>
     public static readonly StyledProperty<double> MarkerOutlineThicknessProperty = AvaloniaProperty.Register<LineChart, double>(nameof(MarkerOutlineThickness), 0, coerce: (_, v) => double.IsFinite(v) ? Math.Max(0, v) : 0);
+    /// <summary>Defines the <see cref="MarkerShape"/> property.</summary>
     public static readonly StyledProperty<ChartMarkerShape> MarkerShapeProperty = AvaloniaProperty.Register<LineChart, ChartMarkerShape>(nameof(MarkerShape));
     static LineChart() => AffectsRender<LineChart>(StrokeThicknessProperty, ShowMarkersProperty, MarkerSizeProperty, MarkerFillProperty, MarkerOutlineProperty, MarkerOutlineThicknessProperty, MarkerShapeProperty);
+    /// <summary>The width of the lines.</summary>
     public double StrokeThickness { get => GetValue(StrokeThicknessProperty); set => SetValue(StrokeThicknessProperty, value); }
+    /// <summary>Draws a mark at each value.</summary>
     public bool ShowMarkers { get => GetValue(ShowMarkersProperty); set => SetValue(ShowMarkersProperty, value); }
+    /// <summary>The size of the marks, in device-independent pixels.</summary>
     public double MarkerSize { get => GetValue(MarkerSizeProperty); set => SetValue(MarkerSizeProperty, value); }
+    /// <summary>What fills the marks. When null, the color of the series.</summary>
     public IBrush? MarkerFill { get => GetValue(MarkerFillProperty); set => SetValue(MarkerFillProperty, value); }
+    /// <summary>The color of the line around each mark. When null, the color of the series.</summary>
     public IBrush? MarkerOutline { get => GetValue(MarkerOutlineProperty); set => SetValue(MarkerOutlineProperty, value); }
+    /// <summary>The width of the line around each mark. Zero draws none.</summary>
     public double MarkerOutlineThickness { get => GetValue(MarkerOutlineThicknessProperty); set => SetValue(MarkerOutlineThicknessProperty, value); }
+    /// <summary>The shape of the marks.</summary>
     public ChartMarkerShape MarkerShape { get => GetValue(MarkerShapeProperty); set => SetValue(MarkerShapeProperty, value); }
+    /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
         base.Render(c); using var plotClip = c.PushClip(ViewportPlot);
@@ -205,33 +282,78 @@ public sealed class LineChart : TrendChartBase
     }
 }
 
+/// <summary>Shares of a whole as slices, or as a ring.</summary>
 public sealed class PieChart : ChartBase
 {
+    /// <summary>Defines the <see cref="StartAngle"/> property.</summary>
     public static readonly StyledProperty<double> StartAngleProperty = AvaloniaProperty.Register<PieChart, double>(nameof(StartAngle), -90);
+    /// <summary>Defines the <see cref="InnerRadiusRatio"/> property.</summary>
     public static readonly StyledProperty<double> InnerRadiusRatioProperty = AvaloniaProperty.Register<PieChart, double>(nameof(InnerRadiusRatio), 0, coerce: (_, v) => Math.Clamp(v, 0, .9));
+    /// <summary>Defines the <see cref="Palette"/> property.</summary>
     public static readonly StyledProperty<IReadOnlyList<IBrush>> PaletteProperty = AvaloniaProperty.Register<PieChart, IReadOnlyList<IBrush>>(nameof(Palette), Array.Empty<IBrush>());
+    /// <summary>Defines the <see cref="SliceOutline"/> property.</summary>
     public static readonly StyledProperty<IBrush?> SliceOutlineProperty = AvaloniaProperty.Register<PieChart, IBrush?>(nameof(SliceOutline));
+    /// <summary>Defines the <see cref="SliceOutlineThickness"/> property.</summary>
     public static readonly StyledProperty<double> SliceOutlineThicknessProperty = AvaloniaProperty.Register<PieChart, double>(nameof(SliceOutlineThickness), 0, coerce: (_, v) => Math.Max(0, v));
     static PieChart() => AffectsRender<PieChart>(StartAngleProperty, InnerRadiusRatioProperty, PaletteProperty, SliceOutlineProperty, SliceOutlineThicknessProperty);
+    /// <summary>Where the first slice begins, in degrees. -90, the default, is the top.</summary>
     public double StartAngle { get => GetValue(StartAngleProperty); set => SetValue(StartAngleProperty, value); }
+    /// <summary>How large the hole is, as a fraction of the radius. Zero draws a full pie.</summary>
     public double InnerRadiusRatio { get => GetValue(InnerRadiusRatioProperty); set => SetValue(InnerRadiusRatioProperty, value); }
+    /// <summary>The colors of the slices, used again from the start when there are more slices. Empty uses theme colors.</summary>
     public IReadOnlyList<IBrush> Palette { get => GetValue(PaletteProperty); set => SetValue(PaletteProperty, value); }
+    /// <summary>The color of the lines between slices. When null, the background color of the theme.</summary>
     public IBrush? SliceOutline { get => GetValue(SliceOutlineProperty); set => SetValue(SliceOutlineProperty, value); }
+    /// <summary>The width of the lines between slices. Zero draws none.</summary>
     public double SliceOutlineThickness { get => GetValue(SliceOutlineThicknessProperty); set => SetValue(SliceOutlineThicknessProperty, value); }
+    /// <inheritdoc/>
+    protected override IReadOnlyList<ChartDataItem> GetDataItems()
+    {
+        if (DataItemsProvider is { } provider) return provider();
+        var total = Values.Where(double.IsFinite).Sum(value => Math.Max(0, value)); var angle = StartAngle;
+        var items = new List<ChartDataItem>();
+        for (var i = 0; i < Values.Count; i++)
+        {
+            if (!double.IsFinite(Values[i]) || Values[i] <= 0 || total <= 0) continue;
+            var sweep = Values[i] / total * 360; var middle = (angle + sweep / 2) * Math.PI / 180;
+            var radius = Math.Min(Plot.Width, Plot.Height) * (1 + InnerRadiusRatio) / 4;
+            items.Add(new("values", i, CategoryLabel(i), Values[i], Plot.Center + new Vector(Math.Cos(middle) * radius, Math.Sin(middle) * radius))); angle += sweep;
+        }
+        return items;
+    }
+    /// <inheritdoc/>
+    protected override ChartDataItem? HitTestItem(Point position, IReadOnlyList<ChartDataItem> points)
+    {
+        var delta = position - Plot.Center; var radius = Math.Min(Plot.Width, Plot.Height) / 2;
+        if (Math.Sqrt(delta.X * delta.X + delta.Y * delta.Y) > radius || Math.Sqrt(delta.X * delta.X + delta.Y * delta.Y) < radius * InnerRadiusRatio) return null;
+        var angle = ((Math.Atan2(delta.Y, delta.X) * 180 / Math.PI - StartAngle) % 360 + 360) % 360;
+        var total = points.Sum(point => point.Value); double sum = 0;
+        foreach (var point in points) { sum += point.Value / total * 360; if (angle < sum) return point; }
+        return base.HitTestItem(position, points);
+    }
+    /// <inheritdoc/>
     public override void Render(DrawingContext c) { base.Render(c); var total = Values.Sum(v => Math.Max(0, v)); if (total <= 0) return; var p = Plot; var center = p.Center; var radius = Math.Min(p.Width, p.Height) / 2; var start = StartAngle; IReadOnlyList<IBrush> defaults = [Primary, ResourceBrush("KitBrushSuccess", Brushes.SeaGreen), ResourceBrush("KitBrushWarning", Brushes.Goldenrod), ResourceBrush("KitBrushDanger", Brushes.IndianRed), ResourceBrush("KitBrushInfo", Brushes.DeepSkyBlue)]; var colors = Palette.Count > 0 ? Palette : defaults; var pen = SliceOutlineThickness > 0 ? new Pen(SliceOutline ?? ResourceBrush("KitBrushSurface", Brushes.White), SliceOutlineThickness) : null; for (var i = 0; i < Values.Count; i++) { var sweep = Math.Max(0, Values[i]) / total * 360; if (sweep <= 0) continue; c.DrawGeometry(colors[i % colors.Count], pen, Wedge(center, radius, start, sweep)); start += sweep; } if (InnerRadiusRatio > 0) c.DrawEllipse(ResourceBrush("KitBrushSurfaceRaised", Brushes.White), null, center, radius * InnerRadiusRatio, radius * InnerRadiusRatio);  DrawInteractionOverlay(c); }
     private static StreamGeometry Wedge(Point center, double radius, double start, double sweep) { var g = new StreamGeometry(); using var path = g.Open(); var first = Polar(center, radius, start); var last = Polar(center, radius, start + sweep); path.BeginFigure(center, true); path.LineTo(first); path.ArcTo(last, new Size(radius, radius), 0, sweep > 180, SweepDirection.Clockwise); path.EndFigure(true); return g; }
     private static Point Polar(Point c, double r, double d) { var a = d * Math.PI / 180; return new Point(c.X + r * Math.Cos(a), c.Y + r * Math.Sin(a)); }
 }
 
+/// <summary>Values joined by a line, with the space under it filled.</summary>
 public sealed class AreaChart : TrendChartBase
 {
+    /// <summary>Defines the <see cref="StrokeThickness"/> property.</summary>
     public static readonly StyledProperty<double> StrokeThicknessProperty = AvaloniaProperty.Register<AreaChart, double>(nameof(StrokeThickness), 3, coerce: (_, v) => Math.Max(0, v));
+    /// <summary>Defines the <see cref="AreaFill"/> property.</summary>
     public static readonly StyledProperty<IBrush?> AreaFillProperty = AvaloniaProperty.Register<AreaChart, IBrush?>(nameof(AreaFill));
+    /// <summary>Defines the <see cref="Baseline"/> property.</summary>
     public static readonly StyledProperty<double> BaselineProperty = AvaloniaProperty.Register<AreaChart, double>(nameof(Baseline), double.NaN);
     static AreaChart() => AffectsRender<AreaChart>(StrokeThicknessProperty, AreaFillProperty, BaselineProperty);
+    /// <summary>The width of the line along the top of the area.</summary>
     public double StrokeThickness { get => GetValue(StrokeThicknessProperty); set => SetValue(StrokeThicknessProperty, value); }
+    /// <summary>What fills the area. When null, the theme's soft primary color.</summary>
     public IBrush? AreaFill { get => GetValue(AreaFillProperty); set => SetValue(AreaFillProperty, value); }
+    /// <summary>The value the area fills toward. <c>NaN</c>, the default, fills to the bottom of the plot.</summary>
     public double Baseline { get => GetValue(BaselineProperty); set => SetValue(BaselineProperty, value); }
+    /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
         base.Render(c); using var plotClip = c.PushClip(ViewportPlot);
@@ -253,23 +375,66 @@ public sealed class AreaChart : TrendChartBase
      DrawInteractionOverlay(c); }
 }
 
-public sealed class ScatterPlot : ChartBase
+/// <summary>Points placed by two values, to show how the two relate.</summary>
+public sealed class ScatterPlot : CartesianChartBase
 {
+    /// <summary>Defines the <see cref="Points"/> property.</summary>
     public static readonly StyledProperty<IReadOnlyList<ChartPoint>> PointsProperty = AvaloniaProperty.Register<ScatterPlot, IReadOnlyList<ChartPoint>>(nameof(Points), Array.Empty<ChartPoint>());
+    /// <summary>Defines the <see cref="MinimumX"/> property.</summary>
     public static readonly StyledProperty<double> MinimumXProperty = AvaloniaProperty.Register<ScatterPlot, double>(nameof(MinimumX), double.NaN);
+    /// <summary>Defines the <see cref="MaximumX"/> property.</summary>
     public static readonly StyledProperty<double> MaximumXProperty = AvaloniaProperty.Register<ScatterPlot, double>(nameof(MaximumX), double.NaN);
+    /// <summary>Defines the <see cref="MarkerSize"/> property.</summary>
     public static readonly StyledProperty<double> MarkerSizeProperty = AvaloniaProperty.Register<ScatterPlot, double>(nameof(MarkerSize), 10, coerce: (_, v) => Math.Max(0, v));
+    /// <summary>Defines the <see cref="MarkerFill"/> property.</summary>
     public static readonly StyledProperty<IBrush?> MarkerFillProperty = AvaloniaProperty.Register<ScatterPlot, IBrush?>(nameof(MarkerFill));
+    /// <summary>Defines the <see cref="MarkerOutline"/> property.</summary>
     public static readonly StyledProperty<IBrush?> MarkerOutlineProperty = AvaloniaProperty.Register<ScatterPlot, IBrush?>(nameof(MarkerOutline));
+    /// <summary>Defines the <see cref="MarkerOutlineThickness"/> property.</summary>
     public static readonly StyledProperty<double> MarkerOutlineThicknessProperty = AvaloniaProperty.Register<ScatterPlot, double>(nameof(MarkerOutlineThickness), 3, coerce: (_, v) => Math.Max(0, v));
     static ScatterPlot() => AffectsRender<ScatterPlot>(PointsProperty, MinimumXProperty, MaximumXProperty, MarkerSizeProperty, MarkerFillProperty, MarkerOutlineProperty, MarkerOutlineThicknessProperty);
+    /// <summary>The points to draw. Replace the list to change them.</summary>
     public IReadOnlyList<ChartPoint> Points { get => GetValue(PointsProperty); set => SetValue(PointsProperty, value); }
+    /// <summary>The lowest value on the horizontal axis. <c>NaN</c> takes it from the points.</summary>
     public double MinimumX { get => GetValue(MinimumXProperty); set => SetValue(MinimumXProperty, value); }
+    /// <summary>The highest value on the horizontal axis. <c>NaN</c> takes it from the points.</summary>
     public double MaximumX { get => GetValue(MaximumXProperty); set => SetValue(MaximumXProperty, value); }
+    /// <summary>The size of the points, in device-independent pixels.</summary>
     public double MarkerSize { get => GetValue(MarkerSizeProperty); set => SetValue(MarkerSizeProperty, value); }
+    /// <summary>What fills the points. When null, the chart's main color.</summary>
     public IBrush? MarkerFill { get => GetValue(MarkerFillProperty); set => SetValue(MarkerFillProperty, value); }
+    /// <summary>The color of the line around each point.</summary>
     public IBrush? MarkerOutline { get => GetValue(MarkerOutlineProperty); set => SetValue(MarkerOutlineProperty, value); }
+    /// <summary>The width of the line around each point. Zero draws none.</summary>
     public double MarkerOutlineThickness { get => GetValue(MarkerOutlineThicknessProperty); set => SetValue(MarkerOutlineThicknessProperty, value); }
-    public override void Render(DrawingContext c) { base.Render(c); using var plotClip = c.PushClip(ViewportPlot); DrawGrid(c); if (Points.Count == 0) return; var minX = double.IsNaN(MinimumX) ? Math.Min(0, Points.Min(p => p.X)) : MinimumX; var maxX = double.IsNaN(MaximumX) ? Math.Max(1, Points.Max(p => p.X)) : MaximumX; if (maxX <= minX) maxX = minX + 1; var minY = double.IsNaN(Minimum) ? Math.Min(0, Points.Min(p => p.Y)) : Minimum; var maxY = double.IsNaN(Maximum) ? Math.Max(1, Points.Max(p => p.Y)) : Maximum; if (maxY <= minY) maxY = minY + 1; var plot = Plot; var pen = MarkerOutlineThickness > 0 ? new Pen(MarkerOutline ?? DefaultFill, MarkerOutlineThickness) : null; foreach (var point in Points) { var center = new Point(plot.X + plot.Width * Math.Clamp((point.X - minX) / (maxX - minX), 0, 1), plot.Bottom - plot.Height * Math.Clamp((point.Y - minY) / (maxY - minY), 0, 1)); c.DrawEllipse(MarkerFill ?? Primary, pen, center, MarkerSize / 2, MarkerSize / 2); }  DrawInteractionOverlay(c); }
+    private IEnumerable<ChartPoint> Finite => Points.Where(point => double.IsFinite(point.X) && double.IsFinite(point.Y));
+    /// <inheritdoc />
+    protected override double EffectiveMinimum => double.IsFinite(Minimum) ? Minimum : Math.Min(0, Finite.Select(point => point.Y).DefaultIfEmpty(0).Min());
+    /// <inheritdoc />
+    protected override double EffectiveMaximum { get { var high = double.IsFinite(Maximum) ? Maximum : Math.Max(0, Finite.Select(point => point.Y).DefaultIfEmpty(1).Max()); var low = EffectiveMinimum; return high <= low ? low + 1 : high; } }
+    private protected override (double Minimum, double Maximum)? HorizontalRange
+    {
+        get
+        {
+            var low = double.IsFinite(MinimumX) ? MinimumX : Math.Min(0, Finite.Select(point => point.X).DefaultIfEmpty(0).Min());
+            var high = double.IsFinite(MaximumX) ? MaximumX : Math.Max(0, Finite.Select(point => point.X).DefaultIfEmpty(1).Max());
+            return (low, high <= low ? low + 1 : high);
+        }
+    }
+    private Point PositionOf(ChartPoint point)
+    {
+        var p = Plot; var (low, high) = HorizontalRange!.Value;
+        return new(p.X + p.Width * Math.Clamp((point.X - low) / (high - low), 0, 1), p.Bottom - p.Height * Normalize(point.Y));
+    }
+    /// <summary>One item per point, named by <see cref="ChartBase.CategoryLabels"/> when they are set.</summary>
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => DataItemsProvider?.Invoke() ??
+        Points.Select((v, i) => (v, i)).Where(item => double.IsFinite(item.v.X) && double.IsFinite(item.v.Y)).Select(item => new ChartDataItem("points", item.i, item.i < CategoryLabels.Count ? CategoryLabels[item.i] : $"{item.v.X:0.##}, {item.v.Y:0.##}", item.v.Y, PositionOf(item.v))).ToArray();
+    /// <inheritdoc/>
+    public override void Render(DrawingContext c)
+    {
+        base.Render(c); using var plotClip = c.PushClip(ViewportPlot); DrawGrid(c);
+        var pen = MarkerOutlineThickness > 0 ? new Pen(MarkerOutline ?? DefaultFill, MarkerOutlineThickness) : null;
+        foreach (var point in Finite) c.DrawEllipse(MarkerFill ?? Primary, pen, PositionOf(point), MarkerSize / 2, MarkerSize / 2);
+        DrawInteractionOverlay(c);
+    }
 }
-#pragma warning restore CS1591

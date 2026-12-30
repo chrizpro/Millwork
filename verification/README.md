@@ -67,7 +67,7 @@ platform. Edit files in Rider and rebuild to update the examples; editing or exe
 inside the viewer is not supported.
 
 The starting inventory covers 134 exported concrete controls and flyouts, including public
-presentation helpers. There are 11,380 public-property entries including inherited properties.
+presentation helpers. There are 11,358 public-property entries including inherited properties.
 These counts include the same inherited property on multiple components. The pages are generated
 **source files**, not a property editor: all assignments are written in C# and can be modified.
 
@@ -115,6 +115,31 @@ They also capture the navigation shell at desktop and phone widths under `artifa
 These checks find setup/resource errors; they do not mark manual checklist entries as passed.
 Use `--component=Button` to focus on a single component.
 Use `--all --property=ItemsSource` to check one property across every component that exposes it.
+
+### Does every property do something?
+
+The commands above prove that an example runs. These prove that it has an effect:
+
+```powershell
+dotnet run --project verification/Verification.Checks -c Release -- --effects
+dotnet run --project verification/Verification.Checks -c Release -- --reach
+dotnet run --project verification/Verification.Checks -c Release -- --text
+```
+
+| Command | Fails when |
+| --- | --- |
+| `--effects` | A Kit property changes neither the picture nor anything its proof reads, or looks different when it is set after the control has loaded. Takes about 100 seconds. |
+| `--reach` | A control that reacts to the pointer ignores it somewhere inside its own outline. |
+| `--text` | A control ignores `Foreground` or an inherited font setting. |
+
+A property whose effect a picture cannot show has a proof in `Verification.Checks/Effects/*Proofs.cs`: what to set, what
+to do, and what to read afterwards. When you add a property, the check fails until its examples show a difference or you
+write a proof. The few properties that are meant to do nothing on a given control are listed with the reason in
+`Exceptions`, at the end of `EffectChecks.cs`.
+
+`--component=Slider,Dial` and `--property=TickCount` narrow the run. Two environment variables help with a failure:
+`EFFECT_PICTURES` names a folder for the pictures being compared, and `EFFECT_TRACE` (any
+value) prints the whole exception when a proof throws.
 
 If the installed package adds properties or controls, deliberately regenerate the inventory:
 

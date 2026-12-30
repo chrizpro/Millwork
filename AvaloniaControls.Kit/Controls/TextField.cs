@@ -17,11 +17,11 @@ public partial class TextField : TextBox
     /// <summary>Defines the <see cref="Size"/> property.</summary>
     public static readonly StyledProperty<ControlSize> SizeProperty = AvaloniaProperty.Register<TextField, ControlSize>(nameof(Size), ControlSize.Medium);
     /// <summary>Defines the <see cref="Label"/> property.</summary>
-    public static readonly StyledProperty<string?> LabelProperty = AvaloniaProperty.Register<TextField, string?>(nameof(Label));
+    public static readonly StyledProperty<string?> LabelProperty = FieldProperties.LabelProperty.AddOwner<TextField>();
     /// <summary>Defines the <see cref="HelperText"/> property.</summary>
-    public static readonly StyledProperty<string?> HelperTextProperty = AvaloniaProperty.Register<TextField, string?>(nameof(HelperText));
+    public static readonly StyledProperty<string?> HelperTextProperty = FieldProperties.HelperTextProperty.AddOwner<TextField>();
     /// <summary>Defines the <see cref="ErrorText"/> property.</summary>
-    public static readonly StyledProperty<string?> ErrorTextProperty = AvaloniaProperty.Register<TextField, string?>(nameof(ErrorText));
+    public static readonly StyledProperty<string?> ErrorTextProperty = FieldProperties.ErrorTextProperty.AddOwner<TextField>();
     /// <summary>Defines the <see cref="IsClearable"/> property.</summary>
     public static readonly StyledProperty<bool> IsClearableProperty = AvaloniaProperty.Register<TextField, bool>(nameof(IsClearable));
     /// <summary>Defines the <see cref="SubmitOnEnter"/> property.</summary>

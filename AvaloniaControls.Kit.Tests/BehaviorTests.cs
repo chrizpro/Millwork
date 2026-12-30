@@ -229,7 +229,7 @@ public class BehaviorTests
     {
         var alert = new Alert();
         Assert.True(alert.IsOpen);
-        EventHandler<System.ComponentModel.CancelEventArgs> cancel = (_, e) => e.Cancel = true;
+        EventHandler<AlertClosingEventArgs> cancel = (_, e) => e.Cancel = true;
         alert.Closing += cancel;
 
         Assert.False(alert.Close());
@@ -249,7 +249,7 @@ public class BehaviorTests
     {
         var alert = new Alert { IsClosable = true };
         AlertCloseReason? seen = null;
-        alert.Closing += (_, e) => seen = ((AlertClosingEventArgs)e).Reason;
+        alert.Closing += (_, e) => seen = e.Reason;
 
         Assert.True(alert.Close(AlertCloseReason.CloseButton));
         Assert.Equal(AlertCloseReason.CloseButton, seen);

@@ -12,32 +12,54 @@ using Avalonia.Threading;
 namespace AvaloniaControls.Kit.Controls;
 
 /// <summary>An action or navigation entry. Supply Command or ExecuteAsync; hosts choose opening shortcuts.</summary>
+/// <param name="Key">What identifies the entry. Keep it the same when you rebuild the list, so the highlight stays put.</param>
+/// <param name="Label">What the entry is called. Searching looks here first.</param>
+/// <param name="Command">The command to run. Its <c>CanExecute</c> decides whether the entry is available.</param>
+/// <param name="Parameter">What is passed to the command or to <see cref="ExecuteAsync"/>.</param>
+/// <param name="Group">The heading the entry is listed under.</param>
+/// <param name="Keywords">Other words that find the entry.</param>
+/// <param name="ExecuteAsync">Work to await instead of a command. The token is canceled when the palette closes.</param>
+/// <param name="CanExecute">A further check on whether the entry is available now.</param>
 public sealed record CommandEntry(object Key, string Label, ICommand? Command = null, object? Parameter = null, string? Group = null, string? Keywords = null, Func<object?, CancellationToken, Task>? ExecuteAsync = null, Func<bool>? CanExecute = null);
-/// <summary>Provides command entry event args.</summary>
+/// <summary>Which command was run.</summary>
 public sealed class CommandEntryEventArgs(CommandEntry entry) : EventArgs
 {
-    /// <summary>Provides entry.</summary>
+    /// <summary>The entry that was run.</summary>
     public CommandEntry Entry { get; } = entry;
 }
 /// <summary>Search/rank grouped commands, execute with policies, and compose with the existing modal dialog.</summary>
 public class CommandPalette : UserControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(CommandPalette);
+
     /// <summary>Identifies query text property.</summary>
     public static readonly StyledProperty<string> QueryTextProperty = AvaloniaProperty.Register<CommandPalette, string>(nameof(QueryText), "", defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
-    /// <summary>Provides query text.</summary>
+    /// <summary>What is typed in the search field.</summary>
     public string QueryText { get => GetValue(QueryTextProperty); set => SetValue(QueryTextProperty, value); }
-    /// <summary>Provides commands.</summary>
+    /// <summary>The commands and pages to choose from.</summary>
     public ObservableCollection<CommandEntry> Commands { get; } = [];
-    /// <summary>Provides score.</summary>
-    public Func<CommandEntry, string, double>? Score { get; set; }
-    /// <summary>Provides command palette.</summary>
+    /// <summary>Defines the <see cref="Score"/> property.</summary>
+    public static readonly StyledProperty<Func<CommandEntry, string, double>?> ScoreProperty =
+        AvaloniaProperty.Register<CommandPalette, Func<CommandEntry, string, double>?>(nameof(Score));
+    /// <summary>Ranks a command for the typed text. Higher scores come first, and a score of zero or less hides the command. Unset, the palette uses its own matching.</summary>
+    public Func<CommandEntry, string, double>? Score { get => GetValue(ScoreProperty); set => SetValue(ScoreProperty, value); }
+    /// <summary>Raised after an entry has run.</summary>
     public event EventHandler<CommandEntryEventArgs>? Executed;
-    /// <summary>Provides command palette.</summary>
+    /// <summary>Raised when Escape is pressed, so the host can close the palette.</summary>
     public event EventHandler? CloseRequested;
-    /// <summary>Provides is executing.</summary>
-    public bool IsExecuting { get; private set; }
-    /// <summary>Provides error.</summary>
-    public string? Error { get; private set; }
+    /// <summary>Defines the <see cref="IsExecuting"/> property.</summary>
+    public static readonly DirectProperty<CommandPalette, bool> IsExecutingProperty =
+        AvaloniaProperty.RegisterDirect<CommandPalette, bool>(nameof(IsExecuting), owner => owner.IsExecuting);
+    private bool _isExecuting;
+    /// <summary>Whether a chosen command is still running.</summary>
+    public bool IsExecuting { get => _isExecuting; private set => SetAndRaise(IsExecutingProperty, ref _isExecuting, value); }
+    /// <summary>Defines the <see cref="Error"/> property.</summary>
+    public static readonly DirectProperty<CommandPalette, string?> ErrorProperty =
+        AvaloniaProperty.RegisterDirect<CommandPalette, string?>(nameof(Error), owner => owner.Error);
+    private string? _error;
+    /// <summary>Why the last command failed, or null.</summary>
+    public string? Error { get => _error; private set => SetAndRaise(ErrorProperty, ref _error, value); }
     private readonly TextField _query = new() { Watermark = "Search actions and pages", IsClearable = true };
     private readonly List _results = new() { MinHeight = 160, MaxHeight = 400 };
     private readonly TextBlock _status = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
@@ -46,7 +68,7 @@ public class CommandPalette : UserControl
     private long _version;
     private bool _watching, _syncing;
     private sealed record Result(CommandEntry? Entry, string Group);
-    /// <summary>Provides command palette.</summary>
+    /// <summary>Creates a <see cref="CommandPalette"/>.</summary>
     public CommandPalette()
     {
         var body = new StackPanel { Spacing = 8 }; body.Children.Add(_query); body.Children.Add(_results); body.Children.Add(_status); Content = body;
@@ -62,7 +84,7 @@ public class CommandPalette : UserControl
     }
     /// <inheritdoc />
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
-    { base.OnPropertyChanged(change); if (change.Property == QueryTextProperty) { _syncing = true; try { _query.Text = QueryText; } finally { _syncing = false; } RefreshResults(); } }
+    { base.OnPropertyChanged(change); if (change.Property == QueryTextProperty) { _syncing = true; try { _query.Text = QueryText; } finally { _syncing = false; } RefreshResults(); } if (change.Property == ScoreProperty) RefreshResults(); }
     /// <inheritdoc />
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e) { base.OnAttachedToVisualTree(e); _watching = true; ObserveCommands(); RefreshResults(); }
     /// <inheritdoc />
@@ -76,7 +98,7 @@ public class CommandPalette : UserControl
     private void PolicyChanged(object? sender, EventArgs e)
     { if (Dispatcher.UIThread.CheckAccess()) RefreshResults(); else Dispatcher.UIThread.Post(RefreshResults); }
     private bool Available(CommandEntry entry) => !IsExecuting && (entry.Command is not null || entry.ExecuteAsync is not null) && (entry.CanExecute?.Invoke() ?? true) && (entry.Command?.CanExecute(entry.Parameter) ?? true);
-    /// <summary>Provides refresh results.</summary>
+    /// <summary>Searches again. Call it when whether a command is available depends on something the palette cannot see.</summary>
     public void RefreshResults()
     {
         var key = (_results.SelectedItem as Result)?.Entry?.Key;
@@ -89,7 +111,7 @@ public class CommandPalette : UserControl
         _status.Text = IsExecuting ? "Running…" : Error ?? (ranked.Length == 0 ? "No commands match." : $"{ranked.Length} commands · arrows navigate, Enter runs, Escape closes");
     }
     private static string Fold(string text) => string.Concat(text.Normalize(NormalizationForm.FormD).Where(character => CharUnicodeInfo.GetUnicodeCategory(character) != UnicodeCategory.NonSpacingMark)).Normalize(NormalizationForm.FormC).ToUpperInvariant();
-    /// <summary>Provides default score.</summary>
+    /// <summary>The built-in ranking: 0 for no match, more for a better one. Call it from <see cref="Score"/> to adjust it.</summary>
     public static double DefaultScore(CommandEntry entry, string query)
     {
         if (string.IsNullOrWhiteSpace(query)) return 1;
@@ -100,7 +122,7 @@ public class CommandPalette : UserControl
         foreach (var character in needle) { var match = text.IndexOf(character, position); if (match < 0) return 0; gaps += match - position; position = match + 1; }
         return 100d / (1 + gaps);
     }
-    /// <summary>Provides execute async.</summary>
+    /// <summary>Runs an entry. Returns false when it is unavailable, fails, or is canceled.</summary>
     public async Task<bool> ExecuteAsync(CommandEntry entry)
     {
         if (!IsEffectivelyEnabled || !Commands.Contains(entry) || !Available(entry)) return false;
@@ -115,9 +137,9 @@ public class CommandPalette : UserControl
         catch (Exception error) { if (version == _version) Error = error.Message; return false; }
         finally { if (version == _version) { IsExecuting = false; RefreshResults(); } }
     }
-    /// <summary>Provides cancel execution.</summary>
+    /// <summary>Cancels the entry that is running, if it supports that.</summary>
     public void CancelExecution() { ++_version; _execution?.Cancel(); IsExecuting = false; RefreshResults(); }
-    /// <summary>Provides focus query.</summary>
+    /// <summary>Puts the cursor in the search field.</summary>
     public void FocusQuery() => Dispatcher.UIThread.Post(() => _query.Focus(), DispatcherPriority.Loaded);
     /// <summary>Add the returned dialog to the host visual tree; Open/Close retain the existing dialog focus contract.</summary>
     public Dialog CreateDialog(string title = "Commands")

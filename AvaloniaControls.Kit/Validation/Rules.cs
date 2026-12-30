@@ -178,7 +178,9 @@ public sealed class PatternRule : ValidationRule
 }
 
 /// <summary>Text must look like an email address: something, an @, a domain with a dot.</summary>
-/// <remarks>Deliberately loose. The only real test of an address is sending to it.</remarks>
+/// <remarks>
+/// Checks only that the text looks like an address. To know that it exists, send a message to it.
+/// </remarks>
 public sealed class EmailRule : ValidationRule
 {
     private static readonly Regex Shape = new(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.None, TimeSpan.FromSeconds(1));

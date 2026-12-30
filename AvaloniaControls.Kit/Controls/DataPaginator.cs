@@ -6,6 +6,9 @@ namespace AvaloniaControls.Kit.Controls;
 /// <summary>A data-page footer with row counts, page sizes, and support for an unknown total.</summary>
 public class DataPaginator : UserControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(DataPaginator);
+
     /// <summary>Identifies the PageIndex property.</summary>
     public static readonly StyledProperty<int> PageIndexProperty = AvaloniaProperty.Register<DataPaginator, int>(nameof(PageIndex), coerce: (_, value) => Math.Max(0, value), defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
     /// <summary>Identifies the PageSize property.</summary>
@@ -14,23 +17,23 @@ public class DataPaginator : UserControl
     public static readonly StyledProperty<int?> TotalCountProperty = AvaloniaProperty.Register<DataPaginator, int?>(nameof(TotalCount), validate: value => value is null || value >= 0);
     /// <summary>Identifies the HasNextPage property.</summary>
     public static readonly StyledProperty<bool> HasNextPageProperty = AvaloniaProperty.Register<DataPaginator, bool>(nameof(HasNextPage));
-    /// <summary>Provides page index.</summary>
+    /// <summary>The current page, starting at 0.</summary>
     public int PageIndex { get => GetValue(PageIndexProperty); set => SetValue(PageIndexProperty, value); }
-    /// <summary>Provides page size.</summary>
+    /// <summary>How many rows a page holds.</summary>
     public int PageSize { get => GetValue(PageSizeProperty); set => SetValue(PageSizeProperty, value); }
-    /// <summary>Provides total count.</summary>
+    /// <summary>How many rows there are in all, or null when you do not know.</summary>
     public int? TotalCount { get => GetValue(TotalCountProperty); set => SetValue(TotalCountProperty, value); }
-    /// <summary>Provides has next page.</summary>
+    /// <summary>Whether another page follows. Only read when the total is unknown.</summary>
     public bool HasNextPage { get => GetValue(HasNextPageProperty); set => SetValue(HasNextPageProperty, value); }
-    /// <summary>Provides page requested.</summary>
+    /// <summary>Raised when another page or page size is chosen.</summary>
     public event EventHandler? PageRequested;
-    /// <summary>Provides page sizes.</summary>
+    /// <summary>The page sizes people can choose from.</summary>
     public System.Collections.ObjectModel.ObservableCollection<int> PageSizes { get; } = [10, 25, 50, 100];
     private readonly TextBlock _summary = new() { VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center };
     private readonly Dropdown _sizes = new() { MinWidth = 84, Size = ControlSize.Small };
-    private readonly Button _first = new() { Content = "«", Size = ControlSize.Small, Variant = ButtonVariant.Outlined }, _previous = new() { Content = "‹", Size = ControlSize.Small, Variant = ButtonVariant.Outlined }, _next = new() { Content = "›", Size = ControlSize.Small, Variant = ButtonVariant.Outlined }, _last = new() { Content = "»", Size = ControlSize.Small, Variant = ButtonVariant.Outlined };
+    private readonly Button _first = new() { FontFamily = Primitives.KitSymbols.Font, Content = "«", Size = ControlSize.Small, Variant = ButtonVariant.Outlined }, _previous = new() { FontFamily = Primitives.KitSymbols.Font, Content = "‹", Size = ControlSize.Small, Variant = ButtonVariant.Outlined }, _next = new() { FontFamily = Primitives.KitSymbols.Font, Content = "›", Size = ControlSize.Small, Variant = ButtonVariant.Outlined }, _last = new() { FontFamily = Primitives.KitSymbols.Font, Content = "»", Size = ControlSize.Small, Variant = ButtonVariant.Outlined };
     private bool _syncing;
-    /// <summary>Provides data paginator.</summary>
+    /// <summary>Creates a <see cref="DataPaginator"/>.</summary>
     public DataPaginator()
     {
         var body = new WrapPanel { Orientation = Avalonia.Layout.Orientation.Horizontal };
@@ -43,13 +46,13 @@ public class DataPaginator : UserControl
         Avalonia.Automation.AutomationProperties.SetName(_first, "First page"); Avalonia.Automation.AutomationProperties.SetName(_previous, "Previous page");
         Avalonia.Automation.AutomationProperties.SetName(_next, "Next page"); Avalonia.Automation.AutomationProperties.SetName(_last, "Last page"); Update();
     }
-    /// <summary>Provides request page.</summary>
+    /// <summary>Goes to a page as if its button had been pressed. Returns false when there is no such page.</summary>
     public bool RequestPage(int page)
     {
         if (!IsEffectivelyEnabled || page < 0 || TotalCount is { } count && page > Math.Max(0, (count - 1) / PageSize) || TotalCount is null && page > PageIndex && !HasNextPage || page == PageIndex) return false;
         SetCurrentValue(PageIndexProperty, page); PageRequested?.Invoke(this, EventArgs.Empty); return true;
     }
-    /// <summary>Provides on property changed.</summary>
+    /// <inheritdoc/>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     { base.OnPropertyChanged(change); if (change.Property == PageIndexProperty || change.Property == PageSizeProperty || change.Property == TotalCountProperty || change.Property == HasNextPageProperty) Update(); }
     private void Update()

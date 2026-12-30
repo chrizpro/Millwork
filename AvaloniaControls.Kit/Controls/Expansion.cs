@@ -38,9 +38,9 @@ public class AccordionItem : HeaderedContentControl
     /// <summary>Defines the <see cref="ShowDivider"/> property.</summary>
     public static readonly StyledProperty<bool> ShowDividerProperty = AvaloniaProperty.Register<AccordionItem, bool>(nameof(ShowDivider), true);
     /// <summary>Defines the <see cref="ExpandIcon"/> property.</summary>
-    public static readonly StyledProperty<object?> ExpandIconProperty = AvaloniaProperty.Register<AccordionItem, object?>(nameof(ExpandIcon), "⌄");
+    public static readonly StyledProperty<object?> ExpandIconProperty = AvaloniaProperty.Register<AccordionItem, object?>(nameof(ExpandIcon));
     /// <summary>Defines the <see cref="CollapseIcon"/> property.</summary>
-    public static readonly StyledProperty<object?> CollapseIconProperty = AvaloniaProperty.Register<AccordionItem, object?>(nameof(CollapseIcon), "⌃");
+    public static readonly StyledProperty<object?> CollapseIconProperty = AvaloniaProperty.Register<AccordionItem, object?>(nameof(CollapseIcon));
     /// <summary>Defines the <see cref="IndicatorTemplate"/> property.</summary>
     public static readonly StyledProperty<IDataTemplate?> IndicatorTemplateProperty = AvaloniaProperty.Register<AccordionItem, IDataTemplate?>(nameof(IndicatorTemplate));
 
@@ -182,7 +182,15 @@ public partial class Accordion : ItemsControl
     private bool _syncingIndex;
 
     /// <summary>Creates an accordion.</summary>
-    public Accordion() => Items.CollectionChanged += (_, _) => SyncExpandedIndex();
+    public Accordion() => Items.CollectionChanged += (_, _) => { OpenWanted(); SyncExpandedIndex(); };
+
+    // An index set before the panels exist, as in XAML, waits here for its panel.
+    private int? _wantedIndex;
+    private void OpenWanted()
+    {
+        if (_wantedIndex is not { } wanted || GetPanel(wanted) is not { } panel) return;
+        _wantedIndex = null; panel.Expand();
+    }
 
     private readonly HashSet<AccordionItem> _subscribed = [];
     private bool _synchronizing;
@@ -249,6 +257,15 @@ public partial class Accordion : ItemsControl
     }
 
     /// <inheritdoc />
+    protected override void ContainerForItemPreparedOverride(Control container, object? item, int index)
+    {
+        // Only now can the panel be found by its index.
+        base.ContainerForItemPreparedOverride(container, item, index);
+        if (index == _wantedIndex && container is AccordionItem panel) { _wantedIndex = null; panel.Expand(); }
+        SyncExpandedIndex();
+    }
+
+    /// <inheritdoc />
     protected override void ClearContainerForItemOverride(Control container)
     {
         if (container is AccordionItem panel && _subscribed.Remove(panel))
@@ -273,6 +290,8 @@ public partial class Accordion : ItemsControl
         }
         if (change.Property == ExpandedIndexProperty && !_syncingIndex)
         {
+            _wantedIndex = ItemCount == 0 && ExpandedIndex >= 0 ? ExpandedIndex : null;
+            if (_wantedIndex is not null) return;
             if (ExpandedIndex < 0) CollapseAll(); else Expand(ExpandedIndex);
             SyncExpandedIndex();
         }
@@ -287,6 +306,7 @@ public partial class Accordion : ItemsControl
 
     private void OnPanelExpanded(object? sender, EventArgs e)
     {
+        _wantedIndex = null;
         if (!_synchronizing && !AllowMultiple && sender is AccordionItem panel) CloseOthers(panel);
         SyncExpandedIndex();
     }
@@ -305,7 +325,7 @@ public partial class Accordion : ItemsControl
 
     private void SyncExpandedIndex()
     {
-        if (_synchronizing || _syncingIndex) return;
+        if (_synchronizing || _syncingIndex || _wantedIndex is not null) return;
         _syncingIndex = true;
         try { SetCurrentValue(ExpandedIndexProperty, Enumerable.Range(0, ItemCount).FirstOrDefault(i => GetPanel(i)?.IsExpanded == true, -1)); }
         finally { _syncingIndex = false; }

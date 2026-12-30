@@ -16,6 +16,10 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="ClipToBounds" Value="False" />
 
+        <Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" />
+        <Setter Property="MinHeight" Value="{DynamicResource KitControlHeightMd}" />
+        <Setter Property="Padding" Value="{DynamicResource KitPaddingDefault}" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Panel>
@@ -49,10 +53,10 @@
 
                             <!-- The icon slot is duplicated on both sides and toggled by the
                                  :icon-right pseudo-class. A StackPanel cannot reorder its children,
-                                 and two cheap presenters beat maintaining a second template. -->
+                                 and two cheap presenters beat maintaining a second template. Button fills
+                                 whichever side is in use, because an icon control has one parent. -->
                             <Panel Name="PART_IconLeft" IsVisible="False">
                                 <ContentPresenter Name="PART_IconLeftPresenter"
-                                                  Content="{TemplateBinding Icon}"
                                                   ContentTemplate="{TemplateBinding IconTemplate}"
                                                   Foreground="{TemplateBinding Foreground}"
                                                   VerticalAlignment="Center" />
@@ -92,7 +96,6 @@
 
                             <Panel Name="PART_IconRight" IsVisible="False">
                                 <ContentPresenter Name="PART_IconRightPresenter"
-                                                  Content="{TemplateBinding Icon}"
                                                   ContentTemplate="{TemplateBinding IconTemplate}"
                                                   Foreground="{TemplateBinding Foreground}"
                                                   VerticalAlignment="Center" />
@@ -107,7 +110,7 @@
             </ControlTemplate>
         </Setter>
 
-        <!-- ======================= size ramp ======================= -->
+        <!-- ======================= size ramp (medium is the defaults above) ======================= -->
         <Style Selector="^:small">
             <Setter Property="MinHeight" Value="{DynamicResource KitControlHeightSm}" />
             <Setter Property="Padding" Value="{DynamicResource KitPaddingCompact}" />
@@ -119,11 +122,6 @@
         </Style>
         <Style Selector="^:small /template/ kit|Progress#PART_ProgressRing">
             <Setter Property="Diameter" Value="{DynamicResource KitIconSizeSm}" />
-        </Style>
-
-        <Style Selector="^:medium">
-            <Setter Property="MinHeight" Value="{DynamicResource KitControlHeightMd}" />
-            <Setter Property="Padding" Value="{DynamicResource KitPaddingDefault}" />
         </Style>
 
         <Style Selector="^:large">
@@ -154,9 +152,6 @@
         <Style Selector="^:icon-only /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="IsVisible" Value="False" />
         </Style>
-        <Style Selector="^:icon-only">
-            <Setter Property="Padding" Value="0" />
-        </Style>
         <Style Selector="^:icon-only /template/ Border#PART_Root">
             <Setter Property="MinWidth" Value="{Binding $parent[kit:Button].MinHeight}" />
         </Style>
@@ -184,11 +179,7 @@
             <Setter Property="Cursor" Value="Wait" />
         </Style>
 
-        <!-- ======================= Filled ======================= -->
-        <Style Selector="^:filled">
-            <Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" />
-            <Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" />
-        </Style>
+        <!-- ======================= Filled (the defaults above) ======================= -->
         <Style Selector="^:pointer:filled:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource KitBrushPrimaryHover}" />
         </Style>
@@ -236,7 +227,7 @@
         <!-- ======================= Danger ======================= -->
         <Style Selector="^:danger">
             <Setter Property="Background" Value="{DynamicResource KitBrushDanger}" />
-            <Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" />
+            <Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnStatus}" />
         </Style>
         <Style Selector="^:pointer:danger:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource KitBrushDangerHover}" />
@@ -301,6 +292,10 @@
         </Style>
         <Style Selector="^:width-compact:small">
             <Setter Property="Padding" Value="{DynamicResource KitPaddingDefault}" />
+        </Style>
+        <!-- After every other padding: a button with only an icon is a square at any size and width. -->
+        <Style Selector="^:icon-only">
+            <Setter Property="Padding" Value="0" />
         </Style>
 
     </ControlTheme>

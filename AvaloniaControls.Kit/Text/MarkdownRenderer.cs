@@ -11,17 +11,7 @@ namespace AvaloniaControls.Kit.Text;
 /// Turns a subset of markdown into Avalonia controls for the editor's preview.
 /// </summary>
 /// <remarks>
-/// <para>
-/// A subset on purpose, and a small one: headings, emphasis, inline code, strikethrough, links,
-/// quotes, bullet and numbered lists, and fenced code. Tables, footnotes, nested lists and HTML are
-/// not handled, and the editor's documentation says so rather than letting a reader discover it.
-/// Rendering markdown fully is a library's worth of work, and pulling one in would put a parser
-/// dependency into a control library that currently has none.
-/// </para>
-/// <para>
-/// Colors and sizes are bound to the theme's resources rather than resolved once, so the preview
-/// follows a theme change like every other control does.
-/// </para>
+/// Supports headings, bold, italic, code, strikethrough, links, quotes, bullet and numbered lists, and fenced code. Tables, footnotes, nested lists and HTML are shown as plain text. Colors and sizes follow the theme.
 /// </remarks>
 public static class MarkdownRenderer
 {

@@ -58,7 +58,7 @@ public class List : ListBox
     protected override void PrepareContainerForItemOverride(Control container, object? item, int index)
     {
         base.PrepareContainerForItemOverride(container, item, index);
-        if (container is ListItem row) row.HasDivider = ShowDividers && index < ItemCount - 1;
+        if (container is ListItem row) SyncDivider(row, index);
     }
 
     /// <inheritdoc />
@@ -80,6 +80,18 @@ public class List : ListBox
     private void SyncDividers()
     {
         foreach (var container in GetRealizedContainers())
-            if (container is ListItem row) row.HasDivider = ShowDividers && IndexFromContainer(row) < ItemCount - 1;
+            if (container is ListItem row) SyncDivider(row, IndexFromContainer(row));
+    }
+
+    // A row that was given its own HasDivider keeps it.
+    private readonly System.Runtime.CompilerServices.ConditionalWeakTable<ListItem, object> _managed = [];
+    private void SyncDivider(ListItem row, int index)
+    {
+        if (!_managed.TryGetValue(row, out _))
+        {
+            if (row.IsSet(ListItem.HasDividerProperty)) return;
+            _managed.Add(row, row);
+        }
+        row.SetCurrentValue(ListItem.HasDividerProperty, ShowDividers && index < ItemCount - 1);
     }
 }

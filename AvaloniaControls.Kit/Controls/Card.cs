@@ -21,8 +21,7 @@ namespace AvaloniaControls.Kit.Controls;
 /// busy and empty states.
 /// </summary>
 /// <remarks>
-/// Every slot is optional and the layout collapses cleanly around whatever is set, so the same
-/// control covers a plain padded surface at one end and a media-and-actions tile at the other.
+/// Every part is optional, and a part that is not set takes no room.
 /// </remarks>
 [TemplatePart("PART_ExpandHost", typeof(Border))]
 [TemplatePart("PART_ExpandToggle", typeof(Avalonia.Controls.Button))]
@@ -236,7 +235,7 @@ public class Card : ContentControl
         set => SetValue(SubtitleProperty, value);
     }
 
-    /// <summary>Leading header adornment - a glyph, image or any control.</summary>
+    /// <summary>A glyph, an image or any control at the start of the header.</summary>
     public object? Icon
     {
         get => GetValue(IconProperty);

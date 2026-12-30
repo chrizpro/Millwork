@@ -58,70 +58,6 @@ public static class PieChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataItemsProvider = null; },
             o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataItemsProvider);
 
-        // ChartBase.EnableBrushSelection
-        yield return new(
-            "EnableBrushSelection/0", "EnableBrushSelection", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.EnableBrushSelection = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableBrushSelection = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableBrushSelection);
-
-        // ChartBase.EnableBrushSelection
-        yield return new(
-            "EnableBrushSelection/1", "EnableBrushSelection", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.EnableBrushSelection = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableBrushSelection = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableBrushSelection);
-
-        // ChartBase.EnableZoom
-        yield return new(
-            "EnableZoom/0", "EnableZoom", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.EnableZoom = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableZoom = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableZoom);
-
-        // ChartBase.EnableZoom
-        yield return new(
-            "EnableZoom/1", "EnableZoom", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.EnableZoom = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableZoom = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).EnableZoom);
-
-        // ChartBase.GridLineBrush
-        yield return new(
-            "GridLineBrush/0", "GridLineBrush", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.GridLineBrush = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineBrush = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineBrush);
-
-        // ChartBase.GridLineBrush
-        yield return new(
-            "GridLineBrush/1", "GridLineBrush", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.GridLineBrush = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineBrush = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineBrush);
-
-        // ChartBase.GridLineCount
-        yield return new(
-            "GridLineCount/0", "GridLineCount", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.GridLineCount = 10;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineCount = 10; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineCount);
-
-        // ChartBase.GridLineThickness
-        yield return new(
-            "GridLineThickness/0", "GridLineThickness", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.GridLineThickness = 4d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineThickness = 4d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).GridLineThickness);
-
         // ChartBase.HighlightedItem
         yield return new(
             "HighlightedItem/0", "HighlightedItem", "Kit Observe",
@@ -154,22 +90,6 @@ public static class PieChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsInteractive = false; },
             o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsInteractive);
 
-        // ChartBase.Maximum
-        yield return new(
-            "Maximum/0", "Maximum", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Maximum = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Maximum = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Maximum);
-
-        // ChartBase.Minimum
-        yield return new(
-            "Minimum/0", "Minimum", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Minimum = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Minimum = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Minimum);
-
         // PieChart.Palette
         yield return new(
             "Palette/0", "Palette", "Kit Assignment",
@@ -185,46 +105,6 @@ public static class PieChartCases
             "control.PlotPadding = new Thickness(12);",
             o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).PlotPadding = new Thickness(12); },
             o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).PlotPadding);
-
-        // ChartBase.ReferenceLines
-        yield return new(
-            "ReferenceLines/0", "ReferenceLines", "Kit Observe",
-            "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
-            "var observed = control.ReferenceLines;",
-            o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ReferenceLines);
-
-        // ChartBase.ShowAxisLabels
-        yield return new(
-            "ShowAxisLabels/0", "ShowAxisLabels", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.ShowAxisLabels = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowAxisLabels = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowAxisLabels);
-
-        // ChartBase.ShowAxisLabels
-        yield return new(
-            "ShowAxisLabels/1", "ShowAxisLabels", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.ShowAxisLabels = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowAxisLabels = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowAxisLabels);
-
-        // ChartBase.ShowGridLines
-        yield return new(
-            "ShowGridLines/0", "ShowGridLines", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.ShowGridLines = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowGridLines = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowGridLines);
-
-        // ChartBase.ShowGridLines
-        yield return new(
-            "ShowGridLines/1", "ShowGridLines", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.ShowGridLines = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowGridLines = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ShowGridLines);
 
         // PieChart.SliceOutline
         yield return new(
@@ -289,22 +169,6 @@ public static class PieChartCases
             "control.TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis;",
             o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis; },
             o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipMode);
-
-        // ChartBase.ValueAxis
-        yield return new(
-            "ValueAxis/0", "ValueAxis", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.ValueAxis = new global::AvaloniaControls.Kit.Controls.ChartAxis { Label = \u0022Value axis\u0022 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ValueAxis = new global::AvaloniaControls.Kit.Controls.ChartAxis { Label = "Value axis" }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ValueAxis);
-
-        // ChartBase.ValueAxis
-        yield return new(
-            "ValueAxis/1", "ValueAxis", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.ValueAxis = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ValueAxis = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ValueAxis);
 
         // ChartBase.Values
         yield return new(
@@ -989,10 +853,8 @@ public static class PieChartCases
     public static void WireEvents(object instance, Action<string> log)
     {
         var control = (global::AvaloniaControls.Kit.Controls.PieChart)instance;
-        control.RegionSelected += (arg0, arg1) => log("RegionSelected");
         control.HighlightChanged += (arg0, arg1) => log("HighlightChanged");
         control.ItemActivated += (arg0, arg1) => log("ItemActivated");
-        control.ViewChanged += (arg0, arg1) => log("ViewChanged");
         control.DataChanged += (arg0, arg1) => log("DataChanged");
         control.GotFocus += (arg0, arg1) => log("GotFocus");
         control.LostFocus += (arg0, arg1) => log("LostFocus");

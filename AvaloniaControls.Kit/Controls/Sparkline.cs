@@ -47,7 +47,8 @@ public class Sparkline : Avalonia.Controls.Primitives.TemplatedControl
     private bool _isAttached;
 
     static Sparkline() => AffectsRender<Sparkline>(ValuesProperty, KindProperty, StrokeProperty,
-        FillProperty, StrokeThicknessProperty, ShowLastPointProperty);
+        FillProperty, StrokeThicknessProperty, ShowLastPointProperty,
+        BackgroundProperty, BorderBrushProperty, BorderThicknessProperty, CornerRadiusProperty, PaddingProperty);
 
     /// <summary>Ordered values to plot. A collection that notifies changes redraws automatically.</summary>
     public IReadOnlyList<double>? Values
@@ -135,16 +136,24 @@ public class Sparkline : Avalonia.Controls.Primitives.TemplatedControl
     /// <inheritdoc />
     public override void Render(DrawingContext context)
     {
+        // There is no template to hold a border, so the box is drawn here too. A pen has one width: the left side decides.
+        var border = BorderThickness.Left;
+        if (Background is not null || (BorderBrush is not null && border > 0))
+            context.DrawRectangle(Background, border > 0 ? new Pen(BorderBrush, border) : null,
+                new RoundedRect(new Rect(Bounds.Size).Deflate(border / 2), CornerRadius));
+
+        var plot = new Rect(Bounds.Size).Deflate(BorderThickness + Padding);
         var values = Values?.Where(double.IsFinite).ToArray();
-        if (values is not { Length: > 0 } || Bounds.Width <= 0 || Bounds.Height <= 0) return;
+        if (values is not { Length: > 0 } || plot.Width <= 0 || plot.Height <= 0) return;
+        using var origin = context.PushTransform(Matrix.CreateTranslation(plot.X, plot.Y));
 
         var stroke = Stroke ?? Brushes.RoyalBlue;
         var min = values.Min();
         var max = values.Max();
         if (Math.Abs(max - min) < 1e-9) { min -= 1; max += 1; }
         var inset = StrokeThickness + 2;
-        var width = Math.Max(1, Bounds.Width - 2 * inset);
-        var height = Math.Max(1, Bounds.Height - 2 * inset);
+        var width = Math.Max(1, plot.Width - 2 * inset);
+        var height = Math.Max(1, plot.Height - 2 * inset);
         double Y(double value) => inset + (max - value) / (max - min) * height;
 
         if (Kind == SparklineKind.Bar)

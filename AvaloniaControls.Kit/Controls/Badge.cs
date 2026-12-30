@@ -26,8 +26,7 @@ public enum BadgeVariant
 
 /// <summary>A compact count or status label used to annotate another element.</summary>
 /// <remarks>
-/// Set <see cref="Count"/> for a number, which is capped at <see cref="MaxCount"/> and hides itself
-/// at zero; set <c>Content</c> for anything else; or set <see cref="IsDot"/> for a plain indicator.
+/// Set <see cref="Count"/> for a number. It is capped at <see cref="MaxCount"/> and hidden at zero. Set the content for anything else, or <see cref="IsDot"/> for a dot.
 /// </remarks>
 [PseudoClasses(":dot", ":danger", ":primary", ":neutral", ":success", ":warning", ":hidden", ":subtle", ":outline")]
 public class Badge : ContentControl

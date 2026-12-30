@@ -6,32 +6,33 @@ using Avalonia.Controls.Templates;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides data grid row draft.</summary>
+/// <summary>The edited values of one row, before they are saved.</summary>
 public sealed class DataGridRowDraft(object item, Dictionary<DataGridColumn, object?> values) : INotifyPropertyChanged
 {
-    /// <summary>Provides item.</summary>
+    /// <summary>The row being edited.</summary>
     public object Item { get; } = item;
-    /// <summary>Provides values.</summary>
+    /// <summary>The draft value of each column that can be written to.</summary>
     public IReadOnlyDictionary<DataGridColumn, object?> Values => _values;
-    /// <summary>Provides data grid.row editing.</summary>
+    /// <summary>Raised when a draft value changes.</summary>
     public event PropertyChangedEventHandler? PropertyChanged;
     private readonly Dictionary<DataGridColumn, object?> _values = values;
-    /// <summary>Provides set value.</summary>
+    /// <summary>Changes one draft value.</summary>
     public void SetValue(DataGridColumn column, object? value) { _values[column] = value; PropertyChanged?.Invoke(this, new(nameof(Values))); }
     internal Dictionary<DataGridColumn, string> Errors { get; } = [];
 }
-/// <summary>Provides data grid column.</summary>
 public partial class DataGridColumn
 {
     /// <summary>Optional copy strategy for mutable cell values in a row edit session.</summary>
     public Func<object?, object?>? EditValueCopy { get; set; }
 }
-/// <summary>Provides data grid.</summary>
 public partial class DataGrid
 {
+    /// <summary>Defines the <see cref="SaveRowAsync"/> property.</summary>
+    public static readonly StyledProperty<Func<DataGridRowDraft, CancellationToken, Task<string?>>?> SaveRowAsyncProperty =
+        AvaloniaProperty.Register<DataGrid, Func<DataGridRowDraft, CancellationToken, Task<string?>>?>(nameof(SaveRowAsync));
     /// <summary>Optional whole-row transaction callback. It owns persistence and updating the row model.</summary>
-    public Func<DataGridRowDraft, CancellationToken, Task<string?>>? SaveRowAsync { get; set; }
-    /// <summary>Provides create row editor.</summary>
+    public Func<DataGridRowDraft, CancellationToken, Task<string?>>? SaveRowAsync { get => GetValue(SaveRowAsyncProperty); set => SetValue(SaveRowAsyncProperty, value); }
+    /// <summary>Builds an editor for a whole row from the columns that can be written to.</summary>
     public RecordEditor CreateRowEditor(object item)
     {
         var writable = Columns.Where(column => !column.IsReadOnly && column.ValueSetter is not null).ToArray();

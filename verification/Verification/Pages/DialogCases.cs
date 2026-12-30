@@ -354,14 +354,6 @@ public static class DialogCases
             o => { ((global::AvaloniaControls.Kit.Controls.Dialog)o).SurfaceMaxWidth = 4d; },
             o => ((global::AvaloniaControls.Kit.Controls.Dialog)o).SurfaceMaxWidth);
 
-        // Dialog.SurfacePadding
-        yield return new(
-            "SurfacePadding/0", "SurfacePadding", "Kit Assignment",
-            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.SurfacePadding = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Dialog)o).SurfacePadding = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Dialog)o).SurfacePadding);
-
         // Dialog.Title
         yield return new(
             "Title/0", "Title", "Kit Assignment",

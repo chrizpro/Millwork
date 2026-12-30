@@ -34,7 +34,7 @@ public enum RichTextTools
     Bold = 1,
     /// <summary>Italic, from Ctrl+I.</summary>
     Italic = 2,
-    /// <summary>Strikethrough.</summary>
+    /// <summary>Text with a line through it.</summary>
     Strikethrough = 4,
     /// <summary>Inline code.</summary>
     Code = 8,
@@ -42,9 +42,9 @@ public enum RichTextTools
     Heading = 16,
     /// <summary>Block quote.</summary>
     Quote = 32,
-    /// <summary>Bullet list.</summary>
+    /// <summary>A list with bullets.</summary>
     BulletList = 64,
-    /// <summary>Numbered list.</summary>
+    /// <summary>A list with numbers.</summary>
     NumberedList = 128,
     /// <summary>Link, from Ctrl+K.</summary>
     Link = 256,
@@ -57,23 +57,7 @@ public enum RichTextTools
 /// A text editor with a formatting toolbar, keyboard shortcuts and a live preview.
 /// </summary>
 /// <remarks>
-/// <para>
-/// <b>The document is markdown, and that is a deliberate trade.</b> A true what-you-see editor needs
-/// a document model of formatted runs, text layout across them, and a caret that moves through them
-/// — and Avalonia has no <c>RichTextBox</c> to build that on. Storing markdown instead means the
-/// caret, selection, undo, clipboard, input methods and accessibility all come from
-/// <see cref="TextBox"/>, which has spent years getting them right on five platforms.
-/// </para>
-/// <para>
-/// What you give up is seeing bold text as bold while you type it. What you get is a document that
-/// is a <see cref="string"/> — diffable, storable in any column, and readable by anything. For most
-/// applications asking for "rich text" that is the better end of the trade, and where it is not,
-/// this control is the wrong one.
-/// </para>
-/// <para>
-/// Every formatting command is one call into <see cref="MarkdownSyntax"/>, which is pure string
-/// work and tested on its own.
-/// </para>
+/// The document is a Markdown string. Typing, the caret, selection, undo and the clipboard come from Avalonia's TextBox. The formatting commands come from <see cref="MarkdownSyntax"/>, which you can also use without the editor.
 /// </remarks>
 [TemplatePart("PART_Editor", typeof(TextBox))]
 [TemplatePart("PART_Preview", typeof(ContentControl))]
@@ -81,6 +65,9 @@ public enum RichTextTools
     ":toolbar", ":stacked", ":width-compact", ":width-medium", ":width-expanded", ":touch", ":pointer")]
 public class RichTextEditor : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(RichTextEditor);
+
     /// <summary>Defines the <see cref="Text"/> property.</summary>
     public static readonly StyledProperty<string?> TextProperty =
         AvaloniaProperty.Register<RichTextEditor, string?>(
@@ -101,24 +88,20 @@ public class RichTextEditor : TemplatedControl
         AvaloniaProperty.Register<RichTextEditor, RichTextTools>(nameof(Tools), RichTextTools.All);
 
     /// <summary>Defines the <see cref="Label"/> property.</summary>
-    public static readonly StyledProperty<string?> LabelProperty =
-        AvaloniaProperty.Register<RichTextEditor, string?>(nameof(Label));
+    public static readonly StyledProperty<string?> LabelProperty = FieldProperties.LabelProperty.AddOwner<RichTextEditor>();
 
     /// <summary>Defines the <see cref="HelperText"/> property.</summary>
-    public static readonly StyledProperty<string?> HelperTextProperty =
-        AvaloniaProperty.Register<RichTextEditor, string?>(nameof(HelperText));
+    public static readonly StyledProperty<string?> HelperTextProperty = FieldProperties.HelperTextProperty.AddOwner<RichTextEditor>();
 
     /// <summary>Defines the <see cref="ErrorText"/> property.</summary>
-    public static readonly StyledProperty<string?> ErrorTextProperty =
-        AvaloniaProperty.Register<RichTextEditor, string?>(nameof(ErrorText));
+    public static readonly StyledProperty<string?> ErrorTextProperty = FieldProperties.ErrorTextProperty.AddOwner<RichTextEditor>();
 
     /// <summary>Defines the <see cref="Placeholder"/> property.</summary>
     public static readonly StyledProperty<string?> PlaceholderProperty =
         AvaloniaProperty.Register<RichTextEditor, string?>(nameof(Placeholder));
 
     /// <summary>Defines the <see cref="IsReadOnly"/> property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty =
-        AvaloniaProperty.Register<RichTextEditor, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<RichTextEditor>();
 
     /// <summary>Defines the <see cref="ShowToolbar"/> property.</summary>
     public static readonly StyledProperty<bool> ShowToolbarProperty =

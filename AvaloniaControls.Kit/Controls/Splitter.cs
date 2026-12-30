@@ -27,6 +27,9 @@ namespace AvaloniaControls.Kit.Controls;
 [PseudoClasses(":vertical", ":dragging", ":collapsed", ":collapsible", ":readonly")]
 public class Splitter : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(Splitter);
+
     /// <summary>Defines the <see cref="First"/> property.</summary>
     public static readonly StyledProperty<object?> FirstProperty =
         AvaloniaProperty.Register<Splitter, object?>(nameof(First));
@@ -60,8 +63,7 @@ public class Splitter : TemplatedControl
         AvaloniaProperty.Register<Splitter, bool>(nameof(IsFirstCollapsed), defaultBindingMode: BindingMode.TwoWay);
 
     /// <summary>Defines the <see cref="IsReadOnly"/> property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty =
-        AvaloniaProperty.Register<Splitter, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<Splitter>();
 
     /// <summary>Defines the <see cref="KeyboardStep"/> property.</summary>
     public static readonly StyledProperty<double> KeyboardStepProperty =

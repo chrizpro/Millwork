@@ -297,7 +297,7 @@ public class DialAndColorTests
         var popup = field.GetVisualDescendants().OfType<Popup>().Single();
         Assert.True(popup.IsOpen);
 
-        var picker = (ColorPicker)((Border)popup.Child!).Child!;
+        var picker = popup.Child!.GetVisualDescendants().OfType<ColorPicker>().Single();
         Assert.Equal(Colors.Red, picker.Color);
 
         picker.Color = Color.FromRgb(0x1E, 0x88, 0xE5);
@@ -323,7 +323,7 @@ public class DialAndColorTests
         Assert.Equal("Accent", sheet.Title);
         Assert.False(field.GetVisualDescendants().OfType<Popup>().Single().IsOpen);
 
-        ((ColorPicker)sheet.Content!).Color = Colors.Blue;
+        sheet.GetVisualDescendants().OfType<ColorPicker>().Single().Color = Colors.Blue;
         Assert.Equal(Colors.Blue, field.Color);
     }
 }

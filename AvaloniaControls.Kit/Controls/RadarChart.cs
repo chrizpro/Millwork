@@ -82,7 +82,16 @@ public sealed class RadarChart : CategoryChartBase
     /// <summary>Marker diameter.</summary>
     public double MarkerSize { get => GetValue(MarkerSizeProperty); set => SetValue(MarkerSizeProperty, value); }
     private int CategoryCount(IReadOnlyList<RenderedSeries> series) => Math.Max(Labels?.Count ?? 0, series.Select(item => item.Values.Count).DefaultIfEmpty(0).Max());
-    private string Caption(int index) => Labels is { } labels && index < labels.Count ? labels[index] ?? string.Empty : (index + 1).ToString(CultureInfo.CurrentCulture);
+    private protected override string CategoryName(int index) => Caption(index) is { Length: > 0 } caption ? caption : CategoryLabel(index);
+    /// <summary>Finds the value under the pointer, or in <see cref="ChartTooltipMode.Axis"/> the values on the nearest spoke.</summary>
+    protected override ChartDataItem? HitTestItem(Point position, IReadOnlyList<ChartDataItem> points)
+    {
+        if (TooltipMode != ChartTooltipMode.Axis) return base.HitTestItem(position, points);
+        var count = CategoryCount(GetRenderedSeries()); var radius = Radius(count); var offset = position - Plot.Center;
+        if (count < 3 || radius <= 0 || offset.X * offset.X + offset.Y * offset.Y > radius * radius) return null;
+        return points.MinBy(point => { var spoke = Position(point.Index, count, radius) - position; return spoke.X * spoke.X + spoke.Y * spoke.Y; });
+    }
+    private string Caption(int index) => Labels is { } labels && index < labels.Count ? labels[index] ?? string.Empty : CategoryLabel(index);
     private FormattedText Label(int index) => new(Caption(index), CultureInfo.CurrentCulture, FlowDirection, new Typeface(FontFamily.Default), LabelFontSize, LabelBrush ?? ResourceBrush("KitBrushForegroundMuted", Brushes.Gray)) { MaxTextWidth = Math.Max(1, Math.Min(120, Plot.Width / 3)), MaxLineCount = 1, Trimming = TextTrimming.CharacterEllipsis };
     private double Radius(int count)
     {
@@ -117,6 +126,34 @@ public sealed class RadarChart : CategoryChartBase
             point = Position(categoryIndex, count, radius * NormalizeValue(item.Values[categoryIndex], minimum, maximum)); return true;
         }
         return false;
+    }
+    /// <summary>A circle has no category axis to zoom along.</summary>
+    protected override bool SupportsZoom => false;
+    /// <summary>Draws the value labels along the first spoke and each reference line as a ring.</summary>
+    protected override void DrawAxes(DrawingContext context)
+    {
+        var series = GetRenderedSeries(); var count = CategoryCount(series); var radius = Radius(count);
+        if (count < 3 || radius <= 0) return;
+        var (minimum, maximum) = GetRange(series);
+        FormattedText Text(string text, IBrush brush) => new(text, CultureInfo.CurrentCulture, FlowDirection, Typeface.Default, 11, brush);
+        foreach (var reference in ReferenceLines)
+        {
+            if (!double.IsFinite(reference.Value) || reference.Value < minimum || reference.Value > maximum) continue;
+            var brush = reference.Brush ?? Primary; var pen = new Pen(brush, 1, new DashStyle([4, 3], 0));
+            var ring = radius * NormalizeValue(reference.Value, minimum, maximum);
+            if (GridShape == RadarGridShape.Circle) context.DrawEllipse(null, pen, Plot.Center, ring, ring);
+            else context.DrawGeometry(null, pen, Polygon(Enumerable.Range(0, count).Select(index => Position(index, count, ring)).ToArray()));
+            if (!string.IsNullOrEmpty(reference.Label)) context.DrawText(Text(reference.Label, brush), Position(0, count, ring) + new Vector(4, 2));
+        }
+        if (!ShowAxisLabels) return;
+        var axis = ValueAxis ?? new ChartAxis(); var muted = ResourceBrush("KitBrushForegroundMuted", Brushes.Gray);
+        foreach (var tick in AxisTicks(axis, minimum, maximum))
+        {
+            if (!double.IsFinite(tick) || tick < minimum || tick > maximum) continue;
+            var text = Text(axis.Format(tick), muted);
+            context.DrawText(text, Position(0, count, radius * NormalizeValue(tick, minimum, maximum)) - new Vector(text.Width + 4, text.Height / 2));
+        }
+        if (!string.IsNullOrEmpty(axis.Label)) context.DrawText(Text(axis.Label, muted), ViewportPlot.TopLeft);
     }
     /// <inheritdoc />
     public override void Render(DrawingContext context)

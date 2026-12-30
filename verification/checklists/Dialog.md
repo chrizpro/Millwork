@@ -27,7 +27,6 @@ Each box records a manual result. A written example is not proof of correct beha
 | `Size` | `Dialog` | Assignment, 5 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `SurfaceMaxHeight` | `Dialog` | Assignment, 1 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `SurfaceMaxWidth` | `Dialog` | Assignment, 1 example(s) | [ ] | [ ] | [ ] | [ ] | |
-| `SurfacePadding` | `Dialog` | Assignment, 1 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `Title` | `Dialog` | Assignment, 3 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `TrapFocus` | `Dialog` | Assignment, 2 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `ActualThemeVariant` | `StyledElement` | Observe, 1 example(s) | [ ] | [ ] | [ ] | [ ] | |

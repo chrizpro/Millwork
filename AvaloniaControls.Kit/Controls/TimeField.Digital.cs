@@ -5,8 +5,10 @@ using Avalonia.Controls.Primitives;
 namespace AvaloniaControls.Kit.Controls;
 
 /// <summary>A digital appointment choice, with its availability.</summary>
+/// <param name="Value">The time of day.</param>
+/// <param name="Label">The time as it is written in the list.</param>
+/// <param name="IsEnabled">Whether the time can be chosen.</param>
 public sealed record TimeChoice(TimeSpan Value, string Label, bool IsEnabled);
-/// <summary>Provides time field. digital.</summary>
 public partial class TimeField
 {
     /// <summary>Identifies the UseDigitalList property.</summary>
@@ -15,14 +17,14 @@ public partial class TimeField
     public static readonly StyledProperty<TimeSpan> DigitalIncrementProperty = AvaloniaProperty.Register<TimeField, TimeSpan>(nameof(DigitalIncrement), TimeSpan.FromMinutes(30), validate: value => value >= TimeSpan.FromSeconds(1) && value < TimeSpan.FromDays(1));
     /// <summary>Identifies the HideUnavailableTimes property.</summary>
     public static readonly StyledProperty<bool> HideUnavailableTimesProperty = AvaloniaProperty.Register<TimeField, bool>(nameof(HideUnavailableTimes));
-    /// <summary>Provides use digital list.</summary>
+    /// <summary>Shows a list of times in place of wheels.</summary>
     public bool UseDigitalList { get => GetValue(UseDigitalListProperty); set => SetValue(UseDigitalListProperty, value); }
-    /// <summary>Provides digital increment.</summary>
+    /// <summary>The gap between the times in the list.</summary>
     public TimeSpan DigitalIncrement { get => GetValue(DigitalIncrementProperty); set => SetValue(DigitalIncrementProperty, value); }
-    /// <summary>Provides hide unavailable times.</summary>
+    /// <summary>Leaves unavailable times out of the list, rather than showing them disabled.</summary>
     public bool HideUnavailableTimes { get => GetValue(HideUnavailableTimesProperty); set => SetValue(HideUnavailableTimesProperty, value); }
     private Avalonia.Controls.ListBox? _digitalList;
-    /// <summary>Provides get digital choices.</summary>
+    /// <summary>The times the list offers.</summary>
     public IReadOnlyList<TimeChoice> GetDigitalChoices()
     {
         var choices = new List<TimeChoice>();
@@ -50,7 +52,7 @@ public partial class TimeField
         _syncingPicker = true;
         try
         {
-            _digitalList.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<TimeChoice>((choice, _) => new TextBlock { Text = choice.Label });
+            _digitalList.ItemTemplate = new Avalonia.Controls.Templates.FuncDataTemplate<TimeChoice>((choice, _) => new TextBlock { Text = choice?.Label });
             _digitalList.ItemsSource = GetDigitalChoices();
         }
         finally { _syncingPicker = false; }

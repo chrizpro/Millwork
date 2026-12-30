@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
+                    xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls"
+                    xmlns:conv="clr-namespace:AvaloniaControls.Kit.Converters">
 
     <ControlTheme x:Key="KitFileRemoveButton" TargetType="Button">
         <Setter Property="Width" Value="32" />
@@ -19,6 +20,11 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type kit:FileUpload}" TargetType="kit:FileUpload">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutlineStrong}" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="24,28" />
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
         <Setter Property="Template">
             <ControlTemplate>
@@ -26,13 +32,13 @@
                     <Panel Name="PART_Zone" Background="Transparent">
                         <!-- A dashed outline is the convention for "drop here"; Border has no dash, the rectangle does. -->
                         <Rectangle Name="PART_Dash"
-                                   Stroke="{DynamicResource KitBrushOutlineStrong}"
-                                   StrokeThickness="1.5"
+                                   Stroke="{TemplateBinding BorderBrush}"
+                                   StrokeThickness="{TemplateBinding BorderThickness, Converter={x:Static conv:KitConverters.ThicknessToStroke}}"
                                    StrokeDashArray="5,4"
-                                   RadiusX="14"
-                                   RadiusY="14" />
-                        <Border Name="PART_Fill" CornerRadius="14" Background="Transparent" />
-                        <StackPanel Name="PART_Prompt" Margin="24,28" Spacing="6" HorizontalAlignment="Center">
+                                   RadiusX="{TemplateBinding CornerRadius, Converter={x:Static conv:KitConverters.CornerRadiusToRadius}}"
+                                   RadiusY="{TemplateBinding CornerRadius, Converter={x:Static conv:KitConverters.CornerRadiusToRadius}}" />
+                        <Border Name="PART_Fill" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" />
+                        <StackPanel Name="PART_Prompt" Margin="{TemplateBinding Padding}" Spacing="6" HorizontalAlignment="Center">
                             <Border Name="PART_Icon" Width="48" Height="48" CornerRadius="24" HorizontalAlignment="Center" Margin="0,0,0,6" Background="{DynamicResource KitBrushPrimarySubtle}">
                                 <Path Data="M 8,0 L 8,13 M 2,6 L 8,0 L 14,6 M 0,17 L 16,17" Stroke="{DynamicResource KitBrushPrimaryText}" StrokeThickness="1.8" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" />
                             </Border>

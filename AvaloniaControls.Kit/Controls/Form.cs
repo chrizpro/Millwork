@@ -575,6 +575,9 @@ public class Form : ContentControl
 [PseudoClasses(":shown")]
 public class ValidationSummary : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(ValidationSummary);
+
     /// <summary>Defines the <see cref="Form"/> property.</summary>
     public static readonly StyledProperty<Form?> FormProperty =
         AvaloniaProperty.Register<ValidationSummary, Form?>(nameof(Form));
@@ -706,6 +709,9 @@ public class ValidationSummary : TemplatedControl
 [PseudoClasses(":shown")]
 public class ValidationMessage : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(ValidationMessage);
+
     /// <summary>Defines the <see cref="For"/> property.</summary>
     public static readonly StyledProperty<Control?> ForProperty =
         AvaloniaProperty.Register<ValidationMessage, Control?>(nameof(For));

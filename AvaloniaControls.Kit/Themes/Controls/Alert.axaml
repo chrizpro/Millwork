@@ -1,15 +1,18 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
+<ResourceDictionary xmlns:prim="clr-namespace:AvaloniaControls.Kit.Primitives" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
   <ControlTheme x:Key="{x:Type kit:Alert}" TargetType="kit:Alert">
     <Setter Property="Padding" Value="16,12" />
     <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusMd}" />
     <Setter Property="FontSize" Value="{DynamicResource KitFontSizeMd}" />
+    <Setter Property="Background" Value="{DynamicResource KitBrushPrimarySubtle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KitBrushPrimary}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource KitBorderThin}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="PART_Root" Background="{DynamicResource KitBrushPrimarySubtle}" BorderBrush="{DynamicResource KitBrushPrimary}" BorderThickness="{DynamicResource KitBorderThin}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+        <Border Name="PART_Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
           <Grid ColumnDefinitions="Auto,*,Auto,Auto">
             <Panel Name="PART_IconHost" Margin="0,0,10,0" VerticalAlignment="Top">
               <TextBlock Name="PART_InfoIcon" Text="i" FontWeight="Bold" VerticalAlignment="Top" />
-              <TextBlock Name="PART_SuccessIcon" Text="✓" FontWeight="Bold" VerticalAlignment="Top" IsVisible="False" />
+              <TextBlock Name="PART_SuccessIcon" FontFamily="{x:Static prim:KitSymbols.Font}" Text="✓" FontWeight="Bold" VerticalAlignment="Top" IsVisible="False" />
               <TextBlock Name="PART_WarningIcon" Text="!" FontWeight="Bold" VerticalAlignment="Top" IsVisible="False" />
               <TextBlock Name="PART_ErrorIcon" Text="!" FontWeight="Bold" VerticalAlignment="Top" IsVisible="False" />
               <ContentPresenter Name="PART_CustomIcon" Content="{TemplateBinding Icon}" ContentTemplate="{TemplateBinding IconTemplate}" VerticalAlignment="Top" IsVisible="False" />
@@ -29,28 +32,28 @@
       </ControlTemplate>
     </Setter>
     <Style Selector="^"><Setter Property="Foreground" Value="{DynamicResource KitBrushPrimaryText}" /></Style>
-    <Style Selector="^:success"><Setter Property="Foreground" Value="{DynamicResource KitBrushSuccess}" /></Style>
-    <Style Selector="^:warning"><Setter Property="Foreground" Value="{DynamicResource KitBrushWarning}" /></Style>
+    <Style Selector="^:success"><Setter Property="Foreground" Value="{DynamicResource KitBrushSuccessText}" /></Style>
+    <Style Selector="^:warning"><Setter Property="Foreground" Value="{DynamicResource KitBrushWarningText}" /></Style>
     <Style Selector="^:error"><Setter Property="Foreground" Value="{DynamicResource KitBrushDangerText}" /></Style>
-    <Style Selector="^:success /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushSuccessSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushSuccess}" /></Style>
-    <Style Selector="^:warning /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushWarningSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushWarning}" /></Style>
-    <Style Selector="^:error /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushDangerSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" /></Style>
+    <Style Selector="^:success"><Setter Property="Background" Value="{DynamicResource KitBrushSuccessSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushSuccess}" /></Style>
+    <Style Selector="^:warning"><Setter Property="Background" Value="{DynamicResource KitBrushWarningSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushWarning}" /></Style>
+    <Style Selector="^:error"><Setter Property="Background" Value="{DynamicResource KitBrushDangerSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" /></Style>
     <Style Selector="^:success /template/ TextBlock#PART_InfoIcon, ^:warning /template/ TextBlock#PART_InfoIcon, ^:error /template/ TextBlock#PART_InfoIcon"><Setter Property="IsVisible" Value="False" /></Style>
     <Style Selector="^:success /template/ TextBlock#PART_SuccessIcon, ^:warning /template/ TextBlock#PART_WarningIcon, ^:error /template/ TextBlock#PART_ErrorIcon"><Setter Property="IsVisible" Value="True" /></Style>
     <!-- Neutral: gray, for a notice that is not news. -->
     <Style Selector="^:neutral"><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
-    <Style Selector="^:neutral /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" /></Style>
+    <Style Selector="^:neutral"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" /></Style>
     <Style Selector="^:neutral /template/ TextBlock#PART_InfoIcon"><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundMuted}" /></Style>
 
     <!-- Appearance. Outline draws only the border and the text. Solid fills the surface with the severity color and
          draws the text on it. Both leave a snackbar alone: it is always the inverted bar. -->
-    <Style Selector="^:outline:not(:snackbar) /template/ Border#PART_Root"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^:outline:not(:snackbar)"><Setter Property="Background" Value="Transparent" /></Style>
     <Style Selector="^:solid:not(:snackbar)"><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" /></Style>
-    <Style Selector="^:solid:not(:snackbar) /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushPrimary}" /></Style>
-    <Style Selector="^:solid:success:not(:snackbar) /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushSuccess}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushSuccess}" /></Style>
-    <Style Selector="^:solid:warning:not(:snackbar) /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushWarning}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushWarning}" /></Style>
-    <Style Selector="^:solid:error:not(:snackbar) /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushDanger}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" /></Style>
-    <Style Selector="^:solid:neutral:not(:snackbar) /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushForeground}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushForeground}" /></Style>
+    <Style Selector="^:solid:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushPrimary}" /></Style>
+    <Style Selector="^:solid:success:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource KitBrushSuccess}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushSuccess}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnStatus}" /></Style>
+    <Style Selector="^:solid:warning:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource KitBrushWarning}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushWarning}" /></Style>
+    <Style Selector="^:solid:error:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource KitBrushDanger}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnStatus}" /></Style>
+    <Style Selector="^:solid:neutral:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource KitBrushForeground}" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushForeground}" /></Style>
     <Style Selector="^:solid:neutral:not(:snackbar)"><Setter Property="Foreground" Value="{DynamicResource KitBrushSurface}" /></Style>
     <Style Selector="^:solid:warning:not(:snackbar)"><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
     <Style Selector="^:solid:neutral:not(:snackbar) /template/ TextBlock#PART_InfoIcon"><Setter Property="Foreground" Value="{DynamicResource KitBrushSurface}" /></Style>
@@ -78,8 +81,8 @@
       <Setter Property="MaxWidth" Value="560" />
     </Style>
     <Style Selector="^:snackbar:success, ^:snackbar:warning, ^:snackbar:error"><Setter Property="Foreground" Value="{DynamicResource KitBrushSurface}" /></Style>
-    <Style Selector="^:snackbar:full-width"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
-    <Style Selector="^:snackbar /template/ Border#PART_Root, ^:snackbar:success /template/ Border#PART_Root, ^:snackbar:warning /template/ Border#PART_Root, ^:snackbar:error /template/ Border#PART_Root">
+    <Style Selector="^:snackbar:full-width"><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="MaxWidth" Value="Infinity" /></Style>
+    <Style Selector="^:snackbar, ^:snackbar:success, ^:snackbar:warning, ^:snackbar:error">
       <Setter Property="Background" Value="{DynamicResource KitBrushForeground}" />
       <Setter Property="BorderBrush" Value="Transparent" />
     </Style>

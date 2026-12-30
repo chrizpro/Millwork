@@ -4,7 +4,6 @@ using Avalonia.Controls.Templates;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides text field. adornments.</summary>
 public partial class TextField
 {
     /// <summary>Identifies the LeadingContent property.</summary>
@@ -25,13 +24,13 @@ public partial class TextField
     public object? LeadingContent { get => GetValue(LeadingContentProperty); set => SetValue(LeadingContentProperty, value); }
     /// <summary>Content after the editor. Action controls retain their own keyboard focus.</summary>
     public object? TrailingContent { get => GetValue(TrailingContentProperty); set => SetValue(TrailingContentProperty, value); }
-    /// <summary>Provides leading content template.</summary>
+    /// <summary>How the content at the start is drawn.</summary>
     public IDataTemplate? LeadingContentTemplate { get => GetValue(LeadingContentTemplateProperty); set => SetValue(LeadingContentTemplateProperty, value); }
-    /// <summary>Provides trailing content template.</summary>
+    /// <summary>How the content at the end is drawn.</summary>
     public IDataTemplate? TrailingContentTemplate { get => GetValue(TrailingContentTemplateProperty); set => SetValue(TrailingContentTemplateProperty, value); }
     /// <summary>Shows a required marker. Use Form validation to enforce required input.</summary>
     public bool IsRequired { get => GetValue(IsRequiredProperty); set => SetValue(IsRequiredProperty, value); }
-    /// <summary>Provides required marker.</summary>
+    /// <summary>The mark after the label of a required field.</summary>
     public string RequiredMarker { get => GetValue(RequiredMarkerProperty); set => SetValue(RequiredMarkerProperty, value); }
     /// <summary>Retains a supporting-text row to prevent validation layout jumps.</summary>
     public bool ReserveHelperSpace { get => GetValue(ReserveHelperSpaceProperty); set => SetValue(ReserveHelperSpaceProperty, value); }

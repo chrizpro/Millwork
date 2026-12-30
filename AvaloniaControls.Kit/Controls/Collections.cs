@@ -233,7 +233,8 @@ public partial class TimelineItem : ContentControl
     {
         PseudoClasses.Set(":last", last);
         PseudoClasses.Set(":timed", timed);
-        TimeWidth = timeWidth;
+        // Below a width set on the item itself, which wins.
+        SetValue(TimeWidthProperty, timeWidth, Avalonia.Data.BindingPriority.Template);
     }
 
     private void SyncState()
@@ -250,8 +251,7 @@ public partial class TimelineItem : ContentControl
 
 /// <summary>A hierarchy to browse and pick from: folders, an org chart, categories.</summary>
 /// <remarks>
-/// Derives from Avalonia's <see cref="TreeView"/>, so selection, keyboard navigation (arrows to
-/// move, right and left to open and close) and <c>TreeDataTemplate</c> for data are the framework's.
+/// Selection, arrow keys and TreeDataTemplate come from Avalonia's TreeView.
 /// </remarks>
 public class Tree : TreeView
 {
@@ -370,9 +370,7 @@ public sealed class PickListMovedEventArgs(IReadOnlyList<object> items, PickList
 /// between them and to order the chosen ones. Columns for a report, members for a group.
 /// </summary>
 /// <remarks>
-/// The two lists are yours: <see cref="SourceItems"/> and <see cref="TargetItems"/> are moved
-/// between in place, so give it collections that raise change notifications, such as
-/// <c>ObservableCollection</c>. Double-tapping an item moves it across.
+/// Items are moved between the two collections you give it, so use collections that report changes, such as ObservableCollection. Double-tapping an item moves it too.
 /// </remarks>
 [TemplatePart("PART_Source", typeof(ListBox))]
 [TemplatePart("PART_Target", typeof(ListBox))]
@@ -385,6 +383,9 @@ public sealed class PickListMovedEventArgs(IReadOnlyList<object> items, PickList
 [PseudoClasses(":reorderable")]
 public partial class PickList : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(PickList);
+
     /// <summary>Defines the <see cref="SourceItems"/> property.</summary>
     public static readonly StyledProperty<IList?> SourceItemsProperty =
         AvaloniaProperty.Register<PickList, IList?>(nameof(SourceItems));

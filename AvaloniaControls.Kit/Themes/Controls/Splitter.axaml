@@ -1,28 +1,30 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
+<ResourceDictionary xmlns:prim="clr-namespace:AvaloniaControls.Kit.Primitives" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
   <ControlTheme x:Key="{x:Type kit:Splitter}" TargetType="kit:Splitter">
     <Setter Property="MinHeight" Value="120" />
     <Setter Property="MinWidth" Value="160" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Grid Name="PART_Layout" ColumnDefinitions="*,Auto,*">
-          <Border Name="PART_FirstHost" ClipToBounds="True">
-            <ContentPresenter Content="{TemplateBinding First}" />
-          </Border>
-          <!-- A wide, invisible strip to grab, with a thin line and a grip drawn in it. -->
-          <Border Name="PART_Handle" Width="12" Background="Transparent" Cursor="SizeWestEast">
-            <Panel>
-              <Border Name="PART_Line" Width="1" HorizontalAlignment="Center" Background="{DynamicResource KitBrushOutline}" />
-              <Border Name="PART_Grip" Width="4" Height="28" CornerRadius="999" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{DynamicResource KitBrushOutlineStrong}" />
-              <Border Name="PART_CollapseButton" Width="18" Height="18" CornerRadius="999" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0" IsVisible="False"
-                      Background="{DynamicResource KitBrushSurfaceRaised}" BorderBrush="{DynamicResource KitBrushOutlineStrong}" BorderThickness="1" Cursor="Hand">
-                <TextBlock Name="PART_CollapseGlyph" Text="‹" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
-              </Border>
-            </Panel>
-          </Border>
-          <Border Name="PART_SecondHost" ClipToBounds="True">
-            <ContentPresenter Content="{TemplateBinding Second}" />
-          </Border>
-        </Grid>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <Grid Name="PART_Layout" ColumnDefinitions="*,Auto,*">
+            <Border Name="PART_FirstHost" ClipToBounds="True">
+              <ContentPresenter Content="{TemplateBinding First}" />
+            </Border>
+            <!-- A wide, invisible strip to grab, with a thin line and a grip drawn in it. -->
+            <Border Name="PART_Handle" Width="12" Background="Transparent" Cursor="SizeWestEast">
+              <Panel>
+                <Border Name="PART_Line" Width="1" HorizontalAlignment="Center" Background="{DynamicResource KitBrushOutline}" />
+                <Border Name="PART_Grip" Width="4" Height="28" CornerRadius="999" HorizontalAlignment="Center" VerticalAlignment="Center" Background="{DynamicResource KitBrushOutlineStrong}" />
+                <Border Name="PART_CollapseButton" Width="18" Height="18" CornerRadius="999" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,10,0,0" IsVisible="False"
+                        Background="{DynamicResource KitBrushSurfaceRaised}" BorderBrush="{DynamicResource KitBrushOutlineStrong}" BorderThickness="1" Cursor="Hand">
+                  <TextBlock Name="PART_CollapseGlyph" FontFamily="{x:Static prim:KitSymbols.Font}" Text="‹" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+                </Border>
+              </Panel>
+            </Border>
+            <Border Name="PART_SecondHost" ClipToBounds="True">
+              <ContentPresenter Content="{TemplateBinding Second}" />
+            </Border>
+          </Grid>
+        </Border>
       </ControlTemplate>
     </Setter>
 

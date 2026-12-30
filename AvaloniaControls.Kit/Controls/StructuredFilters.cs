@@ -28,7 +28,7 @@ public enum FilterValueKind
     /// <summary>A duration or time of day.</summary>
     Time,
 }
-/// <summary>Provides filter operator.</summary>
+/// <summary>How a <see cref="FilterRule"/> compares a cell with a value.</summary>
 public enum FilterOperator
 {
     /// <summary>Equal to the operand.</summary>
@@ -57,9 +57,13 @@ public enum FilterOperator
     IsNotEmpty,
 }
 /// <summary>A serializable typed operand. Use Parse to validate invariant text.</summary>
+/// <param name="Kind">What type the value is.</param>
+/// <param name="Text">The value of a text, date, timestamp or time, written the same way in every culture.</param>
+/// <param name="Number">The value of a number.</param>
+/// <param name="Boolean">The value of a true or false.</param>
 public sealed record FilterValue(FilterValueKind Kind, string? Text = null, double? Number = null, bool? Boolean = null)
 {
-    /// <summary>Provides parse.</summary>
+    /// <summary>Reads a value from text, such as "2026-03-09" for a date. Throws <see cref="FormatException"/> when it does not fit the kind.</summary>
     public static FilterValue Parse(FilterValueKind kind, string text) => kind switch
     {
         FilterValueKind.Number => new(kind, Number: double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && double.IsFinite(number) ? number : throw new FormatException("Enter a finite number.")),
@@ -100,10 +104,13 @@ public sealed record FilterValue(FilterValueKind Kind, string? Text = null, doub
         return DateTimeOffset.Parse(value, CultureInfo.InvariantCulture, DateTimeStyles.None);
     }
 }
-/// <summary>Provides filter rule.</summary>
+/// <summary>One test on a cell, such as "greater than 10".</summary>
+/// <param name="Operator">How the cell is compared.</param>
+/// <param name="Value">What the cell is compared with. Not needed for <see cref="FilterOperator.IsEmpty"/> and <see cref="FilterOperator.IsNotEmpty"/>.</param>
+/// <param name="UpperBound">The upper end for <see cref="FilterOperator.Between"/>.</param>
 public sealed record FilterRule(FilterOperator Operator, FilterValue? Value = null, FilterValue? UpperBound = null)
 {
-    /// <summary>Provides validate.</summary>
+    /// <summary>Checks that the rule makes sense. Returns what is wrong, or null.</summary>
     public string? Validate()
     {
         if (!Enum.IsDefined(Operator)) return "Unknown comparison operator.";
@@ -119,7 +126,7 @@ public sealed record FilterRule(FilterOperator Operator, FilterValue? Value = nu
         }
         catch (Exception error) when (error is FormatException or OverflowException or ArgumentException) { return error.Message; }
     }
-    /// <summary>Provides matches.</summary>
+    /// <summary>Tests a cell. An invalid rule matches nothing.</summary>
     public bool Matches(object? cell)
     {
         if (Validate() is not null) return false;
@@ -150,40 +157,44 @@ public sealed record FilterRule(FilterOperator Operator, FilterValue? Value = nu
     }
 }
 /// <summary>Empty rule lists match every value. Invalid constraints match no value.</summary>
+/// <param name="Join">Whether a cell must pass every rule or any of them.</param>
+/// <param name="Rules">The rules to test a cell against.</param>
 public sealed record ColumnFilter(FilterJoin Join, IReadOnlyList<FilterRule> Rules)
 {
-    /// <summary>Provides validate.</summary>
+    /// <summary>Checks that the rules make sense. Returns what is wrong, or null.</summary>
     public string? Validate() => !Enum.IsDefined(Join) ? "Unknown rule combination." : Rules is null ? "A rule list is required." : Rules.Select(rule => rule?.Validate() ?? (rule is null ? "A rule cannot be null." : null)).FirstOrDefault(error => error is not null);
-    /// <summary>Provides matches.</summary>
+    /// <summary>Tests a cell. An invalid filter matches nothing.</summary>
     public bool Matches(object? cell) => Validate() is null && (Rules.Count == 0 || (Join == FilterJoin.And ? Rules.All(rule => rule.Matches(cell)) : Rules.Any(rule => rule.Matches(cell))));
 }
-/// <summary>Provides data grid column.</summary>
 public partial class DataGridColumn
 {
     /// <summary>Identifies filter criteria property.</summary>
     public static readonly StyledProperty<ColumnFilter?> FilterCriteriaProperty = AvaloniaProperty.Register<DataGridColumn, ColumnFilter?>(nameof(FilterCriteria));
     /// <summary>Identifies filter value kind property.</summary>
     public static readonly StyledProperty<FilterValueKind> FilterValueKindProperty = AvaloniaProperty.Register<DataGridColumn, FilterValueKind>(nameof(FilterValueKind));
-    /// <summary>Provides filter criteria.</summary>
+    /// <summary>The rules a cell must pass for its row to be shown.</summary>
     public ColumnFilter? FilterCriteria { get => GetValue(FilterCriteriaProperty); set => SetValue(FilterCriteriaProperty, value); }
-    /// <summary>Provides filter value kind.</summary>
+    /// <summary>What the column holds, which decides the comparisons and the editor its filter offers.</summary>
     public FilterValueKind FilterValueKind { get => GetValue(FilterValueKindProperty); set => SetValue(FilterValueKindProperty, value); }
     /// <summary>Optional display labels/typed values for enum or boolean filter operands.</summary>
-    public IReadOnlyList<FilterChoice>? FilterChoices { get; set; }
+    public IReadOnlyList<FilterChoice>? FilterChoices { get => GetValue(FilterChoicesProperty); set => SetValue(FilterChoicesProperty, value); }
+    /// <summary>Defines the <see cref="FilterChoices"/> property.</summary>
+    public static readonly StyledProperty<IReadOnlyList<FilterChoice>?> FilterChoicesProperty = AvaloniaProperty.Register<DataGridColumn, IReadOnlyList<FilterChoice>?>(nameof(FilterChoices));
 }
-/// <summary>Provides filter choice.</summary>
+/// <summary>One entry in a filter's list of values.</summary>
+/// <param name="Label">What the choice is called.</param>
+/// <param name="Value">The value a cell is compared with.</param>
 public sealed record FilterChoice(string Label, FilterValue Value);
-/// <summary>Provides data grid.</summary>
 public partial class DataGrid
 {
     /// <summary>Delegates sort application to a host while retaining native sort headers and descriptors.</summary>
     public static readonly StyledProperty<bool> UseExternalSortingProperty = AvaloniaProperty.Register<DataGrid, bool>(nameof(UseExternalSorting));
-    /// <summary>Provides use external sorting.</summary>
+    /// <summary>Leaves sorting to you. The headers still show and report the sort.</summary>
     public bool UseExternalSorting { get => GetValue(UseExternalSortingProperty); set => SetValue(UseExternalSortingProperty, value); }
     /// <summary>Identifies use external filtering property.</summary>
     public static readonly StyledProperty<bool> UseExternalFilteringProperty = AvaloniaProperty.Register<DataGrid, bool>(nameof(UseExternalFiltering));
-    /// <summary>Provides use external filtering.</summary>
+    /// <summary>Leaves filtering to you. The filter settings are still kept and reported.</summary>
     public bool UseExternalFiltering { get => GetValue(UseExternalFilteringProperty); set => SetValue(UseExternalFilteringProperty, value); }
-    /// <summary>Provides create filter editor.</summary>
+    /// <summary>Builds a filter editor for a column.</summary>
     public ColumnFilterEditor CreateFilterEditor(DataGridColumn column) => new() { Column = column };
 }

@@ -7,47 +7,47 @@ namespace AvaloniaControls.Kit.Controls;
 /// <summary>Shared local/remote queries and incremental loading for cards, lists and grids. UI-thread use.</summary>
 public sealed class DataCollectionModel : IDisposable
 {
-    /// <summary>Provides data collection model.</summary>
+    /// <summary>Raised when the items, the selection or the loading state change.</summary>
     public event EventHandler? Changed;
-    /// <summary>Provides sorts.</summary>
+    /// <summary>The columns to sort by, in order of priority. Changing them loads the first page again.</summary>
     public ObservableCollection<DataGridQuerySort> Sorts { get; } = [];
-    /// <summary>Provides filters.</summary>
+    /// <summary>The filters in use. Changing them loads the first page again.</summary>
     public ObservableCollection<DataGridQueryFilter> Filters { get; } = [];
-    /// <summary>Provides selected keys.</summary>
+    /// <summary>The keys of the selected items, including items on pages that are not loaded.</summary>
     public ObservableCollection<object> SelectedKeys { get; } = [];
-    /// <summary>Provides item key selector.</summary>
+    /// <summary>What identifies an item. Used to remember the selection and to drop duplicates between pages. Set before the first load, or call <see cref="ReloadAsync"/> afterward.</summary>
     public Func<object, object> ItemKeySelector { get; set; } = item => item;
-    /// <summary>Provides search text selector.</summary>
+    /// <summary>The text a search looks in, for local items. Set before the first load, or call <see cref="ReloadAsync"/> afterward.</summary>
     public Func<object, string> SearchTextSelector { get; set; } = item => item.ToString() ?? "";
-    /// <summary>Provides value selector.</summary>
+    /// <summary>Reads an item's value for a column key, for sorting and filtering local items. Set before the first load, or call <see cref="ReloadAsync"/> afterward.</summary>
     public Func<object, string, object?> ValueSelector { get; set; } = (item, _) => item;
     /// <summary>Uses the same query/page contracts as DataGrid. The loader owns remote query semantics.</summary>
     public Func<DataGridQuery, CancellationToken, Task<DataGridPage>>? DataSource { get; set; }
-    /// <summary>Provides items source.</summary>
+    /// <summary>Items held in memory. Used when there is no <see cref="DataSource"/>.</summary>
     public IEnumerable? ItemsSource
     {
         get => _source;
         set { if (_source is INotifyCollectionChanged old) old.CollectionChanged -= SourceChanged; _source = value; if (_source is INotifyCollectionChanged current) current.CollectionChanged += SourceChanged; _ = ReloadAsync(); }
     }
-    /// <summary>Provides search text.</summary>
+    /// <summary>What to search for. Changing it loads the first page again.</summary>
     public string? SearchText { get => _search; set { if (_search == value) return; _search = value; _pageIndex = 0; _ = ReloadAsync(); } }
-    /// <summary>Provides page index.</summary>
+    /// <summary>The page to show, starting at 0.</summary>
     public int PageIndex { get => _pageIndex; set { value = Math.Max(0, value); if (_pageIndex == value) return; _pageIndex = value; _ = ReloadAsync(); } }
-    /// <summary>Provides page size.</summary>
+    /// <summary>How many items a page holds. Changing it goes back to the first page.</summary>
     public int PageSize { get => _pageSize; set { value = Math.Max(1, value); if (_pageSize == value) return; _pageSize = value; _pageIndex = 0; _ = ReloadAsync(); } }
-    /// <summary>Provides items.</summary>
+    /// <summary>The items loaded so far.</summary>
     public IReadOnlyList<object> Items { get; private set; } = [];
-    /// <summary>Provides total count.</summary>
+    /// <summary>How many items match, or null when the source does not know.</summary>
     public int? TotalCount { get; private set; }
-    /// <summary>Provides has next page.</summary>
+    /// <summary>Whether there are more items after the last one loaded.</summary>
     public bool HasNextPage { get; private set; }
-    /// <summary>Provides has previous page.</summary>
+    /// <summary>Whether there are pages before the first one loaded.</summary>
     public bool HasPreviousPage => _firstPage > 0;
-    /// <summary>Provides is loading.</summary>
+    /// <summary>Whether a page is being loaded.</summary>
     public bool IsLoading { get; private set; }
-    /// <summary>Provides is exhausted.</summary>
+    /// <summary>Whether everything has been loaded and nothing is left to ask for.</summary>
     public bool IsExhausted => _hasLoaded && !IsLoading && LoadError is null && !HasNextPage;
-    /// <summary>Provides load error.</summary>
+    /// <summary>What went wrong with the last load, or null.</summary>
     public string? LoadError { get; private set; }
     private IEnumerable? _source;
     private string? _search;
@@ -57,7 +57,7 @@ public sealed class DataCollectionModel : IDisposable
     private bool _disposed, _hasLoaded;
     private int _retryPage;
     private int _retryDirection;
-    /// <summary>Provides data collection model.</summary>
+    /// <summary>Creates a <see cref="DataCollectionModel"/>.</summary>
     public DataCollectionModel()
     {
         Sorts.CollectionChanged += QueryChanged; Filters.CollectionChanged += QueryChanged;
@@ -65,15 +65,15 @@ public sealed class DataCollectionModel : IDisposable
     }
     private void SourceChanged(object? sender, NotifyCollectionChangedEventArgs e) => _ = ReloadAsync();
     private void QueryChanged(object? sender, NotifyCollectionChangedEventArgs e) { _pageIndex = 0; _ = ReloadAsync(); }
-    /// <summary>Provides reload async.</summary>
+    /// <summary>Loads the current page again.</summary>
     public Task ReloadAsync() => LoadAsync(PageIndex, 0);
-    /// <summary>Provides load next async.</summary>
+    /// <summary>Loads the next page and adds it to the end.</summary>
     public Task LoadNextAsync() => IsLoading || !HasNextPage ? Task.CompletedTask : LoadAsync(_lastPage + 1, 1);
-    /// <summary>Provides load previous async.</summary>
+    /// <summary>Loads the previous page and adds it to the start.</summary>
     public Task LoadPreviousAsync() => IsLoading || !HasPreviousPage ? Task.CompletedTask : LoadAsync(_firstPage - 1, -1);
-    /// <summary>Provides retry async.</summary>
+    /// <summary>Tries the last load again after it failed.</summary>
     public Task RetryAsync() => LoadAsync(_retryPage, _retryDirection);
-    /// <summary>Provides cancel load.</summary>
+    /// <summary>Stops the load that is running.</summary>
     public void CancelLoad()
     { _cancellation?.Cancel(); ++_version; if (IsLoading) LoadError = "Loading canceled. Retry to resume."; IsLoading = false; Changed?.Invoke(this, EventArgs.Empty); }
     private async Task LoadAsync(int page, int direction)
@@ -114,7 +114,7 @@ public sealed class DataCollectionModel : IDisposable
         var all = (sorted ?? rows).ToArray();
         return new(all.Skip(checked(query.PageIndex * query.PageSize)).Take(query.PageSize).ToArray(), all.Length);
     }
-    /// <summary>Provides dispose.</summary>
+    /// <summary>Stops loading and lets go of the source.</summary>
     public void Dispose()
     { if (_disposed) return; _disposed = true; CancelLoad(); _cancellation?.Dispose(); if (_source is INotifyCollectionChanged collection) collection.CollectionChanged -= SourceChanged; }
 }

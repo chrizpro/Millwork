@@ -66,7 +66,7 @@ public class FieldAndChartOptionTests
         Assert.True(field.IsDateSelectable(Date(9)));
         Assert.False(field.SetDate(Date(10)));
         Assert.Equal(Date(5), field.SelectedDate);
-        Assert.Equal("This date is unavailable.", field.SupportingText);
+        Assert.Equal("The date is after the maximum.", field.SupportingText);
         field.SelectedDate = Date(1);
         Assert.Equal(Date(5), field.SelectedDate);
         field.ExcludedDates.Add(Date(5));

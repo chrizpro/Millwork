@@ -1,45 +1,53 @@
+using System.Globalization;
 using Avalonia;
 using Avalonia.Media;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides composed chart.</summary>
+/// <summary>How a series is drawn in a <see cref="ComposedChart"/>.</summary>
 public enum ChartSeriesKind
 {
-    /// <summary>Line.</summary>
+    /// <summary>As a line.</summary>
     Line,
-    /// <summary>Bar.</summary>
+    /// <summary>As bars.</summary>
     Bar,
-    /// <summary>Area.</summary>
+    /// <summary>As a line with the space under it filled.</summary>
     Area,
 }
-/// <summary>Provides composed chart.</summary>
 public sealed partial class ChartSeries
 {
-    /// <summary>Provides kind.</summary>
-    public ChartSeriesKind Kind { get; set; }
-    /// <summary>Provides axis.</summary>
-    public ChartAxis? Axis { get; set; }
+    /// <summary>Defines the <see cref="Kind"/> property.</summary>
+    public static readonly StyledProperty<ChartSeriesKind> KindProperty = AvaloniaProperty.Register<ChartSeries, ChartSeriesKind>(nameof(Kind));
+    /// <summary>How a <see cref="ComposedChart"/> draws this series.</summary>
+    public ChartSeriesKind Kind { get => GetValue(KindProperty); set => SetValue(KindProperty, value); }
+    /// <summary>Defines the <see cref="Axis"/> property.</summary>
+    public static readonly StyledProperty<ChartAxis?> AxisProperty = AvaloniaProperty.Register<ChartSeries, ChartAxis?>(nameof(Axis));
+    /// <summary>A value axis of its own, instead of the shared one, in a <see cref="ComposedChart"/>. Its scale fits this
+    /// series alone, and with <c>ShowAxisLabels</c> its labels stand to the right of the plot in the color of the series.</summary>
+    public ChartAxis? Axis { get => GetValue(AxisProperty); set => SetValue(AxisProperty, value); }
 }
 /// <summary>Bar, line, and area series share category coordinates while optionally using separate value axes.</summary>
 public sealed class ComposedChart : CategoryChartBase
 {
-    /// <summary>Provides stroke thickness.</summary>
-    public double StrokeThickness { get; set; } = 2;
-    /// <summary>Provides render.</summary>
+    /// <summary>Defines the <see cref="StrokeThickness"/> property.</summary>
+    public static readonly StyledProperty<double> StrokeThicknessProperty = AvaloniaProperty.Register<ComposedChart, double>(nameof(StrokeThickness), 2, coerce: (_, value) => Math.Max(0, value));
+    /// <summary>Thickness of the line and area strokes.</summary>
+    public double StrokeThickness { get => GetValue(StrokeThicknessProperty); set => SetValue(StrokeThicknessProperty, value); }
+    static ComposedChart() => AffectsRender<ComposedChart>(StrokeThicknessProperty);
+    /// <inheritdoc />
+    protected override bool CentersCategories => true;
+    /// <inheritdoc/>
     public override void Render(DrawingContext context)
     {
         base.Render(context); using var clip = context.PushClip(ViewportPlot); DrawGrid(context);
-        var series = GetRenderedSeries(); var (sharedMin, sharedMax) = GetRange(series);
+        var series = GetRenderedSeries(); var shared = GetRange(series);
         var count = series.Select(series => series.Values.Count).DefaultIfEmpty(0).Max(); if (count == 0) return;
         var bars = series.Where(series => Series.Count > series.Index && Series[series.Index].Kind == ChartSeriesKind.Bar).ToArray();
         foreach (var data in series)
         {
             var definition = Series.Count > data.Index ? Series[data.Index] : null;
             var axis = definition?.Axis ?? ValueAxis;
-            var finite = data.Values.Where(double.IsFinite).ToArray();
-            var min = definition?.Axis is null ? sharedMin : axis?.IsLogarithmic == true ? finite.Where(value => value > 0).DefaultIfEmpty(1).Min() : Math.Min(0, finite.DefaultIfEmpty(0).Min());
-            var max = definition?.Axis is null ? sharedMax : Math.Max(min + 1, finite.DefaultIfEmpty(min + 1).Max());
+            var (min, max) = definition?.Axis is null ? shared : OwnRange(definition.Axis, data);
             double Y(double value) => Plot.Bottom - Plot.Height * Math.Clamp(axis?.Normalize(value, min, max) ?? (value - min) / (max - min), 0, 1);
             var baseline = Y(axis?.IsLogarithmic == true ? min : 0);
             if (definition?.Kind == ChartSeriesKind.Bar)
@@ -77,5 +85,56 @@ public sealed class ComposedChart : CategoryChartBase
             }
         }
         DrawInteractionOverlay(context);
+    }
+
+    /// <summary>The shared scale fits the series that use it. One with an axis of its own must not flatten the others.</summary>
+    protected override IEnumerable<double> GetScaleValues(IReadOnlyList<RenderedSeries> series) =>
+        base.GetScaleValues(series.Where(data => OwnAxis(data.Index) is null).ToArray());
+
+    /// <inheritdoc />
+    protected override void DrawAxes(DrawingContext context)
+    {
+        base.DrawAxes(context);
+        if (!ShowAxisLabels) return;
+        var plot = ViewportPlot; var x = plot.Right + 6;
+        foreach (var data in GetRenderedSeries())
+        {
+            if (OwnAxis(data.Index) is not { } axis) continue;
+            var (min, max) = OwnRange(axis, data); var widest = 0d;
+            FormattedText Text(string text) => new(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, data.Brush);
+            foreach (var tick in AxisTicks(axis, min, max))
+            {
+                var ratio = axis.Normalize(tick, min, max); if (!double.IsFinite(ratio) || ratio < 0 || ratio > 1) continue;
+                var text = Text(axis.Format(tick)); widest = Math.Max(widest, text.Width);
+                context.DrawText(text, new(x, plot.Bottom - ratio * plot.Height - text.Height / 2));
+            }
+            if (!string.IsNullOrEmpty(axis.Label))
+            {
+                var caption = Text(axis.Label);
+                context.DrawText(caption, new(Math.Max(plot.X, Math.Min(x, Bounds.Width - caption.Width)), Math.Max(0, plot.Y - caption.Height - 8)));
+            }
+            x += widest + 10;
+        }
+    }
+
+    internal double Position(int series, double value, IReadOnlyList<double> values, double minimum, double maximum)
+    {
+        if (OwnAxis(series) is not { } axis) return NormalizeValue(value, minimum, maximum);
+        var (min, max) = OwnRange(axis, values);
+        return Math.Clamp(axis.Normalize(value, min, max), 0, 1);
+    }
+
+    private protected override string FormatItem(ChartDataItem item) =>
+        Series.Select((series, index) => (series, index)).FirstOrDefault(entry => (entry.series.Id ?? entry.index.ToString(CultureInfo.InvariantCulture)) == item.SeriesId).series?.Axis is { } axis
+            ? axis.Format(item.Value) : base.FormatItem(item);
+
+    private ChartAxis? OwnAxis(int index) => index < Series.Count ? Series[index].Axis : null;
+    private static (double Minimum, double Maximum) OwnRange(ChartAxis axis, RenderedSeries data) => OwnRange(axis, data.Values);
+    private static (double Minimum, double Maximum) OwnRange(ChartAxis axis, IReadOnlyList<double> values)
+    {
+        var finite = values.Where(double.IsFinite).ToArray();
+        var min = axis.IsLogarithmic ? finite.Where(value => value > 0).DefaultIfEmpty(1).Min() : Math.Min(0, finite.DefaultIfEmpty(0).Min());
+        var max = Math.Max(axis.IsLogarithmic ? min : 0, finite.DefaultIfEmpty(min).Max());
+        return (min, max > min ? max : min + 1);
     }
 }

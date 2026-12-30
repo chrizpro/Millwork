@@ -8,20 +8,23 @@ namespace AvaloniaControls.Kit.Controls;
 /// <summary>Expanded hierarchy with native grid columns, sibling sorting and ancestor-preserving filters.</summary>
 public class TreeGrid : UserControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(TreeGrid);
+
     /// <summary>Identifies model property.</summary>
     public static readonly StyledProperty<HierarchyModel?> ModelProperty = AvaloniaProperty.Register<TreeGrid, HierarchyModel?>(nameof(Model));
-    /// <summary>Provides model.</summary>
+    /// <summary>The nodes, and which are expanded and selected.</summary>
     public HierarchyModel Model { get => GetValue(ModelProperty) ?? _defaultModel; set => SetValue(ModelProperty, value); }
     /// <summary>The first column presents the hierarchy; other column selectors receive HierarchyNode.</summary>
     public AvaloniaList<DataGridColumn> Columns => Grid.Columns;
-    /// <summary>Provides grid.</summary>
+    /// <summary>The grid that draws the rows. Add columns and set grid options here.</summary>
     public DataGrid Grid { get; } = new() { UseExternalSorting = true, UseExternalFiltering = true, RowKeySelector = item => ((HierarchyNode)item).Key };
     private readonly HierarchyModel _defaultModel = new();
-    private readonly TextField _search = new() { Watermark = "Search loaded rows", IsClearable = true };
+    private readonly TextField _search = new() { Watermark = "Search", IsClearable = true };
     private readonly HashSet<DataGridColumn> _observedColumns = [];
     private HierarchyModel? _observedModel;
     private bool _watching, _updating;
-    /// <summary>Provides tree grid.</summary>
+    /// <summary>Creates a <see cref="TreeGrid"/>.</summary>
     public TreeGrid()
     {
         var body = new Avalonia.Controls.Grid { RowDefinitions = new RowDefinitions("Auto,*"), RowSpacing = 8 }; body.Children.Add(_search); Avalonia.Controls.Grid.SetRow(Grid, 1); body.Children.Add(Grid); Content = body;

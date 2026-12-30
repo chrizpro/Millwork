@@ -27,6 +27,9 @@ namespace AvaloniaControls.Kit.Controls;
 [PseudoClasses(":vertical", ":dragging", ":readonly", ":no-handle")]
 public class Compare : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(Compare);
+
     /// <summary>Defines the <see cref="First"/> property.</summary>
     public static readonly StyledProperty<object?> FirstProperty =
         AvaloniaProperty.Register<Compare, object?>(nameof(First));
@@ -56,8 +59,7 @@ public class Compare : TemplatedControl
         AvaloniaProperty.Register<Compare, bool>(nameof(ShowHandle), true);
 
     /// <summary>Defines the <see cref="IsReadOnly"/> property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty =
-        AvaloniaProperty.Register<Compare, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<Compare>();
 
     /// <summary>Defines the <see cref="KeyboardStep"/> property.</summary>
     public static readonly StyledProperty<double> KeyboardStepProperty =

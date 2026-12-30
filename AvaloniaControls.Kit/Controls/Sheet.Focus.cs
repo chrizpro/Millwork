@@ -7,19 +7,19 @@ namespace AvaloniaControls.Kit.Controls;
 public partial class Sheet
 {
     /// <summary>Defines the TrapFocus property.</summary>
-    public static readonly StyledProperty<bool> TrapFocusProperty = AvaloniaProperty.Register<Sheet, bool>(nameof(TrapFocus), true);
+    public static readonly StyledProperty<bool> TrapFocusProperty = ModalFocusProperties.TrapFocusProperty.AddOwner<Sheet>();
     /// <summary>Cycles Tab and Shift+Tab within the open surface.</summary>
     public bool TrapFocus { get => GetValue(TrapFocusProperty); set => SetValue(TrapFocusProperty, value); }
     /// <summary>Defines the RestoreFocus property.</summary>
-    public static readonly StyledProperty<bool> RestoreFocusProperty = AvaloniaProperty.Register<Sheet, bool>(nameof(RestoreFocus), true);
+    public static readonly StyledProperty<bool> RestoreFocusProperty = ModalFocusProperties.RestoreFocusProperty.AddOwner<Sheet>();
     /// <summary>Returns focus to the trigger or FinalFocusControl when closed.</summary>
     public bool RestoreFocus { get => GetValue(RestoreFocusProperty); set => SetValue(RestoreFocusProperty, value); }
     /// <summary>Defines the InitialFocusControl property.</summary>
-    public static readonly StyledProperty<Control?> InitialFocusControlProperty = AvaloniaProperty.Register<Sheet, Control?>(nameof(InitialFocusControl), null);
+    public static readonly StyledProperty<Control?> InitialFocusControlProperty = ModalFocusProperties.InitialFocusControlProperty.AddOwner<Sheet>();
     /// <summary>Optional first focus target inside the open surface.</summary>
     public Control? InitialFocusControl { get => GetValue(InitialFocusControlProperty); set => SetValue(InitialFocusControlProperty, value); }
     /// <summary>Defines the FinalFocusControl property.</summary>
-    public static readonly StyledProperty<Control?> FinalFocusControlProperty = AvaloniaProperty.Register<Sheet, Control?>(nameof(FinalFocusControl), null);
+    public static readonly StyledProperty<Control?> FinalFocusControlProperty = ModalFocusProperties.FinalFocusControlProperty.AddOwner<Sheet>();
     /// <summary>Optional focus target when the surface closes.</summary>
     public Control? FinalFocusControl { get => GetValue(FinalFocusControlProperty); set => SetValue(FinalFocusControlProperty, value); }
 

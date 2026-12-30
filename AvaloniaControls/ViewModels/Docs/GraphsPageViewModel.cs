@@ -45,7 +45,7 @@ public partial class GraphsPageViewModel : ViewModelBase
         _ => string.Empty,
     };
 
-    private XamlSnippet Grid(XamlSnippet snippet, ChartBase defaults) => snippet
+    private XamlSnippet Grid(XamlSnippet snippet, CartesianChartBase defaults) => snippet
         .Attr("ShowGridLines", ShowGridLines, defaults.ShowGridLines)
         .Attr("GridLineCount", GridLineCount, defaults.GridLineCount);
 

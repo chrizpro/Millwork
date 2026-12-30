@@ -19,14 +19,16 @@ public sealed class LogarithmicSliderScale : ISliderScale
 {
     private static void Validate(double minimum, double maximum)
     { if (minimum <= 0 || maximum <= minimum) throw new ArgumentOutOfRangeException(nameof(minimum), "A logarithmic range requires 0 < minimum < maximum."); }
-    /// <summary>Provides to position.</summary>
+    /// <summary>Turns a value into its place along the track, from 0 to 1.</summary>
     public double ToPosition(double value, double minimum, double maximum)
     { Validate(minimum, maximum); return (Math.Log(Math.Clamp(value, minimum, maximum)) - Math.Log(minimum)) / (Math.Log(maximum) - Math.Log(minimum)); }
-    /// <summary>Provides from position.</summary>
+    /// <summary>Turns a place along the track, from 0 to 1, into a value.</summary>
     public double FromPosition(double position, double minimum, double maximum)
     { Validate(minimum, maximum); return Math.Exp(Math.Log(minimum) + Math.Clamp(position, 0, 1) * (Math.Log(maximum) - Math.Log(minimum))); }
 }
 /// <summary>An atomic pair of slider endpoints.</summary>
+/// <param name="Start">The lower end.</param>
+/// <param name="End">The upper end.</param>
 public readonly record struct SliderRange(double Start, double End);
 /// <summary>
 /// The two-thumb track a <see cref="Slider"/> draws when <see cref="Slider.IsRange"/> is on: an interval with
@@ -48,35 +50,20 @@ internal sealed partial class SliderRangeTrack : Control
     public static readonly StyledProperty<double> StepProperty = AvaloniaProperty.Register<SliderRangeTrack, double>(nameof(Step), 1, validate: value => double.IsFinite(value) && value > 0);
     /// <summary>Identifies the Scale property.</summary>
     public static readonly StyledProperty<ISliderScale?> ScaleProperty = AvaloniaProperty.Register<SliderRangeTrack, ISliderScale?>(nameof(Scale));
-    /// <summary>Provides minimum.</summary>
     public double Minimum { get => GetValue(MinimumProperty); set => SetValue(MinimumProperty, value); }
-    /// <summary>Provides maximum.</summary>
     public double Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
-    /// <summary>Provides value.</summary>
     public SliderRange Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
-    /// <summary>Provides is read only.</summary>
     public bool IsReadOnly { get => GetValue(IsReadOnlyProperty); set => SetValue(IsReadOnlyProperty, value); }
-    /// <summary>Provides minimum distance.</summary>
     public double MinimumDistance { get => GetValue(MinimumDistanceProperty); set => SetValue(MinimumDistanceProperty, value); }
-    /// <summary>Provides step.</summary>
     public double Step { get => GetValue(StepProperty); set => SetValue(StepProperty, value); }
-    /// <summary>Provides scale.</summary>
     public ISliderScale? Scale { get => GetValue(ScaleProperty); set => SetValue(ScaleProperty, value); }
-    /// <summary>Provides snap to marks only.</summary>
     public bool SnapToMarksOnly { get; set; }
-    /// <summary>Provides allow thumb swap.</summary>
     public bool AllowThumbSwap { get; set; }
-    /// <summary>Provides marks.</summary>
     public ObservableCollection<SliderMark> Marks { get; } = [];
-    /// <summary>Provides can change value.</summary>
     public Func<SliderRange, bool>? CanChangeValue { get; set; }
-    /// <summary>Provides value text formatter.</summary>
     public Func<double, string>? ValueTextFormatter { get; set; }
-    /// <summary>Provides preview changed.</summary>
     public event EventHandler<RangeSelectionEventArgs>? PreviewChanged;
-    /// <summary>Provides value committed.</summary>
     public event EventHandler<RangeSelectionEventArgs>? ValueCommitted;
-    /// <summary>Provides interaction canceled.</summary>
     public event EventHandler? InteractionCanceled;
     private SliderRange? _initial;
     private double _trackThickness = 4;
@@ -94,10 +81,11 @@ internal sealed partial class SliderRangeTrack : Control
     private InputChangeSource _source;
     private bool _endActive;
     private bool _dragging;
-    /// <summary>Provides range slider.</summary>
+    /// <summary>Creates a <see cref="SliderRangeTrack"/>.</summary>
     public SliderRangeTrack()
     {
         Focusable = true; MinHeight = 40; MinWidth = 160;
+        ActualThemeVariantChanged += (_, _) => InvalidateVisual();
         Marks.CollectionChanged += (_, _) => InvalidateVisual();
     }
     private SliderRange ClampRange(SliderRange value)
@@ -106,7 +94,7 @@ internal sealed partial class SliderRangeTrack : Control
         var start = Math.Clamp(Math.Min(value.Start, value.End), Minimum, maximum - distance);
         return new(start, Math.Clamp(Math.Max(value.Start, value.End), start + distance, maximum));
     }
-    /// <summary>Provides on property changed.</summary>
+    /// <inheritdoc/>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
@@ -120,13 +108,13 @@ internal sealed partial class SliderRangeTrack : Control
     private double Domain(double position) => Scale?.FromPosition(position, Minimum, Math.Max(Minimum, Maximum)) ?? Minimum + position * (Math.Max(Minimum, Maximum) - Minimum);
     private double X(double value) => 12 + Position(value) * Math.Max(0, Bounds.Width - 24);
     private IBrush Brush(string key, IBrush fallback) => this.TryFindResource(key, ActualThemeVariant, out var value) && value is IBrush brush ? brush : fallback;
-    /// <summary>Provides render.</summary>
+    /// <inheritdoc/>
     public override void Render(DrawingContext context)
     {
         base.Render(context);
         var y = Bounds.Height / 2;
         var accent = Brush("KitBrushPrimary", Brushes.DodgerBlue);
-        context.DrawLine(new Pen(Brush("KitBrushSurfaceVariant", Brushes.LightGray), _trackThickness), new(12, y), new(Math.Max(12, Bounds.Width - 12), y));
+        context.DrawLine(new Pen(Brush("KitBrushSurfaceVariant", Brushes.LightGray), _trackThickness, lineCap: PenLineCap.Round), new(_trackThickness / 2, y), new(Math.Max(_trackThickness, Bounds.Width - _trackThickness / 2), y));
         context.DrawLine(new Pen(accent, _trackThickness), new(X(Value.Start), y), new(X(Value.End), y));
         foreach (var mark in Marks.Where(mark => mark.Value >= Minimum && mark.Value <= Maximum))
         {
@@ -144,7 +132,6 @@ internal sealed partial class SliderRangeTrack : Control
     private void Begin(InputChangeSource source) { _initial ??= Value; _source = source; }
     private void Complete()
     { if (_initial is { } previous) { _initial = null; if (previous != Value) ValueCommitted?.Invoke(this, new(previous, Value, _source)); } }
-    /// <summary>Provides cancel interaction.</summary>
     public bool CancelInteraction()
     {
         if (_initial is not { } previous) return false;
@@ -171,7 +158,7 @@ internal sealed partial class SliderRangeTrack : Control
         if (CanChangeValue?.Invoke(next) == false || next == previous) return;
         SetCurrentValue(ValueProperty, next); PreviewChanged?.Invoke(this, new(previous, Value, _source));
     }
-    /// <summary>Provides on pointer pressed.</summary>
+    /// <inheritdoc/>
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
@@ -180,16 +167,16 @@ internal sealed partial class SliderRangeTrack : Control
         Begin(InputChangeSource.Pointer); _dragging = true; e.Pointer.Capture(this);
         Move(Domain(Math.Clamp((x - 12) / Math.Max(1, Bounds.Width - 24), 0, 1))); e.Handled = true;
     }
-    /// <summary>Provides on pointer moved.</summary>
+    /// <inheritdoc/>
     protected override void OnPointerMoved(PointerEventArgs e)
     { base.OnPointerMoved(e); if (_dragging) Move(Domain(Math.Clamp((e.GetPosition(this).X - 12) / Math.Max(1, Bounds.Width - 24), 0, 1))); }
-    /// <summary>Provides on pointer released.</summary>
+    /// <inheritdoc/>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     { base.OnPointerReleased(e); if (_dragging) { _dragging = false; Complete(); e.Pointer.Capture(null); e.Handled = true; } }
-    /// <summary>Provides on pointer capture lost.</summary>
+    /// <inheritdoc/>
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     { base.OnPointerCaptureLost(e); if (_dragging) CancelInteraction(); }
-    /// <summary>Provides on key down.</summary>
+    /// <inheritdoc/>
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
@@ -210,19 +197,19 @@ internal sealed partial class SliderRangeTrack : Control
             Move(target); e.Handled = true;
         }
     }
-    /// <summary>Provides on key up.</summary>
+    /// <inheritdoc/>
     protected override void OnKeyUp(KeyEventArgs e) { base.OnKeyUp(e); if (_source == InputChangeSource.Keyboard) Complete(); }
-    /// <summary>Provides on lost focus.</summary>
+    /// <inheritdoc/>
     protected override void OnLostFocus(Avalonia.Interactivity.RoutedEventArgs e) { base.OnLostFocus(e); Complete(); }
 }
 /// <summary>A preview or committed interval, with its input origin.</summary>
 public sealed class RangeSelectionEventArgs(SliderRange previousValue, SliderRange value, InputChangeSource source) : EventArgs
 {
-    /// <summary>Provides previous value.</summary>
+    /// <summary>The range before the change.</summary>
     public SliderRange PreviousValue { get; } = previousValue;
-    /// <summary>Provides value.</summary>
+    /// <summary>The range after the change.</summary>
     public SliderRange Value { get; } = value;
-    /// <summary>Provides source.</summary>
+    /// <summary>How the change was made.</summary>
     public InputChangeSource Source { get; } = source;
 }
 

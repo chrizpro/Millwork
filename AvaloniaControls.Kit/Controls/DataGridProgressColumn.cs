@@ -25,26 +25,82 @@ public sealed class DataGridProgressColumn : DataGridColumn
         Alignment = HorizontalAlignment.Stretch;
     }
 
+    /// <summary>Defines the <see cref="Variant"/> property.</summary>
+    public static readonly StyledProperty<ProgressVariant> VariantProperty =
+        AvaloniaProperty.Register<DataGridProgressColumn, ProgressVariant>(nameof(Variant));
+
     /// <summary>Which look to draw in each cell. Linear by default.</summary>
-    public ProgressVariant Variant { get; set; } = ProgressVariant.Linear;
+    public ProgressVariant Variant
+    {
+        get => GetValue(VariantProperty);
+        set => SetValue(VariantProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="Minimum"/> property.</summary>
+    public static readonly StyledProperty<double> MinimumProperty =
+        AvaloniaProperty.Register<DataGridProgressColumn, double>(nameof(Minimum));
 
     /// <summary>The value that counts as empty. Zero by default.</summary>
-    public double Minimum { get; set; }
+    public double Minimum
+    {
+        get => GetValue(MinimumProperty);
+        set => SetValue(MinimumProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="Maximum"/> property.</summary>
+    public static readonly StyledProperty<double> MaximumProperty =
+        AvaloniaProperty.Register<DataGridProgressColumn, double>(nameof(Maximum), 100d);
 
     /// <summary>The value that counts as full. One hundred by default.</summary>
-    public double Maximum { get; set; } = 100;
+    public double Maximum
+    {
+        get => GetValue(MaximumProperty);
+        set => SetValue(MaximumProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="ShowValue"/> property.</summary>
+    public static readonly StyledProperty<bool> ShowValueProperty =
+        AvaloniaProperty.Register<DataGridProgressColumn, bool>(nameof(ShowValue), true);
 
     /// <summary>Whether each cell also shows its percentage. True by default.</summary>
-    public bool ShowValue { get; set; } = true;
+    public bool ShowValue
+    {
+        get => GetValue(ShowValueProperty);
+        set => SetValue(ShowValueProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="ValueFormat"/> property.</summary>
+    public static readonly StyledProperty<string> ValueFormatProperty =
+        AvaloniaProperty.Register<DataGridProgressColumn, string>(nameof(ValueFormat), "{0:0}%");
 
     /// <summary>Composite format for the percentage, such as <c>"{0:0}%"</c>.</summary>
-    public string ValueFormat { get; set; } = "{0:0}%";
+    public string ValueFormat
+    {
+        get => GetValue(ValueFormatProperty);
+        set => SetValue(ValueFormatProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="Diameter"/> property.</summary>
+    public static readonly StyledProperty<double> DiameterProperty =
+        AvaloniaProperty.Register<DataGridProgressColumn, double>(nameof(Diameter), 28d);
 
     /// <summary>Size of a circular or gauge cell. 28 by default, which fits a normal row.</summary>
-    public double Diameter { get; set; } = 28;
+    public double Diameter
+    {
+        get => GetValue(DiameterProperty);
+        set => SetValue(DiameterProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="SegmentCount"/> property.</summary>
+    public static readonly StyledProperty<int> SegmentCountProperty =
+        AvaloniaProperty.Register<DataGridProgressColumn, int>(nameof(SegmentCount), 5);
 
     /// <summary>Number of segments in a segmented cell. Five by default.</summary>
-    public int SegmentCount { get; set; } = 5;
+    public int SegmentCount
+    {
+        get => GetValue(SegmentCountProperty);
+        set => SetValue(SegmentCountProperty, value);
+    }
 
     private Control BuildCell(object? item)
     {

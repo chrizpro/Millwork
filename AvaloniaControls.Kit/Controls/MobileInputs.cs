@@ -59,9 +59,9 @@ public class Chip : ToggleButton
     public bool IsClickable { get => GetValue(IsClickableProperty); set => SetValue(IsClickableProperty, value); }
     /// <summary>Template for the leading icon or avatar content.</summary>
     public IDataTemplate? IconTemplate { get => GetValue(IconTemplateProperty); set => SetValue(IconTemplateProperty, value); }
-    /// <summary>Content of the remove affordance, default ×.</summary>
+    /// <summary>What the remove button shows, × unless you change it.</summary>
     public object? RemoveIcon { get => GetValue(RemoveIconProperty); set => SetValue(RemoveIconProperty, value); }
-    /// <summary>Template for the remove affordance.</summary>
+    /// <summary>Template used to render <see cref="RemoveIcon"/>.</summary>
     public IDataTemplate? RemoveIconTemplate { get => GetValue(RemoveIconTemplateProperty); set => SetValue(RemoveIconTemplateProperty, value); }
 
     /// <summary>Defines the <see cref="IsSelectable"/> property.</summary>
@@ -226,12 +226,13 @@ public class Chip : ToggleButton
 
 /// <summary>A track of mutually exclusive segments, one of which is selected.</summary>
 /// <remarks>
-/// It derives from <see cref="ListBox"/>, so <c>ItemsSource</c>, <c>SelectedItem</c>,
-/// <c>SelectedIndex</c>, <c>SelectionMode</c> and arrow-key navigation are the framework's. One
-/// segment is selected by default; <c>SelectionMode="Multiple"</c> turns it into a row of toggles.
+/// Items, selection and arrow keys come from Avalonia's ListBox.
 /// </remarks>
 public partial class SegmentedControl : ListBox
 {
+    // Every item is in view already. The framework's own scrolling would also move the page, which then opens part way down.
+    static SegmentedControl() => AutoScrollToSelectedItemProperty.OverrideDefaultValue<SegmentedControl>(false);
+
     /// <summary>Defines the <see cref="CanSelectIndex"/> property.</summary>
     public static readonly StyledProperty<Func<int, bool>?> CanSelectIndexProperty =
         AvaloniaProperty.Register<SegmentedControl, Func<int, bool>?>(nameof(CanSelectIndex));
@@ -242,6 +243,7 @@ public partial class SegmentedControl : ListBox
     public SegmentedControl()
     {
         ReadOnlyInput.Install(this, () => IsReadOnly);
+        SelectionPolicy.Install(this, () => CanSelectIndex, SelectIndex);
         UpdateAppearance();
         SelectionChanged += (_, _) =>
         {
@@ -252,7 +254,7 @@ public partial class SegmentedControl : ListBox
         };
     }
 
-    /// <summary>Composable policy for imperative segment selection.</summary>
+    /// <summary>Decides which segments can be chosen by a tap, a key or a method. Null, the default, allows them all.</summary>
     public Func<int, bool>? CanSelectIndex
     {
         get => GetValue(CanSelectIndexProperty);
@@ -318,9 +320,7 @@ public sealed record OtpCell(string Text, bool IsActive, bool IsFilled);
 
 /// <summary>A one-time code or PIN entered into a row of single-character boxes.</summary>
 /// <remarks>
-/// Derives from <see cref="TextBox"/> and keeps a real, invisible text presenter, so the soft
-/// keyboard and paste are the platform's. The boxes are a drawing of
-/// <c>Text</c>, not separate fields with focus hopping between them.
+/// It is one text box that draws its text in boxes. Pasting and the keyboard of a phone therefore work as in any text box.
 /// </remarks>
 [PseudoClasses(":error", ":complete", ":field-outlined", ":field-filled", ":field-flushed")]
 public partial class OtpField : TextBox
@@ -559,7 +559,7 @@ public partial class OtpField : TextBox
 
         Cells = Enumerable.Range(0, Length)
             .Select(i => new OtpCell(
-                i < text.Length ? (IsMasked ? "●" : text[i].ToString()) : string.Empty,
+                i < text.Length ? (IsMasked ? Primitives.KitSymbols.Mask : text[i].ToString()) : string.Empty,
                 i == active,
                 i < text.Length))
             .ToList();
@@ -569,20 +569,17 @@ public partial class OtpField : TextBox
 }
 
 /// <summary>Shared surface of <see cref="DateTimeField"/> and <see cref="TimeField"/>: the field furniture around a picker.</summary>
-[PseudoClasses(":has-label", ":has-helper", ":error")]
+[PseudoClasses(":has-label", ":has-helper", ":error", ":readonly")]
 public abstract partial class PickerField : TemplatedControl
 {
     /// <summary>Defines the <see cref="Label"/> property.</summary>
-    public static readonly StyledProperty<string?> LabelProperty =
-        AvaloniaProperty.Register<PickerField, string?>(nameof(Label));
+    public static readonly StyledProperty<string?> LabelProperty = FieldProperties.LabelProperty.AddOwner<PickerField>();
 
     /// <summary>Defines the <see cref="HelperText"/> property.</summary>
-    public static readonly StyledProperty<string?> HelperTextProperty =
-        AvaloniaProperty.Register<PickerField, string?>(nameof(HelperText));
+    public static readonly StyledProperty<string?> HelperTextProperty = FieldProperties.HelperTextProperty.AddOwner<PickerField>();
 
     /// <summary>Defines the <see cref="ErrorText"/> property.</summary>
-    public static readonly StyledProperty<string?> ErrorTextProperty =
-        AvaloniaProperty.Register<PickerField, string?>(nameof(ErrorText));
+    public static readonly StyledProperty<string?> ErrorTextProperty = FieldProperties.ErrorTextProperty.AddOwner<PickerField>();
 
     /// <summary>Defines the <see cref="SupportingText"/> property.</summary>
     public static readonly DirectProperty<PickerField, string?> SupportingTextProperty =
@@ -631,6 +628,7 @@ public abstract partial class PickerField : TemplatedControl
         base.OnPropertyChanged(change);
 
         if (change.Property == IsReadOnlyProperty) PseudoClasses.Set(":readonly", IsReadOnly);
+        if (Array.IndexOf(BoxProperties, change.Property) >= 0) ForwardToBoxes(change.Property);
 
         if (change.Property == LabelProperty || change.Property == HelperTextProperty || change.Property == ErrorTextProperty)
         {
@@ -655,6 +653,9 @@ public abstract partial class PickerField : TemplatedControl
 /// </remarks>
 public partial class DateTimeField : PickerField
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(DateTimeField);
+
     /// <summary>Defines the <see cref="SelectedDate"/> property.</summary>
     public static readonly StyledProperty<DateTimeOffset?> SelectedDateProperty =
         AvaloniaProperty.Register<DateTimeField, DateTimeOffset?>(nameof(SelectedDate), defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
@@ -690,7 +691,7 @@ public partial class DateTimeField : PickerField
 
     private DatePicker? _picker;
 
-    /// <summary>Raised after an imperative date request commits.</summary>
+    /// <summary>Raised after <see cref="SetDate"/> or the picker changes the date.</summary>
     public event EventHandler? DateCommitted;
 
     /// <summary>Sets a date inside the configured year range.</summary>
@@ -710,7 +711,7 @@ public partial class DateTimeField : PickerField
 
     private void RequestDate(DateTimeOffset? value)
     {
-        if (!PreviewValue(value, InputChangeSource.Pointer)) return;
+        if (!PreviewValue(value, InputChangeSource.Pointer)) { RejectPick(); return; }
         if (!RequireConfirmation) Accept();
     }
 
@@ -756,6 +757,9 @@ public partial class DateTimeField : PickerField
 /// <summary>A labeled time picker: hour and minute wheels behind a field.</summary>
 public partial class TimeField : PickerField
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(TimeField);
+
     /// <summary>Defines the <see cref="SelectedTime"/> property.</summary>
     public static readonly StyledProperty<TimeSpan?> SelectedTimeProperty =
         AvaloniaProperty.Register<TimeField, TimeSpan?>(nameof(SelectedTime), defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
@@ -796,7 +800,7 @@ public partial class TimeField : PickerField
     /// <summary>What the inner picker is told, derived from <see cref="Is24Hour"/>.</summary>
     public string ClockIdentifier => Is24Hour ? "24HourClock" : "12HourClock";
 
-    /// <summary>Raised after an imperative time request commits.</summary>
+    /// <summary>Raised after <see cref="SetTime"/> or the picker changes the time.</summary>
     public event EventHandler? TimeCommitted;
 
     /// <summary>Sets a time of day, rejecting values outside one day.</summary>
@@ -816,7 +820,7 @@ public partial class TimeField : PickerField
 
     private void RequestTime(TimeSpan? value)
     {
-        if (!PreviewValue(value, InputChangeSource.Pointer)) return;
+        if (!PreviewValue(value, InputChangeSource.Pointer)) { RejectPick(); return; }
         if (!RequireConfirmation) Accept();
     }
 

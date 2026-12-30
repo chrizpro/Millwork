@@ -48,11 +48,16 @@ public sealed class ActionSheetInvokedEventArgs(ActionSheetItem item) : EventArg
 /// A <see cref="Sheet"/> of actions that closes itself when one is chosen: the thumb-reachable
 /// answer to a context menu.
 /// </summary>
-/// <remarks>Fill it with <see cref="ActionSheetItem"/>s; all sheet dismissal behavior is inherited.</remarks>
+/// <remarks>
+/// Fill it with <see cref="ActionSheetItem"/>s. It closes in the same ways as a <see cref="Sheet"/>.
+/// </remarks>
 public class ActionSheet : Sheet
 {
     /// <summary>Raised after an action item is invoked.</summary>
     public event EventHandler<ActionSheetInvokedEventArgs>? ActionInvoked;
+
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(ActionSheet);
 
     /// <summary>Creates an <see cref="ActionSheet"/>.</summary>
     public ActionSheet() =>
@@ -360,8 +365,7 @@ public class EmptyState : ContentControl
 /// queues what does not fit and dismisses each after its time.
 /// </summary>
 /// <remarks>
-/// <see cref="Alert"/> in its snackbar presentation is one message whose open state you own. This is the other half: many
-/// messages, from anywhere, none of which the caller has to close.
+/// For many messages, from anywhere in the app. For one message with a bound open state, use an <see cref="Alert"/> with its snackbar presentation.
 /// </remarks>
 public partial class ToastHost : ItemsControl
 {
@@ -399,7 +403,7 @@ public partial class ToastHost : ItemsControl
     /// <summary>How many toasts are waiting for room.</summary>
     public int PendingCount => _pending.Count;
 
-    /// <summary>Composable policy for suppressing or deduplicating a toast before it is queued.</summary>
+    /// <summary>Decides whether a toast is shown. Use it to leave out a message that is already on the screen.</summary>
     public Func<ToastItem, bool>? CanShowToast
     {
         get => GetValue(CanShowToastProperty);

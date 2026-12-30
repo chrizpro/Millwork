@@ -8,6 +8,9 @@ using AvaloniaControls.Verification;
 
 AppBuilder.Configure<App>().WithInterFont().UseSkia()
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
+if (args.Contains("--effects")) return AvaloniaControls.Verification.Effects.EffectChecks.Run(args);
+if (args.Contains("--reach")) return AvaloniaControls.Verification.Effects.ReachChecks.Run(all: args.Contains("--all"));
+if (args.Contains("--text")) return AvaloniaControls.Verification.Effects.TextChecks.Run();
 var failures = new List<string>();
 var tested = 0;
 var window = new Window { Width = 1000, Height = 700 };
@@ -77,4 +80,4 @@ if (selectedComponent is null)
 window.Close();
 Console.WriteLine($"Checked {tested} example initializations and the public-property inventory; {failures.Count} failure(s).");
 foreach (var failure in failures) Console.WriteLine(failure);
-Environment.ExitCode = failures.Count == 0 ? 0 : 1;
+return failures.Count == 0 ? 0 : 1;

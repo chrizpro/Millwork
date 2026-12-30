@@ -3,7 +3,17 @@ using Avalonia;
 namespace AvaloniaControls.Kit;
 
 /// <summary>Localized default action labels. Set KitPreferences.Strings on the application root.</summary>
-public sealed record KitStrings(string Apply = "Apply", string Cancel = "Cancel", string Retry = "Retry", string Loading = "Loading…", string NoResults = "No results", string Remove = "Remove", string ExpandPath = "Show full path");
+/// <param name="Apply">The button that accepts a draft.</param>
+/// <param name="Cancel">The button that abandons a draft.</param>
+/// <param name="Retry">The button that tries a failed load again.</param>
+/// <param name="Loading">Shown while something is loading.</param>
+/// <param name="NoResults">Shown when a search finds nothing.</param>
+/// <param name="Remove">What a screen reader calls the button that removes a chosen value.</param>
+/// <param name="ExpandPath">What a screen reader calls the button that shows the collapsed part of a breadcrumb.</param>
+/// <param name="Optional">The note under a step that can be left out.</param>
+/// <param name="Skipped">The note under a step that was skipped.</param>
+/// <param name="Completed">What a screen reader says about a finished step.</param>
+public sealed record KitStrings(string Apply = "Apply", string Cancel = "Cancel", string Retry = "Retry", string Loading = "Loading…", string NoResults = "No results", string Remove = "Remove", string ExpandPath = "Show full path", string Optional = "Optional", string Skipped = "Skipped", string Completed = "Completed");
 
 /// <summary>Inherited application preferences shared by control subtrees.</summary>
 public static class KitPreferences

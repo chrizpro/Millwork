@@ -16,6 +16,7 @@ public partial class Tooltip : ContentControl
     {
         base.OnPropertyChanged(change);
         if (change.Property == ShowArrowProperty) PseudoClasses.Set(":arrow", ShowArrow);
+        else if (change.Property == AccessibleDescriptionProperty || change.Property == ContentProperty) DescribeTarget();
     }
     /// <summary>Defines the <see cref="ShowArrow"/> property.</summary>
     public static readonly StyledProperty<bool> ShowArrowProperty = AvaloniaProperty.Register<Tooltip, bool>(nameof(ShowArrow), false);

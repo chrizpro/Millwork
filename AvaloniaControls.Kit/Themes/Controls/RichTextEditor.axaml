@@ -55,6 +55,7 @@
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="MinWidth" Value="240" />
 
+        <Setter Property="Padding" Value="14,12" />
         <Setter Property="Template">
             <ControlTemplate>
                 <StackPanel Spacing="6">
@@ -115,10 +116,10 @@
                                          VerticalContentAlignment="Top"
                                          Background="Transparent"
                                          BorderThickness="0"
-                                         Padding="14,12"
+                                         Padding="{TemplateBinding Padding}"
                                          FontFamily="Consolas, Menlo, monospace"
                                          FontSize="{DynamicResource KitFontSizeSm}"
-                                         Foreground="{DynamicResource KitBrushForeground}" />
+                                         Foreground="{TemplateBinding Foreground}" />
 
                                 <Border Name="PART_Divider"
                                         Grid.Row="0" Grid.Column="1"
@@ -136,9 +137,12 @@
                                          scroll viewer. Padding here does not reach the measure, so
                                          a wrapped paragraph works out its line breaks against the
                                          full width and then overflows the pane it is drawn in. -->
-                                    <ContentControl Name="PART_Preview"
-                                                    Margin="14,12,20,12"
-                                                    Content="{TemplateBinding Preview}" />
+                                    <!-- The outer padding is room for the scroll bar. -->
+                                    <Border Padding="0,0,6,0">
+                                        <ContentControl Name="PART_Preview"
+                                                        Margin="{TemplateBinding Padding}"
+                                                        Content="{TemplateBinding Preview}" />
+                                    </Border>
                                 </ScrollViewer>
                             </Grid>
                         </DockPanel>

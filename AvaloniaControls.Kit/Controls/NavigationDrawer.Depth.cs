@@ -1,24 +1,25 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Media.Transformation;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides navigation drawer. depth.</summary>
+/// <summary>How a <see cref="NavigationDrawer"/> shares the window with the page.</summary>
 public enum NavigationDrawerMode
 {
-    /// <summary>Overlay.</summary>
+    /// <summary>Over the page, with the rest dimmed.</summary>
     Overlay,
-    /// <summary>Persistent.</summary>
+    /// <summary>Beside the page, which moves over while the drawer is open.</summary>
     Persistent,
-    /// <summary>Permanent.</summary>
+    /// <summary>Beside the page, always open.</summary>
     Permanent,
-    /// <summary>Rail.</summary>
+    /// <summary>Beside the page, shrinking to a narrow strip when it is closed.</summary>
     Rail,
 }
-/// <summary>Provides navigation drawer. depth.</summary>
 public partial class NavigationDrawer
 {
     /// <summary>Identifies the Placement property.</summary>
@@ -31,20 +32,26 @@ public partial class NavigationDrawer
     public static readonly StyledProperty<double> RailSizeProperty = AvaloniaProperty.Register<NavigationDrawer, double>(nameof(RailSize), 64, coerce: (_, value) => Math.Max(0, value));
     /// <summary>Identifies the RailContent property.</summary>
     public static readonly StyledProperty<object?> RailContentProperty = AvaloniaProperty.Register<NavigationDrawer, object?>(nameof(RailContent));
-    /// <summary>Provides placement.</summary>
+    /// <summary>Which side of the window the drawer opens from.</summary>
     public Dock Placement { get => GetValue(PlacementProperty); set => SetValue(PlacementProperty, value); }
-    /// <summary>Provides mode.</summary>
+    /// <summary>Whether the drawer covers the page, pushes it aside, stays open, or shrinks to a rail.</summary>
     public NavigationDrawerMode Mode { get => GetValue(ModeProperty); set => SetValue(ModeProperty, value); }
-    /// <summary>Provides drawer height.</summary>
+    /// <summary>How tall the drawer is when it opens from the top or the bottom.</summary>
     public double DrawerHeight { get => GetValue(DrawerHeightProperty); set => SetValue(DrawerHeightProperty, value); }
-    /// <summary>Provides rail size.</summary>
+    /// <summary>How wide the rail is, or how tall at the top or the bottom.</summary>
     public double RailSize { get => GetValue(RailSizeProperty); set => SetValue(RailSizeProperty, value); }
-    /// <summary>Provides rail content.</summary>
+    /// <summary>What the rail shows while the drawer is closed, usually icons.</summary>
     public object? RailContent { get => GetValue(RailContentProperty); set => SetValue(RailContentProperty, value); }
-    /// <summary>Provides responsive breakpoint.</summary>
-    public double? ResponsiveBreakpoint { get; set; }
-    /// <summary>Provides enable swipe.</summary>
-    public bool EnableSwipe { get; set; }
+    /// <summary>Defines the <see cref="ResponsiveBreakpoint"/> property.</summary>
+    public static readonly StyledProperty<double?> ResponsiveBreakpointProperty =
+        AvaloniaProperty.Register<NavigationDrawer, double?>(nameof(ResponsiveBreakpoint));
+    /// <summary>Below this control width the drawer slides over the page, whatever <see cref="Mode"/> says. Null, the default, always uses <see cref="Mode"/>.</summary>
+    public double? ResponsiveBreakpoint { get => GetValue(ResponsiveBreakpointProperty); set => SetValue(ResponsiveBreakpointProperty, value); }
+    /// <summary>Defines the <see cref="EnableSwipe"/> property.</summary>
+    public static readonly StyledProperty<bool> EnableSwipeProperty =
+        AvaloniaProperty.Register<NavigationDrawer, bool>(nameof(EnableSwipe));
+    /// <summary>Whether a swipe from the edge opens the drawer and a swipe back closes it.</summary>
+    public bool EnableSwipe { get => GetValue(EnableSwipeProperty); set => SetValue(EnableSwipeProperty, value); }
     private Control? _pageSurface;
     private Border? _scrimSurface;
     private Avalonia.Controls.Presenters.ContentPresenter? _drawerContent;
@@ -52,8 +59,9 @@ public partial class NavigationDrawer
     private NavigationDrawerMode EffectiveMode => ResponsiveBreakpoint is { } breakpoint && Bounds.Width < breakpoint ? NavigationDrawerMode.Overlay : Mode;
     private void InitializeDrawerDepth()
     {
-        PointerPressed += (_, e) => { if (EnableSwipe && IsEffectivelyEnabled) _swipeStart = e.GetPosition(this); };
-        PointerReleased += (_, e) =>
+        // Seen on the way down and after others have handled it, so a swipe can start and end on a button or a list.
+        AddHandler(PointerPressedEvent, (_, e) => _swipeStart = EnableSwipe && IsEffectivelyEnabled ? e.GetPosition(this) : null, RoutingStrategies.Tunnel);
+        AddHandler(PointerReleasedEvent, (_, e) =>
         {
             if (_swipeStart is not { } start) return; _swipeStart = null;
             var end = e.GetPosition(this);
@@ -61,7 +69,7 @@ public partial class NavigationDrawer
             var distance = Placement switch { Dock.Left => end.X - start.X, Dock.Right => start.X - end.X, Dock.Top => end.Y - start.Y, _ => start.Y - end.Y };
             if (!IsOpen && nearEdge && distance > 48) { Open(); e.Handled = true; }
             else if (IsOpen && IsDismissable && distance < -48) { Close(); e.Handled = true; }
-        };
+        }, RoutingStrategies.Bubble, handledEventsToo: true);
     }
     private void UpdateDrawerLayout()
     {

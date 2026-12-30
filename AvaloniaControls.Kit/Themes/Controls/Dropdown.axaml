@@ -71,7 +71,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type kit:Dropdown}" TargetType="kit:Dropdown">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" />
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
         <Setter Property="BorderThickness" Value="{DynamicResource KitBorderThin}" />
@@ -123,9 +123,11 @@
                                 </Transitions>
                             </Border.Transitions>
 
-                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="8">
+                            <!-- Margins rather than column spacing, which would also count the hidden icon and push the text in. -->
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
                                 <ContentPresenter Name="PART_Icon"
                                                   Grid.Column="0"
+                                                  Margin="0,0,8,0"
                                                   IsVisible="False"
                                                   VerticalAlignment="Center"
                                                   Content="{TemplateBinding Icon}"
@@ -146,11 +148,12 @@
 
                                 <Button Name="PART_ClearButton"
                                         Grid.Column="2"
+                                        Margin="8,0,0,0"
                                         IsVisible="False"
                                         VerticalAlignment="Center"
                                         Theme="{StaticResource KitDropdownClearTheme}" />
 
-                                <Panel Grid.Column="3" Width="12" VerticalAlignment="Center">
+                                <Panel Grid.Column="3" Width="12" Margin="8,0,0,0" VerticalAlignment="Center">
                                     <Path Name="PART_Chevron"
                                           Data="M 0,0 L 5,5 L 10,0"
                                           Stroke="{DynamicResource KitBrushForegroundMuted}"
@@ -238,21 +241,17 @@
         </Style>
 
         <!-- field treatments -->
-        <Style Selector="^:field-outlined /template/ Border#PART_Field">
-            <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
-        </Style>
         <Style Selector="^:pointer:field-outlined:pointerover /template/ Border#PART_Field">
             <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutlineStrong}" />
         </Style>
-        <Style Selector="^:field-filled /template/ Border#PART_Field">
+        <Style Selector="^:field-filled">
             <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" />
             <Setter Property="BorderBrush" Value="Transparent" />
         </Style>
         <Style Selector="^:pointer:field-filled:pointerover /template/ Border#PART_Field">
             <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceSunken}" />
         </Style>
-        <Style Selector="^:field-flushed /template/ Border#PART_Field">
+        <Style Selector="^:field-flushed">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutlineStrong}" />
             <Setter Property="BorderThickness" Value="0,0,0,1" />

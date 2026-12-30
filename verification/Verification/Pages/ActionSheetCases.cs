@@ -138,6 +138,14 @@ public static class ActionSheetCases
             o => { ((global::AvaloniaControls.Kit.Controls.ActionSheet)o).ShowHandle = false; },
             o => ((global::AvaloniaControls.Kit.Controls.ActionSheet)o).ShowHandle);
 
+        // Sheet.SurfaceMaxWidth
+        yield return new(
+            "SurfaceMaxWidth/0", "SurfaceMaxWidth", "Kit Assignment",
+            "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
+            "control.SurfaceMaxWidth = 4d;",
+            o => { ((global::AvaloniaControls.Kit.Controls.ActionSheet)o).SurfaceMaxWidth = 4d; },
+            o => ((global::AvaloniaControls.Kit.Controls.ActionSheet)o).SurfaceMaxWidth);
+
         // Sheet.Title
         yield return new(
             "Title/0", "Title", "Kit Assignment",

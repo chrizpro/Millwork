@@ -6,7 +6,7 @@ using Avalonia.Layout;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides inotify property changed.</summary>
+/// <summary>A draft being edited, with the members an editor such as <see cref="RecordEditor"/> needs. <see cref="EditSession{T}"/> implements it.</summary>
 public interface IEditSession : INotifyPropertyChanged
 {
     /// <summary>The isolated editable record.</summary>
@@ -33,40 +33,40 @@ public interface IEditSession : INotifyPropertyChanged
 /// <summary>Isolated record draft with asynchronous validation/persistence and accepted-value restoration.</summary>
 public sealed class EditSession<T> : IEditSession, IDisposable where T : notnull
 {
-    /// <summary>Provides edit session.</summary>
+    /// <summary>Raised when one of the session's properties changes.</summary>
     public event PropertyChangedEventHandler? PropertyChanged;
-    /// <summary>Provides edit session.</summary>
+    /// <summary>Raised after a draft has been saved and accepted.</summary>
     public event EventHandler? Accepted;
-    /// <summary>Provides edit session.</summary>
+    /// <summary>Raised after the draft is abandoned.</summary>
     public event EventHandler? Canceled;
     /// <summary>Application supplied copy strategy; mutable members must be copied as deeply as editing requires.</summary>
     public Func<T, T> Copy { get; }
-    /// <summary>Provides are equal.</summary>
+    /// <summary>Compares the draft with the accepted value, so undoing a change by hand counts as unchanged.</summary>
     public Func<T, T, bool>? AreEqual { get; set; }
-    /// <summary>Provides validate async.</summary>
+    /// <summary>Checks the draft before it is saved. Return what is wrong, or null.</summary>
     public Func<T, CancellationToken, Task<string?>>? ValidateAsync { get; set; }
     /// <summary>Return an error on failure; the application owns persistence. Acceptance waits for success.</summary>
     public Func<T, CancellationToken, Task<string?>>? SaveDraftAsync { get; set; }
-    /// <summary>Provides value.</summary>
+    /// <summary>The last accepted value.</summary>
     public T Value { get; private set; }
-    /// <summary>Provides draft.</summary>
+    /// <summary>The copy being edited.</summary>
     public T Draft { get => _draft; set { if (IsSaving || IsReadOnly || !IsEditing) return; SetDraft(value); MarkChanged(); } }
     object IEditSession.Draft => Draft;
-    /// <summary>Provides is editing.</summary>
+    /// <summary>Whether the draft is being edited.</summary>
     public bool IsEditing { get; private set; }
-    /// <summary>Provides is dirty.</summary>
+    /// <summary>Whether the draft differs from the accepted value.</summary>
     public bool IsDirty => IsEditing && (AreEqual is { } equal ? !equal(Value, Draft) : _changed);
-    /// <summary>Provides is saving.</summary>
+    /// <summary>Whether the draft is being saved.</summary>
     public bool IsSaving { get; private set; }
-    /// <summary>Provides is read only.</summary>
+    /// <summary>Stops the draft from being edited or saved.</summary>
     public bool IsReadOnly { get => _readOnly; set { if (_readOnly == value) return; _readOnly = value; Notify(nameof(IsReadOnly)); } }
-    /// <summary>Provides error.</summary>
+    /// <summary>Why the last save did not work, or null.</summary>
     public string? Error { get; private set; }
     private T _draft;
     private bool _changed, _readOnly, _disposed;
     private long _version, _revision;
     private CancellationTokenSource? _pending;
-    /// <summary>Provides edit session.</summary>
+    /// <summary>Starts a session, already editing, with a copy of the value as its draft.</summary>
     public EditSession(T value, Func<T, T> copy)
     {
         ArgumentNullException.ThrowIfNull(copy); Copy = copy; Value = Copy(value); _draft = Copy(Value); IsEditing = true; Watch(_draft);
@@ -77,15 +77,15 @@ public sealed class EditSession<T> : IEditSession, IDisposable where T : notnull
     private void SetDraft(T value) { ArgumentNullException.ThrowIfNull(value); Unwatch(_draft); _draft = value; Watch(_draft); Notify(nameof(Draft)); }
     private void Notify(string name) => PropertyChanged?.Invoke(this, new(name));
     private void StateChanged() { Notify(nameof(IsEditing)); Notify(nameof(IsDirty)); Notify(nameof(IsSaving)); Notify(nameof(Error)); }
-    /// <summary>Provides mark changed.</summary>
+    /// <summary>Says that the draft changed. Only needed when the draft does not report its own changes.</summary>
     public void MarkChanged() { if (_disposed || !IsEditing) return; ++_revision; _changed = true; Error = null; Notify(nameof(IsDirty)); Notify(nameof(Error)); }
-    /// <summary>Provides begin edit.</summary>
+    /// <summary>Starts again with a fresh copy of the accepted value.</summary>
     public bool BeginEdit()
     {
         if (_disposed || IsReadOnly || IsSaving) return false;
         SetDraft(Copy(Value)); _changed = false; Error = null; IsEditing = true; StateChanged(); return true;
     }
-    /// <summary>Provides save async.</summary>
+    /// <summary>Checks the draft, saves it and accepts it. Returns false, with <see cref="Error"/> set, when either step fails.</summary>
     public async Task<bool> SaveAsync(CancellationToken cancellationToken = default)
     {
         if (_disposed || !IsEditing || IsSaving || IsReadOnly) return false;
@@ -107,32 +107,35 @@ public sealed class EditSession<T> : IEditSession, IDisposable where T : notnull
         catch (Exception error) { if (version == _version && !_disposed) Error = error.Message; return false; }
         finally { if (version == _version && !_disposed) { IsSaving = false; StateChanged(); } }
     }
-    /// <summary>Provides cancel.</summary>
+    /// <summary>Puts the draft back to the accepted value and ignores a save in progress.</summary>
     public void Cancel()
     {
         if (_disposed) return; ++_version; _pending?.Cancel(); IsSaving = false; SetDraft(Copy(Value)); IsEditing = false; _changed = false; Error = null; StateChanged(); Canceled?.Invoke(this, EventArgs.Empty);
     }
     /// <summary>Replace accepted state after an application reload; active saves are canceled.</summary>
     public void ResetValue(T value) { Cancel(); Value = Copy(value); Notify(nameof(Value)); SetDraft(Copy(Value)); StateChanged(); }
-    /// <summary>Provides dispose.</summary>
+    /// <summary>Stops any save and stops watching the draft.</summary>
     public void Dispose() { if (_disposed) return; _disposed = true; ++_version; _pending?.Cancel(); _pending?.Dispose(); Unwatch(_draft); }
 }
 /// <summary>Template-driven record editing actions for any IEditSession.</summary>
 public class RecordEditor : UserControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(RecordEditor);
+
     /// <summary>Identifies session property.</summary>
     public static readonly StyledProperty<IEditSession?> SessionProperty = AvaloniaProperty.Register<RecordEditor, IEditSession?>(nameof(Session));
     /// <summary>Identifies editor template property.</summary>
     public static readonly StyledProperty<IDataTemplate?> EditorTemplateProperty = AvaloniaProperty.Register<RecordEditor, IDataTemplate?>(nameof(EditorTemplate));
-    /// <summary>Provides session.</summary>
+    /// <summary>The draft to edit. The editor's buttons start, save and cancel it.</summary>
     public IEditSession? Session { get => GetValue(SessionProperty); set => SetValue(SessionProperty, value); }
-    /// <summary>Provides editor template.</summary>
+    /// <summary>The fields to show, bound to the draft.</summary>
     public IDataTemplate? EditorTemplate { get => GetValue(EditorTemplateProperty); set => SetValue(EditorTemplateProperty, value); }
     private readonly ContentControl _editor = new();
     private readonly TextBlock _error = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private readonly Button _edit = new() { Content = "Edit", Variant = ButtonVariant.Outlined }, _save = new() { Content = "Save" }, _cancel = new() { Content = "Cancel", Variant = ButtonVariant.Text };
     private IEditSession? _observed;
-    /// <summary>Provides record editor.</summary>
+    /// <summary>Creates a <see cref="RecordEditor"/>.</summary>
     public RecordEditor()
     {
         var body = new StackPanel { Spacing = 8 }; body.Children.Add(_editor); body.Children.Add(_error);

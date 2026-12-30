@@ -10,9 +10,7 @@ namespace AvaloniaControls.Kit.Controls;
 
 /// <summary>An instrument dial: a bounded value read against a scale and needle.</summary>
 /// <remarks>
-/// Derives from <see cref="RangeBase"/>, so <c>Minimum</c>, <c>Maximum</c>, <c>Value</c>,
-/// <c>SmallChange</c> and <c>LargeChange</c> are the framework's. The value follows the angle of the
-/// pointer from the center rather than its distance traveled.
+/// The value follows the angle of the pointer around the center.
 /// </remarks>
 [TemplatePart("PART_Gauge", typeof(DialGauge))]
 [PseudoClasses(":small", ":medium", ":large", ":has-label", ":dragging")]
@@ -26,8 +24,7 @@ public class Dial : RangeBase
         AvaloniaProperty.Register<Dial, ControlSize>(nameof(Size), ControlSize.Medium);
 
     /// <summary>Defines the <see cref="Label"/> property.</summary>
-    public static readonly StyledProperty<string?> LabelProperty =
-        AvaloniaProperty.Register<Dial, string?>(nameof(Label));
+    public static readonly StyledProperty<string?> LabelProperty = FieldProperties.LabelProperty.AddOwner<Dial>();
 
     /// <summary>Defines the <see cref="ShowValue"/> property.</summary>
     public static readonly StyledProperty<bool> ShowValueProperty =
@@ -152,7 +149,7 @@ public class Dial : RangeBase
         set => SetValue(TrackThicknessProperty, value);
     }
 
-    /// <summary>Composable policy for pointer, keyboard, wheel, and imperative value requests.</summary>
+    /// <summary>Decides whether the dial can move to a value.</summary>
     public Func<double, bool>? CanChangeValue
     {
         get => GetValue(CanChangeValueProperty);
@@ -610,6 +607,13 @@ public class KnobFace : DialGauge
         if (Fraction > 0)
             context.DrawGeometry(null, new Pen(ValueBrush, Math.Max(2, Thickness / 2), lineCap: PenLineCap.Round),
                 Arc(center, radius - Thickness / 2, StartAngle, sweep * Fraction));
+
+        for (var i = 0; i < TickCount && TickCount > 1; i++)
+        {
+            var mark = StartAngle + sweep * i / (TickCount - 1);
+            context.DrawLine(new Pen(i <= Fraction * (TickCount - 1) + 1e-9 ? ValueBrush : TrackBrush, 1.5, lineCap: PenLineCap.Round),
+                At(center, radius * 0.76, mark), At(center, radius * 0.86 - Thickness / 4, mark));
+        }
 
         var discRadius = radius * 0.7;
         context.DrawEllipse(ThumbBrush, new Pen(TrackBrush, 1.5), center, discRadius, discRadius);

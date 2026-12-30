@@ -5,7 +5,6 @@ using Avalonia.Media;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides rating. depth.</summary>
 public partial class Rating
 {
     /// <summary>Identifies the Precision property.</summary>
@@ -21,17 +20,17 @@ public partial class Rating
     public static readonly DirectProperty<Rating, double?> HoverValueProperty = AvaloniaProperty.RegisterDirect<Rating, double?>(nameof(HoverValue), owner => owner.HoverValue);
     /// <summary>Smallest rating step, between zero and one. AllowHalf remains a compatibility shortcut when Precision is one.</summary>
     public double Precision { get => GetValue(PrecisionProperty); set => SetValue(PrecisionProperty, value); }
-    /// <summary>Provides highlight selected only.</summary>
+    /// <summary>Fills only the chosen star, not the ones before it.</summary>
     public bool HighlightSelectedOnly { get => GetValue(HighlightSelectedOnlyProperty); set => SetValue(HighlightSelectedOnlyProperty, value); }
-    /// <summary>Provides empty symbol geometry.</summary>
+    /// <summary>The shape of an empty star. When null, the same shape as a filled one.</summary>
     public Geometry? EmptySymbolGeometry { get => GetValue(EmptySymbolGeometryProperty); set => SetValue(EmptySymbolGeometryProperty, value); }
-    /// <summary>Provides value text formatter.</summary>
+    /// <summary>Writes the score as words, such as "Good", for the label and for screen readers.</summary>
     public Func<double, string>? ValueTextFormatter { get => GetValue(ValueTextFormatterProperty); set => SetValue(ValueTextFormatterProperty, value); }
-    /// <summary>Provides hover value.</summary>
+    /// <summary>The score under the pointer, or null.</summary>
     public double? HoverValue { get => _hoverValue; private set { if (SetAndRaise(HoverValueProperty, ref _hoverValue, value)) { HoverChanged?.Invoke(this, EventArgs.Empty); UpdateStars(); } } }
-    /// <summary>Provides value text.</summary>
+    /// <summary>The score as text, such as "4 of 5".</summary>
     public string ValueText => ValueTextFormatter?.Invoke(Value) ?? $"{Value.ToString("0.##", CultureInfo.CurrentCulture)} of {Maximum}";
-    /// <summary>Provides hover changed.</summary>
+    /// <summary>Raised when the pointer moves to another score.</summary>
     public event EventHandler? HoverChanged;
     private double? _hoverValue;
     private double RatingStep => Precision == 1 && AllowHalf ? 0.5 : Precision;
@@ -51,12 +50,12 @@ public partial class Rating
         return Maximum;
     }
 
-    /// <summary>Provides on pointer moved.</summary>
+    /// <inheritdoc/>
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
         if (!IsReadOnly && IsEffectivelyEnabled && _stars is not null) HoverValue = RatingAt(e.GetPosition(_stars));
     }
-    /// <summary>Provides on pointer exited.</summary>
+    /// <inheritdoc/>
     protected override void OnPointerExited(PointerEventArgs e) { base.OnPointerExited(e); HoverValue = null; }
 }

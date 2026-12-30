@@ -58,9 +58,7 @@ public sealed class FileRejectedEventArgs(string name, FileRejectionReason reaso
 
 /// <summary>One file in a <see cref="FileUpload"/>: its name and size, and how its upload is going.</summary>
 /// <remarks>
-/// The control lists files; it does not send them. Your code reads <see cref="File"/>, uploads it
-/// however it uploads things, and reports back through <see cref="Status"/> and
-/// <see cref="Progress"/>, which the row shows as they change.
+/// The control lists files and does not send them. Read <see cref="File"/>, upload it, and set <see cref="Status"/> and <see cref="Progress"/>. The row follows them.
 /// </remarks>
 public sealed class FileUploadEntry(string name, long? size, IStorageFile? file = null) : AvaloniaObject
 {
@@ -172,16 +170,15 @@ public sealed class FileUploadEntry(string name, long? size, IStorageFile? file 
 /// files listed with their sizes and progress.
 /// </summary>
 /// <remarks>
-/// The button opens the platform's own file picker through <see cref="TopLevel.StorageProvider"/>:
-/// the system dialog on desktop, the document picker on a phone, and the browser's file chooser on
-/// WebAssembly. Files are checked against <see cref="Accept"/>, <see cref="MaxFileSize"/> and
-/// <see cref="MaxFiles"/> before they are listed; what fails is reported through
-/// <see cref="FileRejected"/> rather than silently dropped.
+/// The button opens the file picker of the platform. Files are checked against <see cref="Accept"/>, <see cref="MaxFileSize"/> and <see cref="MaxFiles"/> before they are listed. <see cref="FileRejected"/> is raised for each one that fails.
 /// </remarks>
 [TemplatePart("PART_Browse", typeof(Avalonia.Controls.Button))]
 [PseudoClasses(":drag-over", ":has-files", ":compact")]
 public partial class FileUpload : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(FileUpload);
+
     /// <summary>Defines the <see cref="AllowMultiple"/> property.</summary>
     public static readonly StyledProperty<bool> AllowMultipleProperty =
         AvaloniaProperty.Register<FileUpload, bool>(nameof(AllowMultiple), true);
@@ -444,6 +441,10 @@ public partial class FileUpload : TemplatedControl
             change.Property == MaxFilesProperty || change.Property == MinFileSizeProperty || change.Property == DescriptionProperty)
         {
             SyncHint();
+        }
+        else if (change.Property == AllowDropProperty)
+        {
+            DragDrop.SetAllowDrop(this, AllowDrop);
         }
         else if (change.Property == IsCompactProperty)
         {

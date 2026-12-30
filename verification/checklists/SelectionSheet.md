@@ -16,6 +16,7 @@ Each box records a manual result. A written example is not proof of correct beha
 | `RestoreFocus` | `Sheet` | Assignment, 2 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `SelectedItem` | `SelectionSheet` | Assignment, 2 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `ShowHandle` | `Sheet` | Assignment, 2 example(s) | [ ] | [ ] | [ ] | [ ] | |
+| `SurfaceMaxWidth` | `Sheet` | Assignment, 1 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `Title` | `Sheet` | Assignment, 3 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `TrapFocus` | `Sheet` | Assignment, 2 example(s) | [ ] | [ ] | [ ] | [ ] | |
 | `ActualThemeVariant` | `StyledElement` | Observe, 1 example(s) | [ ] | [ ] | [ ] | [ ] | |

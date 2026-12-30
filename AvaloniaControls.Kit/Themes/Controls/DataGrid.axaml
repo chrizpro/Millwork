@@ -17,7 +17,7 @@
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        ClipToBounds="True">
+                        ClipToBounds="True" Padding="{TemplateBinding Padding}">
                     <Grid RowDefinitions="*,Auto">
                         <!-- Horizontal scrolling wraps the header and the rows together, so the
                              header cannot drift from the columns under it. Vertical scrolling is the
@@ -93,12 +93,13 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <ControlTemplate>
-                <ScrollViewer Name="PART_ScrollViewer"
-                              Background="{TemplateBinding Background}"
-                              HorizontalScrollBarVisibility="Disabled"
-                              VerticalScrollBarVisibility="Auto">
-                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
-                </ScrollViewer>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <ScrollViewer Name="PART_ScrollViewer"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </ScrollViewer>
+                </Border>
             </ControlTemplate>
         </Setter>
     </ControlTheme>
@@ -106,13 +107,15 @@
     <ControlTheme x:Key="{x:Type kit:DataGridRow}" TargetType="kit:DataGridRow">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="MinHeight" Value="40" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Name="PART_Root"
                         Background="{TemplateBinding Background}"
-                        BorderBrush="{DynamicResource KitBrushOutline}"
-                        BorderThickness="0"
-                        MinHeight="{TemplateBinding MinHeight}">
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        MinHeight="{TemplateBinding MinHeight}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
                     <Grid RowDefinitions="Auto,Auto,Auto,Auto">
                         <kit:DataGridGroupBoundaryPresenter Name="PART_GroupHeaders" />
                         <!-- Hover and selection are an overlay rather than the background, so they
@@ -129,7 +132,7 @@
         <Style Selector="^:alt">
             <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceSunken}" />
         </Style>
-        <Style Selector="^:lines /template/ Border#PART_Root">
+        <Style Selector="^:lines">
             <Setter Property="BorderThickness" Value="0,0,0,1" />
         </Style>
         <Style Selector="^:not(:touch):pointerover /template/ Border#PART_State">
@@ -153,15 +156,19 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type kit:DataGridCell}" TargetType="kit:DataGridCell">
+        <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Padding" Value="12,6" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Name="PART_Root"
                         Background="{TemplateBinding Background}"
-                        BorderBrush="{DynamicResource KitBrushOutline}"
-                        BorderThickness="0"
-                        Padding="{TemplateBinding Padding}">
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}" CornerRadius="{TemplateBinding CornerRadius}">
                     <ContentPresenter Name="PART_ContentPresenter"
                                       Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}"
@@ -171,7 +178,7 @@
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:divided /template/ Border#PART_Root">
+        <Style Selector="^:divided">
             <Setter Property="BorderThickness" Value="0,0,1,0" />
         </Style>
         <Style Selector="^:cell-selected"><Setter Property="Background" Value="{DynamicResource KitBrushPrimarySubtle}" /></Style>
@@ -186,13 +193,15 @@
         <Setter Property="Padding" Value="12,0" />
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
+        <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Name="PART_Root"
                         Background="{TemplateBinding Background}"
-                        BorderBrush="{DynamicResource KitBrushOutline}"
-                        BorderThickness="0"
-                        MinHeight="{TemplateBinding MinHeight}">
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        MinHeight="{TemplateBinding MinHeight}" CornerRadius="{TemplateBinding CornerRadius}">
                     <Panel>
                         <Border Name="PART_FocusRing" BorderThickness="2" BorderBrush="Transparent" />
                         <StackPanel Orientation="Horizontal"
@@ -251,7 +260,7 @@
         <Style Selector="^:resizable /template/ Thumb#PART_Resize">
             <Setter Property="IsVisible" Value="True" />
         </Style>
-        <Style Selector="^:divided:not(:resizable) /template/ Border#PART_Root">
+        <Style Selector="^:divided:not(:resizable)">
             <Setter Property="BorderThickness" Value="0,0,1,0" />
         </Style>
         <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">

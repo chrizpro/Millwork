@@ -47,14 +47,15 @@ public sealed class NavigationStackEventArgs(
 /// to <see cref="Pop"/>.
 /// </summary>
 /// <remarks>
-/// A page is any object: a control is shown as it is, anything else goes through
-/// <see cref="PageTemplate"/> or the application's data templates, so a stack of view models works
-/// without the stack knowing what a view is.
+/// A page can be any object. A control is shown as it is. For anything else, the view comes from <see cref="PageTemplate"/> or from the data templates of your app.
 /// </remarks>
 [TemplatePart("PART_Host", typeof(TransitioningContentControl))]
 [PseudoClasses(":can-go-back")]
 public class NavigationStack : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(NavigationStack);
+
     /// <summary>Defines the <see cref="Root"/> property.</summary>
     public static readonly StyledProperty<object?> RootProperty =
         AvaloniaProperty.Register<NavigationStack, object?>(nameof(Root));
@@ -92,7 +93,7 @@ public class NavigationStack : TemplatedControl
 
     /// <summary>Raised after the page on top changes.</summary>
     public event EventHandler? Navigated;
-    /// <summary>Raised before a method-driven stack mutation. Set Cancel to reject it.</summary>
+    /// <summary>Raised before a page is pushed, popped or replaced. Set Cancel to stay where you are.</summary>
     public event EventHandler<NavigationStackEventArgs>? Navigating;
     /// <summary>Raised after a stack mutation with its source, destination, and operation.</summary>
     public event EventHandler<NavigationStackEventArgs>? NavigationCompleted;
@@ -133,7 +134,7 @@ public class NavigationStack : TemplatedControl
         private set => SetAndRaise(CanGoBackProperty, ref _canGoBack, value);
     }
 
-    /// <summary>Composable policy evaluated before method-driven navigation.</summary>
+    /// <summary>Decides whether a page can be pushed, popped or replaced. Return false to stay on the current page.</summary>
     public Func<NavigationStackEventArgs, bool>? NavigationGuard
     {
         get => GetValue(NavigationGuardProperty);
@@ -474,7 +475,7 @@ public partial class NavigationDrawer : ContentControl
     {
         base.OnPropertyChanged(change);
 
-        if (change.Property == IsOpenProperty || change.Property == DrawerWidthProperty || change.Property == PlacementProperty || change.Property == ModeProperty || change.Property == DrawerHeightProperty || change.Property == RailSizeProperty || change.Property == RailContentProperty || change.Property == BoundsProperty || change.Property == DrawerProperty)
+        if (change.Property == IsOpenProperty || change.Property == DrawerWidthProperty || change.Property == PlacementProperty || change.Property == ModeProperty || change.Property == DrawerHeightProperty || change.Property == RailSizeProperty || change.Property == RailContentProperty || change.Property == BoundsProperty || change.Property == DrawerProperty || change.Property == ResponsiveBreakpointProperty)
         {
             if (change.Property == IsOpenProperty && !ApproveOpenState()) return;
             ApplyOpenState();
@@ -526,6 +527,9 @@ public sealed class IndexSelectionChangedEventArgs(int previousIndex, int index)
 [PseudoClasses(":pills", ":enclosed")]
 public partial class Tabs : TabControl
 {
+    // A tab strip scrolls itself to the selected header. The framework's own scrolling would also move the page, which then opens part way down.
+    static Tabs() => AutoScrollToSelectedItemProperty.OverrideDefaultValue<Tabs>(false);
+
     /// <summary>Defines the <see cref="CanSelectIndex"/> property.</summary>
     public static readonly StyledProperty<Func<int, bool>?> CanSelectIndexProperty =
         AvaloniaProperty.Register<Tabs, Func<int, bool>?>(nameof(CanSelectIndex));
@@ -562,6 +566,7 @@ public partial class Tabs : TabControl
     {
         AddHandler(Avalonia.Input.InputElement.KeyDownEvent, OnHeaderKeyDown, RoutingStrategies.Tunnel);
         _ = new SwipeWatcher(this, direction => SelectIndex(SelectedIndex + direction));
+        SelectionPolicy.Install(this, () => CanSelectIndex);
         SelectionChanged += (_, _) =>
         {
             RevealSelectedHeader();
@@ -572,7 +577,7 @@ public partial class Tabs : TabControl
         };
     }
 
-    /// <summary>Optional composable policy for imperative and swipe selection.</summary>
+    /// <summary>Decides which tabs can be chosen by a tap, a key, a swipe or a method.</summary>
     public Func<int, bool>? CanSelectIndex
     {
         get => GetValue(CanSelectIndexProperty);
@@ -651,7 +656,9 @@ public class Tab : TabItem
 }
 
 /// <summary>Full-width pages shown one at a time, moved between by swiping, with dots underneath.</summary>
-/// <remarks>Derives from <see cref="Avalonia.Controls.Carousel"/>, so items, selection and the transition are the framework's.</remarks>
+/// <remarks>
+/// Items, selection and the transition come from Avalonia's Carousel. The Kit adds dragging, dots, arrows and automatic movement.
+/// </remarks>
 public partial class Carousel : Avalonia.Controls.Carousel
 {
     /// <summary>Defines the <see cref="ShowIndicator"/> property.</summary>
@@ -698,7 +705,7 @@ public partial class Carousel : Avalonia.Controls.Carousel
         set => SetValue(IsLoopingProperty, value);
     }
 
-    /// <summary>Optional composable policy for imperative and swipe page selection.</summary>
+    /// <summary>Decides which pages people can go to.</summary>
     public Func<int, bool>? CanSelectIndex
     {
         get => GetValue(CanSelectIndexProperty);
@@ -764,7 +771,7 @@ public partial class PageIndicator : Control
 
     /// <summary>Breathing room around the dots, which is also what makes them pressable.</summary>
     /// <summary>Creates a focusable page indicator.</summary>
-    public PageIndicator() => Focusable = true;
+    public PageIndicator() { Focusable = true; ActualThemeVariantChanged += (_, _) => InvalidateVisual(); }
     private const double Inset = 10;
 
     static PageIndicator()
@@ -801,7 +808,7 @@ public partial class PageIndicator : Control
         set => SetValue(SpacingProperty, value);
     }
 
-    /// <summary>Composable policy for pointer and imperative selection.</summary>
+    /// <summary>Decides which pages can be selected.</summary>
     public Func<int, bool>? CanSelectIndex
     {
         get => GetValue(CanSelectIndexProperty);

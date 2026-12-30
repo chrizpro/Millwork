@@ -2,31 +2,38 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Layout;
+using Avalonia.VisualTree;
 
 namespace AvaloniaControls.Kit.Controls;
 
 /// <summary>Stages typed column constraints; Apply replaces the accepted filter, Clear removes it.</summary>
 public class ColumnFilterEditor : UserControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(ColumnFilterEditor);
+
     /// <summary>Identifies column property.</summary>
     public static readonly StyledProperty<DataGridColumn?> ColumnProperty = AvaloniaProperty.Register<ColumnFilterEditor, DataGridColumn?>(nameof(Column));
-    /// <summary>Provides column.</summary>
+    /// <summary>The column to filter. Its value kind and choices decide what the editor offers.</summary>
     public DataGridColumn? Column { get => GetValue(ColumnProperty); set => SetValue(ColumnProperty, value); }
-    /// <summary>Provides column filter editor.</summary>
+    /// <summary>Raised after a filter is put on the column.</summary>
     public event EventHandler? Applied;
-    /// <summary>Provides column filter editor.</summary>
+    /// <summary>Raised after the column's filter is removed.</summary>
     public event EventHandler? Cleared;
     private readonly StackPanel _rules = new() { Spacing = 8 };
-    private readonly ComboBox _join = new() { ItemsSource = Enum.GetValues<FilterJoin>(), SelectedIndex = 0, MinWidth = 100 };
+    private readonly ComboBox _join = new Dropdown { ItemsSource = Enum.GetValues<FilterJoin>(), SelectedIndex = 0, MinWidth = 100 };
     private readonly TextBlock _error = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
     private readonly List<RuleEditor> _editors = [];
-    /// <summary>Provides column filter editor.</summary>
+    private DataGridColumn? _observed;
+    private FilterValueKind _shownKind;
+    private IReadOnlyList<FilterChoice>? _shownChoices;
+    /// <summary>Creates a <see cref="ColumnFilterEditor"/>.</summary>
     public ColumnFilterEditor()
     {
         var body = new StackPanel { Spacing = 8, Margin = new Thickness(12), MinWidth = 280 };
         body.Children.Add(new TextBlock { Text = "Match constraints" }); body.Children.Add(_join); body.Children.Add(_rules); body.Children.Add(_error);
         var actions = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
-        var add = new Button { Content = "Add rule" }; var apply = new Button { Content = "Apply" }; var clear = new Button { Content = "Clear" };
+        var add = new Button { Content = "Add rule", Variant = ButtonVariant.Outlined }; var apply = new Button { Content = "Apply" }; var clear = new Button { Content = "Clear", Variant = ButtonVariant.Text };
         add.Click += (_, _) => { if (Column is { } column && _editors.Count < 16) AddRule(column, null); };
         apply.Click += (_, _) => Apply(); clear.Click += (_, _) => Clear();
         actions.Children.Add(add); actions.Children.Add(apply); actions.Children.Add(clear); body.Children.Add(actions); Content = body;
@@ -38,8 +45,30 @@ public class ColumnFilterEditor : UserControl
     {
         base.OnPropertyChanged(change);
         if (change.Property != ColumnProperty) return;
+        if (this.IsAttachedToVisualTree()) Observe(Column);
+        ShowRules();
+    }
+    /// <inheritdoc />
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e) {
+        base.OnAttachedToVisualTree(e); Observe(Column);
+        if (Column is { } column && (column.FilterValueKind != _shownKind || !ReferenceEquals(column.FilterChoices, _shownChoices))) ShowRules();
+    }
+    /// <inheritdoc />
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e) { Observe(null); base.OnDetachedFromVisualTree(e); }
+    // Only while shown: a column outlives the editors that were opened for it.
+    private void Observe(DataGridColumn? column)
+    {
+        if (_observed is not null) _observed.PropertyChanged -= ColumnChanged;
+        _observed = column;
+        if (_observed is not null) _observed.PropertyChanged += ColumnChanged;
+    }
+    private void ColumnChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    { if (e.Property == DataGridColumn.FilterValueKindProperty || e.Property == DataGridColumn.FilterChoicesProperty) ShowRules(); }
+    private void ShowRules()
+    {
         _rules.Children.Clear(); _editors.Clear(); _error.Text = null;
         if (Column is not { } column) return;
+        _shownKind = column.FilterValueKind; _shownChoices = column.FilterChoices;
         _join.SelectedItem = column.FilterCriteria?.Join ?? FilterJoin.And;
         foreach (var rule in column.FilterCriteria?.Rules ?? []) AddRule(column, rule);
         if (_editors.Count == 0) AddRule(column, null);
@@ -47,10 +76,10 @@ public class ColumnFilterEditor : UserControl
     private void AddRule(DataGridColumn column, FilterRule? rule)
     {
         var editor = new RuleEditor(column, rule); var row = new StackPanel { Spacing = 4 };
-        var remove = new Button { Content = "Remove rule" }; remove.Click += (_, _) => { _editors.Remove(editor); _rules.Children.Remove(row); };
+        var remove = new Button { Content = "Remove rule", Variant = ButtonVariant.Text, Size = ControlSize.Small }; remove.Click += (_, _) => { _editors.Remove(editor); _rules.Children.Remove(row); };
         row.Children.Add(editor); row.Children.Add(remove); _editors.Add(editor); _rules.Children.Add(row);
     }
-    /// <summary>Provides apply.</summary>
+    /// <summary>Puts the filter on the column. Returns false when a rule is incomplete.</summary>
     public bool Apply()
     {
         if (!IsEffectivelyEnabled || Column is not { } column) return false;
@@ -63,7 +92,7 @@ public class ColumnFilterEditor : UserControl
         }
         catch (Exception error) when (error is FormatException or OverflowException or ArgumentException) { _error.Text = error.Message; return false; }
     }
-    /// <summary>Provides clear.</summary>
+    /// <summary>Removes the column's filter.</summary>
     public void Clear()
     {
         if (!IsEffectivelyEnabled || Column is not { } column) return;
@@ -79,8 +108,8 @@ public class ColumnFilterEditor : UserControl
             _column = column; Spacing = 4;
             var choices = column.FilterChoices ?? (column.FilterValueKind == FilterValueKind.Boolean ? new[] { new FilterChoice("True", new(FilterValueKind.Boolean, Boolean: true)), new FilterChoice("False", new(FilterValueKind.Boolean, Boolean: false)) } : null);
             var operations = choices is not null ? new[] { FilterOperator.Equal, FilterOperator.NotEqual, FilterOperator.IsEmpty, FilterOperator.IsNotEmpty } : Enum.GetValues<FilterOperator>().Where(op => column.FilterValueKind == FilterValueKind.Text || op is not (FilterOperator.Contains or FilterOperator.StartsWith or FilterOperator.EndsWith)).ToArray();
-            _operation = new ComboBox { ItemsSource = operations, SelectedItem = rule?.Operator ?? (column.FilterValueKind == FilterValueKind.Text && choices is null ? FilterOperator.Contains : FilterOperator.Equal) };
-            _choices = new ComboBox { ItemsSource = choices, ItemTemplate = new FuncDataTemplate<FilterChoice>((choice, _) => new TextBlock { Text = choice?.Label }), IsVisible = choices is not null };
+            _operation = new Dropdown { ItemsSource = operations, SelectedItem = rule?.Operator ?? (column.FilterValueKind == FilterValueKind.Text && choices is null ? FilterOperator.Contains : FilterOperator.Equal) };
+            _choices = new Dropdown { ItemsSource = choices, ItemTemplate = new FuncDataTemplate<FilterChoice>((choice, _) => new TextBlock { Text = choice?.Label }), IsVisible = choices is not null };
             _choices.SelectedItem = choices?.FirstOrDefault(choice => choice.Value == rule?.Value) ?? choices?.FirstOrDefault();
             _value.Watermark = column.FilterValueKind switch { FilterValueKind.Date => "yyyy-MM-dd", FilterValueKind.Timestamp => "ISO timestamp with offset", FilterValueKind.Time => "hh:mm:ss", FilterValueKind.Number => "Number (decimal point: .)", _ => "Value" };
             _upper.Watermark = "Inclusive upper bound"; _value.Text = OperandText(rule?.Value); _upper.Text = OperandText(rule?.UpperBound);

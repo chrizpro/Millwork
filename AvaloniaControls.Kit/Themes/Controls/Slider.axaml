@@ -13,7 +13,7 @@
             <ControlTemplate>
                 <Border Name="Fill"
                         Background="{TemplateBinding Background}"
-                        CornerRadius="{DynamicResource KitRadiusPill}" />
+                        CornerRadius="{TemplateBinding CornerRadius}" />
             </ControlTemplate>
         </Setter>
     </ControlTheme>
@@ -64,15 +64,17 @@
     <ControlTheme x:Key="{x:Type kit:Slider}" TargetType="kit:Slider">
         <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" />
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
-        <Setter Property="FontSize" Value="{DynamicResource KitFontSizeMd}" />
+        <Setter Property="FontSize" Value="{DynamicResource KitFontSizeSm}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="MinWidth" Value="160" />
         <Setter Property="ClipToBounds" Value="False" />
 
+        <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusPill}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <StackPanel Spacing="4" ClipToBounds="False">
+                <StackPanel Margin="{TemplateBinding Padding}" Spacing="4" ClipToBounds="False">
 
                     <!-- Label row. Not hit-testable: a press anywhere in a Slider moves the value,
                          and clicking a caption should not change a setting. -->
@@ -83,28 +85,28 @@
                         <TextBlock Name="PART_Label"
                                    Grid.Column="0"
                                    Text="{TemplateBinding Label}"
-                                   FontSize="{DynamicResource KitFontSizeSm}"
-                                   FontWeight="SemiBold"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}"
                                    Foreground="{DynamicResource KitBrushForegroundMuted}" />
 
                         <TextBlock Name="PART_Value"
                                    Grid.Column="1"
                                    IsVisible="False"
                                    Text="{TemplateBinding DisplayValue}"
-                                   FontSize="{DynamicResource KitFontSizeSm}"
-                                   FontWeight="SemiBold"
-                                   Foreground="{DynamicResource KitBrushForeground}" />
+                                   FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}"
+                                   Foreground="{TemplateBinding Foreground}" />
                     </Grid>
 
                     <!-- One Track for both orientations. Two would need two elements named
                          PART_Track, and a name scope allows only one — which is also the only name
                          the base Slider looks for when it wires up dragging. -->
-                    <Panel Name="TrackRoot" MinHeight="32" ClipToBounds="False">
+                    <Panel Name="TrackRoot" MinHeight="32" Background="Transparent" ClipToBounds="False">
                         <Border Name="TrackBackground"
                                 Height="{DynamicResource KitSliderTrackMd}"
                                 VerticalAlignment="Center"
                                 Background="{TemplateBinding Background}"
-                                CornerRadius="{DynamicResource KitRadiusPill}" />
+                                CornerRadius="{TemplateBinding CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
 
                         <!-- The fill for an origin that is not the start: drawn in code between the origin and the thumb,
                              in place of the decrease side's fill. -->
@@ -112,7 +114,7 @@
                                 IsVisible="False"
                                 IsHitTestVisible="False"
                                 Background="{DynamicResource KitBrushPrimary}"
-                                CornerRadius="{DynamicResource KitRadiusPill}" />
+                                CornerRadius="{TemplateBinding CornerRadius}" />
 
                         <!-- The two-thumb track, drawn instead of the single-thumb one when IsRange is on. -->
                         <kit:SliderRangeTrack Name="PART_RangeTrack" IsVisible="False" />
@@ -142,6 +144,7 @@
                                 <RepeatButton Name="PART_DecreaseButton"
                                               Height="{DynamicResource KitSliderTrackMd}"
                                               VerticalAlignment="Center"
+                                              CornerRadius="{TemplateBinding CornerRadius}"
                                               Theme="{StaticResource KitSliderDecreaseTheme}" />
                             </Track.DecreaseButton>
                             <Track.IncreaseButton>
@@ -158,19 +161,23 @@
                         </Track>
 
                         <!-- The bubble follows the thumb through a margin taken from the thumb's
-                             bounds. The host is exactly as wide as the thumb, so centering inside it
-                             centers over the thumb whatever the value's length. -->
+                             bounds. The host is exactly as large as the thumb. The room inside it is
+                             fixed, wider than any value and centered on the thumb, with the bubble at
+                             the edge nearest the thumb, so neither the thumb's size nor the value's
+                             length moves the bubble onto the thumb. -->
                         <Panel Name="BubbleHost"
                                IsVisible="False"
                                HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                ClipToBounds="False"
+                               IsHitTestVisible="False"
                                Width="{Binding #PART_Track.Thumb.Bounds.Width}"
+                               Height="{Binding #PART_Track.Thumb.Bounds.Height}"
                                Margin="{Binding #PART_Track.Thumb.Bounds, Converter={x:Static conv:KitConverters.RectToLeftMargin}}">
+                            <Panel Width="200" Height="48" Margin="-100,-54,-100,0" HorizontalAlignment="Center" VerticalAlignment="Top">
                             <Border Name="Bubble"
                                     HorizontalAlignment="Center"
-                                    VerticalAlignment="Top"
-                                    Margin="0,-38,0,0"
+                                    VerticalAlignment="Bottom"
                                     MinWidth="34"
                                     Padding="8,4"
                                     Background="{DynamicResource KitBrushPrimary}"
@@ -182,6 +189,7 @@
                                            FontWeight="SemiBold"
                                            Foreground="{DynamicResource KitBrushForegroundOnAccent}" />
                             </Border>
+                            </Panel>
                         </Panel>
 
                         <Panel Name="VerticalBubbleHost"
@@ -189,12 +197,14 @@
                                HorizontalAlignment="Center"
                                VerticalAlignment="Top"
                                ClipToBounds="False"
+                               IsHitTestVisible="False"
+                               Width="{Binding #PART_Track.Thumb.Bounds.Width}"
                                Height="{Binding #PART_Track.Thumb.Bounds.Height}"
                                Margin="{Binding #PART_Track.Thumb.Bounds, Converter={x:Static conv:KitConverters.RectToTopMargin}}">
+                            <Panel Width="200" Height="48" Margin="-206,-24,0,-24" HorizontalAlignment="Left" VerticalAlignment="Center">
                             <Border Name="VerticalBubble"
-                                    HorizontalAlignment="Left"
+                                    HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
-                                    Margin="-52,0,0,0"
                                     MinWidth="34"
                                     Padding="8,4"
                                     Background="{DynamicResource KitBrushPrimary}"
@@ -206,15 +216,17 @@
                                            FontWeight="SemiBold"
                                            Foreground="{DynamicResource KitBrushForegroundOnAccent}" />
                             </Border>
+                            </Panel>
                         </Panel>
                     </Panel>
 
-                    <kit:SliderMarksPresenter Name="PART_Marks" IsVisible="False" />
+                    <kit:SliderMarksPresenter Name="PART_Marks" TextElement.FontWeight="Normal" IsVisible="False" />
                     <TextBlock Name="PART_Helper"
                                IsVisible="False"
                                IsHitTestVisible="False"
                                Margin="0,2,0,0"
                                FontSize="{DynamicResource KitFontSizeSm}"
+                               FontWeight="Normal"
                                TextWrapping="Wrap"
                                Foreground="{DynamicResource KitBrushForegroundSubtle}"
                                Text="{TemplateBinding HelperText}" />
@@ -233,6 +245,8 @@
         <Style Selector="^:range /template/ kit|SliderRangeTrack#PART_RangeTrack"><Setter Property="IsVisible" Value="True" /></Style>
 
         <Style Selector="^:horizontal:label-always /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
+        <!-- A bubble that is always there gets room of its own instead of covering what is above the slider. -->
+        <Style Selector="^:horizontal:label-always:not(:range) /template/ Panel#TrackRoot"><Setter Property="Margin" Value="0,24,0,0" /></Style>
         <Style Selector="^:horizontal:label-hover:pointerover /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:horizontal:label-hover:focus-within /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:label-never /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="False" /></Style>

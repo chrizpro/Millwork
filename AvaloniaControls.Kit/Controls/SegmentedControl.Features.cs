@@ -18,8 +18,7 @@ public enum SegmentedControlVariant
 public partial class SegmentedControl
 {
     /// <summary>Defines the <see cref="IsReadOnly"/> property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty =
-        AvaloniaProperty.Register<SegmentedControl, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<SegmentedControl>();
 
     /// <summary>Defines the <see cref="Size"/> property.</summary>
     public static readonly StyledProperty<ControlSize> SizeProperty =

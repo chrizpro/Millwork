@@ -74,7 +74,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).DataItemsProvider = null; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).DataItemsProvider);
 
-        // ChartBase.EnableBrushSelection
+        // CartesianChartBase.EnableBrushSelection
         yield return new(
             "EnableBrushSelection/0", "EnableBrushSelection", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -82,7 +82,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableBrushSelection = true; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableBrushSelection);
 
-        // ChartBase.EnableBrushSelection
+        // CartesianChartBase.EnableBrushSelection
         yield return new(
             "EnableBrushSelection/1", "EnableBrushSelection", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -90,7 +90,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableBrushSelection = false; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableBrushSelection);
 
-        // ChartBase.EnableZoom
+        // CartesianChartBase.EnableZoom
         yield return new(
             "EnableZoom/0", "EnableZoom", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -98,7 +98,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableZoom = true; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableZoom);
 
-        // ChartBase.EnableZoom
+        // CartesianChartBase.EnableZoom
         yield return new(
             "EnableZoom/1", "EnableZoom", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -106,7 +106,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableZoom = false; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).EnableZoom);
 
-        // ChartBase.GridLineBrush
+        // CartesianChartBase.GridLineBrush
         yield return new(
             "GridLineBrush/0", "GridLineBrush", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -114,7 +114,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).GridLineBrush = Avalonia.Media.Brushes.Coral; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).GridLineBrush);
 
-        // ChartBase.GridLineBrush
+        // CartesianChartBase.GridLineBrush
         yield return new(
             "GridLineBrush/1", "GridLineBrush", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -122,7 +122,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).GridLineBrush = null; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).GridLineBrush);
 
-        // ChartBase.GridLineCount
+        // CartesianChartBase.GridLineCount
         yield return new(
             "GridLineCount/0", "GridLineCount", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -130,7 +130,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).GridLineCount = 10; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).GridLineCount);
 
-        // ChartBase.GridLineThickness
+        // CartesianChartBase.GridLineThickness
         yield return new(
             "GridLineThickness/0", "GridLineThickness", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -178,7 +178,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).Layout = global::AvaloniaControls.Kit.Controls.BarChartLayout.Stacked; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).Layout);
 
-        // ChartBase.Maximum
+        // CartesianChartBase.Maximum
         yield return new(
             "Maximum/0", "Maximum", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -186,7 +186,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).Maximum = 800d; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).Maximum);
 
-        // ChartBase.Minimum
+        // CartesianChartBase.Minimum
         yield return new(
             "Minimum/0", "Minimum", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -218,7 +218,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).PlotPadding = new Thickness(12); },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).PlotPadding);
 
-        // ChartBase.ReferenceLines
+        // CartesianChartBase.ReferenceLines
         yield return new(
             "ReferenceLines/0", "ReferenceLines", "Kit Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
@@ -234,7 +234,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).Series = new global::System.Collections.Generic.List<global::AvaloniaControls.Kit.Controls.ChartSeries> { new global::AvaloniaControls.Kit.Controls.ChartSeries { Label = "Series", Values = new double[] { 2, 8, 5 } } }; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).Series);
 
-        // ChartBase.ShowAxisLabels
+        // CartesianChartBase.ShowAxisLabels
         yield return new(
             "ShowAxisLabels/0", "ShowAxisLabels", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -242,7 +242,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).ShowAxisLabels = true; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).ShowAxisLabels);
 
-        // ChartBase.ShowAxisLabels
+        // CartesianChartBase.ShowAxisLabels
         yield return new(
             "ShowAxisLabels/1", "ShowAxisLabels", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -250,7 +250,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).ShowAxisLabels = false; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).ShowAxisLabels);
 
-        // ChartBase.ShowGridLines
+        // CartesianChartBase.ShowGridLines
         yield return new(
             "ShowGridLines/0", "ShowGridLines", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -258,7 +258,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).ShowGridLines = true; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).ShowGridLines);
 
-        // ChartBase.ShowGridLines
+        // CartesianChartBase.ShowGridLines
         yield return new(
             "ShowGridLines/1", "ShowGridLines", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -298,7 +298,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).TooltipMode);
 
-        // ChartBase.ValueAxis
+        // CartesianChartBase.ValueAxis
         yield return new(
             "ValueAxis/0", "ValueAxis", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -306,7 +306,7 @@ public static class BarChartCases
             o => { ((global::AvaloniaControls.Kit.Controls.BarChart)o).ValueAxis = new global::AvaloniaControls.Kit.Controls.ChartAxis { Label = "Value axis" }; },
             o => ((global::AvaloniaControls.Kit.Controls.BarChart)o).ValueAxis);
 
-        // ChartBase.ValueAxis
+        // CartesianChartBase.ValueAxis
         yield return new(
             "ValueAxis/1", "ValueAxis", "Kit Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
@@ -998,9 +998,9 @@ public static class BarChartCases
     {
         var control = (global::AvaloniaControls.Kit.Controls.BarChart)instance;
         control.RegionSelected += (arg0, arg1) => log("RegionSelected");
+        control.ViewChanged += (arg0, arg1) => log("ViewChanged");
         control.HighlightChanged += (arg0, arg1) => log("HighlightChanged");
         control.ItemActivated += (arg0, arg1) => log("ItemActivated");
-        control.ViewChanged += (arg0, arg1) => log("ViewChanged");
         control.DataChanged += (arg0, arg1) => log("DataChanged");
         control.GotFocus += (arg0, arg1) => log("GotFocus");
         control.LostFocus += (arg0, arg1) => log("LostFocus");

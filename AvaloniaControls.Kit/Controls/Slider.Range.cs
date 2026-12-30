@@ -57,8 +57,8 @@ public partial class Slider
     public bool AllowThumbSwap { get => GetValue(AllowThumbSwapProperty); set => SetValue(AllowThumbSwapProperty, value); }
 
     /// <summary>
-    /// How values are spread along a range slider's track. Null is even. Use <see cref="LogarithmicSliderScale"/> for
-    /// a track where each step is a multiple, such as 1 to 10,000. It applies in range mode only.
+    /// How values are spread along the track. Null is even. Use <see cref="LogarithmicSliderScale"/> for
+    /// a track where each step is a multiple, such as 1 to 10,000.
     /// </summary>
     public ISliderScale? Mapping { get => GetValue(MappingProperty); set => SetValue(MappingProperty, value); }
 
@@ -197,7 +197,7 @@ public partial class Slider
         string One(double raw)
         {
             var scaled = Scale?.Invoke(raw) ?? raw;
-            var text = ValueTextFormatter?.Invoke(scaled) ?? scaled.ToString(ValueFormat ?? "0.##", CultureInfo.CurrentCulture);
+            var text = ValueTextFormatter?.Invoke(scaled) ?? NumberText.Format(scaled, ValueFormat);
             return string.IsNullOrEmpty(ValueSuffix) ? text : text + ValueSuffix;
         }
 

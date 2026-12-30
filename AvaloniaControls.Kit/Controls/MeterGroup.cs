@@ -88,6 +88,9 @@ public sealed class MeterItem : AvaloniaObject
 [PseudoClasses(":vertical")]
 public class MeterGroup : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(MeterGroup);
+
     /// <summary>Defines the <see cref="Maximum"/> property.</summary>
     public static readonly StyledProperty<double> MaximumProperty =
         AvaloniaProperty.Register<MeterGroup, double>(nameof(Maximum), 100, validate: value => value >= 0);
@@ -207,7 +210,7 @@ public class MeterGroup : TemplatedControl
     private void OnItemChanged(object? sender, EventArgs e) => Refresh();
 
     private string FormatValue(double value) =>
-        value.ToString(ValueFormat, CultureInfo.CurrentCulture) + ValueSuffix;
+        NumberText.Format(value, ValueFormat) + ValueSuffix;
 
     private string Summary() => string.Join(", ", Items.Select(item => $"{item.Label} {FormatValue(item.Value)}"));
 

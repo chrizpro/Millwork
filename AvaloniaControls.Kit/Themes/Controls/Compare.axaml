@@ -1,17 +1,21 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
+<ResourceDictionary xmlns:prim="clr-namespace:AvaloniaControls.Kit.Primitives" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
   <ControlTheme x:Key="{x:Type kit:Compare}" TargetType="kit:Compare">
     <Setter Property="MinHeight" Value="120" />
     <Setter Property="MinWidth" Value="160" />
     <Setter Property="Cursor" Value="SizeWestEast" />
     <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusMd}" />
     <Setter Property="Template">
       <ControlTemplate>
         <Border Name="PART_Root"
-                Background="{DynamicResource KitBrushSurfaceVariant}"
-                BorderBrush="{DynamicResource KitBrushOutline}"
-                BorderThickness="1"
-                CornerRadius="{DynamicResource KitRadiusMd}"
-                ClipToBounds="True">
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True" Padding="{TemplateBinding Padding}">
           <Panel>
             <Panel Name="PART_FirstHost">
               <ContentPresenter Name="PART_First" Content="{TemplateBinding First}" />
@@ -30,7 +34,7 @@
               <Border Name="PART_Line" Width="2" HorizontalAlignment="Center" Background="{DynamicResource KitBrushForegroundOnAccent}" BoxShadow="0 0 4 0 #66000000" />
               <Border Name="PART_Handle" Width="32" Height="32" CornerRadius="999" HorizontalAlignment="Center" VerticalAlignment="Center"
                       Background="{DynamicResource KitBrushSurfaceRaised}" BorderBrush="{DynamicResource KitBrushOutlineStrong}" BorderThickness="1" BoxShadow="0 1 4 0 #55000000">
-                <TextBlock Name="PART_Grip" Text="↔" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <TextBlock Name="PART_Grip" FontFamily="{x:Static prim:KitSymbols.Font}" Text="↔" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
               </Border>
             </Panel>
           </Panel>

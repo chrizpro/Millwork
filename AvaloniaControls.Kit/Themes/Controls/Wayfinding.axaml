@@ -11,7 +11,9 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                </Border>
             </ControlTemplate>
         </Setter>
     </ControlTheme>
@@ -20,6 +22,9 @@
         <Setter Property="Foreground" Value="{DynamicResource KitBrushPrimaryText}" />
         <Setter Property="FontSize" Value="{DynamicResource KitFontSizeMd}" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusSm}" />
+        <Setter Property="Padding" Value="4,3" />
         <Setter Property="Template">
             <ControlTemplate>
                 <StackPanel Orientation="Horizontal">
@@ -28,7 +33,7 @@
                                       Margin="6,0"
                                       Foreground="{DynamicResource KitBrushForegroundSubtle}"
                                       VerticalAlignment="Center" />
-                    <Border Name="PART_Root" Background="Transparent" CornerRadius="{DynamicResource KitRadiusSm}" Padding="4,3">
+                    <Border Name="PART_Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                         <Panel>
                             <ContentPresenter Name="PART_ContentPresenter"
                                               Content="{TemplateBinding Content}"
@@ -64,13 +69,15 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid Name="PART_Layout" RowDefinitions="Auto,*">
-                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="0,0,0,20" />
-                    <ContentPresenter Name="PART_SelectedContentHost"
-                                      Grid.Row="1"
-                                      Content="{TemplateBinding SelectedContent}"
-                                      ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
-                </Grid>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <Grid Name="PART_Layout" RowDefinitions="Auto,*">
+                        <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="0,0,0,20" />
+                        <ContentPresenter Name="PART_SelectedContentHost"
+                                          Grid.Row="1"
+                                          Content="{TemplateBinding SelectedContent}"
+                                          ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+                    </Grid>
+                </Border>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:vertical"><Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></Setter></Style>
@@ -80,29 +87,34 @@
 
     <ControlTheme x:Key="{x:Type kit:StepItem}" TargetType="kit:StepItem">
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource KitFontSizeMd}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid Name="PART_StepLayout" ColumnDefinitions="Auto,Auto,*" Background="Transparent">
-                    <Border Name="PART_Marker"
-                            Width="30"
-                            Height="30"
-                            CornerRadius="15"
-                            BorderThickness="2"
-                            BorderBrush="{DynamicResource KitBrushOutlineStrong}"
-                            Background="{DynamicResource KitBrushSurface}"
-                            VerticalAlignment="Top">
-                        <Panel>
-                            <TextBlock Name="PART_Number" Text="{TemplateBinding Number}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            <Path Name="PART_Check" Data="M 1,5 L 5,9 L 13,1" Stroke="{DynamicResource KitBrushForegroundOnAccent}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False" />
-                        </Panel>
-                    </Border>
-                    <StackPanel Name="PART_Title" Grid.Column="1" Margin="10,5,0,0" Spacing="2">
-                        <ContentPresenter Name="PART_Header" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" FontSize="{DynamicResource KitFontSizeMd}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" />
-                        <TextBlock Text="{TemplateBinding Description}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushForegroundSubtle}" TextWrapping="Wrap" IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
-                    </StackPanel>
-                    <Border Name="PART_Connector" Grid.Column="2" Height="2" Margin="12,14,12,0" VerticalAlignment="Top" CornerRadius="1" Background="{DynamicResource KitBrushOutline}" />
-                </Grid>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <Grid Name="PART_StepLayout" ColumnDefinitions="Auto,Auto,*" Background="Transparent">
+                        <Border Name="PART_Marker"
+                                Width="30"
+                                Height="30"
+                                CornerRadius="15"
+                                BorderThickness="2"
+                                BorderBrush="{DynamicResource KitBrushOutlineStrong}"
+                                Background="{DynamicResource KitBrushSurface}"
+                                VerticalAlignment="Top">
+                            <Panel>
+                                <TextBlock Name="PART_Number" Text="{TemplateBinding Number}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Border Name="PART_Dash" Width="10" Height="2" CornerRadius="1" Background="{DynamicResource KitBrushForegroundSubtle}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False" />
+                                <Path Name="PART_Check" Data="M 1,5 L 5,9 L 13,1" Stroke="{DynamicResource KitBrushForegroundOnAccent}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False" />
+                            </Panel>
+                        </Border>
+                        <StackPanel Name="PART_Title" Grid.Column="1" Margin="10,5,0,0" Spacing="2">
+                            <ContentPresenter Name="PART_Header" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" FontSize="{TemplateBinding FontSize}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" />
+                            <TextBlock Text="{TemplateBinding Description}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushForegroundSubtle}" TextWrapping="Wrap" IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                            <TextBlock Name="PART_Note" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushForegroundSubtle}" IsVisible="False" />
+                        </StackPanel>
+                        <Border Name="PART_Connector" Grid.Column="2" Height="2" Margin="12,14,12,0" VerticalAlignment="Top" CornerRadius="1" Background="{DynamicResource KitBrushOutline}" />
+                    </Grid>
+                </Border>
             </ControlTemplate>
         </Setter>
 
@@ -112,15 +124,21 @@
             <Setter Property="Background" Value="{DynamicResource KitBrushPrimarySubtle}" />
         </Style>
         <Style Selector="^:current /template/ TextBlock#PART_Number"><Setter Property="Foreground" Value="{DynamicResource KitBrushPrimaryText}" /></Style>
-        <Style Selector="^:current /template/ ContentPresenter#PART_Header"><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
+        <Style Selector="^:current /template/ ContentPresenter#PART_Header"><Setter Property="Foreground" Value="{Binding $parent[kit:StepItem].Foreground}" /></Style>
         <Style Selector="^:complete /template/ Border#PART_Marker">
             <Setter Property="BorderBrush" Value="{DynamicResource KitBrushPrimary}" />
             <Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" />
         </Style>
         <Style Selector="^:complete /template/ TextBlock#PART_Number"><Setter Property="IsVisible" Value="False" /></Style>
         <Style Selector="^:complete /template/ Path#PART_Check"><Setter Property="IsVisible" Value="True" /></Style>
-        <Style Selector="^:complete /template/ ContentPresenter#PART_Header"><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
+        <Style Selector="^:complete /template/ ContentPresenter#PART_Header"><Setter Property="Foreground" Value="{Binding $parent[kit:StepItem].Foreground}" /></Style>
         <Style Selector="^:complete /template/ Border#PART_Connector"><Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" /></Style>
+        <!-- Optional says so under the title. Skipped shows a dash where the number was. -->
+        <Style Selector="^:optional /template/ TextBlock#PART_Note, ^:skipped /template/ TextBlock#PART_Note, ^:skipped /template/ Border#PART_Dash"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:skipped /template/ TextBlock#PART_Number"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^:skipped /template/ Border#PART_Marker"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" /><Setter Property="Background" Value="{DynamicResource KitBrushSurface}" /></Style>
+        <Style Selector="^:skipped /template/ ContentPresenter#PART_Header"><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundMuted}" /></Style>
+
         <Style Selector="^:error /template/ Border#PART_Marker">
             <Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" />
             <Setter Property="Background" Value="{DynamicResource KitBrushDangerSubtle}" />

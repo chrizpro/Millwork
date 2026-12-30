@@ -63,12 +63,12 @@ public partial class NumericField : TextField
     public double Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
     /// <summary>Standard numeric format used when synchronizing <see cref="Value"/> into text.</summary>
     public string FormatString { get => GetValue(FormatStringProperty); set => SetValue(FormatStringProperty, value); }
-    /// <summary>Amount added or subtracted by the intent methods.</summary>
+    /// <summary>How much the arrow keys, the step buttons, <see cref="Increase"/> and <see cref="Decrease"/> change the value.</summary>
     public double Step { get => GetValue(StepProperty); set => SetValue(StepProperty, value); }
 
     /// <summary>Raised when submitted text cannot be parsed in the current culture.</summary>
     public event EventHandler? ParseFailed;
-    /// <summary>Raised after a numeric intent commits.</summary>
+    /// <summary>Raised after a step, a method or <see cref="CommitText"/> changes the value. With the default <see cref="UpdateTrigger"/>, typing changes the value without it.</summary>
     public event EventHandler? ValueCommitted;
 
     /// <inheritdoc />

@@ -105,12 +105,14 @@ public class SecondDepthBatchTests
     {
         var snackbar = new Alert { Presentation = AlertPresentation.Snackbar, IsOpen = false, AutoHideDuration = TimeSpan.FromMilliseconds(60), PauseOnFocus = false };
         var closing = 0;
-        snackbar.Closing += (_, e) => { closing++; e.Cancel = true; Assert.Equal(AlertCloseReason.Timeout, ((AlertClosingEventArgs)e).Reason); };
+        snackbar.Closing += (_, e) => { closing++; e.Cancel = true; Assert.Equal(AlertCloseReason.Timeout, e.Reason); };
         var window = new Window { Content = snackbar };
         window.Show();
         try
         {
             snackbar.Open();
+            // The first frame can take longer than the timeout itself, so wait for the attempt and then see that no second one follows.
+            for (var i = 0; i < 40 && closing == 0; i++) Pump(100);
             Pump(240);
             Assert.True(snackbar.IsOpen);
             Assert.Equal(1, closing);

@@ -8,6 +8,10 @@
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="IsVisible" Value="False" />
+        <Setter Property="Background" Value="{DynamicResource KitBrushPopupBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushPopupBorder}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="CornerRadius" Value="20,20,0,0" />
 
         <Setter Property="Template">
             <ControlTemplate>
@@ -27,11 +31,12 @@
                     <Border Name="PART_Panel"
                             VerticalAlignment="Bottom"
                             HorizontalAlignment="Stretch"
+                            MaxWidth="{TemplateBinding SurfaceMaxWidth}"
                             Margin="0,0,0,-620"
-                            Background="{DynamicResource KitBrushPopupBackground}"
-                            BorderBrush="{DynamicResource KitBrushPopupBorder}"
-                            BorderThickness="0,1,0,0"
-                            CornerRadius="20,20,0,0"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
                             BoxShadow="{DynamicResource KitShadow4}">
                         <!-- The slide is a margin rather than a render transform. A transform moves
                              the panel without telling the layout system, so a list inside it
@@ -130,5 +135,6 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type kit:Sheet}" TargetType="kit:Sheet" BasedOn="{StaticResource KitSheetTheme}" />
+    <ControlTheme x:Key="{x:Type kit:ActionSheet}" TargetType="kit:ActionSheet" BasedOn="{StaticResource KitSheetTheme}" />
 
 </ResourceDictionary>

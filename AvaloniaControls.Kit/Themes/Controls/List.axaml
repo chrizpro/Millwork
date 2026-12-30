@@ -32,13 +32,15 @@
     <Setter Property="MinHeight" Value="52" />
     <Setter Property="Padding" Value="14,10" />
     <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Background" Value="Transparent" />
     <Setter Property="Template">
       <ControlTemplate>
         <Grid RowDefinitions="*,Auto">
-        <Border Name="PART_Root" Background="Transparent" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
-          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+        <Border Name="PART_Root" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+          <!-- The gaps belong to the two ends, so an item without them starts where its padding says. -->
+          <Grid ColumnDefinitions="Auto,*,Auto">
             <ContentPresenter Name="PART_Leading" Content="{TemplateBinding LeadingContent}" ContentTemplate="{TemplateBinding LeadingContentTemplate}"
-                              VerticalAlignment="Center" IsVisible="False" />
+                              Margin="0,0,12,0" VerticalAlignment="Center" IsVisible="False" />
             <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
               <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
               <TextBlock Name="PART_Supporting" Text="{TemplateBinding SupportingText}"
@@ -47,9 +49,9 @@
             </StackPanel>
             <!-- The trailing edge shows one of three things: trailing content, custom value content, or the text value. -->
             <Panel Grid.Column="2" VerticalAlignment="Center">
-              <TextBlock Name="PART_ValueText" Text="{TemplateBinding Value}" Foreground="{DynamicResource KitBrushForegroundMuted}" />
-              <ContentPresenter Name="PART_ValueContent" Content="{TemplateBinding ValueContent}" ContentTemplate="{TemplateBinding ValueContentTemplate}" IsVisible="False" />
-              <ContentPresenter Name="PART_Trailing" Content="{TemplateBinding TrailingContent}" ContentTemplate="{TemplateBinding TrailingContentTemplate}" IsVisible="False" />
+              <TextBlock Name="PART_ValueText" Margin="12,0,0,0" IsVisible="{TemplateBinding Value, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Text="{TemplateBinding Value}" Foreground="{DynamicResource KitBrushForegroundMuted}" />
+              <ContentPresenter Name="PART_ValueContent" Margin="12,0,0,0" Content="{TemplateBinding ValueContent}" ContentTemplate="{TemplateBinding ValueContentTemplate}" IsVisible="False" />
+              <ContentPresenter Name="PART_Trailing" Margin="12,0,0,0" Content="{TemplateBinding TrailingContent}" ContentTemplate="{TemplateBinding TrailingContentTemplate}" IsVisible="False" />
             </Panel>
           </Grid>
         </Border>

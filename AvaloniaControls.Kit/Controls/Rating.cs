@@ -44,8 +44,7 @@ public partial class Rating : TemplatedControl
     public static readonly StyledProperty<int> MaximumProperty =
         AvaloniaProperty.Register<Rating, int>(nameof(Maximum), 5, coerce: CoerceMaximum);
     /// <summary>Defines the <see cref="IsReadOnly"/> property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty =
-        AvaloniaProperty.Register<Rating, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<Rating>();
     /// <summary>Defines the <see cref="Size"/> property.</summary>
     public static readonly StyledProperty<ControlSize> SizeProperty =
         AvaloniaProperty.Register<Rating, ControlSize>(nameof(Size), ControlSize.Medium);
@@ -61,7 +60,7 @@ public partial class Rating : TemplatedControl
     public bool IsReadOnly { get => GetValue(IsReadOnlyProperty); set => SetValue(IsReadOnlyProperty, value); }
     /// <summary>Visual size of the stars. Defaults to <see cref="ControlSize.Medium"/>.</summary>
     public ControlSize Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
-    /// <summary>Composable policy for user and imperative rating requests.</summary>
+    /// <summary>Decides whether a rating can be given.</summary>
     public Func<double, bool>? CanRate { get => GetValue(CanRateProperty); set => SetValue(CanRateProperty, value); }
 
     /// <summary>Raised after a rating request commits.</summary>

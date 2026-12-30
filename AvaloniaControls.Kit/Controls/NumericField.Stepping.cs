@@ -48,10 +48,10 @@ public partial class NumericField
     /// </summary>
     public bool IsTextEditable { get => GetValue(IsTextEditableProperty); set => SetValue(IsTextEditableProperty, value); }
 
-    /// <summary>Optional composable policy evaluated before an imperative change is committed.</summary>
+    /// <summary>Decides whether a method or a step button can set a value.</summary>
     public Func<double, bool>? CanChangeValue { get => GetValue(CanChangeValueProperty); set => SetValue(CanChangeValueProperty, value); }
 
-    /// <summary>Raised before an imperative value change. Set Cancel to reject it.</summary>
+    /// <summary>Raised before a method or a step button changes the value. Set Cancel to keep the old one.</summary>
     public event EventHandler<NumericValueChangingEventArgs>? ValueChanging;
 
     /// <summary>Raises <see cref="ValueChanging"/>.</summary>

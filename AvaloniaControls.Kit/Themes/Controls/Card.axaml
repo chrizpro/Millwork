@@ -92,13 +92,14 @@
 
                                 <StackPanel Name="PART_Stack" Margin="{TemplateBinding Padding}" Spacing="12">
 
-                                    <!-- header -->
+                                    <!-- header: the gaps belong to the icon and the chevron, so a header without
+                                         them starts and ends in line with the body. -->
                                     <Grid Name="PART_Header"
                                           IsVisible="False"
-                                          ColumnDefinitions="Auto,*,Auto"
-                                          ColumnSpacing="12">
+                                          ColumnDefinitions="Auto,*,Auto">
                                         <ContentPresenter Name="PART_Icon"
                                                           Grid.Column="0"
+                                                          Margin="0,0,12,0"
                                                           IsVisible="False"
                                                           VerticalAlignment="Top"
                                                           Content="{TemplateBinding Icon}"
@@ -131,6 +132,7 @@
 
                                         <Button Name="PART_ExpandToggle"
                                                 Grid.Column="2"
+                                                Margin="12,0,0,0"
                                                 IsVisible="False"
                                                 Theme="{StaticResource KitCardChevronTheme}"
                                                 VerticalAlignment="Top" />
@@ -278,10 +280,6 @@
         </Style>
 
         <!-- surface variants -->
-        <Style Selector="^:elevated /template/ Border#PART_Root">
-            <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" />
-            <Setter Property="BorderBrush" Value="Transparent" />
-        </Style>
         <Style Selector="^:elev-0 /template/ Border#PART_Root">
             <Setter Property="BoxShadow" Value="{DynamicResource KitShadow0}" />
         </Style>
@@ -298,15 +296,19 @@
             <Setter Property="BoxShadow" Value="{DynamicResource KitShadow4}" />
         </Style>
 
-        <Style Selector="^:outlined /template/ Border#PART_Root">
+        <Style Selector="^:outlined">
             <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" />
             <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
+        </Style>
+        <Style Selector="^:outlined /template/ Border#PART_Root">
             <Setter Property="BoxShadow" Value="{DynamicResource KitShadow0}" />
         </Style>
 
-        <Style Selector="^:filled /template/ Border#PART_Root">
+        <Style Selector="^:filled">
             <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" />
             <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:filled /template/ Border#PART_Root">
             <Setter Property="BoxShadow" Value="{DynamicResource KitShadow0}" />
         </Style>
 
@@ -383,7 +385,7 @@
 
         <!-- Without hover there is nothing to lift, so a clickable card leans on its border
              instead. This is the affordance that replaces the one touch cannot have. -->
-        <Style Selector="^:touch:clickable /template/ Border#PART_Root">
+        <Style Selector="^:touch:clickable">
             <Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" />
         </Style>
 

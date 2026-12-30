@@ -32,11 +32,12 @@ public sealed partial class ChartSeries : AvaloniaObject
 }
 
 /// <summary>Shared series, scale, and collection updates for category-based charts.</summary>
-public abstract partial class CategoryChartBase : ChartBase
+public abstract partial class CategoryChartBase : CartesianChartBase
 {
     /// <summary>Defines <see cref="Series"/>.</summary>
     public static readonly StyledProperty<IList<ChartSeries>> SeriesProperty = AvaloniaProperty.Register<CategoryChartBase, IList<ChartSeries>>(nameof(Series));
     private readonly HashSet<ChartSeries> _observedSeries = [];
+    private readonly HashSet<ChartAxis> _observedAxes = [];
     private readonly HashSet<INotifyCollectionChanged> _observedCollections = [];
     private bool _observing;
 
@@ -76,6 +77,9 @@ public abstract partial class CategoryChartBase : ChartBase
         }
         return result;
     }
+
+    /// <summary>The color a series is drawn in, whether or not it is showing.</summary>
+    internal IBrush LegendBrush(int index) => Series[index].Brush ?? SeriesBrush(index);
 
     private IBrush SeriesBrush(int index) => (index % 5) switch
     {
@@ -127,6 +131,7 @@ public abstract partial class CategoryChartBase : ChartBase
         base.OnAttachedToVisualTree(e);
         _observing = true;
         ObserveData();
+        UpdateAccessibleData(); // the series may have changed while nothing was watching them
     }
 
     /// <inheritdoc />
@@ -161,6 +166,7 @@ public abstract partial class CategoryChartBase : ChartBase
             if (series is null) continue;
             if (_observedSeries.Add(series)) series.PropertyChanged += SeriesChanged;
             Watch(series.Values);
+            if (series.Axis is { } axis && _observedAxes.Add(axis)) axis.PropertyChanged += SeriesAxisChanged;
         }
     }
 
@@ -168,15 +174,18 @@ public abstract partial class CategoryChartBase : ChartBase
     {
         foreach (var series in _observedSeries) series.PropertyChanged -= SeriesChanged;
         foreach (var collection in _observedCollections) collection.CollectionChanged -= CollectionChanged;
+        foreach (var axis in _observedAxes) axis.PropertyChanged -= SeriesAxisChanged;
         _observedSeries.Clear();
+        _observedAxes.Clear();
         _observedCollections.Clear();
     }
 
     private void CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e) { ObserveData(); Refresh(); }
+    private void SeriesAxisChanged(object? sender, AvaloniaPropertyChangedEventArgs e) => Refresh();
     private void SeriesChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
-        if (e.Property == ChartSeries.ValuesProperty) ObserveData();
+        if (e.Property == ChartSeries.ValuesProperty || e.Property == ChartSeries.AxisProperty) ObserveData();
         InvalidateVisual();
-        if (e.Property == ChartSeries.ValuesProperty || e.Property == ChartSeries.IsVisibleProperty) OnDataChanged();
+        if (e.Property != ChartSeries.BrushProperty && e.Property != ChartSeries.FillProperty) OnDataChanged();
     }
 }

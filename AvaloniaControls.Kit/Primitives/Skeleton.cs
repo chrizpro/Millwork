@@ -24,6 +24,9 @@ public enum SkeletonVariant
 [PseudoClasses(":rectangular", ":circular", ":animated")]
 public partial class Skeleton : ContentControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(Skeleton);
+
     /// <summary>Creates a rounded skeleton.</summary>
     public Skeleton() => UpdateState();
     /// <inheritdoc />

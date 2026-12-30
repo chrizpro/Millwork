@@ -7,7 +7,6 @@ using System.Globalization;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides date field. depth.</summary>
 public partial class DateTimeField
 {
     /// <summary>Identifies the RequireConfirmation property.</summary>
@@ -24,13 +23,13 @@ public partial class DateTimeField
     public static readonly DirectProperty<DateTimeField, bool> IsEditingProperty = AvaloniaProperty.RegisterDirect<DateTimeField, bool>(nameof(IsEditing), field => field.IsEditing);
     /// <summary>Identifies the ValidationReason property.</summary>
     public static readonly DirectProperty<DateTimeField, SelectionValidationReason> ValidationReasonProperty = AvaloniaProperty.RegisterDirect<DateTimeField, SelectionValidationReason>(nameof(ValidationReason), field => field.ValidationReason);
-    /// <summary>Provides require confirmation.</summary>
+    /// <summary>Keeps a new date as a draft until it is applied, with Apply and Cancel buttons in the picker.</summary>
     public bool RequireConfirmation { get => GetValue(RequireConfirmationProperty); set => SetValue(RequireConfirmationProperty, value); }
-    /// <summary>Provides use text entry.</summary>
+    /// <summary>Lets the date be typed as well as picked.</summary>
     public bool UseTextEntry { get => GetValue(UseTextEntryProperty); set => SetValue(UseTextEntryProperty, value); }
-    /// <summary>Provides preserve invalid value.</summary>
+    /// <summary>Keeps a value that breaks a rule and shows the error, rather than going back to the last valid one.</summary>
     public bool PreserveInvalidValue { get => GetValue(PreserveInvalidValueProperty); set => SetValue(PreserveInvalidValueProperty, value); }
-    /// <summary>Provides reference value.</summary>
+    /// <summary>Where the picker starts when nothing is chosen. It is not shown as the value.</summary>
     public DateTimeOffset? ReferenceValue { get => GetValue(ReferenceValueProperty); set => SetValue(ReferenceValueProperty, value); }
     private DateTimeOffset? _draftValue;
     private bool _isEditing;
@@ -41,24 +40,24 @@ public partial class DateTimeField
     private TextField? _textEntry;
     private Avalonia.Controls.Button? _acceptButton, _cancelButton;
     private Avalonia.Controls.StackPanel? _shortcutsPanel;
-    /// <summary>Provides draft value.</summary>
+    /// <summary>The date being chosen, before it is accepted.</summary>
     public DateTimeOffset? DraftValue { get => _draftValue; private set => SetAndRaise(DraftValueProperty, ref _draftValue, value); }
-    /// <summary>Provides is editing.</summary>
+    /// <summary>Whether a draft is in progress.</summary>
     public bool IsEditing { get => _isEditing; private set => SetAndRaise(IsEditingProperty, ref _isEditing, value); }
-    /// <summary>Provides validation reason.</summary>
+    /// <summary>Why the draft cannot be accepted, or <see cref="SelectionValidationReason.None"/>.</summary>
     public SelectionValidationReason ValidationReason { get => _validationReason; private set => SetAndRaise(ValidationReasonProperty, ref _validationReason, value); }
-    /// <summary>Provides shortcuts.</summary>
+    /// <summary>One-press choices such as Today or Next week, listed in the picker.</summary>
     public ObservableCollection<PickerShortcut<DateTimeOffset>> Shortcuts { get; } = [];
-    /// <summary>Provides preview changed.</summary>
+    /// <summary>Raised when the draft changes.</summary>
     public event EventHandler<PickerValueEventArgs<DateTimeOffset>>? PreviewChanged;
-    /// <summary>Provides accepted.</summary>
+    /// <summary>Raised when a draft becomes the date.</summary>
     public event EventHandler<PickerValueEventArgs<DateTimeOffset>>? Accepted;
-    /// <summary>Provides canceled.</summary>
+    /// <summary>Raised when a draft is abandoned.</summary>
     public event EventHandler? Canceled;
-    /// <summary>Provides validation changed.</summary>
+    /// <summary>Raised when the draft starts or stops breaking a rule.</summary>
     public event EventHandler<SelectionValidationEventArgs>? ValidationChanged;
 
-    /// <summary>Provides begin edit.</summary>
+    /// <summary>Starts a draft from the current date. Returns false when the field is read-only or disabled.</summary>
     public bool BeginEdit()
     {
         if (IsReadOnly || !IsEffectivelyEnabled) return false;
@@ -66,7 +65,7 @@ public partial class DateTimeField
         DraftValue = SelectedDate; IsEditing = true;
         UpdateSessionAppearance(); return true;
     }
-    /// <summary>Provides preview value.</summary>
+    /// <summary>Puts a date in the draft. Returns whether it could be accepted.</summary>
     public bool PreviewValue(DateTimeOffset? value, InputChangeSource source = InputChangeSource.Programmatic)
     {
         if (!BeginEdit()) return false;
@@ -77,7 +76,7 @@ public partial class DateTimeField
         UpdateSessionAppearance();
         return ValidationReason == SelectionValidationReason.None;
     }
-    /// <summary>Provides accept.</summary>
+    /// <summary>Takes the draft as the date. Returns false when it breaks a rule.</summary>
     public bool Accept()
     {
         if (!IsEditing || IsReadOnly || !IsEffectivelyEnabled || ValidationReason != SelectionValidationReason.None) return false;
@@ -90,7 +89,7 @@ public partial class DateTimeField
         _draftShortcut = null;
         UpdateSessionAppearance(); UpdateEntryText(); SyncDatePicker(); return true;
     }
-    /// <summary>Provides cancel.</summary>
+    /// <summary>Abandons the draft.</summary>
     public bool Cancel()
     {
         if (!IsEditing) return false;
@@ -99,7 +98,17 @@ public partial class DateTimeField
         UpdateSessionAppearance(); UpdateEntryText(); SyncDatePicker();
         Canceled?.Invoke(this, EventArgs.Empty); return true;
     }
-    /// <summary>Provides apply shortcut.</summary>
+    /// <summary>
+    /// Returns the picker to the accepted value and leaves the reason on show. Without a confirmation
+    /// step nobody can finish the draft, and an open one would hide every later <see cref="SelectedDate"/>.
+    /// </summary>
+    private void RejectPick()
+    {
+        if (!IsEditing || RequireConfirmation || UseTextEntry || PreserveInvalidValue) return;
+        IsEditing = false; DraftValue = SelectedDate; _draftShortcut = null;
+        UpdateSessionAppearance(); UpdateEntryText(); SyncDatePicker();
+    }
+    /// <summary>Puts a shortcut's date in the draft, and accepts it when the shortcut says so.</summary>
     public bool ApplyShortcut(PickerShortcut<DateTimeOffset> shortcut)
     {
         ArgumentNullException.ThrowIfNull(shortcut);
@@ -142,9 +151,10 @@ public partial class DateTimeField
     {
         if (_shortcutsPanel is null) return;
         _shortcutsPanel.Children.Clear();
+        _shortcutsPanel.IsVisible = Shortcuts.Count > 0;
         foreach (var shortcut in Shortcuts)
         {
-            var button = new Button { Content = shortcut.Label, IsEnabled = !IsReadOnly };
+            var button = new Button { Content = shortcut.Label, IsEnabled = !IsReadOnly, Variant = ButtonVariant.Outlined };
             button.Click += (_, _) => ApplyShortcut(shortcut);
             _shortcutsPanel.Children.Add(button);
         }
@@ -217,13 +227,13 @@ public partial class DateTimeField
     public static readonly StyledProperty<Func<int, bool>?> IsYearUnavailableProperty = AvaloniaProperty.Register<DateTimeField, Func<int, bool>?>(nameof(IsYearUnavailable));
     /// <summary>Identifies the IsMonthUnavailable property.</summary>
     public static readonly StyledProperty<Func<int, int, bool>?> IsMonthUnavailableProperty = AvaloniaProperty.Register<DateTimeField, Func<int, int, bool>?>(nameof(IsMonthUnavailable));
-    /// <summary>Provides disable past.</summary>
+    /// <summary>Makes days before today unavailable.</summary>
     public bool DisablePast { get => GetValue(DisablePastProperty); set => SetValue(DisablePastProperty, value); }
-    /// <summary>Provides disable future.</summary>
+    /// <summary>Makes days after today unavailable.</summary>
     public bool DisableFuture { get => GetValue(DisableFutureProperty); set => SetValue(DisableFutureProperty, value); }
-    /// <summary>Provides is year unavailable.</summary>
+    /// <summary>Decides which years cannot be chosen.</summary>
     public Func<int, bool>? IsYearUnavailable { get => GetValue(IsYearUnavailableProperty); set => SetValue(IsYearUnavailableProperty, value); }
-    /// <summary>Provides is month unavailable.</summary>
+    /// <summary>Decides which months cannot be chosen, given the year and the month.</summary>
     public Func<int, int, bool>? IsMonthUnavailable { get => GetValue(IsMonthUnavailableProperty); set => SetValue(IsMonthUnavailableProperty, value); }
     private HashSet<DateTime> _excludedDateIndex = [];
 
@@ -241,7 +251,7 @@ public partial class DateTimeField
             return IncludeTime ? $"{formats.ShortDatePattern} {time}" : formats.ShortDatePattern;
         }
     }
-    /// <summary>Provides validate date.</summary>
+    /// <summary>Checks a date against every limit on the field.</summary>
     public SelectionValidationReason ValidateDate(DateTimeOffset date)
     {
         if (date.Year < MinYear.Year || MinDate is { } min && date.Date < min.Date || DisablePast && date.Date < DateTime.Today) return SelectionValidationReason.BeforeMinimum;
@@ -259,6 +269,7 @@ public partial class DateTimeField
             UpdateSessionAppearance(); RebuildShortcuts();
         }
         if (change.Property == DisablePastProperty || change.Property == DisableFutureProperty || change.Property == IsYearUnavailableProperty || change.Property == IsMonthUnavailableProperty) RefreshConstraints();
-        if (change.Property == SelectedDateProperty && !IsEditing) UpdateEntryText();
+        if (change.Property == ReferenceValueProperty) ShowReferenceMonth();
+        if (!IsEditing && (change.Property == SelectedDateProperty || change.Property == DateFormatProperty || change.Property == IncludeTimeProperty || change.Property == Is24HourProperty)) UpdateEntryText();
     }
 }

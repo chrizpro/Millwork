@@ -140,7 +140,7 @@ public partial class DateTimeField
         _clear = e.NameScope.Find<Avalonia.Controls.Button>("PART_Clear");
         if (_calendar is not null) _calendar.PropertyChanged += OnCalendarChanged;
         if (_clear is not null) _clear.Click += OnClearDateClick;
-        if (_calendar is not null && SelectedDate is null && ReferenceValue is { } reference) _calendar.DisplayDate = reference.Date;
+        ShowReferenceMonth();
         RefreshCalendar();
         SyncDatePicker();
         UpdateDateAppearance();
@@ -155,6 +155,12 @@ public partial class DateTimeField
         if (!IncludeTime || picked is not { } day) return picked;
         var current = IsEditing ? DraftValue : SelectedDate;
         return new DateTimeOffset(day.Date + (current?.TimeOfDay ?? TimeSpan.Zero), current?.Offset ?? day.Offset);
+    }
+
+    /// <summary>With no date chosen, the calendar opens on the reference month.</summary>
+    private void ShowReferenceMonth()
+    {
+        if (_calendar is not null && SelectedDate is null && ReferenceValue is { } reference) _calendar.DisplayDate = reference.Date;
     }
 
     private void ApplyTimeTemplate(TemplateAppliedEventArgs e)

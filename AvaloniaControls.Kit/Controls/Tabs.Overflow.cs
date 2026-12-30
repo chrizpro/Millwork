@@ -5,31 +5,30 @@ using Avalonia.Threading;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides tabs. overflow.</summary>
+/// <summary>When <see cref="Tabs"/> shows the buttons that scroll its headers.</summary>
 public enum OverflowButtonVisibility
 {
-    /// <summary>Auto.</summary>
+    /// <summary>When the headers do not fit.</summary>
     Auto,
     /// <summary>Always.</summary>
     Always,
     /// <summary>Never.</summary>
     Never,
 }
-/// <summary>Provides tabs. overflow.</summary>
 public partial class Tabs
 {
     /// <summary>Identifies the ScrollButtons property.</summary>
     public static readonly StyledProperty<OverflowButtonVisibility> ScrollButtonsProperty = AvaloniaProperty.Register<Tabs, OverflowButtonVisibility>(nameof(ScrollButtons));
     /// <summary>Identifies the ShowHeaderScrollbar property.</summary>
     public static readonly StyledProperty<bool> ShowHeaderScrollbarProperty = AvaloniaProperty.Register<Tabs, bool>(nameof(ShowHeaderScrollbar));
-    /// <summary>Provides scroll buttons.</summary>
+    /// <summary>When to show buttons that scroll the headers.</summary>
     public OverflowButtonVisibility ScrollButtons { get => GetValue(ScrollButtonsProperty); set => SetValue(ScrollButtonsProperty, value); }
-    /// <summary>Provides show header scrollbar.</summary>
+    /// <summary>Shows a scrollbar under the headers when they do not fit.</summary>
     public bool ShowHeaderScrollbar { get => GetValue(ShowHeaderScrollbarProperty); set => SetValue(ShowHeaderScrollbarProperty, value); }
     private ScrollViewer? _headerScroll;
     private Avalonia.Controls.Button? _scrollPrevious, _scrollNext;
 
-    /// <summary>Provides on apply template.</summary>
+    /// <inheritdoc/>
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
@@ -48,7 +47,7 @@ public partial class Tabs
     private void HeaderScrollChanged(object? sender, ScrollChangedEventArgs e) => UpdateHeaderOverflow();
     private void ScrollPrevious(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ScrollHeaders(-1);
     private void ScrollNext(object? sender, Avalonia.Interactivity.RoutedEventArgs e) => ScrollHeaders(1);
-    /// <summary>Provides scroll headers.</summary>
+    /// <summary>Scrolls the headers: a negative direction toward the first tab, a positive one toward the last.</summary>
     public void ScrollHeaders(int direction)
     {
         if (_headerScroll is null) return;
@@ -69,12 +68,17 @@ public partial class Tabs
         if (_scrollPrevious is not null) _scrollPrevious.IsEnabled = offset > 0;
         if (_scrollNext is not null) _scrollNext.IsEnabled = offset + viewport < extent - 1;
     }
-    /// <summary>Provides on property changed.</summary>
+    /// <inheritdoc/>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
         if (change.Property == IsFittedProperty || change.Property == ScrollButtonsProperty || change.Property == ShowHeaderScrollbarProperty || change.Property == TabStripPlacementProperty) UpdateHeaderOverflow();
     }
-    /// <summary>Provides reveal selected header.</summary>
-    public void RevealSelectedHeader() => Dispatcher.UIThread.Post(() => ContainerFromIndex(SelectedIndex)?.BringIntoView(), DispatcherPriority.Loaded);
+    /// <summary>Scrolls the strip so that the selected header is in view. The page around the tabs stays where it is.</summary>
+    public void RevealSelectedHeader() => Dispatcher.UIThread.Post(() =>
+    {
+        if (_headerScroll is null || ContainerFromIndex(SelectedIndex) is not { } header || header.TranslatePoint(default, _headerScroll) is not { } at) return;
+        double Nudge(double start, double size, double room) => start < 0 || size > room ? start : Math.Max(0, start + size - room);
+        _headerScroll.Offset += new Vector(Nudge(at.X, header.Bounds.Width, _headerScroll.Viewport.Width), Nudge(at.Y, header.Bounds.Height, _headerScroll.Viewport.Height));
+    }, DispatcherPriority.Loaded);
 }

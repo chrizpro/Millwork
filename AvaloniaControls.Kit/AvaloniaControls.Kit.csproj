@@ -32,4 +32,8 @@
              platform-agnostic so the same assembly loads on WASM, iOS and Android. -->
         <PackageReference Include="Avalonia" />
     </ItemGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets/**" />
+    </ItemGroup>
 </Project>

@@ -57,25 +57,7 @@ public sealed class SheetClosedEventArgs(SheetCloseReason reason) : EventArgs
 /// outside it, or pressing Escape.
 /// </summary>
 /// <remarks>
-/// <para>
-/// <b>Where to put one.</b> A sheet fills its own parent, so it belongs as the last child of a
-/// <c>Panel</c> or <c>Grid</c> wrapping the page — not nested inside the content it covers. It does
-/// not move itself into the window's overlay layer: doing that would mean pulling the control out
-/// of the tree you declared it in, which severs the <c>DataContext</c> it inherits and the bindings
-/// that depend on it.
-/// </para>
-/// <code>
-/// &lt;Panel&gt;
-///     &lt;local:PageContent /&gt;
-///     &lt;kit:Sheet IsOpen="{Binding IsFilterOpen}" Title="Filters"&gt;...&lt;/kit:Sheet&gt;
-/// &lt;/Panel&gt;
-/// </code>
-/// <para>
-/// <b>Dragging.</b> Only the handle at the top drags the sheet; the content below it scrolls
-/// independently. That split is deliberate — deciding, mid-gesture, whether a downward drag over a
-/// scrollable list means "scroll the list" or "close the sheet" needs a gesture layer that can
-/// arbitrate between the two, and this control does not pretend to have one.
-/// </para>
+/// Make it the last child of the Panel that wraps the page, because it fills its parent. People drag it by the handle. A drag on the content scrolls the content.
 /// </remarks>
 [TemplatePart("PART_Scrim", typeof(Border))]
 [TemplatePart("PART_Panel", typeof(Border))]
@@ -95,6 +77,10 @@ public partial class Sheet : ContentControl
     /// <summary>Defines the <see cref="Detent"/> property.</summary>
     public static readonly StyledProperty<SheetDetent> DetentProperty =
         AvaloniaProperty.Register<Sheet, SheetDetent>(nameof(Detent));
+
+    /// <summary>Defines the <see cref="SurfaceMaxWidth"/> property.</summary>
+    public static readonly StyledProperty<double> SurfaceMaxWidthProperty =
+        AvaloniaProperty.Register<Sheet, double>(nameof(SurfaceMaxWidth), 640);
 
     /// <summary>Defines the <see cref="ShowHandle"/> property.</summary>
     public static readonly StyledProperty<bool> ShowHandleProperty =
@@ -150,12 +136,18 @@ public partial class Sheet : ContentControl
         set => SetValue(DetentProperty, value);
     }
 
-    /// <summary>The grab handle at the top. It is the drag affordance, so hide it only with reason.</summary>
+    /// <summary>Whether the handle at the top is shown. People drag the sheet by it.</summary>
     public bool ShowHandle
     {
         get => GetValue(ShowHandleProperty);
         set => SetValue(ShowHandleProperty, value);
     }
+
+    /// <summary>
+    /// How wide the panel may get. A wider window shows it centered at this width, so a row does not run the length
+    /// of a desktop screen. Set it to infinity to fill the window at any size.
+    /// </summary>
+    public double SurfaceMaxWidth { get => GetValue(SurfaceMaxWidthProperty); set => SetValue(SurfaceMaxWidthProperty, value); }
 
     /// <summary>
     /// Whether the scrim, a downward drag and Escape all close the sheet. Turn it off for a sheet

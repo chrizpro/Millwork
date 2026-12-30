@@ -38,7 +38,7 @@ public class ValidationTests
         Dispatcher.UIThread.RunJobs();
     }
 
-    [Fact]
+    [AvaloniaFact]
     public void The_short_form_reads_every_rule_and_its_argument()
     {
         var rules = ValidationRuleCollection.Parse("required|email|min:8|max:40|range:1,10|matches:Password|url|pattern:\\d{5}");
@@ -56,7 +56,7 @@ public class ValidationTests
         Assert.Throws<FormatException>(() => ValidationRuleCollection.Parse("required|sometimes"));
     }
 
-    [Theory]
+    [AvaloniaTheory]
     [InlineData(null, true)]
     [InlineData("   ", true)]
     [InlineData(false, true)]
@@ -66,7 +66,7 @@ public class ValidationTests
     [InlineData(0d, false)]
     public void Empty_means_nothing_was_given(object? value, bool empty) => Assert.Equal(empty, ValidationRule.IsEmpty(value));
 
-    [Fact]
+    [AvaloniaFact]
     public void Rules_pass_an_empty_value_and_leave_that_to_required()
     {
         var context = new ValidationContext("", new TextField(), "Code");
@@ -77,21 +77,21 @@ public class ValidationTests
         Assert.Equal("Code is required.", new RequiredRule().Check(context));
     }
 
-    [Theory]
+    [AvaloniaTheory]
     [InlineData("\\d{5}", "12345", true)]
     [InlineData("\\d{5}", "123456", false)]
     [InlineData("\\d{5}", "a12345", false)]
     public void A_pattern_has_to_match_the_whole_value(string pattern, string value, bool valid) =>
         Assert.Equal(valid, new PatternRule { Pattern = pattern }.Check(new ValidationContext(value, new TextField(), "Code")) is null);
 
-    [Theory]
+    [AvaloniaTheory]
     [InlineData("ada@example.com", true)]
     [InlineData("ada@", false)]
     [InlineData("ada example.com", false)]
     public void Email_is_checked_for_shape(string value, bool valid) =>
         Assert.Equal(valid, new EmailRule().Check(new ValidationContext(value, new TextField(), "Email")) is null);
 
-    [Fact]
+    [AvaloniaFact]
     public void Range_reads_numbers_and_text_and_words_its_message_by_which_ends_are_set()
     {
         var rule = new RangeRule { Minimum = 1, Maximum = 10 };
@@ -101,7 +101,7 @@ public class ValidationTests
         Assert.Equal("Seats must be at least 1.", new RangeRule { Minimum = 1 }.Check(new ValidationContext(0, new TextField(), "Seats")));
     }
 
-    [Fact]
+    [AvaloniaFact]
     public void A_custom_message_takes_the_field_name()
     {
         var rule = new RequiredRule { Message = "Tell us your {0}, please." };

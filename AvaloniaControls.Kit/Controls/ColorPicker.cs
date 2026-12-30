@@ -5,6 +5,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.VisualTree;
 using Avalonia.Media.Immutable;
 using AvaloniaControls.Kit.Adaptive;
 
@@ -15,13 +16,15 @@ namespace AvaloniaControls.Kit.Controls;
 /// field, and a palette of swatches. All of them edit the one <see cref="Color"/>.
 /// </summary>
 /// <remarks>
-/// Avalonia's own color picker ships in a separate package. This library references only the core
-/// one, so this is built from the core's <see cref="HsvColor"/> and nothing else.
+/// Built on HsvColor from Avalonia's core package. It is not related to the picker in Avalonia.Controls.ColorPicker.
 /// </remarks>
 [TemplatePart("PART_Hex", typeof(TextBox))]
 [TemplatePart("PART_Palette", typeof(ColorPalette))]
 public partial class ColorPicker : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(ColorPicker);
+
     /// <summary>Defines the <see cref="Color"/> property.</summary>
     public static readonly StyledProperty<Color> ColorProperty =
         AvaloniaProperty.Register<ColorPicker, Color>(nameof(Color), Color.FromRgb(0x5B, 0x4B, 0xD6),
@@ -94,7 +97,7 @@ public partial class ColorPicker : TemplatedControl
 
     /// <summary>Raised when <see cref="Color"/> changes, whichever part of the picker changed it.</summary>
     public event EventHandler? ColorChanged;
-    /// <summary>Raised after an imperative color request commits.</summary>
+    /// <summary>Raised when <see cref="SetColor"/> or <see cref="CommitHex"/> changes the color. <see cref="ColorChanged"/> is raised for every change.</summary>
     public event EventHandler? ColorCommitted;
 
     /// <summary>The chosen color. Binds two-way.</summary>
@@ -188,7 +191,7 @@ public partial class ColorPicker : TemplatedControl
         private set => SetAndRaise(OpaqueColorProperty, ref _opaqueColor, value);
     }
 
-    /// <summary>Composable policy for imperative color requests.</summary>
+    /// <summary>Decides whether a color can be chosen in the hex field, or set with <see cref="SetColor"/>.</summary>
     public Func<Color, bool>? CanSelectColor
     {
         get => GetValue(CanSelectColorProperty);
@@ -261,6 +264,7 @@ public partial class ColorPicker : TemplatedControl
         }
         else if (change.Property == HexTextProperty)
         {
+            if (_hex is not null && _hex.Text != HexText) _hex.Text = HexText;
             FromHex();
         }
         else if (change.Property == IsAlphaEnabledProperty)
@@ -412,14 +416,16 @@ public partial class ColorPicker : TemplatedControl
 
 /// <summary>A field that shows a color and its hex value, and opens a <see cref="ColorPicker"/> to change it.</summary>
 /// <remarks>
-/// The picker opens in a popup under the field, or in a sheet when the window is compact — the same
-/// switch <see cref="Dropdown"/> makes, for the same reason.
+/// The picker opens in a popup under the field, or in a sheet when the window is compact.
 /// </remarks>
 [TemplatePart("PART_Button", typeof(Avalonia.Controls.Button))]
 [TemplatePart("PART_Popup", typeof(Popup))]
 [TemplatePart("PART_Picker", typeof(ColorPicker))]
 public partial class ColorField : PickerField
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(ColorField);
+
     /// <summary>Defines the <see cref="Color"/> property.</summary>
     public static readonly StyledProperty<Color> ColorProperty =
         ColorPicker.ColorProperty.AddOwner<ColorField>();
@@ -543,6 +549,9 @@ public partial class ColorField : PickerField
 
         if (_picker is not null) _picker.ColorChanged += OnPickerColorChanged;
         ApplyColorSessionTemplate(e);
+
+        // Opened before there was a window to open in, as when IsOpen is set in XAML.
+        if (IsOpen) Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (IsOpen && _sheet is null && _popup?.IsOpen != true && this.IsAttachedToVisualTree()) PresentPicker(); }, Avalonia.Threading.DispatcherPriority.Loaded);
     }
 
     /// <inheritdoc />
@@ -658,15 +667,20 @@ public partial class ColorField : PickerField
 }
 
 /// <summary>A wrapping grid of color swatches, one of which can be selected.</summary>
-/// <remarks>Derives from <see cref="ListBox"/>; the items are <see cref="Color"/> values.</remarks>
+/// <remarks>
+/// The items are Color values.
+/// </remarks>
 public class ColorPalette : ListBox
 {
+    // Every item is in view already. The framework's own scrolling would also move the page, which then opens part way down.
+    static ColorPalette() => AutoScrollToSelectedItemProperty.OverrideDefaultValue<ColorPalette>(false);
+
     /// <summary>Defines the <see cref="SelectedColor"/> property.</summary>
     public static readonly StyledProperty<Color?> SelectedColorProperty =
         AvaloniaProperty.Register<ColorPalette, Color?>(nameof(SelectedColor), defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
 
     /// <summary>Creates a <see cref="ColorPalette"/> offering <see cref="DefaultColors"/>.</summary>
-    public ColorPalette() => ItemsSource = DefaultColors;
+    public ColorPalette() => SetCurrentValue(ItemsSourceProperty, DefaultColors);
 
     /// <summary>Sixteen colors that cover the wheel, plus black, gray and white.</summary>
     public static IReadOnlyList<Color> DefaultColors { get; } =

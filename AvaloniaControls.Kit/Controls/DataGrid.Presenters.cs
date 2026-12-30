@@ -137,7 +137,7 @@ public sealed class DataGridRowControl : ContentControl
         if (_grid is not null) _grid.FeatureStateChanged += StateChanged;
         if (_column?.IsRowExpander == true)
         {
-            var button = new Button { Variant = ButtonVariant.Text, Size = ControlSize.Small, Content = "›" };
+            var button = new Button { Variant = ButtonVariant.Text, Size = ControlSize.Small, FontFamily = Primitives.KitSymbols.Font, Content = "›" };
             Avalonia.Automation.AutomationProperties.SetName(button, "Toggle row details");
             button.Click += (_, e) => { if (DataContext is { } item) _grid?.ToggleRowExpansion(item); e.Handled = true; };
             Content = button;

@@ -6,32 +6,33 @@ using Avalonia.Threading;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides slider. interaction.</summary>
+/// <summary>When a <see cref="Slider"/> shows its value in a bubble over the thumb.</summary>
 public enum SliderValueLabelMode
 {
-    /// <summary>Drag.</summary>
+    /// <summary>While the thumb is being dragged.</summary>
     Drag,
-    /// <summary>HoverOrFocus.</summary>
+    /// <summary>While the pointer is over the slider or it has the keyboard focus.</summary>
     HoverOrFocus,
-    /// <summary>Always.</summary>
+    /// <summary>All the time.</summary>
     Always,
-    /// <summary>Never.</summary>
+    /// <summary>Not at all.</summary>
     Never,
 }
-/// <summary>Provides slider. interaction.</summary>
+/// <summary>Which part of a <see cref="Slider"/>'s track is filled.</summary>
 public enum SliderTrackMode
 {
-    /// <summary>Normal.</summary>
+    /// <summary>The part before the thumb.</summary>
     Normal,
-    /// <summary>Inverted.</summary>
+    /// <summary>The part after the thumb.</summary>
     Inverted,
-    /// <summary>None.</summary>
+    /// <summary>Neither part.</summary>
     None,
 }
-/// <summary>Provides slider mark.</summary>
+/// <summary>A named stop on a <see cref="Slider"/>.</summary>
+/// <param name="Value">Where the mark is.</param>
+/// <param name="Label">Text under the mark.</param>
 public sealed record SliderMark(double Value, string? Label = null);
 
-/// <summary>Provides slider. interaction.</summary>
 public partial class Slider
 {
     /// <summary>Identifies the Scale property.</summary>
@@ -46,19 +47,19 @@ public partial class Slider
     public static readonly StyledProperty<bool> SnapToMarksOnlyProperty = AvaloniaProperty.Register<Slider, bool>(nameof(SnapToMarksOnly));
     /// <summary>Transforms the raw value for labels. Does not alter the native track's position mapping.</summary>
     public Func<double, double>? Scale { get => GetValue(ScaleProperty); set => SetValue(ScaleProperty, value); }
-    /// <summary>Provides value text formatter.</summary>
+    /// <summary>Writes the value as text, in place of <see cref="ValueFormat"/>.</summary>
     public Func<double, string>? ValueTextFormatter { get => GetValue(ValueTextFormatterProperty); set => SetValue(ValueTextFormatterProperty, value); }
-    /// <summary>Provides value label mode.</summary>
+    /// <summary>When the bubble over the thumb is shown.</summary>
     public SliderValueLabelMode ValueLabelMode { get => GetValue(ValueLabelModeProperty); set => SetValue(ValueLabelModeProperty, value); }
-    /// <summary>Provides track mode.</summary>
+    /// <summary>Which part of the track is filled.</summary>
     public SliderTrackMode TrackMode { get => GetValue(TrackModeProperty); set => SetValue(TrackModeProperty, value); }
-    /// <summary>Provides snap to marks only.</summary>
+    /// <summary>Lets the thumb stop only at the <see cref="Marks"/>.</summary>
     public bool SnapToMarksOnly { get => GetValue(SnapToMarksOnlyProperty); set => SetValue(SnapToMarksOnlyProperty, value); }
-    /// <summary>Provides marks.</summary>
+    /// <summary>Named stops along the track.</summary>
     public System.Collections.ObjectModel.ObservableCollection<SliderMark> Marks { get; } = [];
-    /// <summary>Provides preview changed.</summary>
+    /// <summary>Raised while the thumb is being dragged, before the value is committed.</summary>
     public event EventHandler<RangeValueCommittedEventArgs>? PreviewChanged;
-    /// <summary>Provides interaction canceled.</summary>
+    /// <summary>Raised when a drag is abandoned.</summary>
     public event EventHandler? InteractionCanceled;
     private SliderMarksPresenter? _marksPresenter;
     private double[]? _savedTicks;
@@ -81,7 +82,8 @@ public partial class Slider
         AddHandler(KeyUpEvent, (_, _) => { if (_interactionSource == InputChangeSource.Keyboard) EndInteraction(); }, RoutingStrategies.Bubble, handledEventsToo: true);
         AddHandler(PointerWheelChangedEvent, (_, _) => { BeginInteraction(InputChangeSource.Wheel); Dispatcher.UIThread.Post(EndInteraction); }, RoutingStrategies.Tunnel);
         LostFocus += (_, _) => { if (_interactionSource == InputChangeSource.Keyboard) EndInteraction(); };
-        Marks.CollectionChanged += (_, _) => { RefreshMarks(); InvalidateVisual(); };
+        Marks.CollectionChanged += (_, _) => { RefreshMarks(); UpdateMapping(); InvalidateVisual(); };
+        InitializeMapping();
     }
 
     private void BeginInteraction(InputChangeSource source)
@@ -95,7 +97,7 @@ public partial class Slider
         var previous = _interactionStart; var source = _interactionSource; _interaction = false;
         if (!previous.Equals(Value)) OnValueCommitted(new(previous, Value, source));
     }
-    /// <summary>Provides cancel interaction.</summary>
+    /// <summary>Abandons a drag and goes back to the value it started from.</summary>
     public bool CancelInteraction()
     {
         if (!_interaction) return false;

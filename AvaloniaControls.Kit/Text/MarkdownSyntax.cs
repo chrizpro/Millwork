@@ -3,22 +3,16 @@ using System.Text;
 namespace AvaloniaControls.Kit.Text;
 
 /// <summary>The result of a formatting command: new text, and where the selection should land.</summary>
+/// <param name="Text">The text after the edit.</param>
+/// <param name="SelectionStart">Where the selection starts after the edit.</param>
+/// <param name="SelectionLength">How many characters are selected after the edit.</param>
 public readonly record struct MarkdownEdit(string Text, int SelectionStart, int SelectionLength);
 
 /// <summary>
 /// Applies and removes markdown syntax around a selection.
 /// </summary>
 /// <remarks>
-/// <para>
-/// Pure string work, deliberately kept away from the control. Every formatting command in the editor
-/// is one call into here, so the behavior that is easy to get wrong — toggling a marker back off,
-/// expanding an empty selection to the word under the caret, prefixing several lines at once — can
-/// be tested without a UI.
-/// </para>
-/// <para>
-/// Every method is total: an out-of-range selection is clamped rather than throwing, because the
-/// caller is a text box whose selection moves independently of the text it is handed.
-/// </para>
+/// The methods work on a string and a selection, and need no control. They return the new text and where the selection should be. A selection outside the text is moved inside it, so the methods do not throw for one.
 /// </remarks>
 public static class MarkdownSyntax
 {

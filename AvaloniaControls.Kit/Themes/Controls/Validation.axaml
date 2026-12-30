@@ -6,9 +6,11 @@
     <ControlTheme x:Key="{x:Type kit:Form}" TargetType="kit:Form">
         <Setter Property="Template">
             <ControlTemplate>
-                <ContentPresenter Name="PART_ContentPresenter"
-                                  Content="{TemplateBinding Content}"
-                                  ContentTemplate="{TemplateBinding ContentTemplate}" />
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Border>
             </ControlTemplate>
         </Setter>
     </ControlTheme>
@@ -30,13 +32,18 @@
 
     <ControlTheme x:Key="{x:Type kit:ValidationSummary}" TargetType="kit:ValidationSummary">
         <Setter Property="IsVisible" Value="False" />
+        <Setter Property="Background" Value="{DynamicResource KitBrushDangerSubtle}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusMd}" />
+        <Setter Property="Padding" Value="14,12" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{DynamicResource KitBrushDangerSubtle}"
-                        BorderBrush="{DynamicResource KitBrushDanger}"
-                        BorderThickness="1"
-                        CornerRadius="{DynamicResource KitRadiusMd}"
-                        Padding="14,12">
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
                     <StackPanel Spacing="6">
                         <TextBlock Text="{TemplateBinding Title}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushDangerText}" />
                         <ItemsControl ItemsSource="{TemplateBinding Errors}">
@@ -44,9 +51,7 @@
                                 <DataTemplate x:DataType="v:ValidationError">
                                     <Button Theme="{StaticResource KitValidationLink}">
                                         <TextBlock TextWrapping="Wrap">
-                                            <Run Text="{Binding Field}" FontWeight="SemiBold" />
-                                            <Run Text=" — " />
-                                            <Run Text="{Binding Message}" />
+                                            <Run Text="{Binding Lead}" FontWeight="SemiBold" /><Run Text="{Binding Message}" />
                                         </TextBlock>
                                     </Button>
                                 </DataTemplate>
@@ -63,7 +68,9 @@
         <Setter Property="IsVisible" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
-                <TextBlock Text="{TemplateBinding Text}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushDangerText}" TextWrapping="Wrap" />
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <TextBlock Text="{TemplateBinding Text}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushDangerText}" TextWrapping="Wrap" />
+                </Border>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:shown"><Setter Property="IsVisible" Value="True" /></Style>

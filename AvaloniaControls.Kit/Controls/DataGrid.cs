@@ -58,6 +58,8 @@ public enum DataGridSortDirection
 }
 
 /// <summary>One column and direction in a <see cref="DataGrid"/> sort.</summary>
+/// <param name="Column">The column to sort by.</param>
+/// <param name="Direction">Which way to sort.</param>
 public sealed record DataGridSortDescriptor(DataGridColumn Column, DataGridSortDirection Direction);
 
 /// <summary>Carries the row an event on a <see cref="DataGrid"/> is about.</summary>
@@ -71,11 +73,7 @@ public sealed class DataGridRowEventArgs(object item) : EventArgs
 /// A table of rows and columns with sorting, filtering, paging, selection and resizable columns.
 /// </summary>
 /// <remarks>
-/// The rows are a <see cref="ListBox"/>, so selection, keyboard navigation and virtualization are
-/// the framework's rather than a reimplementation. What is new is everything a list does not have:
-/// the columns, the header, and the view (filter, then sort, then page) between the source and the
-/// rows. The library references only the core Avalonia package, which is why this is not a wrapper
-/// around <c>Avalonia.Controls.DataGrid</c>.
+/// The rows are a ListBox, which handles selection and creates rows as they scroll into view. Rows are filtered, then sorted, then grouped and paged. The grid is not related to Avalonia.Controls.DataGrid.
 /// </remarks>
 [TemplatePart("PART_Rows", typeof(DataGridRowsPresenter))]
 [TemplatePart("PART_PreviousPage", typeof(Avalonia.Controls.Button))]
@@ -83,6 +81,9 @@ public sealed class DataGridRowEventArgs(object item) : EventArgs
 [PseudoClasses(":empty", ":loading", ":paged", ":no-header")]
 public partial class DataGrid : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(DataGrid);
+
     /// <summary>Defines the <see cref="ItemsSource"/> property.</summary>
     public static readonly StyledProperty<IEnumerable?> ItemsSourceProperty =
         AvaloniaProperty.Register<DataGrid, IEnumerable?>(nameof(ItemsSource));
@@ -525,9 +526,9 @@ public partial class DataGrid : TemplatedControl
     {
         // Column widths are settled here, before the header and the rows are measured, so both lay
         // out against the same numbers in the same pass.
-        var border = BorderThickness;
+        var chrome = BorderThickness + Padding;
 
-        if (LayoutColumns(availableSize.Width - border.Left - border.Right))
+        if (LayoutColumns(availableSize.Width - chrome.Left - chrome.Right))
         {
             foreach (var panel in _panels)
             {
@@ -1095,7 +1096,17 @@ public partial class DataGridColumn : AvaloniaObject
     }
 
     /// <summary>Orders this column's values. Null uses natural ordering, with text compared ignoring case.</summary>
-    public IComparer? Comparer { get; set; }
+    public IComparer? Comparer
+    {
+        get => _comparer;
+        set
+        {
+            _comparer = value;
+            Owner?.OnColumnsChanged();
+        }
+    }
+
+    private IComparer? _comparer;
 
     /// <summary>A fixed width in pixels. <see cref="double.NaN"/>, the default, shares leftover room by <see cref="Flex"/>.</summary>
     public double Width

@@ -20,8 +20,11 @@ public partial class PickList
     public string SourceFilter { get => GetValue(SourceFilterProperty); set => SetValue(SourceFilterProperty, value); }
     /// <summary>Search text for chosen items.</summary>
     public string TargetFilter { get => GetValue(TargetFilterProperty); set => SetValue(TargetFilterProperty, value); }
-    /// <summary>Optional item-to-search-text mapping; call RefreshFilters after replacing it.</summary>
-    public Func<object, string>? ItemTextSelector { get; set; }
+    /// <summary>Defines the <see cref="ItemTextSelector"/> property.</summary>
+    public static readonly StyledProperty<Func<object, string>?> ItemTextSelectorProperty =
+        AvaloniaProperty.Register<PickList, Func<object, string>?>(nameof(ItemTextSelector));
+    /// <summary>The text an item is searched by. Unset, the item's <c>ToString</c> is used.</summary>
+    public Func<object, string>? ItemTextSelector { get => GetValue(ItemTextSelectorProperty); set => SetValue(ItemTextSelectorProperty, value); }
     private TextField? _sourceSearch, _targetSearch;
     private Avalonia.Controls.Button? _selectSource, _selectTarget;
     private object[] SourceView => FilterItems(SourceItems, SourceFilter);
@@ -74,6 +77,7 @@ public partial class PickList
     private void FilterPropertyChanged(AvaloniaPropertyChangedEventArgs e)
     {
         if (e.Property == ShowFiltersProperty) PseudoClasses.Set(":filters", ShowFilters);
+        if (e.Property == ItemTextSelectorProperty) { RefreshFilters(); SyncButtons(); }
         if (e.Property == SourceFilterProperty || e.Property == TargetFilterProperty)
         {
             if (_sourceSearch is not null) _sourceSearch.Text = SourceFilter;

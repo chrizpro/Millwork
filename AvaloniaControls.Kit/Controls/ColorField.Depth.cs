@@ -5,7 +5,6 @@ using Avalonia.Media;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides color field. depth.</summary>
 public partial class ColorField
 {
     /// <summary>Identifies the RequireConfirmation property.</summary>
@@ -14,24 +13,24 @@ public partial class ColorField
     public static readonly StyledProperty<Func<Color, bool>?> CanSelectColorProperty = AvaloniaProperty.Register<ColorField, Func<Color, bool>?>(nameof(CanSelectColor));
     /// <summary>Identifies the DraftColor property.</summary>
     public static readonly DirectProperty<ColorField, Color> DraftColorProperty = AvaloniaProperty.RegisterDirect<ColorField, Color>(nameof(DraftColor), field => field.DraftColor);
-    /// <summary>Provides require confirmation.</summary>
+    /// <summary>Keeps a new color as a draft until it is applied, with Apply and Cancel buttons in the picker.</summary>
     public bool RequireConfirmation { get => GetValue(RequireConfirmationProperty); set => SetValue(RequireConfirmationProperty, value); }
-    /// <summary>Provides can select color.</summary>
+    /// <summary>Decides which colors can be chosen. A refused color shows an error.</summary>
     public Func<Color, bool>? CanSelectColor { get => GetValue(CanSelectColorProperty); set => SetValue(CanSelectColorProperty, value); }
-    /// <summary>Provides draft color.</summary>
+    /// <summary>The color being tried out while the picker is open.</summary>
     public Color DraftColor { get => _draftColor; private set => SetAndRaise(DraftColorProperty, ref _draftColor, value); }
-    /// <summary>Provides preview changed.</summary>
+    /// <summary>Raised while a color is being tried out.</summary>
     public event EventHandler<PickerValueEventArgs<Color>>? PreviewChanged;
-    /// <summary>Provides accepted.</summary>
+    /// <summary>Raised when a color is kept.</summary>
     public event EventHandler<PickerValueEventArgs<Color>>? Accepted;
-    /// <summary>Provides canceled.</summary>
+    /// <summary>Raised when a draft color is abandoned.</summary>
     public event EventHandler? Canceled;
     private Color _draftColor, _sessionStart;
     private InputChangeSource _colorSource;
     private bool _colorSession, _syncingFieldPicker;
     private Avalonia.Controls.Button? _colorAccept, _colorCancel;
     private void BeginColorSession() { _sessionStart = Color; DraftColor = Color; _colorSession = true; }
-    /// <summary>Provides preview color.</summary>
+    /// <summary>Tries out a color. Without <see cref="RequireConfirmation"/>, the field takes it straight away.</summary>
     public bool PreviewColor(Color color, InputChangeSource source = InputChangeSource.Programmatic)
     {
         if (IsReadOnly || !IsEffectivelyEnabled) return false;
@@ -42,7 +41,7 @@ public partial class ColorField
         if (!RequireConfirmation) SetCurrentValue(ColorProperty, color);
         PreviewChanged?.Invoke(this, new(previous, color, source)); return true;
     }
-    /// <summary>Provides accept color.</summary>
+    /// <summary>Keeps the draft color and closes the picker.</summary>
     public bool AcceptColor()
     {
         if (!_colorSession || IsReadOnly || !IsEffectivelyEnabled || CanSelectColor?.Invoke(DraftColor) == false) return false;
@@ -50,7 +49,7 @@ public partial class ColorField
         SetCurrentValue(ColorProperty, DraftColor); ReportSelectionError(null);
         Accepted?.Invoke(this, new(previous, Color, _colorSource)); Close(); return true;
     }
-    /// <summary>Provides cancel color.</summary>
+    /// <summary>Goes back to the color from before the picker opened, and closes it.</summary>
     public bool CancelColor()
     {
         if (!_colorSession) return false;

@@ -1,32 +1,32 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:shapes="clr-namespace:Avalonia.Controls.Shapes;assembly=Avalonia.Controls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
+<ResourceDictionary xmlns:prim="clr-namespace:AvaloniaControls.Kit.Primitives" xmlns:conv="clr-namespace:AvaloniaControls.Kit.Converters" xmlns="https://github.com/avaloniaui" xmlns:shapes="clr-namespace:Avalonia.Controls.Shapes;assembly=Avalonia.Controls" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
   <ControlTheme x:Key="{x:Type kit:Divider}" TargetType="kit:Divider">
     <Setter Property="Background" Value="{DynamicResource KitBrushOutline}" />
     <Setter Property="Height" Value="{Binding LineThickness, RelativeSource={RelativeSource Self}}" />
     <Setter Property="HorizontalAlignment" Value="Stretch" />
-    <Setter Property="Template"><ControlTemplate><Border Background="{TemplateBinding Background}" /></ControlTemplate></Setter>
+    <Setter Property="Template"><ControlTemplate><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" /></ControlTemplate></Setter>
     <Style Selector="^:vertical"><Setter Property="Width" Value="{Binding LineThickness, RelativeSource={RelativeSource Self}}" /><Setter Property="Height" Value="NaN" /><Setter Property="VerticalAlignment" Value="Stretch" /></Style>
     <Style Selector="^:has-label">
       <Setter Property="Height" Value="NaN" />
       <Setter Property="Template">
         <ControlTemplate>
-          <Grid Name="PART_LabelGrid" ColumnDefinitions="*,Auto,*" ColumnSpacing="12">
-            <Border Height="{TemplateBinding LineThickness}" Background="{TemplateBinding Background}" VerticalAlignment="Center" />
-            <TextBlock Grid.Column="1" Text="{TemplateBinding Label}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" VerticalAlignment="Center" />
-            <Border Grid.Column="2" Height="{TemplateBinding LineThickness}" Background="{TemplateBinding Background}" VerticalAlignment="Center" />
+          <Grid Name="PART_LabelGrid" ColumnDefinitions="*,Auto,*">
+            <Border Height="{TemplateBinding LineThickness}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" VerticalAlignment="Center" />
+            <TextBlock Name="PART_Label" Grid.Column="1" Margin="12,0" Text="{TemplateBinding Label}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" VerticalAlignment="Center" />
+            <Border Grid.Column="2" Height="{TemplateBinding LineThickness}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" VerticalAlignment="Center" />
           </Grid>
         </ControlTemplate>
       </Setter>
     </Style>
   </ControlTheme>
-  <ControlTheme x:Key="{x:Type kit:Badge}" TargetType="kit:Badge"><Setter Property="Background" Value="{DynamicResource KitBrushDanger}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" /><Setter Property="FontSize" Value="{DynamicResource KitFontSizeXs}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Padding" Value="6,1" /><Setter Property="MinWidth" Value="18" /><Setter Property="MinHeight" Value="18" /><Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Template"><ControlTemplate><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="99" Padding="{TemplateBinding Padding}" MinWidth="{TemplateBinding MinWidth}"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" /></Border></ControlTemplate></Setter><Style Selector="^:dot"><Setter Property="Width" Value="8" /><Setter Property="Height" Value="8" /><Setter Property="MinWidth" Value="8" /><Setter Property="MinHeight" Value="8" /><Setter Property="Padding" Value="0" /></Style><Style Selector="^:primary"><Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" /></Style><Style Selector="^:success"><Setter Property="Background" Value="{DynamicResource KitBrushSuccess}" /></Style><Style Selector="^:warning"><Setter Property="Background" Value="{DynamicResource KitBrushWarning}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style><Style Selector="^:neutral"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style><!-- Appearance: subtle tints with the color in the text, outline draws only a border. A dot stays solid. -->
+  <ControlTheme x:Key="{x:Type kit:Badge}" TargetType="kit:Badge"><Setter Property="Background" Value="{DynamicResource KitBrushDanger}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnStatus}" /><Setter Property="FontSize" Value="{DynamicResource KitFontSizeXs}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Padding" Value="6,1" /><Setter Property="MinWidth" Value="18" /><Setter Property="MinHeight" Value="18" /><Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="CornerRadius" Value="99" /><Setter Property="Template"><ControlTemplate><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" MinWidth="{TemplateBinding MinWidth}"><ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" /></Border></ControlTemplate></Setter><Style Selector="^:dot"><Setter Property="Width" Value="8" /><Setter Property="Height" Value="8" /><Setter Property="MinWidth" Value="8" /><Setter Property="MinHeight" Value="8" /><Setter Property="Padding" Value="0" /></Style><Style Selector="^:primary"><Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" /></Style><Style Selector="^:success"><Setter Property="Background" Value="{DynamicResource KitBrushSuccess}" /></Style><Style Selector="^:warning"><Setter Property="Background" Value="{DynamicResource KitBrushWarning}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style><Style Selector="^:neutral"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style><!-- Appearance: subtle tints with the color in the text, outline draws only a border. A dot stays solid. -->
     <Style Selector="^:subtle"><Setter Property="Background" Value="{DynamicResource KitBrushDangerSubtle}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushDangerText}" /></Style>
     <Style Selector="^:subtle:primary"><Setter Property="Background" Value="{DynamicResource KitBrushPrimarySubtle}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushPrimaryText}" /></Style>
-    <Style Selector="^:subtle:success"><Setter Property="Background" Value="{DynamicResource KitBrushSuccessSubtle}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushSuccess}" /></Style>
+    <Style Selector="^:subtle:success"><Setter Property="Background" Value="{DynamicResource KitBrushSuccessSubtle}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushSuccessText}" /></Style>
     <Style Selector="^:subtle:warning"><Setter Property="Background" Value="{DynamicResource KitBrushWarningSubtle}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
     <Style Selector="^:subtle:neutral"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundMuted}" /></Style>
     <Style Selector="^:outline"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="1" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushDangerText}" /></Style>
     <Style Selector="^:outline:primary"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushPrimary}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushPrimaryText}" /></Style>
-    <Style Selector="^:outline:success"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushSuccess}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushSuccess}" /></Style>
+    <Style Selector="^:outline:success"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushSuccess}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushSuccessText}" /></Style>
     <Style Selector="^:outline:warning"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushWarning}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
     <Style Selector="^:outline:neutral"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutlineStrong}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundMuted}" /></Style><Style Selector="^:hidden"><Setter Property="IsVisible" Value="False" /></Style></ControlTheme>
   <!-- Progress: one template with a part for each variant. The control sets :linear, :circular, :gauge or
@@ -42,64 +42,68 @@
     <Setter Property="MinHeight" Value="4" />
     <Setter Property="Template">
       <ControlTemplate>
-        <StackPanel Spacing="6">
-          <Grid Name="PART_Header" ColumnDefinitions="*,Auto" IsVisible="False">
-            <TextBlock Text="{TemplateBinding Label}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" />
-            <TextBlock Grid.Column="1" Text="{TemplateBinding ValueText}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushForegroundMuted}" IsVisible="{TemplateBinding ShowValue}" />
-          </Grid>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <StackPanel Spacing="6">
+            <Grid Name="PART_Header" ColumnDefinitions="*,Auto" IsVisible="False">
+              <TextBlock Text="{TemplateBinding Label}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource KitBrushForegroundMuted}" />
+              <TextBlock Grid.Column="1" Text="{TemplateBinding ValueText}" FontSize="{DynamicResource KitFontSizeSm}" Foreground="{DynamicResource KitBrushForegroundMuted}" IsVisible="{TemplateBinding ShowValue}" />
+            </Grid>
 
-          <Border Name="PART_Track" Background="{DynamicResource KitBrushSurfaceVariant}" CornerRadius="99" Height="{TemplateBinding MinHeight}" ClipToBounds="True" IsVisible="False">
-            <Panel>
-              <Border Name="PART_Buffer" Background="{TemplateBinding BufferBrush}" CornerRadius="99" HorizontalAlignment="Left" Opacity="0.35" IsVisible="False" />
-              <Border Name="PART_Value" Background="{TemplateBinding Foreground}" CornerRadius="99" HorizontalAlignment="Left" ClipToBounds="True">
-                <Border Name="PART_Stripes" Background="{DynamicResource KitProgressStripes}" CornerRadius="99" IsVisible="False" IsHitTestVisible="False" />
-              </Border>
+            <Border Name="PART_Track" Background="{DynamicResource KitBrushSurfaceVariant}" CornerRadius="99" Height="{TemplateBinding MinHeight}" ClipToBounds="True" IsVisible="False">
+              <Panel>
+                <Border Name="PART_Buffer" Background="{TemplateBinding BufferBrush}" CornerRadius="99" HorizontalAlignment="Left" Opacity="0.35" IsVisible="False" />
+                <Border Name="PART_Value" Background="{TemplateBinding Foreground}" CornerRadius="99" HorizontalAlignment="Left" ClipToBounds="True">
+                  <Border Name="PART_Stripes" Background="{DynamicResource KitProgressStripes}" CornerRadius="99" IsVisible="False" IsHitTestVisible="False" />
+                </Border>
+              </Panel>
+            </Border>
+
+            <ItemsControl Name="PART_Segments" ItemsSource="{TemplateBinding Segments}" Height="{TemplateBinding MinHeight}" IsVisible="False">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.Styles>
+                <Style Selector="Border.segment">
+                  <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" />
+                  <Setter Property="CornerRadius" Value="99" />
+                  <Setter Property="Margin" Value="2,0" />
+                </Style>
+                <Style Selector="Border.segment.filled">
+                  <Setter Property="Background" Value="{Binding $parent[kit:Progress].Foreground}" />
+                </Style>
+              </ItemsControl.Styles>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="kit:ProgressSegment">
+                  <Border Classes="segment" Classes.filled="{Binding IsFilled}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Panel Name="PART_Arc" Width="{TemplateBinding Diameter}" Height="{TemplateBinding Diameter}" IsVisible="False">
+              <shapes:Arc Name="PART_ArcTrack"
+                          StartAngle="{TemplateBinding ArcStartAngle}"
+                          SweepAngle="{TemplateBinding ArcTrackSweep}"
+                          Stroke="{TemplateBinding Foreground}"
+                          StrokeThickness="{TemplateBinding EffectiveStrokeThickness}"
+                          StrokeLineCap="Round"
+                          Opacity="0.22"
+                          IsVisible="{TemplateBinding ShowTrack}"
+                          Margin="{TemplateBinding EffectiveStrokeThickness, Converter={x:Static kit:ProgressConverters.HalfStrokeToMargin}}" />
+              <shapes:Arc Name="PART_ArcFill"
+                          StartAngle="{TemplateBinding ArcStartAngle}"
+                          SweepAngle="{TemplateBinding SweepAngle}"
+                          Stroke="{TemplateBinding Foreground}"
+                          StrokeThickness="{TemplateBinding EffectiveStrokeThickness}"
+                          StrokeLineCap="Round"
+                          Margin="{TemplateBinding EffectiveStrokeThickness, Converter={x:Static kit:ProgressConverters.HalfStrokeToMargin}}">
+                <!-- A transform object, not "rotate(…)": Avalonia cannot animate the text form. -->
+                <shapes:Arc.RenderTransform><RotateTransform /></shapes:Arc.RenderTransform>
+              </shapes:Arc>
+              <TextBlock Name="PART_Center" Text="{TemplateBinding ValueText}" FontSize="{TemplateBinding CenterFontSize}" FontWeight="SemiBold"
+                         Foreground="{DynamicResource KitBrushForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False" />
             </Panel>
-          </Border>
-
-          <ItemsControl Name="PART_Segments" ItemsSource="{TemplateBinding Segments}" Height="{TemplateBinding MinHeight}" IsVisible="False">
-            <ItemsControl.ItemsPanel>
-              <ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate>
-            </ItemsControl.ItemsPanel>
-            <ItemsControl.Styles>
-              <Style Selector="Border.segment">
-                <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceVariant}" />
-                <Setter Property="CornerRadius" Value="99" />
-                <Setter Property="Margin" Value="2,0" />
-              </Style>
-              <Style Selector="Border.segment.filled">
-                <Setter Property="Background" Value="{Binding $parent[kit:Progress].Foreground}" />
-              </Style>
-            </ItemsControl.Styles>
-            <ItemsControl.ItemTemplate>
-              <DataTemplate x:DataType="kit:ProgressSegment">
-                <Border Classes="segment" Classes.filled="{Binding IsFilled}" />
-              </DataTemplate>
-            </ItemsControl.ItemTemplate>
-          </ItemsControl>
-
-          <Panel Name="PART_Arc" Width="{TemplateBinding Diameter}" Height="{TemplateBinding Diameter}" IsVisible="False">
-            <shapes:Arc Name="PART_ArcTrack"
-                        StartAngle="{TemplateBinding ArcStartAngle}"
-                        SweepAngle="{TemplateBinding ArcTrackSweep}"
-                        Stroke="{TemplateBinding Foreground}"
-                        StrokeThickness="{TemplateBinding EffectiveStrokeThickness}"
-                        StrokeLineCap="Round"
-                        Opacity="0.22"
-                        IsVisible="{TemplateBinding ShowTrack}"
-                        Margin="{TemplateBinding EffectiveStrokeThickness, Converter={x:Static kit:ProgressConverters.HalfStrokeToMargin}}" />
-            <shapes:Arc Name="PART_ArcFill"
-                        StartAngle="{TemplateBinding ArcStartAngle}"
-                        SweepAngle="{TemplateBinding SweepAngle}"
-                        Stroke="{TemplateBinding Foreground}"
-                        StrokeThickness="{TemplateBinding EffectiveStrokeThickness}"
-                        StrokeLineCap="Round"
-                        Margin="{TemplateBinding EffectiveStrokeThickness, Converter={x:Static kit:ProgressConverters.HalfStrokeToMargin}}"
-                        RenderTransform="rotate(0deg)" />
-            <TextBlock Name="PART_Center" Text="{TemplateBinding ValueText}" FontSize="{TemplateBinding CenterFontSize}" FontWeight="SemiBold"
-                       Foreground="{DynamicResource KitBrushForeground}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="False" />
-          </Panel>
-        </StackPanel>
+          </StackPanel>
+        </Border>
       </ControlTemplate>
     </Setter>
 
@@ -156,18 +160,26 @@
     <Setter Property="IsVisible" Value="False" />
     <Setter Property="Focusable" Value="True" />
     <Setter Property="ScrimBrush" Value="{DynamicResource KitBrushScrim}" />
+    <Setter Property="Background" Value="{DynamicResource KitBrushSurface}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusLg}" />
+    <Setter Property="Padding" Value="24" />
     <Setter Property="Template">
       <ControlTemplate>
         <Border Name="PART_Scrim" Background="{TemplateBinding ScrimBrush}" Padding="24" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-          <Border Name="PART_Surface" Background="{DynamicResource KitBrushSurface}" CornerRadius="{DynamicResource KitRadiusLg}" Padding="{TemplateBinding SurfacePadding}" MaxWidth="{TemplateBinding EffectiveSurfaceMaxWidth}" MaxHeight="{TemplateBinding SurfaceMaxHeight}" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <Grid RowDefinitions="Auto,Auto,*,Auto" ColumnDefinitions="*,Auto">
-              <TextBlock Name="PART_Title" Text="{TemplateBinding Title}" FontWeight="SemiBold" FontSize="{DynamicResource KitFontSizeLg}" IsVisible="False" />
-              <Button Name="PART_CloseButton" Grid.Column="1" Content="×" IsVisible="False" />
-              <ContentPresenter Name="PART_Header" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,12,0,0" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" IsVisible="False" />
-              <ScrollViewer Name="PART_BodyScroll" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,16,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
-              </ScrollViewer>
-              <ContentPresenter Name="PART_Footer" Grid.Row="3" Grid.ColumnSpan="2" Margin="0,20,0,0" Content="{TemplateBinding Footer}" ContentTemplate="{TemplateBinding FooterTemplate}" IsVisible="False" />
+          <Border Name="PART_Surface" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" MaxWidth="{TemplateBinding EffectiveSurfaceMaxWidth}" MaxHeight="{TemplateBinding SurfaceMaxHeight}" HorizontalAlignment="Center" VerticalAlignment="Center" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Name="PART_Title" Text="{TemplateBinding Title}" FontWeight="SemiBold" FontSize="{DynamicResource KitFontSizeLg}" VerticalAlignment="Center" IsVisible="False" />
+                <Button Name="PART_CloseButton" Grid.Column="1" Theme="{StaticResource KitQuietButton}" FontSize="18" Padding="6,2" VerticalAlignment="Top" AutomationProperties.Name="Close" Content="×" IsVisible="False" />
+              </Grid>
+              <ContentPresenter Name="PART_Header" Grid.Row="1" Margin="0,12,0,0" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" IsVisible="False" />
+              <!-- The scroll bar runs in the padding on the right, so it does not cover the content. -->
+              <prim:ScrollGutter Grid.Row="2" Margin="0,16,0,0" Outset="{TemplateBinding Padding, Converter={x:Static conv:KitConverters.PaddingToScrollInset}}">
+                <ScrollViewer Name="PART_BodyScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                  <ContentPresenter Margin="{TemplateBinding Padding, Converter={x:Static conv:KitConverters.PaddingToScrollInset}}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </ScrollViewer>
+              </prim:ScrollGutter>
+              <ContentPresenter Name="PART_Footer" Grid.Row="3" Margin="0,20,0,0" Content="{TemplateBinding Footer}" ContentTemplate="{TemplateBinding FooterTemplate}" IsVisible="False" />
             </Grid>
           </Border>
         </Border>
@@ -178,12 +190,14 @@
     <Style Selector="^:top /template/ Border#PART_Surface"><Setter Property="VerticalAlignment" Value="Top" /></Style>
     <Style Selector="^:bottom /template/ Border#PART_Surface"><Setter Property="VerticalAlignment" Value="Bottom" /></Style>
     <Style Selector="^:full-screen /template/ Border#PART_Scrim"><Setter Property="Padding" Value="0" /></Style>
+    <Style Selector="^:full-screen">
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
     <Style Selector="^:full-screen /template/ Border#PART_Surface">
       <Setter Property="HorizontalAlignment" Value="Stretch" />
       <Setter Property="VerticalAlignment" Value="Stretch" />
       <Setter Property="MaxWidth" Value="Infinity" />
       <Setter Property="MaxHeight" Value="Infinity" />
-      <Setter Property="CornerRadius" Value="0" />
     </Style>
     <Style Selector="^:has-title /template/ TextBlock#PART_Title, ^:has-header /template/ ContentPresenter#PART_Header, ^:has-footer /template/ ContentPresenter#PART_Footer, ^:dismissible /template/ Button#PART_CloseButton"><Setter Property="IsVisible" Value="True" /></Style>
   </ControlTheme>
@@ -195,7 +209,7 @@
     <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusSm}" />
     <Setter Property="Template"><ControlTemplate>
       <StackPanel>
-        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+        <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
           <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextElement.Foreground="{TemplateBinding Foreground}" TextWrapping="Wrap" />
         </Border>
         <Path Name="PART_Arrow" Data="M 0,0 L 12,0 L 6,6 Z" Fill="{TemplateBinding Background}" Width="12" Height="6" Stretch="Fill" HorizontalAlignment="Center" IsVisible="False" />

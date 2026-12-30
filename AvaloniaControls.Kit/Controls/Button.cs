@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls.Presenters;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Templates;
@@ -186,6 +187,8 @@ public class Button : Avalonia.Controls.Button
     /// <summary>Tracks window width and input modality so the template can respond to both.</summary>
     private readonly AdaptiveWatcher _adaptive;
 
+    private ContentPresenter? _iconLeft, _iconRight;
+
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Button);
 
@@ -244,6 +247,9 @@ public class Button : Avalonia.Controls.Button
         _ripple?.Stop();
         base.OnApplyTemplate(e);
         _ripple = e.NameScope.Find<RipplePresenter>("PART_Ripple");
+        _iconLeft = e.NameScope.Find<ContentPresenter>("PART_IconLeftPresenter");
+        _iconRight = e.NameScope.Find<ContentPresenter>("PART_IconRightPresenter");
+        UpdateIconPresenters();
     }
 
     /// <inheritdoc />
@@ -287,12 +293,29 @@ public class Button : Avalonia.Controls.Button
             (change.Property == IsLoadingProperty && IsLoading) ||
             (change.Property == IsEnabledProperty && !IsEnabled)) _ripple?.Stop();
 
+        if (change.Property == IconProperty || change.Property == IconPlacementProperty)
+        {
+            UpdateIconPresenters();
+        }
+
         if (change.Property == IsFullWidthProperty)
         {
             HorizontalAlignment = IsFullWidth
                 ? Avalonia.Layout.HorizontalAlignment.Stretch
                 : Avalonia.Layout.HorizontalAlignment.Left;
         }
+    }
+
+    /// <summary>
+    /// Hands the icon to the side it belongs on. Both sides cannot simply bind to it: an icon that is
+    /// a control can have only one parent, so the side giving it up has to let go first.
+    /// </summary>
+    private void UpdateIconPresenters()
+    {
+        var right = IconPlacement == IconPlacement.Right;
+        var (from, to) = right ? (_iconLeft, _iconRight) : (_iconRight, _iconLeft);
+        from?.SetCurrentValue(ContentPresenter.ContentProperty, null);
+        to?.SetCurrentValue(ContentPresenter.ContentProperty, Icon);
     }
 
     private void UpdatePseudoClasses()
@@ -328,7 +351,8 @@ public class Button : Avalonia.Controls.Button
         var hasIcon = Icon is not null || IsLoading;
         var hasContent = Content is not null && Content is not string { Length: 0 };
         PseudoClasses.Set(":has-icon", hasIcon);
-        PseudoClasses.Set(":icon-only", hasIcon && !hasContent);
+        // Loading text is a label too: a button that shows it is wide, not a square around the spinner.
+        PseudoClasses.Set(":icon-only", hasIcon && !hasContent && !(IsLoading && !string.IsNullOrEmpty(LoadingText)));
         PseudoClasses.Set(":icon-right", IconPlacement == IconPlacement.Right);
     }
 }

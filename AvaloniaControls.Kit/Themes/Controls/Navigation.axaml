@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:prim="clr-namespace:AvaloniaControls.Kit.Primitives" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
 
@@ -6,7 +6,7 @@
         <Setter Property="Background" Value="{DynamicResource KitBrushSurface}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{TemplateBinding Background}" ClipToBounds="True">
+                <Border Background="{TemplateBinding Background}" ClipToBounds="True" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
                     <TransitioningContentControl Name="PART_Host"
                                                  Content="{TemplateBinding CurrentPage}"
                                                  ContentTemplate="{TemplateBinding PageTemplate}">
@@ -20,9 +20,11 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type kit:NavigationDrawer}" TargetType="kit:NavigationDrawer">
+        <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel ClipToBounds="True">
+                <!-- The background lets a swipe start on an empty part of the page. -->
+                <Panel ClipToBounds="True" Background="Transparent">
                     <ContentPresenter Name="PART_ContentPresenter"
                                       Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}" />
@@ -41,8 +43,8 @@
                     <Border Name="PART_Drawer"
                             Width="{TemplateBinding DrawerWidth}"
                             HorizontalAlignment="Left"
-                            Background="{DynamicResource KitBrushSurfaceRaised}"
-                            BoxShadow="{DynamicResource KitShadow4}">
+                            Background="{TemplateBinding Background}"
+                            BoxShadow="{DynamicResource KitShadow4}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
                         <Border.Transitions>
                             <Transitions>
                                 <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.24" Easing="CubicEaseOut" />
@@ -70,23 +72,25 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <DockPanel Background="{TemplateBinding Background}">
-                    <Border Name="PART_Strip" DockPanel.Dock="{TemplateBinding TabStripPlacement}" Background="{DynamicResource KitBrushSurfaceRaised}"
-                            BorderBrush="{DynamicResource KitBrushOutline}"
-                            BorderThickness="0,0,0,1">
-                        <DockPanel>
-                            <Button Name="PART_ScrollPrevious" DockPanel.Dock="Left" Content="‹" IsVisible="False" AutomationProperties.Name="Previous tab headers" />
-                            <Button Name="PART_ScrollNext" DockPanel.Dock="Right" Content="›" IsVisible="False" AutomationProperties.Name="Next tab headers" />
-                            <ScrollViewer Name="PART_HeaderScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
-                                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
-                            </ScrollViewer>
-                        </DockPanel>
-                    </Border>
-                    <ContentPresenter Name="PART_SelectedContentHost"
-                                      Background="Transparent"
-                                      Content="{TemplateBinding SelectedContent}"
-                                      ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
-                </DockPanel>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <DockPanel>
+                        <Border Name="PART_Strip" DockPanel.Dock="{TemplateBinding TabStripPlacement}" Background="{DynamicResource KitBrushSurfaceRaised}"
+                                BorderBrush="{DynamicResource KitBrushOutline}"
+                                BorderThickness="0,0,0,1">
+                            <DockPanel>
+                                <Button Name="PART_ScrollPrevious" FontFamily="{x:Static prim:KitSymbols.Font}" Theme="{StaticResource KitQuietButton}" FontSize="18" Padding="6,2" DockPanel.Dock="Left" Content="‹" IsVisible="False" AutomationProperties.Name="Previous tab headers" />
+                                <Button Name="PART_ScrollNext" FontFamily="{x:Static prim:KitSymbols.Font}" Theme="{StaticResource KitQuietButton}" FontSize="18" Padding="6,2" DockPanel.Dock="Right" Content="›" IsVisible="False" AutomationProperties.Name="Next tab headers" />
+                                <ScrollViewer Name="PART_HeaderScroll" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+                        <ContentPresenter Name="PART_SelectedContentHost"
+                                          Background="Transparent"
+                                          Content="{TemplateBinding SelectedContent}"
+                                          ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
+                    </DockPanel>
+                </Border>
             </ControlTemplate>
         </Setter>
     
@@ -130,9 +134,10 @@
         <Setter Property="MinHeight" Value="48" />
         <Setter Property="Padding" Value="12,0" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Name="PART_Root" Background="Transparent" MinHeight="{TemplateBinding MinHeight}">
+                <Border Name="PART_Root" Background="{TemplateBinding Background}" MinHeight="{TemplateBinding MinHeight}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
                     <Panel>
                         <ContentPresenter Name="PART_ContentPresenter"
                                           Content="{TemplateBinding Header}"
@@ -187,8 +192,8 @@
             <Setter Property="MinHeight" Value="36" />
             <Setter Property="Margin" Value="2" />
         </Style>
-        <Style Selector="^:pills /template/ Border#PART_Root"><Setter Property="CornerRadius" Value="{DynamicResource KitRadiusPill}" /></Style>
-        <Style Selector="^:enclosed /template/ Border#PART_Root"><Setter Property="CornerRadius" Value="{DynamicResource KitRadiusSm}" /></Style>
+        <Style Selector="^:pills"><Setter Property="CornerRadius" Value="{DynamicResource KitRadiusPill}" /></Style>
+        <Style Selector="^:enclosed"><Setter Property="CornerRadius" Value="{DynamicResource KitRadiusSm}" /></Style>
         <Style Selector="^:pills /template/ Border#PART_Indicator, ^:enclosed /template/ Border#PART_Indicator"><Setter Property="IsVisible" Value="False" /></Style>
         <Style Selector="^:pills:selected /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushPrimarySubtle}" /></Style>
         <Style Selector="^:pills:pointerover:not(:selected) /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource KitBrushHover}" /></Style>
@@ -216,30 +221,32 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid RowDefinitions="*,Auto" Background="{TemplateBinding Background}">
-                    <Panel>
-                        <ScrollViewer Name="PART_ScrollViewer"
-                                      HorizontalScrollBarVisibility="Hidden"
-                                      VerticalScrollBarVisibility="Hidden">
-                            <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
-                        </ScrollViewer>
-                        <Button Name="PART_Previous" Classes="carousel-arrow" Content="‹" IsVisible="False"
-                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0,0,0"
-                                Focusable="False" AutomationProperties.Name="Previous page" />
-                        <Button Name="PART_Next" Classes="carousel-arrow" Content="›" IsVisible="False"
-                                HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"
-                                Focusable="False" AutomationProperties.Name="Next page" />
-                    </Panel>
-                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                        <kit:PageIndicator HorizontalAlignment="Center"
-                                           Count="{TemplateBinding ItemCount}"
-                                           Mode="{TemplateBinding IndicatorMode}"
-                                           SelectedIndex="{TemplateBinding SelectedIndex, Mode=TwoWay}"
-                                           IsVisible="{TemplateBinding ShowIndicator}" />
-                        <Button Name="PART_PlayPause" Classes="carousel-playpause" Content="⏸" IsVisible="False"
-                                VerticalAlignment="Center" AutomationProperties.Name="Pause or resume automatic movement" />
-                    </StackPanel>
-                </Grid>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <Grid RowDefinitions="*,Auto">
+                        <Panel>
+                            <ScrollViewer Name="PART_ScrollViewer"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden">
+                                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                            <Button Name="PART_Previous" FontFamily="{x:Static prim:KitSymbols.Font}" Classes="carousel-arrow" Content="‹" IsVisible="False"
+                                    HorizontalAlignment="Left" VerticalAlignment="Center" Margin="8,0,0,0"
+                                    Focusable="False" AutomationProperties.Name="Previous page" />
+                            <Button Name="PART_Next" FontFamily="{x:Static prim:KitSymbols.Font}" Classes="carousel-arrow" Content="›" IsVisible="False"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0"
+                                    Focusable="False" AutomationProperties.Name="Next page" />
+                        </Panel>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                            <kit:PageIndicator HorizontalAlignment="Center"
+                                               Count="{TemplateBinding ItemCount}"
+                                               Mode="{TemplateBinding IndicatorMode}"
+                                               SelectedIndex="{TemplateBinding SelectedIndex, Mode=TwoWay}"
+                                               IsVisible="{TemplateBinding ShowIndicator}" />
+                            <Button Name="PART_PlayPause" FontFamily="{x:Static prim:KitSymbols.Font}" Classes="carousel-playpause" Content="⏸" IsVisible="False"
+                                    VerticalAlignment="Center" AutomationProperties.Name="Pause or resume automatic movement" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
             </ControlTemplate>
         </Setter>
 

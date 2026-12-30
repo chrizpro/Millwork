@@ -45,8 +45,7 @@ public class SlideToConfirm : ContentControl
         AvaloniaProperty.Register<SlideToConfirm, bool>(nameof(AutoReset));
 
     /// <summary>Defines the <see cref="IsReadOnly"/> property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty =
-        AvaloniaProperty.Register<SlideToConfirm, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<SlideToConfirm>();
 
     /// <summary>Defines the <see cref="Size"/> property.</summary>
     public static readonly StyledProperty<ControlSize> SizeProperty =
@@ -177,6 +176,7 @@ public class SlideToConfirm : ContentControl
     {
         if (_thumb is not null)
         {
+            _thumb.SizeChanged -= OnLayoutChanged;
             _thumb.PointerPressed -= OnThumbPressed;
             _thumb.PointerMoved -= OnThumbMoved;
             _thumb.PointerReleased -= OnThumbReleased;
@@ -193,6 +193,7 @@ public class SlideToConfirm : ContentControl
 
         if (_thumb is not null)
         {
+            _thumb.SizeChanged += OnLayoutChanged;
             _thumb.PointerPressed += OnThumbPressed;
             _thumb.PointerMoved += OnThumbMoved;
             _thumb.PointerReleased += OnThumbReleased;

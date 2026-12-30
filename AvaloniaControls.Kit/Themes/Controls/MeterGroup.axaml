@@ -4,11 +4,13 @@
     <Setter Property="FontSize" Value="{DynamicResource KitFontSizeMd}" />
     <Setter Property="Template">
       <ControlTemplate>
-        <!-- The legend is first so the bar, the last child, takes the rest of the space beside or under it. -->
-        <DockPanel LastChildFill="True">
-          <Panel Name="PART_Legend" />
-          <kit:MeterBar Name="PART_Bar" VerticalAlignment="Top" />
-        </DockPanel>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <!-- The legend is first so the bar, the last child, takes the rest of the space beside or under it. -->
+          <DockPanel LastChildFill="True">
+            <Panel Name="PART_Legend" />
+            <kit:MeterBar Name="PART_Bar" VerticalAlignment="Top" />
+          </DockPanel>
+        </Border>
       </ControlTemplate>
     </Setter>
     <Style Selector="^:vertical /template/ kit|MeterBar#PART_Bar">

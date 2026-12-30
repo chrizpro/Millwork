@@ -306,7 +306,7 @@ public partial class Progress : TemplatedControl
         PseudoClasses.Set(":shape-square", Shape == ProgressShape.Square);
         PseudoClasses.Set(":custom-track", TrackBrush is not null);
 
-        try { ValueText = string.Format(CultureInfo.CurrentCulture, ValueFormat, Fraction * 100); }
+        try { ValueText = NumberText.Format(Fraction * 100, ValueFormat); }
         catch (FormatException) { ValueText = Math.Round(Fraction * 100).ToString(CultureInfo.CurrentCulture) + "%"; }
 
         // A gauge that is busy has no value to point at, so it spins as a ring.

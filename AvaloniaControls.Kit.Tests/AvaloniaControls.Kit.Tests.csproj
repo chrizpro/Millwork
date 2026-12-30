@@ -6,18 +6,28 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Avalonia" />
+        <PackageReference Include="Avalonia" GeneratePathProperty="true" />
         <PackageReference Include="Avalonia.Themes.Fluent" />
         <PackageReference Include="Avalonia.Fonts.Inter" />
         <PackageReference Include="Avalonia.Headless.XUnit" />
         <PackageReference Include="Avalonia.Skia" />
+        <!-- The documentation tests load every XAML sample and compile every C# one. -->
+        <PackageReference Include="Avalonia.Markup.Xaml.Loader" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
         <PackageReference Include="Microsoft.NET.Test.Sdk" />
         <PackageReference Include="xunit" />
         <PackageReference Include="xunit.runner.visualstudio" />
     </ItemGroup>
 
     <ItemGroup>
+        <!-- The class reference lists inherited members with the descriptions Avalonia ships. -->
+        <None Include="$(PkgAvalonia)\ref\net8.0\Avalonia.Base.xml;$(PkgAvalonia)\ref\net8.0\Avalonia.Controls.xml" Visible="false" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="..\AvaloniaControls.Kit\AvaloniaControls.Kit.csproj" />
         <ProjectReference Include="..\AvaloniaControls\AvaloniaControls.csproj" />
+        <!-- For the C# samples on the Inspector pages. -->
+        <ProjectReference Include="..\AvaloniaControls.Inspector\AvaloniaControls.Inspector.csproj" />
     </ItemGroup>
 </Project>

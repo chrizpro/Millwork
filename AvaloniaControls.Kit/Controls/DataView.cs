@@ -7,7 +7,7 @@ using Avalonia.VisualTree;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides data view layout.</summary>
+/// <summary>How a <see cref="DataView"/> arranges its items.</summary>
 public enum DataViewLayout
 {
     /// <summary>A native virtualized vertical list.</summary>
@@ -18,6 +18,9 @@ public enum DataViewLayout
 /// <summary>Searchable selectable cards/lists with shared local/remote queries and explicit load states.</summary>
 public class DataView : UserControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(DataView);
+
     /// <summary>Identifies model property.</summary>
     public static readonly StyledProperty<DataCollectionModel?> ModelProperty = AvaloniaProperty.Register<DataView, DataCollectionModel?>(nameof(Model));
     /// <summary>Identifies item template property.</summary>
@@ -27,23 +30,26 @@ public class DataView : UserControl
     /// <summary>Identifies incremental loading property.</summary>
     public static readonly StyledProperty<bool> IncrementalLoadingProperty = AvaloniaProperty.Register<DataView, bool>(nameof(IncrementalLoading));
     /// <summary>Identifies is read only property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty = AvaloniaProperty.Register<DataView, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<DataView>();
     /// <summary>Identifies is multiple property.</summary>
     public static readonly StyledProperty<bool> IsMultipleProperty = AvaloniaProperty.Register<DataView, bool>(nameof(IsMultiple));
-    /// <summary>Provides model.</summary>
+    /// <summary>The items, the query, the selection and the loading state.</summary>
     public DataCollectionModel Model { get => GetValue(ModelProperty) ?? _defaultModel; set => SetValue(ModelProperty, value); }
-    /// <summary>Provides item template.</summary>
+    /// <summary>How each item is drawn.</summary>
     public IDataTemplate? ItemTemplate { get => GetValue(ItemTemplateProperty); set => SetValue(ItemTemplateProperty, value); }
-    /// <summary>Provides layout.</summary>
+    /// <summary>Whether the items are a list or tiles.</summary>
     public DataViewLayout Layout { get => GetValue(LayoutProperty); set => SetValue(LayoutProperty, value); }
-    /// <summary>Provides incremental loading.</summary>
+    /// <summary>Adds pages to the list as you go, in place of the page buttons.</summary>
     public bool IncrementalLoading { get => GetValue(IncrementalLoadingProperty); set => SetValue(IncrementalLoadingProperty, value); }
-    /// <summary>Provides is read only.</summary>
+    /// <summary>Shows the selection without letting people change it.</summary>
     public bool IsReadOnly { get => GetValue(IsReadOnlyProperty); set => SetValue(IsReadOnlyProperty, value); }
-    /// <summary>Provides is multiple.</summary>
+    /// <summary>Lets several items be selected.</summary>
     public bool IsMultiple { get => GetValue(IsMultipleProperty); set => SetValue(IsMultipleProperty, value); }
+    /// <summary>Defines the <see cref="AutoLoadThreshold"/> property.</summary>
+    public static readonly StyledProperty<double?> AutoLoadThresholdProperty =
+        AvaloniaProperty.Register<DataView, double?>(nameof(AutoLoadThreshold));
     /// <summary>Pixel threshold for automatic forward incremental loading; null selects manual loading.</summary>
-    public double? AutoLoadThreshold { get; set; }
+    public double? AutoLoadThreshold { get => GetValue(AutoLoadThresholdProperty); set => SetValue(AutoLoadThresholdProperty, value); }
     private readonly DataCollectionModel _defaultModel = new();
     private readonly TextField _search = new() { Watermark = "Search", IsClearable = true };
     private readonly List _list = new() { MinHeight = 120 };
@@ -53,7 +59,7 @@ public class DataView : UserControl
     private DataCollectionModel? _observed;
     private ScrollViewer? _scroll;
     private bool _syncing;
-    /// <summary>Provides data view.</summary>
+    /// <summary>Creates a <see cref="DataView"/>.</summary>
     public DataView()
     {
         var body = new Grid { RowDefinitions = new RowDefinitions("Auto,*,Auto,Auto"), RowSpacing = 8, ClipToBounds = true }; body.Children.Add(_search); Grid.SetRow(_list, 1); body.Children.Add(_list);
@@ -81,7 +87,13 @@ public class DataView : UserControl
     private void Observe(DataCollectionModel? model)
     { if (_observed is not null) _observed.Changed -= Changed; _observed = model; if (model is null) return; model.Changed += Changed; Update(); }
     private void Changed(object? sender, EventArgs e) => Update();
-    private void UpdateItemsPanel() => _list.ItemsPanel = Layout == DataViewLayout.Tiles ? new FuncTemplate<Panel?>(() => new WrapPanel()) : new FuncTemplate<Panel?>(() => new VirtualizingStackPanel());
+    private void UpdateItemsPanel()
+    {
+        // Dividers and gutters separate the rows of a list. Between tiles they only leave stray lines and uneven gaps.
+        var tiles = Layout == DataViewLayout.Tiles;
+        _list.ItemsPanel = tiles ? new FuncTemplate<Panel?>(() => new WrapPanel()) : new FuncTemplate<Panel?>(() => new VirtualizingStackPanel());
+        _list.ShowDividers = !tiles; _list.DisableGutters = tiles;
+    }
     private void Update()
     {
         if (_syncing) return; _syncing = true;
@@ -108,7 +120,7 @@ public class DataView : UserControl
         } finally { _syncing = false; }
         Update();
     }
-    /// <summary>Provides load previous async.</summary>
+    /// <summary>Adds the previous page above the list and keeps your place in it.</summary>
     public async Task LoadPreviousAsync()
     {
         var oldItems = Model.Items; var anchor = oldItems.FirstOrDefault(); var oldOffset = _scroll?.Offset ?? default;

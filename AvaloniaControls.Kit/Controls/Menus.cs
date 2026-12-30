@@ -86,9 +86,7 @@ public class SplitButton : Avalonia.Controls.SplitButton
 /// key. Assign it to any control's <c>ContextMenu</c>.
 /// </summary>
 /// <remarks>
-/// Derives from Avalonia's <see cref="Avalonia.Controls.ContextMenu"/>, so opening, placement,
-/// keyboard navigation and submenus are the framework's. Its items are this library's
-/// <see cref="MenuItem"/>.
+/// Opening, placement, keyboard navigation and submenus come from Avalonia's ContextMenu. Use the Kit's <see cref="MenuItem"/> for the items.
 /// </remarks>
 public class ContextMenu : Avalonia.Controls.ContextMenu
 {

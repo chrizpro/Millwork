@@ -14,30 +14,54 @@ namespace AvaloniaControls.Kit.Controls;
 internal partial class KitGridJsonContext : JsonSerializerContext;
 
 /// <summary>A remote grid query using stable column keys. Total count may be unknown.</summary>
+/// <param name="PageIndex">The page to load, starting at 0.</param>
+/// <param name="PageSize">How many rows to return.</param>
+/// <param name="Search">The quick-search text, or null.</param>
+/// <param name="Sorts">The columns to sort by, in order of priority.</param>
+/// <param name="Filters">The filters on each column.</param>
 public sealed record DataGridQuery(int PageIndex, int PageSize, string? Search, IReadOnlyList<DataGridQuerySort> Sorts, IReadOnlyList<DataGridQueryFilter> Filters);
-/// <summary>Provides data grid query sort.</summary>
+/// <summary>One column a query is sorted by.</summary>
+/// <param name="ColumnKey">The column's <see cref="DataGridColumn.Key"/>.</param>
+/// <param name="Direction">Which way to sort.</param>
 public sealed record DataGridQuerySort(string ColumnKey, DataGridSortDirection Direction);
-/// <summary>Provides data grid query filter.</summary>
+/// <summary>The filter on one column of a query.</summary>
+/// <param name="ColumnKey">The column's <see cref="DataGridColumn.Key"/>.</param>
+/// <param name="Text">Text the cell must contain, or null.</param>
+/// <param name="Criteria">Typed rules the cell must pass, or null.</param>
 public sealed record DataGridQueryFilter(string ColumnKey, string? Text, ColumnFilter? Criteria = null);
-/// <summary>Provides data grid page.</summary>
+/// <summary>One page of rows, returned by a data source.</summary>
+/// <param name="Items">The rows on this page.</param>
+/// <param name="TotalCount">How many rows match in all, or null when you do not know.</param>
+/// <param name="HasNextPage">Whether another page follows. Only read when the total is unknown.</param>
 public sealed record DataGridPage(IReadOnlyList<object> Items, int? TotalCount, bool HasNextPage = false);
-/// <summary>Provides data grid column state.</summary>
+/// <summary>What <see cref="DataGrid.SaveViewState"/> remembers about one column.</summary>
+/// <param name="Key">The column's <see cref="DataGridColumn.Key"/>.</param>
+/// <param name="Width">The column's width, or null when it sizes itself.</param>
+/// <param name="IsVisible">Whether the column was shown.</param>
+/// <param name="FrozenPosition">Which side the column was pinned to.</param>
+/// <param name="FilterText">The text the column was filtered by.</param>
+/// <param name="Criteria">The rules the column was filtered by.</param>
 public sealed record DataGridColumnState(string Key, double? Width, bool IsVisible, DataGridFrozenPosition FrozenPosition, string? FilterText, ColumnFilter? Criteria = null);
-/// <summary>Provides data grid view state.</summary>
+/// <summary>A saved view of a <see cref="DataGrid"/>: its columns, sorts, search and page. It can be stored as JSON.</summary>
+/// <param name="Columns">The columns, in display order.</param>
+/// <param name="Sorts">The columns sorted by, in order of priority.</param>
+/// <param name="Search">The quick-search text.</param>
+/// <param name="PageSize">How many rows a page held.</param>
+/// <param name="PageIndex">The page that was shown, starting at 0.</param>
 public sealed record DataGridViewState(IReadOnlyList<DataGridColumnState> Columns, IReadOnlyList<DataGridQuerySort> Sorts, string? Search, int PageSize, int PageIndex);
-/// <summary>Provides data grid cell address.</summary>
+/// <summary>The place of a cell in a <see cref="DataGrid"/>.</summary>
+/// <param name="Row">The row on the current page, starting at 0.</param>
+/// <param name="Column">The column among those shown, starting at 0.</param>
 public readonly record struct DataGridCellAddress(int Row, int Column);
 
-/// <summary>Provides data grid. depth.</summary>
 public partial class DataGridColumn
 {
-    /// <summary>Provides key.</summary>
+    /// <summary>A name for the column that does not change, used in queries, saved views and clipboard errors.</summary>
     public string? Key { get; set; }
-    /// <summary>Provides paste parser.</summary>
+    /// <summary>Turns pasted text into the column's value. Throw to refuse it.</summary>
     public Func<string, object?>? PasteParser { get; set; }
 }
 
-/// <summary>Provides data grid. depth.</summary>
 public partial class DataGrid
 {
     /// <summary>Identifies the RowHeightSelector property.</summary>
@@ -51,32 +75,56 @@ public partial class DataGrid
     public static readonly DirectProperty<DataGrid, string?> LoadErrorProperty = AvaloniaProperty.RegisterDirect<DataGrid, string?>(nameof(LoadError), grid => grid.LoadError);
     /// <summary>Identifies the IsSaving property.</summary>
     public static readonly DirectProperty<DataGrid, bool> IsSavingProperty = AvaloniaProperty.RegisterDirect<DataGrid, bool>(nameof(IsSaving), grid => grid.IsSaving);
-    /// <summary>Provides data source.</summary>
+    /// <summary>Loads one page of rows at a time. The grid calls it with the page, search, sorts and filters to use.</summary>
     public Func<DataGridQuery, CancellationToken, Task<DataGridPage>>? DataSource { get => GetValue(DataSourceProperty); set => SetValue(DataSourceProperty, value); }
-    /// <summary>Provides load error.</summary>
+    /// <summary>What went wrong with the last load, or null.</summary>
     public string? LoadError { get => _loadError; private set => SetAndRaise(LoadErrorProperty, ref _loadError, value); }
-    /// <summary>Provides is saving.</summary>
+    /// <summary>Whether an edit is being saved.</summary>
     public bool IsSaving { get => _isSaving; private set => SetAndRaise(IsSavingProperty, ref _isSaving, value); }
-    /// <summary>Provides row key selector.</summary>
-    public Func<object, object>? RowKeySelector { get; set; }
-    /// <summary>Provides can select row.</summary>
-    public Func<object, bool>? CanSelectRow { get; set; }
-    /// <summary>Provides selected row keys.</summary>
+    /// <summary>Defines the <see cref="RowKeySelector"/> property.</summary>
+    public static readonly StyledProperty<Func<object, object>?> RowKeySelectorProperty =
+        AvaloniaProperty.Register<DataGrid, Func<object, object>?>(nameof(RowKeySelector));
+    /// <summary>What identifies a row, such as its id. Selection by key survives paging, sorting and reloading.</summary>
+    public Func<object, object>? RowKeySelector { get => GetValue(RowKeySelectorProperty); set => SetValue(RowKeySelectorProperty, value); }
+    /// <summary>Defines the <see cref="CanSelectRow"/> property.</summary>
+    public static readonly StyledProperty<Func<object, bool>?> CanSelectRowProperty =
+        AvaloniaProperty.Register<DataGrid, Func<object, bool>?>(nameof(CanSelectRow));
+    /// <summary>Decides whether a row can be selected.</summary>
+    public Func<object, bool>? CanSelectRow { get => GetValue(CanSelectRowProperty); set => SetValue(CanSelectRowProperty, value); }
+    /// <summary>The keys of the selected rows on every page. Needs <see cref="RowKeySelector"/>.</summary>
     public ObservableCollection<object> SelectedRowKeys { get; } = [];
-    /// <summary>Provides excluded row keys.</summary>
+    /// <summary>The keys of the rows left out after <see cref="SelectAllMatchingRows"/>.</summary>
     public ObservableCollection<object> ExcludedRowKeys { get; } = [];
-    /// <summary>Provides are all matching rows selected.</summary>
-    public bool AreAllMatchingRowsSelected { get; private set; }
-    /// <summary>Provides cache remote pages.</summary>
-    public bool CacheRemotePages { get; set; } = true;
-    /// <summary>Provides save edit async.</summary>
-    public Func<DataGridEditContext, CancellationToken, Task<string?>>? SaveEditAsync { get; set; }
-    /// <summary>Provides persistent selection changed.</summary>
+    /// <summary>Defines the <see cref="AreAllMatchingRowsSelected"/> property.</summary>
+    public static readonly DirectProperty<DataGrid, bool> AreAllMatchingRowsSelectedProperty =
+        AvaloniaProperty.RegisterDirect<DataGrid, bool>(nameof(AreAllMatchingRowsSelected), owner => owner.AreAllMatchingRowsSelected);
+    private bool _areAllMatchingRowsSelected;
+    /// <summary>Whether every row that passes the filters is selected, including rows on pages that are not loaded.</summary>
+    public bool AreAllMatchingRowsSelected { get => _areAllMatchingRowsSelected; private set => SetAndRaise(AreAllMatchingRowsSelectedProperty, ref _areAllMatchingRowsSelected, value); }
+    /// <summary>Defines the <see cref="CacheRemotePages"/> property.</summary>
+    public static readonly StyledProperty<bool> CacheRemotePagesProperty =
+        AvaloniaProperty.Register<DataGrid, bool>(nameof(CacheRemotePages), true);
+    /// <summary>Whether pages already loaded from <see cref="DataSource"/> are kept, so that going back to one does not load it again.</summary>
+    public bool CacheRemotePages { get => GetValue(CacheRemotePagesProperty); set => SetValue(CacheRemotePagesProperty, value); }
+    /// <summary>Defines the <see cref="SaveEditAsync"/> property.</summary>
+    public static readonly StyledProperty<Func<DataGridEditContext, CancellationToken, Task<string?>>?> SaveEditAsyncProperty =
+        AvaloniaProperty.Register<DataGrid, Func<DataGridEditContext, CancellationToken, Task<string?>>?>(nameof(SaveEditAsync));
+    /// <summary>Saves one edited cell. Return an error message to keep the editor open, or null when the value was saved.</summary>
+    public Func<DataGridEditContext, CancellationToken, Task<string?>>? SaveEditAsync { get => GetValue(SaveEditAsyncProperty); set => SetValue(SaveEditAsyncProperty, value); }
+    /// <summary>Raised when <see cref="SelectedRowKeys"/> or <see cref="ExcludedRowKeys"/> change.</summary>
     public event EventHandler? PersistentSelectionChanged;
-    /// <summary>Provides active cell.</summary>
-    public DataGridCellAddress? ActiveCell { get; private set; }
-    /// <summary>Provides selection anchor.</summary>
-    public DataGridCellAddress? SelectionAnchor { get; private set; }
+    /// <summary>Defines the <see cref="ActiveCell"/> property.</summary>
+    public static readonly DirectProperty<DataGrid, DataGridCellAddress?> ActiveCellProperty =
+        AvaloniaProperty.RegisterDirect<DataGrid, DataGridCellAddress?>(nameof(ActiveCell), owner => owner.ActiveCell);
+    private DataGridCellAddress? _activeCell;
+    /// <summary>The cell the keyboard is on, or null before one is chosen.</summary>
+    public DataGridCellAddress? ActiveCell { get => _activeCell; private set => SetAndRaise(ActiveCellProperty, ref _activeCell, value); }
+    /// <summary>Defines the <see cref="SelectionAnchor"/> property.</summary>
+    public static readonly DirectProperty<DataGrid, DataGridCellAddress?> SelectionAnchorProperty =
+        AvaloniaProperty.RegisterDirect<DataGrid, DataGridCellAddress?>(nameof(SelectionAnchor), owner => owner.SelectionAnchor);
+    private DataGridCellAddress? _selectionAnchor;
+    /// <summary>Where a Shift selection started, or null.</summary>
+    public DataGridCellAddress? SelectionAnchor { get => _selectionAnchor; private set => SetAndRaise(SelectionAnchorProperty, ref _selectionAnchor, value); }
     private string? _loadError, _requestedQuery;
     private bool _isSaving, _applyingServerResult, _synchronizingKeys;
     private CancellationTokenSource? _loadCancellation, _saveCancellation;
@@ -95,7 +143,7 @@ public partial class DataGrid
         if (key == _requestedQuery) return false;
         _ = ReloadAsync(); return true;
     }
-    /// <summary>Provides reload async.</summary>
+    /// <summary>Loads the current page from <see cref="DataSource"/> again, optionally forgetting the pages already loaded.</summary>
     public async Task ReloadAsync(bool invalidateCache = false)
     {
         if (DataSource is not { } loader) return;
@@ -117,7 +165,7 @@ public partial class DataGrid
         catch (Exception error) { if (version == _loadVersion) LoadError = error.Message; }
         finally { if (version == _loadVersion) SetCurrentValue(IsLoadingProperty, false); }
     }
-    /// <summary>Provides invalidate remote cache.</summary>
+    /// <summary>Forgets the pages already loaded, so they are fetched again when they are next needed.</summary>
     public void InvalidateRemoteCache() { _pageCache.Clear(); _requestedQuery = null; }
     private void UpdateDepth(AvaloniaPropertyChangedEventArgs change)
     {
@@ -157,14 +205,14 @@ public partial class DataGrid
         try { _rows.SelectedItems?.Clear(); foreach (var row in _view.Where(row => KeySelected(row) && CanSelectRow?.Invoke(row) != false)) _rows.SelectedItems?.Add(row); }
         finally { _synchronizingKeys = false; }
     }
-    /// <summary>Provides select all matching rows.</summary>
+    /// <summary>Selects every row that matches the current filters, on every page. Needs <see cref="RowKeySelector"/>.</summary>
     public bool SelectAllMatchingRows()
     {
         if (RowKeySelector is null || !IsEffectivelyEnabled || SelectionMode is not (DataGridSelectionMode.Multiple or DataGridSelectionMode.Toggle)) return false;
         AreAllMatchingRowsSelected = true; SelectedRowKeys.Clear(); ExcludedRowKeys.Clear(); RestoreKeySelection(); NotifyFeatureState(); PersistentSelectionChanged?.Invoke(this, EventArgs.Empty); return true;
     }
     private void ClearPersistentSelection() { AreAllMatchingRowsSelected = false; SelectedRowKeys.Clear(); ExcludedRowKeys.Clear(); PersistentSelectionChanged?.Invoke(this, EventArgs.Empty); }
-    /// <summary>Provides commit edit async.</summary>
+    /// <summary>Saves the cell being edited, waiting for <see cref="SaveEditAsync"/>. Returns false when it is refused or fails.</summary>
     public async Task<bool> CommitEditAsync(CancellationToken cancellationToken = default)
     {
         if (SaveEditAsync is not { } save) return CommitEdit();
@@ -189,13 +237,13 @@ public partial class DataGrid
         catch (Exception error) { if (ReferenceEquals(EditContext, context)) context.ErrorText = error.Message; return false; }
         finally { IsSaving = false; }
     }
-    /// <summary>Provides save view state.</summary>
+    /// <summary>Captures the columns, sorts, filters and page, so you can store them.</summary>
     public DataGridViewState SaveViewState() => new(Columns.Select(column => new DataGridColumnState(ColumnKey(column), double.IsFinite(column.Width) ? column.Width : null, column.IsVisible, column.FrozenPosition, column.FilterText, column.FilterCriteria)).ToArray(), CreateQuery().Sorts, FilterText, PageSize, PageIndex);
     /// <summary>Serializes view state with trim-safe metadata; null width represents a flexible column.</summary>
     public string ExportViewStateJson() => System.Text.Json.JsonSerializer.Serialize(SaveViewState(), KitGridJsonContext.Default.DataGridViewState);
     /// <summary>Restores a serialized layout, ignoring columns which no longer exist.</summary>
     public void ImportViewStateJson(string json) => RestoreViewState(System.Text.Json.JsonSerializer.Deserialize(json, KitGridJsonContext.Default.DataGridViewState) ?? throw new ArgumentException("Expected grid view state.", nameof(json)));
-    /// <summary>Provides restore view state.</summary>
+    /// <summary>Puts back a view captured by <see cref="SaveViewState"/>.</summary>
     public void RestoreViewState(DataGridViewState state)
     {
         var lookup = Columns.ToDictionary(ColumnKey);
@@ -210,7 +258,7 @@ public partial class DataGrid
         ApplySorts(state.Sorts.Where(sort => lookup.ContainsKey(sort.ColumnKey)).Select(sort => new DataGridSortDescriptor(lookup[sort.ColumnKey], sort.Direction)));
         SetCurrentValue(FilterTextProperty, state.Search); SetCurrentValue(PageSizeProperty, state.PageSize); SetCurrentValue(PageIndexProperty, state.PageIndex);
     }
-    /// <summary>Provides move column.</summary>
+    /// <summary>Moves a column to another position.</summary>
     public bool MoveColumn(DataGridColumn column, int index)
     { if (!IsEffectivelyEnabled || !Columns.Contains(column) || index < 0 || index >= Columns.Count) return false; Columns.Move(Columns.IndexOf(column), index); return true; }
     /// <summary>Builds an end-user column chooser with visibility and keyboard-operable reorder actions.</summary>
@@ -225,8 +273,8 @@ public partial class DataGrid
                 var row = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 6 };
                 var visible = new Avalonia.Controls.CheckBox { Content = column.Header, IsChecked = column.IsVisible };
                 visible.IsCheckedChanged += (_, _) => column.IsVisible = visible.IsChecked == true;
-                var before = new Button { Content = "↑", IsEnabled = Columns.IndexOf(column) > 0 };
-                var after = new Button { Content = "↓", IsEnabled = Columns.IndexOf(column) < Columns.Count - 1 };
+                var before = new Button { FontFamily = Primitives.KitSymbols.Font, Content = "↑", IsEnabled = Columns.IndexOf(column) > 0 };
+                var after = new Button { FontFamily = Primitives.KitSymbols.Font, Content = "↓", IsEnabled = Columns.IndexOf(column) < Columns.Count - 1 };
                 Avalonia.Automation.AutomationProperties.SetName(before, $"Move {column.Header} earlier");
                 Avalonia.Automation.AutomationProperties.SetName(after, $"Move {column.Header} later");
                 before.Click += (_, _) => MoveColumn(column, Columns.IndexOf(column) - 1); after.Click += (_, _) => MoveColumn(column, Columns.IndexOf(column) + 1);
@@ -238,7 +286,7 @@ public partial class DataGrid
         panel.DetachedFromVisualTree += (_, _) => Columns.CollectionChanged -= Changed;
         Rebuild(); return panel;
     }
-    /// <summary>Provides export csv.</summary>
+    /// <summary>Writes the rows as comma-separated text. By default, cells that a spreadsheet would run as a formula are made safe.</summary>
     public string ExportCsv(bool selectedOnly = false, bool includeHeaders = true, bool protectFormulas = true)
     {
         var columns = Columns.Where(column => column.IsVisible).ToArray(); var output = new StringBuilder();
@@ -252,7 +300,7 @@ public partial class DataGrid
             output.AppendLine(string.Join(",", columns.Select(column => Escape(column.GetCellText(row)))));
         return output.ToString();
     }
-    /// <summary>Provides set active cell.</summary>
+    /// <summary>Moves the active cell, optionally selecting every cell from the anchor to it.</summary>
     public bool SetActiveCell(int row, int column, bool extendSelection = false)
     {
         if (!IsEffectivelyEnabled || row < 0 || row >= _view.Count || column < 0 || column >= Columns.Count(column => column.IsVisible)) return false;
@@ -298,7 +346,7 @@ public partial class DataGrid
             if (index >= 0 && index < _view.Count * count) { SetActiveCell(index / count, index % count); e.Handled = true; }
         }
     }
-    /// <summary>Provides copy selected cells.</summary>
+    /// <summary>The selected cells as tab-separated text, ready for a spreadsheet.</summary>
     public string CopySelectedCells()
     {
         if (ActiveCell is not { } active || SelectionAnchor is not { } anchor) return "";
@@ -307,8 +355,10 @@ public partial class DataGrid
             rows.Add(string.Join("\t", Enumerable.Range(Math.Min(active.Column, anchor.Column), Math.Abs(active.Column - anchor.Column) + 1).Where(column => column < columns.Length).Select(column => columns[column].GetCellText(_view[row]).Replace("\t", " ").Replace("\r", " ").Replace("\n", " "))));
         return string.Join(Environment.NewLine, rows);
     }
-    /// <summary>Provides paste cells.</summary>
-    public string? PasteCells(string text) => SaveEditAsync is not null ? "Use PasteCellsAsync with an asynchronous persistence callback." : PreparePaste(text, true, out _);
+    /// <summary>Writes tab-separated text into the cells from the active cell on. Returns why it was refused, which
+    /// <see cref="LastClipboardError"/> then also reports, or null when every cell was written.</summary>
+    public string? PasteCells(string text) =>
+        LastClipboardError = SaveEditAsync is not null ? "Use PasteCellsAsync with an asynchronous persistence callback." : PreparePaste(text, true, out _);
     private string? PreparePaste(string text, bool persist, out List<(object Row, DataGridColumn Column, object? Value)> writes)
     {
         writes = [];
@@ -337,9 +387,11 @@ public partial class DataGrid
         catch (Exception error) { Refresh(); return error.Message; }
     }
     /// <summary>Validates the entire block before saving cells. Saves are sequential and are not a server transaction.</summary>
-    public async Task<string?> PasteCellsAsync(string text, CancellationToken cancellationToken = default)
+    public async Task<string?> PasteCellsAsync(string text, CancellationToken cancellationToken = default) =>
+        LastClipboardError = SaveEditAsync is { } save ? await SavePasteAsync(text, save, cancellationToken) : PasteCells(text);
+
+    private async Task<string?> SavePasteAsync(string text, Func<DataGridEditContext, CancellationToken, Task<string?>> save, CancellationToken cancellationToken)
     {
-        if (SaveEditAsync is not { } save) return PasteCells(text);
         if (IsSaving) return "A save is already in progress.";
         var error = PreparePaste(text, false, out var writes); if (error is not null) return error;
         _saveCancellation?.Dispose(); _saveCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);

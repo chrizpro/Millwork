@@ -102,6 +102,8 @@
 
     <!-- ContextMenu / MenuFlyoutPresenter / MenuItem -->
     <ControlTheme x:Key="{x:Type kit:ContextMenu}" TargetType="kit:ContextMenu">
+        <!-- Templated controls clip by default, which would cut the shadow off. -->
+        <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Background" Value="{DynamicResource KitBrushPopupBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource KitBrushPopupBorder}" />
         <Setter Property="BorderThickness" Value="{DynamicResource KitBorderThin}" />
@@ -128,6 +130,8 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type kit:MenuFlyoutPresenter}" TargetType="kit:MenuFlyoutPresenter">
+        <!-- Templated controls clip by default, which would cut the shadow off. -->
+        <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Background" Value="{DynamicResource KitBrushPopupBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource KitBrushPopupBorder}" />
         <Setter Property="BorderThickness" Value="{DynamicResource KitBorderThin}" />
@@ -151,6 +155,41 @@
         </Setter>
     </ControlTheme>
 
+    <!-- Popover: a menu's surface with room for any content. -->
+    <ControlTheme x:Key="{x:Type kit:PopoverPresenter}" TargetType="kit:PopoverPresenter">
+        <!-- Templated controls clip by default, which would cut the shadow off. -->
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Background" Value="{DynamicResource KitBrushPopupBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource KitFontSizeMd}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushPopupBorder}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource KitBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource KitRadiusLg}" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BoxShadow="{DynamicResource KitShadow3}">
+                    <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
+                                  VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          Padding="{TemplateBinding Padding}"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </ScrollViewer>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
     <ControlTheme x:Key="{x:Type kit:MenuItem}" TargetType="kit:MenuItem">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
@@ -165,7 +204,7 @@
                             Background="{TemplateBinding Background}"
                             CornerRadius="{TemplateBinding CornerRadius}"
                             Padding="{TemplateBinding Padding}"
-                            MinHeight="{TemplateBinding MinHeight}">
+                            MinHeight="{TemplateBinding MinHeight}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" SharedSizeGroup="KitMenuToggle" />
@@ -235,7 +274,6 @@
     <ControlTheme x:Key="KitSpeedDialTrigger" TargetType="Button">
         <Setter Property="Width" Value="56" />
         <Setter Property="Height" Value="56" />
-        <Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" />
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" />
         <Setter Property="FontSize" Value="26" />
         <Setter Property="Cursor" Value="Hand" />
@@ -247,9 +285,9 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Name="PART_Root" Background="{TemplateBinding Background}" CornerRadius="28" BoxShadow="{DynamicResource KitShadow3}">
+                <Border Name="PART_Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" BoxShadow="{DynamicResource KitShadow3}">
                     <Panel>
-                        <Border Name="PART_State" CornerRadius="28" Background="Transparent" />
+                        <Border Name="PART_State" CornerRadius="{TemplateBinding CornerRadius}" Background="Transparent" />
                         <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Panel>
                 </Border>
@@ -268,10 +306,12 @@
                 <StackPanel Spacing="12" />
             </ItemsPanelTemplate>
         </Setter>
+        <Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" />
+        <Setter Property="CornerRadius" Value="28" />
         <Setter Property="Template">
             <ControlTemplate>
                 <DockPanel>
-                    <Button Name="PART_Trigger" DockPanel.Dock="Bottom" Theme="{StaticResource KitSpeedDialTrigger}" Content="{TemplateBinding Icon}" HorizontalAlignment="Right" />
+                    <Button Name="PART_Trigger" DockPanel.Dock="Bottom" Theme="{StaticResource KitSpeedDialTrigger}" Content="{TemplateBinding Icon}" HorizontalAlignment="Right" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" />
                     <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="0,0,8,14" HorizontalAlignment="Right" IsVisible="False" />
                 </DockPanel>
             </ControlTemplate>
@@ -295,9 +335,13 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type kit:SpeedDialAction}" TargetType="kit:SpeedDialAction">
+        <!-- Templated controls clip by default, which would cut the shadow off. -->
+        <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
         <Setter Property="HorizontalAlignment" Value="Right" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" />
+        <Setter Property="CornerRadius" Value="20" />
         <Setter Property="Template">
             <ControlTemplate>
                 <StackPanel Orientation="Horizontal" Spacing="12" Background="Transparent">
@@ -310,9 +354,9 @@
                             IsVisible="False">
                         <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" FontSize="{DynamicResource KitFontSizeSm}" FontWeight="SemiBold" />
                     </Border>
-                    <Border Name="PART_Round" Width="40" Height="40" CornerRadius="20" Background="{DynamicResource KitBrushSurfaceRaised}" BoxShadow="{DynamicResource KitShadow2}">
+                    <Border Name="PART_Round" Width="40" Height="40" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" BoxShadow="{DynamicResource KitShadow2}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
                         <Panel>
-                            <Border Name="PART_State" CornerRadius="20" Background="Transparent" />
+                            <Border Name="PART_State" CornerRadius="{TemplateBinding CornerRadius}" Background="Transparent" />
                             <ContentPresenter Content="{TemplateBinding Icon}" FontSize="17" Foreground="{DynamicResource KitBrushPrimaryText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Panel>
                     </Border>

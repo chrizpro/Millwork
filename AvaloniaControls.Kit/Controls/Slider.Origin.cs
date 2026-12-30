@@ -49,7 +49,7 @@ public partial class Slider
     {
         if (change.Property == OriginProperty || change.Property == ValueProperty || change.Property == MinimumProperty ||
             change.Property == MaximumProperty || change.Property == OrientationProperty || change.Property == IsRangeProperty ||
-            change.Property == IsDirectionReversedProperty)
+            change.Property == IsDirectionReversedProperty || change.Property == MappingProperty)
         {
             UpdateOrigin();
         }
@@ -78,7 +78,7 @@ public partial class Slider
         // the bottom, and a reversed one starts at the far end.
         double At(double value)
         {
-            var fraction = Math.Clamp((value - Minimum) / span, 0, 1);
+            var fraction = PositionOf(value);
             if (IsDirectionReversed) fraction = 1 - fraction;
             if (vertical) fraction = 1 - fraction;
             return thumbLength / 2 + fraction * Math.Max(0, length - thumbLength);

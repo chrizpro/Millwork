@@ -35,7 +35,11 @@ public enum ValidationMode
 /// <param name="Field">The field's name.</param>
 /// <param name="Message">What is wrong.</param>
 /// <param name="Control">The control, to focus.</param>
-public sealed record ValidationError(string Field, string Message, Control Control);
+public sealed record ValidationError(string Field, string Message, Control Control)
+{
+    /// <summary>The field's name and a colon, for a message that does not say which field it is about. Null when it does.</summary>
+    public string? Lead => string.IsNullOrWhiteSpace(Field) || Message.Contains(Field, StringComparison.CurrentCultureIgnoreCase) ? null : $"{Field}: ";
+}
 
 /// <summary>
 /// Validation for any form control, as attached properties: rules, when they run, and where the
@@ -59,50 +63,50 @@ public static class Validation
 {
     /// <summary>Defines the Validation.Rules attached property.</summary>
     public static readonly AttachedProperty<ValidationRuleCollection?> RulesProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, ValidationRuleCollection?>("Rules");
+        AvaloniaProperty.RegisterAttached<Control, ValidationRuleCollection?>("Rules", typeof(Validation));
 
     /// <summary>Defines the Validation.Rule attached property: rules in short form.</summary>
     public static readonly AttachedProperty<string?> RuleProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, string?>("Rule");
+        AvaloniaProperty.RegisterAttached<Control, string?>("Rule", typeof(Validation));
 
     /// <summary>Defines the Validation.Mode attached property. Inherited, so set it once on a form.</summary>
     public static readonly AttachedProperty<ValidationMode> ModeProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, ValidationMode>("Mode", ValidationMode.Eager, inherits: true);
+        AvaloniaProperty.RegisterAttached<Control, ValidationMode>("Mode", typeof(Validation), ValidationMode.Eager, inherits: true);
 
     /// <summary>Defines the Validation.Name attached property: the field's name in messages.</summary>
     public static readonly AttachedProperty<string?> NameProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, string?>("Name");
+        AvaloniaProperty.RegisterAttached<Control, string?>("Name", typeof(Validation));
 
     /// <summary>Defines the Validation.ValueProperty attached property: which property holds the value, when the default guess is wrong.</summary>
     public static readonly AttachedProperty<AvaloniaProperty?> ValuePropertyProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, AvaloniaProperty?>("ValueProperty");
+        AvaloniaProperty.RegisterAttached<Control, AvaloniaProperty?>("ValueProperty", typeof(Validation));
 
     /// <summary>Defines the Validation.Error attached property: the current message, or null.</summary>
     public static readonly AttachedProperty<string?> ErrorProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, string?>("Error");
+        AvaloniaProperty.RegisterAttached<Control, string?>("Error", typeof(Validation));
 
     /// <summary>Defines the Validation.IsValidating attached property: true while an asynchronous rule is waiting.</summary>
     public static readonly AttachedProperty<bool> IsValidatingProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, bool>("IsValidating");
+        AvaloniaProperty.RegisterAttached<Control, bool>("IsValidating", typeof(Validation));
 
     /// <summary>Defines the Validation.IsTouched attached property: true once the field has had focus and lost it.</summary>
     public static readonly AttachedProperty<bool> IsTouchedProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, bool>("IsTouched");
+        AvaloniaProperty.RegisterAttached<Control, bool>("IsTouched", typeof(Validation));
 
     /// <summary>Defines the Validation.IsDirty attached property: true once the value has changed.</summary>
     public static readonly AttachedProperty<bool> IsDirtyProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, bool>("IsDirty");
+        AvaloniaProperty.RegisterAttached<Control, bool>("IsDirty", typeof(Validation));
 
     /// <summary>Defines the Validation.IsValid attached property: whether the field passes its synchronous rules right now, shown or not.</summary>
     public static readonly AttachedProperty<bool> IsValidProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, bool>("IsValid", true);
+        AvaloniaProperty.RegisterAttached<Control, bool>("IsValid", typeof(Validation), true);
 
     /// <summary>Defines the Validation.DependsOn attached property: other fields this field's rules read.</summary>
     public static readonly AttachedProperty<string?> DependsOnProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, string?>("DependsOn");
+        AvaloniaProperty.RegisterAttached<Control, string?>("DependsOn", typeof(Validation));
 
     private static readonly AttachedProperty<FieldValidator?> ValidatorProperty =
-        AvaloniaProperty.RegisterAttached<Control, Control, FieldValidator?>("Validator");
+        AvaloniaProperty.RegisterAttached<Control, FieldValidator?>("Validator", typeof(Validation));
 
     static Validation()
     {
@@ -324,8 +328,8 @@ internal sealed class FieldValidator
 
         // Write into the control's own error slot when it has one, so the message appears where that
         // control already shows errors.
-        _errorText = AvaloniaPropertyRegistry.Instance.FindRegistered(control, "ErrorText") is { PropertyType: var type } property && type == typeof(string)
-            ? property
+        _errorText = AvaloniaPropertyRegistry.Instance.IsRegistered(control, FieldProperties.ErrorTextProperty)
+            ? FieldProperties.ErrorTextProperty
             : null;
 
         control.PropertyChanged += OnPropertyChanged;

@@ -29,6 +29,8 @@
             <SolidColorBrush x:Key="KitBrushForegroundMuted" Color="#FF565669" />
             <SolidColorBrush x:Key="KitBrushForegroundSubtle" Color="#FF74748A" />
             <SolidColorBrush x:Key="KitBrushForegroundOnAccent" Color="#FFFFFFFF" />
+            <!-- On solid success and danger fills, which keep their color when the accent changes. -->
+            <SolidColorBrush x:Key="KitBrushForegroundOnStatus" Color="#FFFFFFFF" />
 
             <!-- Primary -->
             <SolidColorBrush x:Key="KitBrushPrimary" Color="#FF5B4BD6" />
@@ -66,8 +68,11 @@
             <!-- Status -->
             <SolidColorBrush x:Key="KitBrushSuccess" Color="#FF2F9E6E" />
             <SolidColorBrush x:Key="KitBrushSuccessSubtle" Color="#FFD9F2E6" />
+            <SolidColorBrush x:Key="KitBrushSuccessText" Color="#FF1B6B48" />
             <SolidColorBrush x:Key="KitBrushWarning" Color="#FFD98A24" />
             <SolidColorBrush x:Key="KitBrushWarningSubtle" Color="#FFFBEDD6" />
+            <SolidColorBrush x:Key="KitBrushWarningText" Color="#FF875008" />
+            <SolidColorBrush x:Key="KitBrushInfo" Color="#FF2B8FC4" />
         </ResourceDictionary>
 
         <ResourceDictionary x:Key="Dark">
@@ -87,6 +92,8 @@
             <SolidColorBrush x:Key="KitBrushForegroundMuted" Color="#FFBFBFCE" />
             <SolidColorBrush x:Key="KitBrushForegroundSubtle" Color="#FF9A9AAE" />
             <SolidColorBrush x:Key="KitBrushForegroundOnAccent" Color="#FFFFFFFF" />
+            <!-- On solid success and danger fills, which keep their color when the accent changes. -->
+            <SolidColorBrush x:Key="KitBrushForegroundOnStatus" Color="#FFFFFFFF" />
 
             <!-- Primary lifts a step in dark mode: #5B4BD6 on near-black is too dense to read. -->
             <SolidColorBrush x:Key="KitBrushPrimary" Color="#FF6659E0" />
@@ -119,8 +126,11 @@
 
             <SolidColorBrush x:Key="KitBrushSuccess" Color="#FF5CC496" />
             <SolidColorBrush x:Key="KitBrushSuccessSubtle" Color="#FF16302A" />
+            <SolidColorBrush x:Key="KitBrushSuccessText" Color="#FF5CC496" />
             <SolidColorBrush x:Key="KitBrushWarning" Color="#FFEDB05C" />
             <SolidColorBrush x:Key="KitBrushWarningSubtle" Color="#FF33270F" />
+            <SolidColorBrush x:Key="KitBrushWarningText" Color="#FFEDB05C" />
+            <SolidColorBrush x:Key="KitBrushInfo" Color="#FF6BBDE6" />
         </ResourceDictionary>
 
     </ResourceDictionary.ThemeDictionaries>

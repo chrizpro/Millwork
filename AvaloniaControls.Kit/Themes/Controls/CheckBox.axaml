@@ -2,6 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:kit="clr-namespace:AvaloniaControls.Kit.Controls">
     <ControlTheme x:Key="{x:Type kit:CheckBox}" TargetType="kit:CheckBox">
+        <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource KitFontSizeMd}" />
@@ -11,46 +13,51 @@
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                    <Border Name="PART_FocusRing"
-                            Grid.Column="0"
-                            Margin="-3"
-                            BorderBrush="Transparent"
-                            BorderThickness="2"
-                            CornerRadius="7" />
-                    <Border Name="PART_Indicator"
-                            Grid.Column="0"
-                            Width="18"
-                            Height="18"
-                            Background="{DynamicResource KitBrushSurfaceRaised}"
-                            BorderBrush="{DynamicResource KitBrushOutlineStrong}"
-                            BorderThickness="{DynamicResource KitBorderThin}"
-                            CornerRadius="{DynamicResource KitRadiusSm}">
-                        <Grid>
-                            <Path Name="PART_Checkmark"
-                                  Data="M 3,9 L 7,13 L 15,4"
-                                  Stretch="Uniform"
-                                  Margin="3"
-                                  Stroke="{DynamicResource KitBrushForegroundOnAccent}"
-                                  StrokeThickness="2"
-                                  StrokeLineCap="Round"
-                                  StrokeJoin="Round"
-                                  IsVisible="False" />
-                            <Border Name="PART_IndeterminateMark"
-                                    Width="8"
-                                    Height="2"
-                                    Background="{DynamicResource KitBrushForegroundOnAccent}"
-                                    CornerRadius="1"
-                                    IsVisible="False" />
-                        </Grid>
-                    </Border>
-                    <ContentPresenter Grid.Column="1"
-                                      Content="{TemplateBinding Content}"
-                                      ContentTemplate="{TemplateBinding ContentTemplate}"
-                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                      Foreground="{TemplateBinding Foreground}"
-                                      RecognizesAccessKey="True" />
-                </Grid>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <!-- The gap belongs to the label, so a control without one is only as wide as its indicator. -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Border Name="PART_FocusRing"
+                                Grid.Column="0"
+                                Margin="-3"
+                                BorderBrush="Transparent"
+                                BorderThickness="2"
+                                CornerRadius="7" />
+                        <Border Name="PART_Indicator"
+                                Grid.Column="0"
+                                Width="18"
+                                Height="18"
+                                Background="{DynamicResource KitBrushSurfaceRaised}"
+                                BorderBrush="{DynamicResource KitBrushOutlineStrong}"
+                                BorderThickness="{DynamicResource KitBorderThin}"
+                                CornerRadius="{DynamicResource KitRadiusSm}">
+                            <Grid>
+                                <Path Name="PART_Checkmark"
+                                      Data="M 3,9 L 7,13 L 15,4"
+                                      Stretch="Uniform"
+                                      Margin="3"
+                                      Stroke="{DynamicResource KitBrushForegroundOnAccent}"
+                                      StrokeThickness="2"
+                                      StrokeLineCap="Round"
+                                      StrokeJoin="Round"
+                                      IsVisible="False" />
+                                <Border Name="PART_IndeterminateMark"
+                                        Width="8"
+                                        Height="2"
+                                        Background="{DynamicResource KitBrushForegroundOnAccent}"
+                                        CornerRadius="1"
+                                        IsVisible="False" />
+                            </Grid>
+                        </Border>
+                        <ContentPresenter Grid.Column="1"
+                                          Margin="8,0,0,0"
+                                          IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
+                </Border>
             </ControlTemplate>
         </Setter>
 

@@ -25,17 +25,7 @@ public sealed class RangeValueCommittedEventArgs(double previousValue, double va
 /// and a value bubble while dragging.
 /// </summary>
 /// <remarks>
-/// <para>
-/// Derives from <see cref="Avalonia.Controls.Slider"/>, so the range model, keyboard navigation,
-/// snapping and drag handling are the framework's rather than a reimplementation. Only the template
-/// and the furniture around it are new.
-/// </para>
-/// <para>
-/// Both orientations are templated. That is deliberate rather than generous: <c>Orientation</c> is
-/// inherited from the base control, so a consumer can set it whatever this library does, and a
-/// control theme that only covers one of them produces a visibly broken slider rather than an
-/// unsupported one.
-/// </para>
+/// Dragging, keys and snapping come from Avalonia's Slider. The Kit adds the label, the value, marks and a range with two thumbs. A control theme of your own has to cover both orientations.
 /// </remarks>
 [TemplatePart("PART_Track", typeof(Track))]
 [TemplatePart("PART_DecreaseButton", typeof(Avalonia.Controls.Button))]
@@ -51,16 +41,13 @@ public partial class Slider : Avalonia.Controls.Slider
         AvaloniaProperty.Register<Slider, ControlSize>(nameof(Size), ControlSize.Medium);
 
     /// <summary>Defines the <see cref="Label"/> property.</summary>
-    public static readonly StyledProperty<string?> LabelProperty =
-        AvaloniaProperty.Register<Slider, string?>(nameof(Label));
+    public static readonly StyledProperty<string?> LabelProperty = FieldProperties.LabelProperty.AddOwner<Slider>();
 
     /// <summary>Defines the <see cref="HelperText"/> property.</summary>
-    public static readonly StyledProperty<string?> HelperTextProperty =
-        AvaloniaProperty.Register<Slider, string?>(nameof(HelperText));
+    public static readonly StyledProperty<string?> HelperTextProperty = FieldProperties.HelperTextProperty.AddOwner<Slider>();
 
     /// <summary>Defines the <see cref="ErrorText"/> property.</summary>
-    public static readonly StyledProperty<string?> ErrorTextProperty =
-        AvaloniaProperty.Register<Slider, string?>(nameof(ErrorText));
+    public static readonly StyledProperty<string?> ErrorTextProperty = FieldProperties.ErrorTextProperty.AddOwner<Slider>();
 
     /// <summary>Defines the <see cref="ShowValue"/> property.</summary>
     public static readonly StyledProperty<bool> ShowValueProperty =
@@ -95,14 +82,14 @@ public partial class Slider : Avalonia.Controls.Slider
 
     private string _displayValue = string.Empty;
 
-    /// <summary>Composable policy for imperative value changes.</summary>
+    /// <summary>Decides whether a value can be chosen.</summary>
     public Func<double, bool>? CanChangeValue
     {
         get => GetValue(CanChangeValueProperty);
         set => SetValue(CanChangeValueProperty, value);
     }
 
-    /// <summary>Raised after an imperative value change commits.</summary>
+    /// <summary>Raised when people let go of the thumb, press a key, or a method changes the value.</summary>
     public event EventHandler<RangeValueCommittedEventArgs>? ValueCommitted;
 
     /// <summary>Requests a value, clamped and optionally snapped by the control's range model.</summary>
@@ -239,6 +226,7 @@ public partial class Slider : Avalonia.Controls.Slider
     {
         base.OnApplyTemplate(e);
         ApplyRangeTemplate(e);
+        ApplyMappingTemplate(e);
         ApplyOriginTemplate(e);
         if (e.NameScope.Find<SliderMarksPresenter>("PART_Marks") is { } marks) { marks.Owner = this; _marksPresenter = marks; }
 
@@ -273,6 +261,7 @@ public partial class Slider : Avalonia.Controls.Slider
         base.OnPropertyChanged(change);
         UpdateInteractionValue(change);
         UpdateRangeProperty(change);
+        UpdateMappingProperty(change);
         UpdateOriginProperty(change);
         if (change.Property == ScaleProperty || change.Property == ValueTextFormatterProperty) UpdateDisplayValue();
         if (change.Property == SnapToMarksOnlyProperty || change.Property == MinimumProperty || change.Property == MaximumProperty || change.Property == OrientationProperty || change.Property == IsDirectionReversedProperty) RefreshMarks();
@@ -310,7 +299,7 @@ public partial class Slider : Avalonia.Controls.Slider
         if (IsRange) { DisplayValue = RangeDisplayText(); return; }
 
         var scaled = Scale?.Invoke(Value) ?? Value;
-        var text = ValueTextFormatter?.Invoke(scaled) ?? scaled.ToString(ValueFormat ?? "0.##", CultureInfo.CurrentCulture);
+        var text = ValueTextFormatter?.Invoke(scaled) ?? NumberText.Format(scaled, ValueFormat);
         DisplayValue = string.IsNullOrEmpty(ValueSuffix) ? text : text + ValueSuffix;
     }
 

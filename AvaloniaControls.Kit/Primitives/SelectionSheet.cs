@@ -13,17 +13,7 @@ namespace AvaloniaControls.Kit.Primitives;
 /// its popup when the window is too narrow for one.
 /// </summary>
 /// <remarks>
-/// <para>
-/// A popup anchored under a 38px field is a fine way to choose from a list with a mouse and a
-/// hostile one with a thumb: the rows are small, they land under the hand, and a long list runs off
-/// the bottom of a phone. The sheet answers all three — full-width rows sized for a finger, near the
-/// bottom of the screen where the thumb already is, and scrolling in its own right.
-/// </para>
-/// <para>
-/// Unlike a <see cref="Sheet"/> declared in a page, this one is put into the window's
-/// <see cref="OverlayLayer"/> by <see cref="Show"/>. It can be: it is created in code and owns no
-/// bindings to a <c>DataContext</c> it would lose on the way.
-/// </para>
+/// Used where a popup under a field would be too small for a finger. It is created in code and shown over the window with Show. For a sheet declared on a page, use <see cref="Sheet"/>.
 /// </remarks>
 [TemplatePart("PART_Items", typeof(ListBox))]
 public class SelectionSheet : Sheet

@@ -8,18 +8,28 @@ namespace AvaloniaControls.Kit.Controls;
 /// <summary>An anchored surface built on Avalonia's native light-dismiss and placement handling.</summary>
 public class Popover : Flyout
 {
-    /// <summary>Provides opened for target.</summary>
+    /// <summary>Raised after the popover opens.</summary>
     public event EventHandler? OpenedForTarget;
-    /// <summary>Provides close requested.</summary>
+    /// <summary>Raised before the popover closes. Set <c>Cancel</c> to keep it open.</summary>
     public event EventHandler<CancelEventArgs>? CloseRequested;
-    /// <summary>Provides popover.</summary>
+    /// <summary>Creates a <see cref="Popover"/>.</summary>
     public Popover()
     {
         Opened += (_, _) => OpenedForTarget?.Invoke(this, EventArgs.Empty);
         Closing += (_, args) => CloseRequested?.Invoke(this, args);
         Placement = PlacementMode.Bottom;
     }
-    /// <summary>Provides open for.</summary>
+    /// <inheritdoc />
+    protected override Control CreatePresenter() => new PopoverPresenter { [!ContentControl.ContentProperty] = this[!ContentProperty] };
+
+    /// <summary>Opens the popover beside a control.</summary>
     public void OpenFor(Control target)
     { ArgumentNullException.ThrowIfNull(target); ShowAt(target); }
+}
+
+/// <summary>The surface a <see cref="Popover"/> draws its content on.</summary>
+public class PopoverPresenter : FlyoutPresenter
+{
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(PopoverPresenter);
 }

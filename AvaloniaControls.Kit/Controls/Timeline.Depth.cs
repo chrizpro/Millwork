@@ -5,27 +5,25 @@ using Avalonia.Controls.Primitives;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides timeline. depth.</summary>
+/// <summary>Which side of a <see cref="Timeline"/>'s line its entries are on.</summary>
 public enum TimelineAlignment
 {
-    /// <summary>Right.</summary>
+    /// <summary>To the right of the line.</summary>
     Right,
-    /// <summary>Left.</summary>
+    /// <summary>To the left of the line.</summary>
     Left,
-    /// <summary>Alternate.</summary>
+    /// <summary>On both sides in turn, the first to the right.</summary>
     Alternate,
-    /// <summary>AlternateReverse.</summary>
+    /// <summary>On both sides in turn, the first to the left.</summary>
     AlternateReverse,
 }
-/// <summary>Provides timeline. depth.</summary>
 public partial class Timeline
 {
     /// <summary>Identifies the Alignment property.</summary>
     public static readonly StyledProperty<TimelineAlignment> AlignmentProperty = AvaloniaProperty.Register<Timeline, TimelineAlignment>(nameof(Alignment));
-    /// <summary>Provides alignment.</summary>
+    /// <summary>Which side of the line the entries are on.</summary>
     public TimelineAlignment Alignment { get => GetValue(AlignmentProperty); set => SetValue(AlignmentProperty, value); }
 }
-/// <summary>Provides timeline. depth.</summary>
 public partial class TimelineItem
 {
     private Grid? _timelineLayout;
@@ -58,9 +56,9 @@ public partial class TimelineItem
     public static readonly StyledProperty<object?> OppositeContentProperty = AvaloniaProperty.Register<TimelineItem, object?>(nameof(OppositeContent));
     /// <summary>Identifies the OppositeContentTemplate property.</summary>
     public static readonly StyledProperty<IDataTemplate?> OppositeContentTemplateProperty = AvaloniaProperty.Register<TimelineItem, IDataTemplate?>(nameof(OppositeContentTemplate));
-    /// <summary>Provides opposite content.</summary>
+    /// <summary>What stands on the other side of the line, such as a date.</summary>
     public object? OppositeContent { get => GetValue(OppositeContentProperty); set => SetValue(OppositeContentProperty, value); }
-    /// <summary>Provides opposite content template.</summary>
+    /// <summary>How the content on the other side is drawn.</summary>
     public IDataTemplate? OppositeContentTemplate { get => GetValue(OppositeContentTemplateProperty); set => SetValue(OppositeContentTemplateProperty, value); }
     private void UpdateOpposite() => PseudoClasses.Set(":has-opposite", OppositeContent is not null);
     internal void SyncPosition(int index, TimelineAlignment alignment)

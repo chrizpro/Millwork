@@ -6,7 +6,7 @@ using Avalonia.Media;
 namespace AvaloniaControls.Kit.Controls;
 
 /// <summary>A person or entity representation with image, initials fallback, and optional presence status.</summary>
-[PseudoClasses(":small", ":medium", ":large", ":circle", ":square", ":has-source", ":has-fallback", ":has-status", ":status-success", ":status-warning", ":status-danger", ":tone-1", ":tone-2", ":tone-3", ":tone-4")]
+[PseudoClasses(":small", ":medium", ":large", ":circle", ":square", ":has-source", ":has-fallback", ":has-content", ":has-status", ":status-success", ":status-warning", ":status-danger", ":tone-1", ":tone-2", ":tone-3", ":tone-4")]
 public class Avatar : ContentControl
 {
     /// <summary>Defines the <see cref="ImageStretch"/> property.</summary>
@@ -74,7 +74,7 @@ public class Avatar : ContentControl
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property is var property && (property == SourceProperty || property == SizeProperty || property == ShapeProperty || property == StatusProperty || property == FallbackContentProperty ||
+        if (change.Property is var property && (property == SourceProperty || property == SizeProperty || property == ShapeProperty || property == StatusProperty || property == FallbackContentProperty || property == ContentProperty ||
             property == AutoColorProperty || property == ColorSeedProperty || property == InitialsProperty))
         {
             UpdatePseudoClasses();
@@ -116,6 +116,7 @@ public class Avatar : ContentControl
         PseudoClasses.Set(":square", Shape == AvatarShape.Square);
         PseudoClasses.Set(":has-source", Source is not null);
         PseudoClasses.Set(":has-fallback", FallbackContent is not null);
+        PseudoClasses.Set(":has-content", Content is not null && FallbackContent is null && Source is null);
         PseudoClasses.Set(":has-status", Status != AvatarStatus.None);
         PseudoClasses.Set(":status-success", Status == AvatarStatus.Success);
         PseudoClasses.Set(":status-warning", Status == AvatarStatus.Warning);

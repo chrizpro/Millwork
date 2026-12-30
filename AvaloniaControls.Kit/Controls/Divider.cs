@@ -55,6 +55,8 @@ public class Divider : TemplatedControl
     {
         if (_labelGrid is null) return;
         _labelGrid.ColumnDefinitions[0].Width = LabelAlignment == HorizontalAlignment.Left ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
+        // A label at one end starts at the edge, so it lines up with whatever is above it.
+        if (_labelGrid.Children[1] is TextBlock label) label.Margin = new Thickness(LabelAlignment == HorizontalAlignment.Left ? 0 : 12, 0, LabelAlignment == HorizontalAlignment.Right ? 0 : 12, 0);
         _labelGrid.ColumnDefinitions[2].Width = LabelAlignment == HorizontalAlignment.Right ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
     }
 

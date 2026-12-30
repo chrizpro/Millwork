@@ -257,8 +257,8 @@ public partial class Alert : ContentControl
     /// <summary>Raised after opening.</summary>
     public event EventHandler? Opened;
 
-    /// <summary>Raised before closing. Set Cancel to keep the alert open; the arguments are <see cref="AlertClosingEventArgs"/>.</summary>
-    public event EventHandler<CancelEventArgs>? Closing;
+    /// <summary>Raised before closing. Its arguments say why. Set <c>Cancel</c> to keep the alert open.</summary>
+    public event EventHandler<AlertClosingEventArgs>? Closing;
 
     /// <summary>Raised after closing.</summary>
     public event EventHandler? Closed;
@@ -318,7 +318,7 @@ public partial class Alert : ContentControl
     protected virtual void OnOpened() => Opened?.Invoke(this, EventArgs.Empty);
 
     /// <summary>Raises <see cref="Closing"/>. Override to apply a reusable closing policy.</summary>
-    protected virtual void OnClosing(CancelEventArgs e) => Closing?.Invoke(this, e);
+    protected virtual void OnClosing(AlertClosingEventArgs e) => Closing?.Invoke(this, e);
 
     /// <summary>Raises <see cref="Closed"/>.</summary>
     protected virtual void OnClosed() => Closed?.Invoke(this, EventArgs.Empty);
@@ -437,8 +437,9 @@ public partial class Alert : ContentControl
 
         var reason = _pendingReason;
         _pendingReason = AlertCloseReason.Programmatic;
-        CancelEventArgs args = IsOpen ? new CancelEventArgs() : new AlertClosingEventArgs(reason);
-        if (IsOpen) OnOpening(args); else OnClosing(args);
+        CancelEventArgs args;
+        if (IsOpen) OnOpening(args = new CancelEventArgs());
+        else { var closing = new AlertClosingEventArgs(reason); args = closing; OnClosing(closing); }
 
         if (args.Cancel)
         {

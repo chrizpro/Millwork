@@ -87,8 +87,6 @@ public partial class Dialog : ContentControl
     public static readonly StyledProperty<double> SurfaceMaxWidthProperty = AvaloniaProperty.Register<Dialog, double>(nameof(SurfaceMaxWidth), 480, coerce: (_, value) => double.IsNaN(value) ? 480 : Math.Max(0, value));
     /// <summary>Defines the <see cref="SurfaceMaxHeight"/> property.</summary>
     public static readonly StyledProperty<double> SurfaceMaxHeightProperty = AvaloniaProperty.Register<Dialog, double>(nameof(SurfaceMaxHeight), double.PositiveInfinity, coerce: (_, value) => double.IsNaN(value) ? double.PositiveInfinity : Math.Max(0, value));
-    /// <summary>Defines the <see cref="SurfacePadding"/> property.</summary>
-    public static readonly StyledProperty<Thickness> SurfacePaddingProperty = AvaloniaProperty.Register<Dialog, Thickness>(nameof(SurfacePadding), new Thickness(24));
     /// <summary>Defines the <see cref="ScrimBrush"/> property.</summary>
     public static readonly StyledProperty<IBrush?> ScrimBrushProperty = AvaloniaProperty.Register<Dialog, IBrush?>(nameof(ScrimBrush));
     /// <summary>Defines the legacy <see cref="Dismissed"/> event.</summary>
@@ -122,11 +120,11 @@ public partial class Dialog : ContentControl
     public IDataTemplate? FooterTemplate { get => GetValue(FooterTemplateProperty); set => SetValue(FooterTemplateProperty, value); }
     /// <summary>Gets or sets whether the close button, Escape and the scrim may close the dialog.</summary>
     public bool IsDismissible { get => GetValue(IsDismissibleProperty); set => SetValue(IsDismissibleProperty, value); }
-    /// <summary>Allows Escape dismissal when IsDismissible is true.</summary>
+    /// <summary>Whether Escape closes the dialog. <see cref="IsDismissible"/> has to be true as well.</summary>
     public bool CloseOnEscape { get => GetValue(CloseOnEscapeProperty); set => SetValue(CloseOnEscapeProperty, value); }
-    /// <summary>Allows outside-surface pointer dismissal when IsDismissible is true.</summary>
+    /// <summary>Whether pressing beside the dialog closes it. <see cref="IsDismissible"/> has to be true as well.</summary>
     public bool CloseOnScrim { get => GetValue(CloseOnScrimProperty); set => SetValue(CloseOnScrimProperty, value); }
-    /// <summary>Shows the built-in close affordance when IsDismissible is true. Custom CloseCommand affordances remain available.</summary>
+    /// <summary>Whether the close button is shown. <see cref="IsDismissible"/> has to be true as well.</summary>
     public bool ShowCloseButton { get => GetValue(ShowCloseButtonProperty); set => SetValue(ShowCloseButtonProperty, value); }
     /// <summary>
     /// How wide the surface can be: small, medium (the default), large or extra large, or the whole screen. A
@@ -155,11 +153,9 @@ public partial class Dialog : ContentControl
     public double SurfaceMaxWidth { get => GetValue(SurfaceMaxWidthProperty); set => SetValue(SurfaceMaxWidthProperty, value); }
     /// <summary>Maximum surface height. The body scrolls while the header and footer remain visible.</summary>
     public double SurfaceMaxHeight { get => GetValue(SurfaceMaxHeightProperty); set => SetValue(SurfaceMaxHeightProperty, value); }
-    /// <summary>Padding inside the dialog surface.</summary>
-    public Thickness SurfacePadding { get => GetValue(SurfacePaddingProperty); set => SetValue(SurfacePaddingProperty, value); }
     /// <summary>The overlay brush. Defaults to the theme scrim token.</summary>
     public IBrush? ScrimBrush { get => GetValue(ScrimBrushProperty); set => SetValue(ScrimBrushProperty, value); }
-    /// <summary>A command for close affordances in custom templates.</summary>
+    /// <summary>Closes the dialog. Bind a close button of your own to it.</summary>
     public ICommand CloseCommand => _closeCommand;
 
     /// <summary>Raised before the dialog opens. Set Cancel to keep it closed.</summary>
@@ -170,7 +166,7 @@ public partial class Dialog : ContentControl
     public event EventHandler<DialogClosingEventArgs>? Closing;
     /// <summary>Raised after the dialog closes.</summary>
     public event EventHandler<DialogClosedEventArgs>? Closed;
-    /// <summary>Raised after a dismiss affordance closes the dialog. Retained for compatibility.</summary>
+    /// <summary>Raised after people close the dialog with the close button, Escape or a press beside it. <see cref="Closed"/> also covers your own code.</summary>
     public event EventHandler<RoutedEventArgs> Dismissed { add => AddHandler(DismissedEvent, value); remove => RemoveHandler(DismissedEvent, value); }
 
     /// <summary>Opens the dialog. Returns false when opening is canceled.</summary>

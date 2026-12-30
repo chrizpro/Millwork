@@ -35,7 +35,7 @@ public enum DateSelectionMode
 }
 
 /// <summary>A small mark under a day of a <see cref="Calendar"/>: an appointment, a deadline, a day with something on it.</summary>
-public sealed class CalendarMarker
+public sealed class CalendarMarker : AvaloniaObject
 {
     /// <summary>Creates an empty marker.</summary>
     public CalendarMarker() { }
@@ -48,14 +48,38 @@ public sealed class CalendarMarker
         Label = label;
     }
 
+    /// <summary>Defines the <see cref="Date"/> property.</summary>
+    public static readonly StyledProperty<DateTimeOffset> DateProperty =
+        AvaloniaProperty.Register<CalendarMarker, DateTimeOffset>(nameof(Date));
+
     /// <summary>The day the marker belongs to. Only the date counts, not the time.</summary>
-    public DateTimeOffset Date { get; set; }
+    public DateTimeOffset Date
+    {
+        get => GetValue(DateProperty);
+        set => SetValue(DateProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="Brush"/> property.</summary>
+    public static readonly StyledProperty<IBrush?> BrushProperty =
+        AvaloniaProperty.Register<CalendarMarker, IBrush?>(nameof(Brush));
 
     /// <summary>The color of the dot. Unset, it uses the primary color.</summary>
-    public IBrush? Brush { get; set; }
+    public IBrush? Brush
+    {
+        get => GetValue(BrushProperty);
+        set => SetValue(BrushProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="Label"/> property.</summary>
+    public static readonly StyledProperty<string?> LabelProperty =
+        AvaloniaProperty.Register<CalendarMarker, string?>(nameof(Label));
 
     /// <summary>What is on that day, such as "Dentist". Read by screen readers.</summary>
-    public string? Label { get; set; }
+    public string? Label
+    {
+        get => GetValue(LabelProperty);
+        set => SetValue(LabelProperty, value);
+    }
 }
 
 /// <summary>
@@ -76,6 +100,9 @@ public sealed class CalendarMarker
 [PseudoClasses(":small", ":medium", ":large", ":readonly")]
 public class Calendar : TemplatedControl
 {
+    /// <inheritdoc />
+    protected override Type StyleKeyOverride => typeof(Calendar);
+
     /// <summary>Defines the <see cref="SelectionMode"/> property.</summary>
     public static readonly StyledProperty<DateSelectionMode> SelectionModeProperty =
         AvaloniaProperty.Register<Calendar, DateSelectionMode>(nameof(SelectionMode));
@@ -125,8 +152,7 @@ public class Calendar : TemplatedControl
         AvaloniaProperty.Register<Calendar, bool>(nameof(ShowTodayButton));
 
     /// <summary>Defines the <see cref="IsReadOnly"/> property.</summary>
-    public static readonly StyledProperty<bool> IsReadOnlyProperty =
-        AvaloniaProperty.Register<Calendar, bool>(nameof(IsReadOnly));
+    public static readonly StyledProperty<bool> IsReadOnlyProperty = FieldProperties.IsReadOnlyProperty.AddOwner<Calendar>();
 
     /// <summary>Defines the <see cref="Size"/> property.</summary>
     public static readonly StyledProperty<ControlSize> SizeProperty =
@@ -156,6 +182,7 @@ public class Calendar : TemplatedControl
         SelectedDates.CollectionChanged += OnCollectionChanged;
         DisabledDates.CollectionChanged += OnCollectionChanged;
         Markers.CollectionChanged += OnCollectionChanged;
+        Markers.TrackItemPropertyChanged(_ => Refresh());
         UpdateState();
     }
 

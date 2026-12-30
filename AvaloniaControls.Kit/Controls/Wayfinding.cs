@@ -3,6 +3,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 
 namespace AvaloniaControls.Kit.Controls;
 
@@ -21,8 +22,7 @@ public sealed class BreadcrumbEventArgs(object? item, int index) : EventArgs
 /// current page and is not a link.
 /// </summary>
 /// <remarks>
-/// A long path collapses its middle to <c>…</c> once it has more than <see cref="MaxItems"/>
-/// crumbs, keeping the root and the most recent; pressing the ellipsis shows the rest.
+/// A path with more than <see cref="MaxItems"/> crumbs shows its root, … and the last crumbs. Pressing … shows the rest.
 /// </remarks>
 public partial class Breadcrumb : ItemsControl
 {
@@ -33,7 +33,7 @@ public partial class Breadcrumb : ItemsControl
 
     /// <summary>Defines the <see cref="CollapsedLabel"/> property.</summary>
     public static readonly StyledProperty<string> CollapsedLabelProperty = AvaloniaProperty.Register<Breadcrumb, string>(nameof(CollapsedLabel), "…", inherits: true);
-    /// <summary>Label of the collapsed-middle expansion affordance.</summary>
+    /// <summary>What a screen reader says for the button that shows the hidden middle items.</summary>
     public string CollapsedLabel { get => GetValue(CollapsedLabelProperty); set => SetValue(CollapsedLabelProperty, value); }
 
     /// <summary>Defines the <see cref="Separator"/> property.</summary>
@@ -218,11 +218,19 @@ public class BreadcrumbItem : Avalonia.Controls.Button
         set => SetValue(SeparatorProperty, value);
     }
 
+    /// <summary>Defines the <see cref="IsCurrent"/> property.</summary>
+    public static readonly DirectProperty<BreadcrumbItem, bool> IsCurrentProperty =
+        AvaloniaProperty.RegisterDirect<BreadcrumbItem, bool>(nameof(IsCurrent), owner => owner.IsCurrent);
+    private bool _isCurrent;
     /// <summary>Whether this crumb is the current page.</summary>
-    public bool IsCurrent { get; private set; }
+    public bool IsCurrent { get => _isCurrent; private set => SetAndRaise(IsCurrentProperty, ref _isCurrent, value); }
 
+    /// <summary>Defines the <see cref="IsEllipsis"/> property.</summary>
+    public static readonly DirectProperty<BreadcrumbItem, bool> IsEllipsisProperty =
+        AvaloniaProperty.RegisterDirect<BreadcrumbItem, bool>(nameof(IsEllipsis), owner => owner.IsEllipsis);
+    private bool _isEllipsis;
     /// <summary>Whether this crumb stands in for the collapsed middle of the path.</summary>
-    public bool IsEllipsis { get; private set; }
+    public bool IsEllipsis { get => _isEllipsis; private set => SetAndRaise(IsEllipsisProperty, ref _isEllipsis, value); }
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(BreadcrumbItem);
@@ -247,17 +255,17 @@ public class BreadcrumbItem : Avalonia.Controls.Button
 /// progress through them drawn as a row of markers above the current step's content.
 /// </summary>
 /// <remarks>
-/// Derives from <see cref="TabControl"/>: a step is a tab with a different header, so items,
-/// selection and the content host are the framework's. What is new is the order. With
-/// <see cref="IsLinear"/> a step cannot be reached before the one in front of it. Named
-/// <c>Steps</c> to keep it apart from the plus-and-minus buttons of <see cref="NumericField"/>.
+/// A step is a tab with another header, so items, selection and the content come from Avalonia's TabControl. With <see cref="IsLinear"/>, people cannot skip a step.
 /// </remarks>
 [PseudoClasses(":first-step", ":last-step")]
 public partial class Steps : TabControl
 {
+    // Every item is in view already. The framework's own scrolling would also move the page, which then opens part way down.
+    static Steps() => AutoScrollToSelectedItemProperty.OverrideDefaultValue<Steps>(false);
+
     /// <summary>Defines the <see cref="CanMoveTo"/> property.</summary>
     public static readonly StyledProperty<Func<int, bool>?> CanMoveToProperty = AvaloniaProperty.Register<Steps, Func<int, bool>?>(nameof(CanMoveTo), null);
-    /// <summary>Composable policy for Next, Back, and direct step selection.</summary>
+    /// <summary>Decides whether people can go to a step.</summary>
     public Func<int, bool>? CanMoveTo { get => GetValue(CanMoveToProperty); set => SetValue(CanMoveToProperty, value); }
 
     /// <summary>Defines the <see cref="IsLinear"/> property.</summary>
@@ -406,7 +414,8 @@ public partial class Steps : TabControl
 
             // Pressing a marker past the furthest step reached is refused in a linear task: the step
             // in between has not been done.
-            if ((IsLinear && !_moving && index > FurthestIndex) || (index >= 0 && !OnCanMoveTo(index)))
+            // Before loading nobody has pressed anything: that is the app resuming a task part way through.
+            if ((IsLinear && !_moving && index > FurthestIndex && this.IsAttachedToVisualTree()) || (index >= 0 && !OnCanMoveTo(index)))
             {
                 _rejecting = true;
                 try { SetCurrentValue(SelectedIndexProperty, change.GetOldValue<int>()); }

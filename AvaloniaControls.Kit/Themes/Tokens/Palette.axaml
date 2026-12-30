@@ -52,5 +52,7 @@
     <Color x:Key="KitWarning100">#FFFBEDD6</Color>
     <Color x:Key="KitWarning500">#FFD98A24</Color>
     <Color x:Key="KitWarning300">#FFEDB05C</Color>
+    <Color x:Key="KitInfo500">#FF2B8FC4</Color>
+    <Color x:Key="KitInfo300">#FF6BBDE6</Color>
 
 </ResourceDictionary>

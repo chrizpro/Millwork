@@ -4,29 +4,27 @@ using Avalonia.Media;
 
 namespace AvaloniaControls.Kit.Controls;
 
-/// <summary>Provides chart region event args.</summary>
+/// <summary>The part of a plot someone dragged out.</summary>
 public sealed class ChartRegionEventArgs(double start, double end, double minimum, double maximum) : EventArgs
 {
-    /// <summary>Provides start fraction.</summary>
+    /// <summary>Where the region starts along the plot, from 0 to 1.</summary>
     public double StartFraction { get; } = start;
-    /// <summary>Provides end fraction.</summary>
+    /// <summary>Where the region ends along the plot, from 0 to 1.</summary>
     public double EndFraction { get; } = end;
-    /// <summary>Provides minimum.</summary>
+    /// <summary>The lowest value inside the region.</summary>
     public double Minimum { get; } = minimum;
-    /// <summary>Provides maximum.</summary>
+    /// <summary>The highest value inside the region.</summary>
     public double Maximum { get; } = maximum;
 }
-/// <summary>Provides chart base. brush.</summary>
-public abstract partial class ChartBase
+/// <summary>Region selection.</summary>
+public abstract partial class CartesianChartBase
 {
-    /// <summary>Provides enable brush selection.</summary>
-    public bool EnableBrushSelection { get; set; }
-    /// <summary>Provides region selected.</summary>
+    /// <summary>Raised when someone drags out a region of the plot.</summary>
     public event EventHandler<ChartRegionEventArgs>? RegionSelected;
     private Point? _brushStart, _brushEnd;
     private bool BeginBrush(PointerPressedEventArgs args)
     {
-        if (!EnableBrushSelection || !Cartesian || !args.KeyModifiers.HasFlag(KeyModifiers.Shift) || !args.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return false;
+        if (!EnableBrushSelection || !SupportsZoom || !args.KeyModifiers.HasFlag(KeyModifiers.Shift) || !args.GetCurrentPoint(this).Properties.IsLeftButtonPressed) return false;
         _brushStart = _brushEnd = args.GetPosition(this); args.Pointer.Capture(this); args.Handled = true; InvalidateVisual(); return true;
     }
     private bool UpdateBrush(PointerEventArgs args)
@@ -43,14 +41,14 @@ public abstract partial class ChartBase
         double Domain(double fraction) => ValueAxis?.IsLogarithmic == true && min > 0 ? Math.Exp(Math.Log(min) + fraction * (Math.Log(max) - Math.Log(min))) : min + fraction * (max - min);
         RegionSelected?.Invoke(this, new(Math.Clamp((rectangle.Left - plot.Left) / Math.Max(1, plot.Width), 0, 1), Math.Clamp((rectangle.Right - plot.Left) / Math.Max(1, plot.Width), 0, 1), Domain(low), Domain(high))); return true;
     }
-    /// <summary>Provides draw interaction overlay.</summary>
-    protected void DrawInteractionOverlay(DrawingContext context)
+    /// <inheritdoc />
+    protected override void DrawInteractionOverlay(DrawingContext context)
     {
         if (_brushStart is { } start && _brushEnd is { } end)
         {
             var rectangle = new Rect(start, end).Normalize().Intersect(ViewportPlot);
             context.DrawRectangle(new SolidColorBrush(Color.FromArgb(35, 50, 120, 220)), new Pen(Primary, 1), rectangle);
         }
-        if (HighlightedItem is { } item && ViewportPlot.Contains(item.Position)) context.DrawEllipse(null, new Pen(Primary, 2), item.Position, 7, 7);
+        base.DrawInteractionOverlay(context);
     }
 }
