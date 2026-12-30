@@ -1,320 +1,97 @@
 # Millwork
 
-A cross-platform Avalonia control library built on design tokens, with a documentation site whose
-figures and demos are the real controls rather than pictures of them.
+70+ components for [Avalonia](https://avaloniaui.net): form fields and validation, a data grid, charts, dialogs, navigation and
+mobile controls. They share one set of design tokens for light and dark, and run on desktop, mobile and in the browser.
 
-Desktop first, mobile second, one assembly for both. The library references **only** the core
-`Avalonia` package — no `Avalonia.Desktop`, no `Avalonia.Browser` — which is what lets the same
-binary load on Windows, macOS, Linux, Android, iOS and WebAssembly with no platform-specific variant.
+![Fairweather, an app built with Millwork](.github/images/fairweather.png)
 
-```xml
-<Application.Styles>
-    <FluentTheme />
-    <mw:MillworkTheme />
-</Application.Styles>
+> [!NOTE]
+> **Early release.** The API may change between versions. Desktop is the most tested; mobile is experimental.
+
+## Install
+
+```sh
+dotnet add package Millwork
 ```
 
----
+You need .NET 10 and Avalonia 11.3. The first version is not on nuget.org yet. Until it is, run `scripts/pack-local.ps1` to build
+the package yourself, as described in [Testing a local NuGet package](docs/guide/local-nuget.md).
 
-## Test as a local NuGet package
-
-Run `.\scripts\pack-local.ps1` in PowerShell to pack the library, register a local NuGet feed,
-and verify the desktop playground builds against the package. Add `-RunPlayground` to launch it.
-The normal playground workflow continues to use a project reference for quick development.
-See [the local NuGet guide](docs/guide/local-nuget.md) for Rider installation, `.csproj` references,
-and testing from a separate consumer app.
-
-## Three solutions in this repository
-
-- **`Millwork.slnx`** (or its legacy `Millwork.sln`): develop the library, run the
-  tests, and use the documentation playground with project references.
-- **`Millwork.Verification.slnx`**: manually verify the actual NuGet package using a separate
-  consumer app with desktop, browser, Android, and iOS hosts. Includes one page per component,
-  editable property examples, event logging, and property checklists with results for each platform.
-- **`Fairweather.slnx`**: a showcase app built only from the NuGet package. It uses most of the
-  controls and overrides many of them. See [its README](showcase/README.md).
-
-Run `.\scripts\refresh-verification.ps1 -Run` to build a local package and launch the desktop
-consumer. See [the verification solution guide](verification/README.md) for setup, example files,
-and the manual testing workflow. Community contributors can use either solution according to
-whether they are developing the library or checking package-consumer behavior.
-
-## The controls
-
-| Control | What it is |
-| --- | --- |
-| **Button** | Six emphasis variants, three sizes, an icon slot on either side, pill/square shapes, and a loading state that suppresses both `Click` and `Command`. |
-| **Dropdown** | Single-select field with label, helper and error text, two treatments, a leading icon, a clear button and a loading state. Opens a **sheet** instead of a popup on a phone. Derives from `ComboBox`. |
-| **Card** | Header, media, body, expandable region, footer and action slots; three surface variants with an elevation ramp; click, selection, loading, busy and empty states. |
-| **Slider** | Label with a live value readout, helper and error text, three sizes, ticks with optional snapping, both orientations, and a value bubble while dragging. Derives from `Slider`. |
-| **Sheet** | A panel that rises from the bottom over a scrim, dismissed by dragging it down, tapping outside, or Escape. |
-| **RichTextEditor** | Markdown editor with a formatting toolbar, keyboard shortcuts and a live preview beside the source. Not a what-you-see editor — see its page for why. |
-| **Calendar** | A month on the page: choose a day, several days or a range, mark busy days with dots, and limit what can be chosen. Month and year grids make far dates quick to reach. |
-| **Compare** | Two pieces of content in one space with a draggable divider, horizontal or vertical, with labels and keyboard control. |
-| **MeterGroup** | One bar divided into labeled segments with a legend, for shares of a whole such as storage or a budget. |
-| **Splitter** | Two resizable panes with minimum sizes, a collapsible first pane and keyboard resizing. Nest them for more panes. |
-| **Rating** | Keyboard-operable bounded star selector with a two-way value, configurable maximum, shared size ramp and display-only state. |
-| **Avatar** | Image or initials identity surface with circle/square forms and semantic presence indicators. |
-| **Alert** | A message with a severity, title, action and close button, in the flow of a page. For a self-hiding message over the screen, see **Toast and Snackbar**. |
-| **TextField family** | `TextField` (which is also the password field, with `IsPassword`), multiline `TextArea`, `SearchBar`, and bounded `NumericField` share labels, helper/error text, filled/outlined variants, and size ramps. |
-| **Switch** | Immediate binary-setting control with three track sizes, and an optional label that turns it into a full settings row. |
-| **ListItem** | Touch-friendly application and settings rows with leading, supporting, trailing, value, and selected-state affordances. |
-| **Divider / Badge** | Horizontal or vertical separation, optionally labeled (`OR`, a date); and counts capped at `99+` that hide at zero, dots and short text in five color variants. |
-| **Progress** | One progress control with four looks: a bar (with label, percentage and buffer), a ring, a gauge and segments. Works inside a `Button` and a `DataGrid` column. |
-| **Dialog / AlertDialog** | In-tree modal surfaces with two-way open state, headings, and dismiss events. |
-| **Tooltip** | Compact contextual-label surface for icon-only actions and flyouts. |
-| **NavigationStack** | Push and pop pages with a slide between them. The platform back request (the Android back button and gesture) and Alt+Left both pop one, and only when there is one to pop. |
-| **NavigationDrawer** | A panel of top-level destinations that slides in from the leading edge over a scrim, with a two-way open state. |
-| **SlideToConfirm** | A pill-shaped track with a circle you drag to the end and hold before an action fires. For hard-to-undo actions on touch screens. |
-| **Tabs / Carousel** | A tab strip over swipeable content, and full-width swipeable pages with dots, optional arrows and autoplay. Derive from `TabControl` and Avalonia's `Carousel`. |
-| **ActionSheet** | A `Sheet` of full-width actions that closes when one is chosen, with destructive and stay-open items. |
-| **SectionedList / ListSection / EmptyState** | Captioned groups of rows that ask for more near the end of the scroll, and what to show when there is nothing to list. |
-| **ToastHost** | Queued, auto-dismissing messages with severity and an optional action, shown with one method call. |
-| **Chip** | Filter chips that toggle and input chips that can be removed. Derives from `ToggleButton`. |
-| **SegmentedControl** | A single-select track of equal segments. Derives from `ListBox`. |
-| **OtpField** | One-time code and PIN entry into a row of boxes, backed by a real `TextBox` so the numeric keyboard and paste work. |
-| **DateTimeField / TimeField** | Label, helper and error text around the framework date and time wheels. `DateTimeField` picks a date, and a time too with `IncludeTime`; `TimeField` picks a time of day only. |
-| **Dial** | A rotary knob whose value follows the angle of the pointer, with ticks, snapping, any start and sweep angle, and a drag that does not wrap past either end. Derives from `RangeBase`. |
-| **ColorPicker / ColorField / ColorPalette** | A saturation and brightness square, hue and opacity strips, a hex field and swatches, all editing one `Color`; and a form field that opens it in a popup, or a sheet on a phone. Built on the core `HsvColor`. |
-| **DataGrid** | Sortable, searchable, pageable table with single, multiple and toggle selection, resizable and flexible columns, formatted or templated cells, striping, density, and loading and empty states. Its rows are a `ListBox`. |
-
-Plus the primitives they are built from: `Skeleton`, `SelectionSheet`.
-
-### Validation
-
-Rules attach to any form control and write their message where that control already shows errors.
-A `Form` checks them all before it submits.
+Add the theme in `App.axaml`, after the theme you already have:
 
 ```xml
-<mw:Form Command="{Binding CreateAccountCommand}">
-    <StackPanel>
-        <mw:ValidationSummary />
-        <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
-        <mw:TextField IsPassword="True" x:Name="Password" Label="Password" mw:Validation.Rule="required|min:12" />
-        <mw:TextField IsPassword="True" Label="Confirm password" mw:Validation.Rule="required|matches:Password" />
-        <mw:Button Content="Create account" Command="{Binding $parent[mw:Form].SubmitCommand}" />
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:mw="urn:millwork">
+    <Application.Styles>
+        <FluentTheme />
+        <mw:MillworkTheme />
+    </Application.Styles>
+</Application>
+```
+
+Millwork styles only its own controls, so nothing else in your app changes.
+
+## Use
+
+```xml
+<mw:Form Command="{Binding SaveCommand}">
+    <StackPanel Spacing="16">
+        <mw:TextField Label="Email" Text="{Binding Email}" mw:Validation.Rule="required|email" />
+        <mw:Dropdown Label="Plan" ItemsSource="{Binding Plans}" SelectedItem="{Binding Plan}" />
+        <mw:Button Content="Save" Command="{Binding $parent[mw:Form].SubmitCommand}" />
     </StackPanel>
 </mw:Form>
 ```
 
-- **Rules**: required, min/max length, pattern, email, url, range, matches, and custom or
-  asynchronous functions — as elements, or in a short form.
-- **Interaction modes**: Eager (the default: quiet while typing, checked on leaving the field, then
-  live until fixed), Aggressive, Lazy and Passive — set once on the form.
-- **Messages** go into `ErrorText` *beneath* any value you set yourself, so a server's error wins;
-  everything else gets an `invalid` class and a `ValidationMessage`.
-- **Forms** submit only when every field passes, wait for asynchronous rules, focus the first
-  problem, and list what is wrong in a `ValidationSummary`.
+The command runs when every field is right. Until then, each field shows its own message, and the first one gets the focus.
 
-It is deliberately not a schema system. Rules that belong to the model still go through
-`INotifyDataErrorInfo` and Avalonia's own binding validation. The documentation site has
-it as a section of its own: concepts, guides, worked examples and a full API reference.
+## What is in it
 
----
+| | |
+| --- | --- |
+| **Forms** | Text, number, date, time, color, code and file fields, dropdown, autocomplete, slider, rating, switch, [validation rules](docs/validation/index.md) |
+| **Data** | [Data grid](docs/components/data-grid.md) with sorting, filters, paging and editing, tree grid, lists, pick list, calendar |
+| **Charts** | Line, area, bar, pie, scatter, radar, heat map, histogram, box plot, sparkline |
+| **Feedback** | Dialog, sheet, alert, toast, tooltip, popover, progress, skeleton |
+| **Navigation** | Tabs, steps, breadcrumb, drawer, page stack, bottom navigation, command palette |
+| **Tools** | The [Inspector](docs/inspector/index.md), which opens beside your running app and shows why a control looks the way it does |
 
-## Four ideas the library is built on
+Start with [Getting started](docs/guide/getting-started.md), or go to the [list of components](docs/components/index.md). Every one has
+a page with examples and its API. [Fairweather](showcase/README.md), in the picture, is an app built from the package, and its
+source is here too.
 
-### 1. No control template contains a literal color
+## A note from the author
 
-Every visual value resolves through a named token. Restyling the whole set is a matter of
-redefining a handful of resources, not forking a template.
+Getting a library of this size properly polished takes a lot of time, and I would hate to do all of that for something nobody
+uses. So I am putting Millwork out early, to see whether it is useful to you.
 
-```xml
-<ResourceDictionary.ThemeDictionaries>
-    <ResourceDictionary x:Key="Light">
-        <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#FF0E7C66" />
-    </ResourceDictionary>
-</ResourceDictionary.ThemeDictionaries>
-```
+**If you find a bug, tell me.** I aim to look at every report within 48 hours. When I approve one, a bug bot
+([Claude](https://claude.com/claude-code), an AI) writes the fix, and I review it before it goes in. That is how one person can keep
+up with a library this big, and it means that a clear report can turn into a fix quickly.
 
-The documentation site's CSS palette is **generated from those same resource dictionaries** by a
-test that asks the live theme for each value. The site's colors cannot drift from the library's,
-because there is one source and the site is a projection of it.
+**If you like it, let me know that too.** A star is enough. If the project gets stars and interest, I will put more time into it.
 
-### 2. Controls adapt on window width and input, never on the operating system
+## If you cannot wait for a fix
 
-`OperatingSystem.IsAndroid()` is the obvious thing to reach for and it is wrong in more cases than
-it is right: a snapped desktop window is 700px wide and wants the compact layout; a Windows tablet
-wants 44px targets; a WebAssembly build reports its platform as *the browser* whatever size it is.
+Many problems, above all ones with styling, can be worked around in your own app. Start at the top:
 
-So every adaptive control switches on two values instead — `FormFactor` (from the window's width)
-and `InputMode` (from the last pointer event). Both are inherited attached properties, so an
-application, a test, or the device frame on the documentation site can force either one.
+| Try | For example |
+| --- | --- |
+| **Set a property** on the control | `CornerRadius`, `Padding`, `Background`, or one of the control's own |
+| **Change a token** for the whole app or one page | [`MillworkBrushPrimary`](docs/guide/styling.md#change-colors-with-design-tokens) |
+| **Style a part inside the control** | [`mw\|Button.roomy /template/ StackPanel#PART_Layout`](docs/guide/styling.md#change-a-part-inside-a-control). It needs a class or a state before `/template/`. |
+| **Replace the template** | Copy the control's file from [Themes/Controls](Millwork/Themes/Controls) and change it. Your copy does not get later fixes. |
+| **Derive a control** and override what it does | [Extending controls](docs/guide/extending-controls.md) |
+| **Build your own package** with the fix | [Testing a local NuGet package](docs/guide/local-nuget.md). The MIT license allows it. |
 
-Two things hang off it that are not cosmetic:
+Charts are harder to change this way, because they are drawn in code. Please report the bug as well, so that it gets fixed for
+everybody, and say which workaround you used. The next person can use it too.
 
-- **Hover stops being an affordance.** Every hover style is gated on `:pointer`, so a tap never
-  fires one. A hover state that never runs on the device it was meant for is an affordance you
-  think you have and do not.
-- **Targets clear the touch floor.** `:touch` raises every interactive control to 44px, overriding
-  the size ramp — and the slider's *knob itself* grows, not an invisible box behind it.
+## Contributing
 
-### 3. Derive from the framework wherever it already has the hard part
-
-`Button`, `Dropdown`, `Slider`, `CheckBox` and `RadioButton` derive from Avalonia's own controls, so commands, selection,
- keyboard navigation, virtualization, snapping and drag handling are the framework's rather than a
-reimplementation. `Card` and `Sheet` are new because there was nothing to derive from.
-
-`DataGrid` is the in-between case. Avalonia's own grid ships in a separate package, and this library
-references only the core one, so the grid is new — but its rows are a `ListBox`, which is where
-selection, keyboard navigation and virtualization come from. Only the columns, the header and the
-filter-sort-page view in front of the rows are this library's.
-
-The rich text editor is the clearest case. A true what-you-see editor needs a document model of
-formatted runs and a caret that moves through them, and Avalonia has no `RichTextBox`. Storing
-**markdown** instead means caret, selection, undo, clipboard, input methods and accessibility all
-come from `TextBox`. What you give up is seeing bold as bold while you type it; what you get is a
-document that is a `string`. That trade is stated at the top of its documentation page, not buried.
-
-### 4. Every figure is a frame the real controls painted
-
-The images on the site are rendered by the test suite from the actual controls, in both theme
-variants, on every run. A figure cannot show something the library no longer does.
-
-Each figure shows **one component**, in the configurations its page talks about: no option panels,
-no neighboring controls. They are composed in `DocsFigures` rather than taken from the playground
-views, because a playground is the right shape for trying a control and the wrong one for a picture
-of it. Drawing them that way found four bugs the playground screenshots had been hiding: charts that
-never picked up the theme color, rating stars that did not render, a checkmark that overflowed the
-small checkbox, and a snackbar action drawn dark on dark.
-
-This is also how the visual review happens. Rendering to PNG and *looking at the result* caught
-things that reading AXAML never would: a busy scrim that did not dim because `Opacity` on a shared
-brush does not composite, white-on-red at 4.37:1, a footer divider hanging over nothing, and a
-selection sheet that opened showing one list row out of four.
-
----
-
-## The documentation site
-
-Static HTML with the Avalonia app embedded only where interaction is the point.
-
-An Avalonia application renders to a `<canvas>`, which means the browser cannot see inside it: text
-is not selectable, `Ctrl+F` finds nothing, and screen readers get nothing from the DOM. So the prose,
-tables and figures are documents, and only the playgrounds are a canvas.
-
-The site is split into sections, each with its own sidebar: **Guide**, **Components**, **Inspector**, **Validation**
-(rules, modes, forms, async, testing and an API reference), **C# API**, **Recipes**, **Release notes**
-(per-version notes, changelog, compatibility, versioning, roadmap) and a **Blog**. A blog post is a
-markdown file in `docs/blog/` with `title`, `date`, `description` and `tags` frontmatter; the index
-and the home page's latest posts are generated from them.
-
-Each component page is **overview → examples → API**, and each example section carries only its own
-properties rather than one panel with everything on it. Press **Try it** and the real controls start
-running in place, compiled to WebAssembly. **Desktop / Tablet / Phone** runs that same example at
-real device dimensions with the touch code path forced.
-
-Only one example runs at a time per page — each live one is a whole WebAssembly runtime, and several
-idling behind scrolled-past headings would make the page worse than the figures it replaced.
-
-`docs:playground` versions the otherwise stable Browser bootstrap URLs on every publish. The runtime
-assets themselves are fingerprinted, so this prevents a cached older loader from requesting WASM
-files replaced by a newer deploy.
-
-Two examples prove a documented claim rather than asserting it: the button's states example counts
-command runs, so turning `IsLoading` on visibly stops the count; the card's does the same for
-"a button inside the card does not activate the card".
-
-```sh
-npm run docs:dev          # the documentation site
-npm run docs:playground   # republish the WebAssembly app the site embeds
-```
-
----
-
-## Repository layout
-
-```
-Millwork/          the library
-  Adaptive/                    FormFactor, InputMode, the attached properties
-  Controls/                    Button, Card, Dropdown, Slider, Sheet, RichTextEditor, DataGrid,
-                               and the navigation, list and input controls a phone screen is built from
-  Primitives/                  Skeleton, SelectionSheet, PanTracker
-  Text/                        MarkdownSyntax, MarkdownRenderer
-  Validation/                  rules, interaction modes, and the attached properties that run them
-  Themes/Tokens/               colors, metrics, elevation, motion
-  Themes/Controls/             one ControlTheme per control
-
-Millwork.Playground/              the playground application, shared by every head
-Millwork.Playground.Desktop/      \
-Millwork.Playground.Browser/       |  the four heads
-Millwork.Playground.Android/       |
-Millwork.Playground.iOS/          /
-
-Millwork.Inspector/    the desktop inspector, a package of its own
-
-Millwork.Tests/    behavior tests and the figure renderer
-docs/                          the VitePress site
-```
-
-The library never references the playground. The playground references the library by project
-reference, so editing a control is immediately visible in it.
-
----
-
-## Building
-
-```sh
-dotnet build Millwork.slnx -c Release
-dotnet test                                        # all tests, and regenerates every figure
-dotnet run --project Millwork.Playground.Desktop      # the playground
-dotnet pack Millwork -c Release        # the nupkg
-```
-
-Figures land in `docs/public/snapshots`; review-only images in `artifacts/snapshots`.
-
-### What the tests actually cover
-
-Not assertions about pixels. They cover the things that break silently:
-
-- **Pure logic**, with no UI at all — every markdown formatting command, including toggling off,
-  empty selections and multi-line prefixes.
-- **Behavior a screenshot cannot show** — `IsLoading` swallowing activation, a press on a button
-  inside a card not activating the card, the dropdown opening a sheet instead of a popup below
-  600px, the sheet springing back from a short drag and leaving on a long one (driven by synthetic
-  mouse input, end to end).
-- **The documentation.** Every type has a page, every documented member exists, and every XAML and C#
-  sample loads or compiles. After changing the public API, run the tests in `Documentation` with
-  `UPDATE_DOCS=1` to rewrite the generated pages and tables.
-- **Regressions with a story.** A vertical slider is asserted to have a track *and* a fill with
-  non-zero bounds at all three sizes, because two separate bugs during its build both rendered as
-  "a thumb floating in space". The editor's preview is asserted to fit inside its own pane, because
-  it once measured against the full width and was then arranged into half of it. The data grid's
-  header cells are asserted to share their left edge and width with the cells under them, because
-  a header laid out by one panel and rows by another drift apart the moment either rounds
-  differently.
-
----
-
-## Things that are deliberately not here
-
-Stated so they read as decisions rather than oversights:
-
-- **`Dropdown`** chooses one item and has no search box. `Autocomplete` has both search and several choices.
-- **`Sheet`** has one resting detent, not a set of stops to drag between, and dragging works from
-  the handle rather than anywhere in the content — arbitrating "scroll the list" against "close the
-  sheet" mid-gesture needs a gesture layer this does not have.
-- **`RichTextEditor`** renders a markdown subset: no tables, nested lists, footnotes or inline HTML.
-- **`DataGrid`** cannot fold groups of rows or reorder columns by dragging. The column chooser reorders
-  them from the keyboard.
-- **The app-structure controls are complete in behavior and plain in motion.** `NavigationStack` has
-  no edge swipe that follows the finger, `Tabs`, `Carousel` and `NavigationDrawer` act on a swipe when
-  the finger lifts, and `SectionedList` has no sticky headers or virtualization. Each page says so under
-  "Not in this version".
-- **Safe-area insets.** Nothing yet insets itself for a notch or a home indicator. This is the next
-  piece of platform work, and it is the one thing the device frame on the site cannot show the
-  absence of.
-
----
-
-## Inspector
-
-`Millwork.Inspector` opens beside a running desktop app and shows the control tree, every live property and
-what set it, the view model behind it, and a timeline of what happened. It works with any Avalonia app, with or without
-Millwork. Run the desktop playground in Debug and press **Ctrl+Shift+F12**. The
-[documentation](docs/inspector/index.md) has installation and walkthroughs, and the
-[project README](Millwork.Inspector/README.md) the full detail.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to build and test, and how the repository is organized. What is missing on purpose, and
+what comes next, is in the [roadmap](docs/releases/roadmap.md).
 
 ## License
 
-MIT.
+[MIT](LICENSE). Avalonia is a registered trademark of AvaloniaUI OÜ. Millwork is an independent project.

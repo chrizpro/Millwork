@@ -249,6 +249,31 @@ view's `Resources` change default padding and medium corners within that scope:
 Tokens affect the properties that reference them. A Small or Large control may reference a different
 size token, and a property explicitly set on a control takes precedence over a theme default.
 
+## Change a part inside a control
+
+When there is no property or token for what you want, a style can reach a part of the control's template with
+`/template/`. The names of the parts are in the control's file under
+[Themes/Controls](https://github.com/chrizpro/Millwork/tree/main/Millwork/Themes/Controls), and the
+[Inspector](/inspector/) shows them in a running app.
+
+```xml
+<UserControl.Styles>
+    <Style Selector="mw|Button.roomy /template/ StackPanel#PART_Layout">
+        <Setter Property="Spacing" Value="16" />
+    </Style>
+</UserControl.Styles>
+
+<mw:Button Classes="roomy" Content="Save changes" />
+```
+
+**The selector needs a class or a state before `/template/`.** A value written in a template outranks a style without one, so
+`mw|Button /template/ StackPanel#PART_Layout` matches and still changes nothing. To reach every button, use a state that is
+always true, such as `mw|Button:not(.original)`.
+
+Two kinds of parts cannot be changed this way: a value that the control sets from code while it runs, such as the length of a
+progress bar, and charts, which are drawn instead of built from parts. A part can also be renamed in a later version, so
+check these styles when you update.
+
 ## Reuse a named control theme
 
 For controls that opt into a shared appearance, base a named theme on Millwork's existing theme.
@@ -301,6 +326,7 @@ Sparkline's appearance properties. Refer to each chart's API table for its suppo
 | A setter on a plain type selector, such as `mw\|Card`, loses to a variant | Add a class, such as `mw\|Card.promo`. Millwork chooses variants with pseudo-classes, which outrank a selector that has only a type. |
 | A value changes only during hover or loading | Check pseudo-class styles and template elements for that state. |
 | Colors stay fixed when switching themes | Use `DynamicResource` and supply the appropriate Light/Dark token resources. |
+| A setter on a template part has no effect | Put a class or a state before `/template/`. See [Change a part inside a control](#change-a-part-inside-a-control). |
 | A token override has no effect | Check its exact key, resource type, scope, and whether that control/property uses it. |
 | A custom theme removes the control's presentation | Retain Millwork's theme with `BasedOn`, or supply a complete template. |
 

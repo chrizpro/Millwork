@@ -1,0 +1,50 @@
+name: Bug
+description: Something does not work or does not look right
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+      description: A picture helps when it is about how something looks.
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The smallest XAML or C# that shows it
+      description: This is what decides how fast it can be fixed.
+      render: xml
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Millwork version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: avalonia
+    attributes:
+      label: Avalonia version
+      placeholder: 11.3.20
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options: [Windows, macOS, Linux, Android, iOS, Browser]
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: With what?
+      multiple: true
+      options: [Mouse, Touch, Keyboard, Screen reader, It does not matter]
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Did you find a way around it?
+      description: Somebody else may need it before the fix is out.
