@@ -2,11 +2,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
-using Calendar = AvaloniaControls.Kit.Controls.Calendar;
-using CalendarMarker = AvaloniaControls.Kit.Controls.CalendarMarker;
+using Millwork.Controls;
+using Calendar = Millwork.Controls.Calendar;
+using CalendarMarker = Millwork.Controls.CalendarMarker;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {

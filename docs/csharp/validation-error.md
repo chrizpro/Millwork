@@ -2,8 +2,8 @@
 
 A message about one field, as a `Form` lists it.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Validation`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record ValidationError
@@ -40,4 +40,4 @@ public ValidationError(string Field, string Message, Control Control);
 
 ## See also
 
-- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [Millwork.Validation namespace](/csharp/namespaces/validation)

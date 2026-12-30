@@ -2,8 +2,8 @@
 
 The mutation requested of a `NavigationStack`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum NavigationOperation
@@ -28,4 +28,4 @@ public enum NavigationOperation
 ## See also
 
 - [NavigationStack component](/components/navigation-stack)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

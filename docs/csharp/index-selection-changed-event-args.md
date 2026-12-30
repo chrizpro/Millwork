@@ -2,8 +2,8 @@
 
 Arguments for an index-based selection commit.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class IndexSelectionChangedEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class IndexSelectionChangedEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new BottomNavigation();
 control.SelectionCommitted += (sender, e) =>
@@ -46,4 +46,4 @@ public IndexSelectionChangedEventArgs(int previousIndex, int index);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

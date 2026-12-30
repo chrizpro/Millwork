@@ -2,8 +2,8 @@
 
 Publishes navigation outcomes for diagnostic tools when a listener is attached.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public static class NavigationDiagnostics
@@ -15,7 +15,7 @@ public static class NavigationDiagnostics
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `Report(string, string, string, string?, string?, Control?, int?)` <span class="kit-access">static</span> | `void` | Reports the requested and resulting destination and an application-defined outcome. |
+| `Report(string, string, string, string?, string?, Control?, int?)` <span class="millwork-access">static</span> | `void` | Reports the requested and resulting destination and an application-defined outcome. |
 
 ::: details Declarations
 ```csharp
@@ -26,4 +26,4 @@ public static void Report(string source, string operation, string outcome, strin
 ## See also
 
 - [NavigationStack component](/components/navigation-stack)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

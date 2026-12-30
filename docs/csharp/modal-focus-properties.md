@@ -2,8 +2,8 @@
 
 The one definition of the focus properties shared by `Dialog`, `Sheet` and `NavigationDrawer`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ModalFocusProperties : AvaloniaObject
@@ -24,4 +24,4 @@ public sealed class ModalFocusProperties : AvaloniaObject
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

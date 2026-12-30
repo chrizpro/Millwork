@@ -1,6 +1,6 @@
 # Supporting types
 
-**Namespace:** `AvaloniaControls.Kit.Validation`
+**Namespace:** `Millwork.Validation`
 
 The small types the rest of the API passes around.
 
@@ -91,7 +91,7 @@ See [Rule classes](/validation/api/rules#validationrulecollection).
 controls that have no knowledge of it, and is selected like any other class:
 
 ```xml
-<Style Selector="kit|Chip.invalid">…</Style>
+<Style Selector="mw|Chip.invalid">…</Style>
 ```
 
 ## Not public

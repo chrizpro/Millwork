@@ -2,8 +2,8 @@
 
 A small mark under a day of a `Calendar`: an appointment, a deadline, a day with something on it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class CalendarMarker : AvaloniaObject
@@ -49,4 +49,4 @@ public CalendarMarker(DateTimeOffset date, IBrush? brush = null, string? label =
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

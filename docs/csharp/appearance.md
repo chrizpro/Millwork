@@ -2,8 +2,8 @@
 
 How strongly a control is colored, independent of which color it is.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum Appearance
@@ -14,7 +14,7 @@ public enum Appearance
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new CheckBox { Appearance = Appearance.Subtle };
 ```
@@ -36,4 +36,4 @@ var control = new CheckBox { Appearance = Appearance.Subtle };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -5,14 +5,14 @@ together, and keeps the list of what is wrong. It adds no visual structure: put 
 of the page that is the form.
 
 ```xml
-<kit:Form Command="{Binding CreateAccountCommand}">
+<mw:Form Command="{Binding CreateAccountCommand}">
     <StackPanel Spacing="12">
-        <kit:ValidationSummary />
-        <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
-        <kit:TextField IsPassword="True" Label="Password" kit:Validation.Rule="required|min:12" />
-        <kit:Button Content="Create account" Command="{Binding $parent[kit:Form].SubmitCommand}" />
+        <mw:ValidationSummary />
+        <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
+        <mw:TextField IsPassword="True" Label="Password" mw:Validation.Rule="required|min:12" />
+        <mw:Button Content="Create account" Command="{Binding $parent[mw:Form].SubmitCommand}" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 ## Which fields belong to it
@@ -38,9 +38,9 @@ whatever order they attached in, so "the first problem" is the one nearest the t
 A second press while one is under way does nothing.
 
 ```xml
-<kit:Button Content="Create account"
-            Command="{Binding $parent[kit:Form].SubmitCommand}"
-            IsLoading="{Binding $parent[kit:Form].IsSubmitting}" />
+<mw:Button Content="Create account"
+           Command="{Binding $parent[mw:Form].SubmitCommand}"
+           IsLoading="{Binding $parent[mw:Form].IsSubmitting}" />
 ```
 
 Your command runs *after* validation, so it can assume the form is valid. It is not a validation
@@ -88,7 +88,7 @@ the `Message` and the `Control`:
 ```xml
 <ItemsControl ItemsSource="{Binding #SignUp.Errors}">
     <ItemsControl.ItemTemplate>
-        <DataTemplate x:DataType="kit:ValidationError">
+        <DataTemplate x:DataType="mw:ValidationError">
             <TextBlock><Run Text="{Binding Field}" FontWeight="SemiBold" /> — <Run Text="{Binding Message}" /></TextBlock>
         </DataTemplate>
     </ItemsControl.ItemTemplate>
@@ -125,9 +125,9 @@ Both show the results. To validate one field, use `Validation.Validate(control)`
 makes it false even though no message is on screen, which is what a Submit button wants:
 
 ```xml
-<kit:Button Content="Create account"
-            Command="{Binding #SignUp.SubmitCommand}"
-            IsEnabled="{Binding #SignUp.IsValid}" />
+<mw:Button Content="Create account"
+           Command="{Binding #SignUp.SubmitCommand}"
+           IsEnabled="{Binding #SignUp.IsValid}" />
 ```
 
 `Problems` is the same check as a list of `ValidationError`, in the order the fields appear: the
@@ -156,7 +156,7 @@ var everything = form.GetValues();
 or failing that its `Validation.Name` or label; a field with none of them is left out.
 
 A control only counts once it has rules. A switch or a check box that you want tracked but that has
-nothing to check can be given an empty rule list: `kit:Validation.Rule=""`.
+nothing to check can be given an empty rule list: `mw:Validation.Rule=""`.
 
 ## Working by name
 

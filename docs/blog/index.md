@@ -1,6 +1,6 @@
 ---
 title: Blog
-description: Engineering notes on building AvaloniaControls.Kit.
+description: Engineering notes on building Millwork.
 aside: false
 ---
 

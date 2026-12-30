@@ -2,8 +2,8 @@
 
 A floating action button that fans out a few related actions when pressed: New, with Photo, Document and Folder behind it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SpeedDial : ItemsControl
@@ -53,4 +53,4 @@ public class SpeedDial : ItemsControl
 ## See also
 
 - [SpeedDial component](/components/speed-dial)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

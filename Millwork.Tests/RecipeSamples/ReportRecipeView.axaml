@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork"
+             xmlns:vm="clr-namespace:Millwork.Tests.RecipeSamples"
+             xmlns:models="clr-namespace:Millwork.Tests.RecipeSamples"
+             x:Class="Millwork.Tests.RecipeSamples.ReportRecipeView"
+             x:DataType="vm:ReportViewModel" x:CompileBindings="True">
+<StackPanel Spacing="16">
+  <mw:Alert Severity="Error" Title="Report unavailable"
+            Content="{Binding Error}" IsVisible="{Binding HasError}" />
+
+  <mw:Card Title="Latest report" IsLoading="{Binding IsLoading}"
+           IsBusy="{Binding IsRefreshing}" BusyContent="Refreshing…"
+           Content="{Binding CurrentReport}">
+    <mw:Card.ContentTemplate>
+      <DataTemplate DataType="models:Report">
+        <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
+      </DataTemplate>
+    </mw:Card.ContentTemplate>
+    <mw:Card.EmptyContent>
+      <mw:EmptyState Title="No report yet"
+                     Description="Refresh after your first activity is recorded." />
+    </mw:Card.EmptyContent>
+  </mw:Card>
+
+  <mw:Button Content="Refresh" Command="{Binding RefreshCommand}" />
+</StackPanel>
+</UserControl>

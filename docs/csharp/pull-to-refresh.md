@@ -2,8 +2,8 @@
 
 A touch surface that converts a downward pull into a refresh command.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class PullToRefresh : ContentControl
@@ -44,8 +44,8 @@ public class PullToRefresh : ContentControl
 | Name | Returns | Description |
 | --- | --- | --- |
 | `CompleteRefresh()` | `bool` | Ends the refresh. Returns false when none is running. |
-| `OnRefreshCompleted()` <span class="kit-access">protected</span> | `void` | Raises `RefreshCompleted`. |
-| `OnRefreshRequested()` <span class="kit-access">protected</span> | `void` | Raises `RefreshRequested`. |
+| `OnRefreshCompleted()` <span class="millwork-access">protected</span> | `void` | Raises `RefreshCompleted`. |
+| `OnRefreshRequested()` <span class="millwork-access">protected</span> | `void` | Raises `RefreshRequested`. |
 | `RequestRefresh()` | `bool` | Starts a refresh as if someone had pulled. Returns false when one is running or the command refuses. |
 
 ## Events
@@ -67,4 +67,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [PullToRefresh component](/components/pull-to-refresh)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

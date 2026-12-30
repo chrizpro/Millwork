@@ -1,13 +1,12 @@
 using Avalonia;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 namespace Fairweather.Controls;
 
 /// <summary>
 /// Wind as meteorologists draw it: a staff that points where the wind comes from, with one barb for every
-/// ten knots. The Kit has no such chart. It gets its axes, labels, zoom, keyboard and tooltip from the
-/// Kit's <see cref="CartesianChartBase"/>; only the marks are drawn here.
+/// ten knots. Millwork has no such chart. It gets its axes, labels, zoom, keyboard and tooltip from Millwork's <see cref="CartesianChartBase"/>; only the marks are drawn here.
 /// </summary>
 public sealed class WindChart : CartesianChartBase
 {

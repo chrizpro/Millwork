@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia"/>
+        <PackageReference Include="Avalonia.Themes.Fluent"/>
+        <PackageReference Include="Avalonia.Fonts.Inter"/>
+        <PackageReference Include="CommunityToolkit.Mvvm"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(LocalMillworkPackageVersion)' == ''">
+        <ProjectReference Include="..\Millwork\Millwork.csproj"/>
+    </ItemGroup>
+
+    <!-- Set by scripts/pack-local.ps1 to exercise the actual NuGet assembly and resources. -->
+    <ItemGroup Condition="'$(LocalMillworkPackageVersion)' != ''">
+        <PackageReference Include="Millwork" VersionOverride="$(LocalMillworkPackageVersion)" />
+    </ItemGroup>
+</Project>

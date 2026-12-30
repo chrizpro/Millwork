@@ -2,8 +2,8 @@
 
 The edge at which a column remains during horizontal scrolling.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DataGridFrozenPosition
@@ -14,7 +14,7 @@ public enum DataGridFrozenPosition
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataGridColumn { FrozenPosition = DataGridFrozenPosition.None };
 ```
@@ -34,4 +34,4 @@ var control = new DataGridColumn { FrozenPosition = DataGridFrozenPosition.None 
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

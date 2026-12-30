@@ -2,8 +2,8 @@
 
 What `SaveViewState()` remembers about one column.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record DataGridColumnState
@@ -41,4 +41,4 @@ public DataGridColumnState(string Key, double? Width, bool IsVisible, DataGridFr
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

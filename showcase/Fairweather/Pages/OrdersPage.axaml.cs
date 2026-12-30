@@ -4,11 +4,11 @@ using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Input.Platform;
 using Avalonia.Layout;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 using CommunityToolkit.Mvvm.Input;
 using Fairweather.Controls;
 using Fairweather.Data;
-using Button = AvaloniaControls.Kit.Controls.Button;
+using Button = Millwork.Controls.Button;
 
 namespace Fairweather.Pages;
 
@@ -34,7 +34,7 @@ public partial class OrdersPage : SkyPage
         var weather = new DataGridColumn
         {
             Key = "weather", Header = "Weather", Flex = 1.3, MinWidth = 170, ValueSelector = row => Of(row).Weather,
-            CellTemplate = Cell(o => new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, VerticalAlignment = VerticalAlignment.Center, Children = { new Glyph { Kind = o.Glyph, Size = 20, Foreground = Themes.Wardrobe.Current.Brush("KitBrushPrimaryText") }, Text(o.Weather) } }),
+            CellTemplate = Cell(o => new StackPanel { Orientation = Orientation.Horizontal, Spacing = 10, VerticalAlignment = VerticalAlignment.Center, Children = { new Glyph { Kind = o.Glyph, Size = 20, Foreground = Themes.Wardrobe.Current.Brush("MillworkBrushPrimaryText") }, Text(o.Weather) } }),
         };
         var client = new DataGridColumn
         {
@@ -161,7 +161,7 @@ public partial class OrdersPage : SkyPage
     private void CountMix()
     {
         var wardrobe = Themes.Wardrobe.Current; Mix.Items.Clear();
-        foreach (var (status, brush) in new[] { (OrderStatus.Delivered, "SkyTeal"), (OrderStatus.Aloft, "KitBrushPrimary"), (OrderStatus.Brewing, "SkyAmber"), (OrderStatus.Overdue, "SkyRose"), (OrderStatus.Called_off, "KitBrushOutlineStrong") })
+        foreach (var (status, brush) in new[] { (OrderStatus.Delivered, "SkyTeal"), (OrderStatus.Aloft, "MillworkBrushPrimary"), (OrderStatus.Brewing, "SkyAmber"), (OrderStatus.Overdue, "SkyRose"), (OrderStatus.Called_off, "MillworkBrushOutlineStrong") })
             Mix.Items.Add(new MeterItem(status.ToString().Replace('_', ' '), _orders.Count(o => o.Status == status), wardrobe.Brush(brush)));
         Mix.Maximum = _orders.Count;
     }

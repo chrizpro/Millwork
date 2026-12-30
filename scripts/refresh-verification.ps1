@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Repacks the local Kit package, restores it in the independent consumer solution, and builds a host.
+Repacks the local Millwork package, restores it in the independent consumer solution, and builds a host.
 .EXAMPLE
 .\scripts\refresh-verification.ps1 -Run
 #>

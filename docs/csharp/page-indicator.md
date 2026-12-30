@@ -2,8 +2,8 @@
 
 A row of dots, one per page, with the current one marked. Pressing a dot selects its page.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class PageIndicator : Control
@@ -17,7 +17,7 @@ public class PageIndicator : Control
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var dots = new PageIndicator
 {
@@ -59,7 +59,7 @@ var dots = new PageIndicator
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `OnSelectionCommitted(IndexSelectionChangedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `SelectionCommitted`. |
+| `OnSelectionCommitted(IndexSelectionChangedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `SelectionCommitted`. |
 | `SelectIndex(int)` | `bool` | Selects an index through the policy. |
 
 ::: details Declarations
@@ -86,4 +86,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [PageIndicator component](/components/page-indicator)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

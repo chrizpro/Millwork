@@ -10,21 +10,21 @@ first one that does what you need.
 | [Delegates and events](#change-a-decision) | Decide something for one control | Archived customers cannot be chosen |
 | [A control theme](#share-an-appearance) | Reuse an appearance, or replace the structure | A quiet button style for settings pages |
 | [A subclass](#make-a-reusable-kind) | Reuse a behavior | A `CustomerPicker` that always refuses archived customers |
-| [Base classes and models](#build-something-new) | Make a control the Kit does not have | A new kind of chart |
+| [Base classes and models](#build-something-new) | Make a control Millwork does not have | A new kind of chart |
 
 ## Change values
 
 A property changes one control:
 
 ```xml
-<kit:Button Content="Save" Variant="Tonal" Size="Large" Shape="Pill" />
+<mw:Button Content="Save" Variant="Tonal" Size="Large" Shape="Pill" />
 ```
 
 A token changes every control in its scope. Put it in the application's resources, or in those of one view:
 
 ```xml
-<SolidColorBrush x:Key="KitBrushPrimary" Color="#FF006C67" />
-<x:Double x:Key="KitRadiusMd">4</x:Double>
+<SolidColorBrush x:Key="MillworkBrushPrimary" Color="#FF006C67" />
+<x:Double x:Key="MillworkRadiusMd">4</x:Double>
 ```
 
 [Theming](/guide/theming) lists the tokens, and [Styling](/guide/styling) explains which scope to choose.
@@ -35,16 +35,16 @@ Content such as a header, an icon or an item can be any control or template. The
 popup and phone sheet, and only draws its items differently:
 
 ```xml
-<kit:Dropdown ItemsSource="{Binding People}" SelectedItem="{Binding Owner}">
-    <kit:Dropdown.ItemTemplate>
+<mw:Dropdown ItemsSource="{Binding People}" SelectedItem="{Binding Owner}">
+    <mw:Dropdown.ItemTemplate>
         <DataTemplate DataType="vm:Person">
             <StackPanel Orientation="Horizontal" Spacing="10">
-                <kit:Avatar Initials="{Binding Initials}" Size="Small" />
+                <mw:Avatar Initials="{Binding Initials}" Size="Small" />
                 <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
             </StackPanel>
         </DataTemplate>
-    </kit:Dropdown.ItemTemplate>
-</kit:Dropdown>
+    </mw:Dropdown.ItemTemplate>
+</mw:Dropdown>
 ```
 
 See [Custom dropdown items](/recipes/custom-items) for the whole recipe.
@@ -74,18 +74,18 @@ would cover only the keyboard.
 
 ## Share an appearance
 
-A `ControlTheme` based on the Kit's own collects settings under a name:
+A `ControlTheme` based on Millwork's own collects settings under a name:
 
 ```xml
-<ControlTheme x:Key="QuietAction" TargetType="kit:Button"
-              BasedOn="{StaticResource {x:Type kit:Button}}">
+<ControlTheme x:Key="QuietAction" TargetType="mw:Button"
+              BasedOn="{StaticResource {x:Type mw:Button}}">
   <Setter Property="Variant" Value="Outlined" />
   <Setter Property="Size" Value="Small" />
 </ControlTheme>
 ```
 
 ```xml
-<kit:Button Content="Reset" Theme="{StaticResource QuietAction}" />
+<mw:Button Content="Reset" Theme="{StaticResource QuietAction}" />
 ```
 
 The same theme can set `Template` to replace the structure of the control. Then keep the elements whose names start with
@@ -110,7 +110,7 @@ of your own, and [Overridable members](/csharp/overridable-members) lists what c
 
 ## Build something new
 
-Parts of the Kit are made to be reused in controls of your own:
+Parts of Millwork are made to be reused in controls of your own:
 
 - [Draw your own chart](/csharp/own-chart), with the axes, tooltips and keyboard support already there.
 - [Make a field of your own](/csharp/own-field) that has a label and an error, and works with validation.

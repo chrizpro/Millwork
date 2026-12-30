@@ -1,6 +1,6 @@
 # Rule classes
 
-**Namespace:** `AvaloniaControls.Kit.Validation`
+**Namespace:** `Millwork.Validation`
 
 The base classes, every built-in rule, and the collection that parses the short form.
 
@@ -72,7 +72,7 @@ All are `sealed`, derive from `ValidationRule`, and pass an empty value except `
 **Declaration:** `public sealed class ValidationRuleCollection : AvaloniaList<ValidationRule>`
 
 The rules on one field. Because it is an `AvaloniaList`, it works as XAML content:
-`<kit:Validation.Rules><kit:RequiredRule /></kit:Validation.Rules>`.
+`<mw:Validation.Rules><mw:RequiredRule /></mw:Validation.Rules>`.
 
 <Api kind="methods" :rows="[
   { name: 'Parse(string?) (static)', type: 'IReadOnlyList<ValidationRule>', summary: 'Reads the short form into rules. Rules are separated by |, arguments follow a colon. Throws FormatException for an unknown rule name, naming the rule and the whole text.' },

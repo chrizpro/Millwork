@@ -2,8 +2,8 @@
 
 Detent heights, derived from the space the sheet has to work with.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public static class SheetConverters
@@ -24,4 +24,4 @@ Fractions of the sheet's own bounds rather than fixed pixel heights: a half-heig
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 A scrolling list of ListSections that asks for more as its end comes into view and says so when it has nothing to show.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SectionedList : ItemsControl
@@ -44,8 +44,8 @@ public class SectionedList : ItemsControl
 | Name | Returns | Description |
 | --- | --- | --- |
 | `CompleteLoadMore()` | `bool` | Ends the current load-more operation. |
-| `OnLoadMoreCompleted()` <span class="kit-access">protected</span> | `void` | Raises `LoadMoreCompleted`. |
-| `OnLoadMoreRequested()` <span class="kit-access">protected</span> | `void` | Raises `LoadMoreRequested`. |
+| `OnLoadMoreCompleted()` <span class="millwork-access">protected</span> | `void` | Raises `LoadMoreCompleted`. |
+| `OnLoadMoreRequested()` <span class="millwork-access">protected</span> | `void` | Raises `LoadMoreRequested`. |
 | `RequestLoadMore()` | `bool` | Requests another page and marks the list busy until `CompleteLoadMore()`. |
 
 ## Events
@@ -67,4 +67,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [SectionedList component](/components/sectioned-list)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

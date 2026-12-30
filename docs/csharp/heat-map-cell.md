@@ -2,8 +2,8 @@
 
 One cell of a `HeatMap`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct HeatMapCell
@@ -38,4 +38,4 @@ public HeatMapCell(int Row, int Column, double Value);
 ## See also
 
 - [HeatMap component](/components/heat-map)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

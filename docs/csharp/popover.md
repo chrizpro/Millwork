@@ -2,8 +2,8 @@
 
 An anchored surface built on Avalonia's native light-dismiss and placement handling.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Popover : Flyout
@@ -41,4 +41,4 @@ public void OpenFor(Control target);
 ## See also
 
 - [Popover component](/components/popover)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

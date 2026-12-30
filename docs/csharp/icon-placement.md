@@ -2,8 +2,8 @@
 
 Which side of a button's text its icon sits on.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum IconPlacement
@@ -14,7 +14,7 @@ public enum IconPlacement
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Button { IconPlacement = IconPlacement.Left };
 ```
@@ -33,4 +33,4 @@ var control = new Button { IconPlacement = IconPlacement.Left };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

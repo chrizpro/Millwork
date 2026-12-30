@@ -12,13 +12,13 @@ If each step has a page of content with Back and Next, use [Steps](/components/s
 ### Basic use
 
 ```xml
-<kit:Timeline TimeWidth="88">
-  <kit:TimelineItem Header="Ordered" Time="Mon 09:41" Variant="Success">
+<mw:Timeline TimeWidth="88">
+  <mw:TimelineItem Header="Ordered" Time="Mon 09:41" Variant="Success">
     Two items, paid by card.
-  </kit:TimelineItem>
-  <kit:TimelineItem Header="Out for delivery" Time="Today" />
-  <kit:TimelineItem Header="Delivered" Variant="Neutral">Not yet.</kit:TimelineItem>
-</kit:Timeline>
+  </mw:TimelineItem>
+  <mw:TimelineItem Header="Out for delivery" Time="Today" />
+  <mw:TimelineItem Header="Delivered" Variant="Neutral">Not yet.</mw:TimelineItem>
+</mw:Timeline>
 ```
 
 <Example example="timeline" poster="/snapshots/fig-timeline-light.png" posterDark="/snapshots/fig-timeline-dark.png" :height="520" caption="Status variants and custom markers communicate state without constraining the event body." />
@@ -31,10 +31,10 @@ If each step has a page of content with Back and Next, use [Steps](/components/s
 <Example example="timeline-options" poster="/snapshots/fig-timeline-options-light.png" posterDark="/snapshots/fig-timeline-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Timeline ItemSpacing="8" ShowConnectors="False">
-  <kit:TimelineItem Header="Build completed" Time="09:41" Content="All checks passed." />
-  <kit:TimelineItem Header="Published" Time="09:45" />
-</kit:Timeline>
+<mw:Timeline ItemSpacing="8" ShowConnectors="False">
+  <mw:TimelineItem Header="Build completed" Time="09:41" Content="All checks passed." />
+  <mw:TimelineItem Header="Published" Time="09:45" />
+</mw:Timeline>
 ```
 
 `ItemSpacing` and `ShowConnectors` apply to every item, unless an item sets its own. `MarkerTemplate` and `HeaderTemplate`
@@ -45,12 +45,12 @@ draw the marker and the title from your data.
 <Example example="timeline-stepper" poster="/snapshots/fig-timeline-stepper-light.png" posterDark="/snapshots/fig-timeline-stepper-dark.png" :height="620" caption="Move through the steps with Back and Next, turn the layout, and let people press a step." />
 
 ```xml
-<kit:Timeline Mode="Stepper" Orientation="Horizontal" CurrentIndex="{Binding Step}">
-  <kit:TimelineItem Header="Cart">Review your items.</kit:TimelineItem>
-  <kit:TimelineItem Header="Shipping">Where should it go?</kit:TimelineItem>
-  <kit:TimelineItem Header="Payment" HasError="{Binding PaymentRejected}">Card or invoice.</kit:TimelineItem>
-  <kit:TimelineItem Header="Confirm">One last look.</kit:TimelineItem>
-</kit:Timeline>
+<mw:Timeline Mode="Stepper" Orientation="Horizontal" CurrentIndex="{Binding Step}">
+  <mw:TimelineItem Header="Cart">Review your items.</mw:TimelineItem>
+  <mw:TimelineItem Header="Shipping">Where should it go?</mw:TimelineItem>
+  <mw:TimelineItem Header="Payment" HasError="{Binding PaymentRejected}">Card or invoice.</mw:TimelineItem>
+  <mw:TimelineItem Header="Confirm">One last look.</mw:TimelineItem>
+</mw:Timeline>
 ```
 
 `CurrentIndex` is the current step, counted from zero. Steps before it are done. Use -1 when nothing has started. `Complete()`
@@ -79,12 +79,12 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `CurrentIndex` | `int` | `0` | The step the work has reached, from zero. Steps before it are done. Binds two-way. |
 | `IsInteractive` | `bool` | `false` | Lets people press a step to make it current. |
 | `ItemSpacing` | `double` | `26` | Space below each entry except the final entry. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `Mode` | [`TimelineMode`](/csharp/timeline-mode) | `Events` | `Events`, a history, or `Stepper`, numbered steps with a current one. |
 | `Orientation` | `Orientation` | `Vertical` | Down the page or across it. Applies to a stepper only. |
 | `ShowConnectors` | `bool` | `true` | Whether lines connect timeline entries. |
-| `TimelineItem.Content` | `object?` | `null` | The detail under the heading. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `TimelineItem.Content` | `object?` | `null` | The detail under the heading. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `TimelineItem.HasError` | `bool` | `false` | Marks a step whose work was rejected, in a stepper. |
 | `TimelineItem.Header` | `object?` | `null` | The title of the entry. |
 | `TimelineItem.HeaderTemplate` | `IDataTemplate?` | `null` | Template for the entry title. |
@@ -117,11 +117,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Timeline`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Timeline`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+| `MillworkBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -144,17 +144,17 @@ Style the control through its type, `kit|Timeline`. A name that starts with `Kit
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Background of the dot in `TimelineItem:danger`, `TimelineItem:stepper:error`. |
-| `KitBrushDangerText` | Text of the header in `TimelineItem:stepper:error`. |
-| `KitBrushForeground` | Text of `TimelineItem`. |
-| `KitBrushForegroundMuted` | Text of the time in `TimelineItem`; text of the content in `TimelineItem`; text of the marker in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`; text of the step text in `TimelineItem:stepper:upcoming`; and 1 more. |
-| `KitBrushForegroundOnAccent` | Text of the marker in `TimelineItem`; text of the step text in `TimelineItem`. |
-| `KitBrushForegroundOnStatus` | Text of the marker in `TimelineItem:success`, `TimelineItem:warning`, `TimelineItem:danger` and 1 more states; text of the step text in `TimelineItem:success`, `TimelineItem:warning`, `TimelineItem:danger` and 1 more states. |
-| `KitBrushOutline` | Background of the line in `TimelineItem`. |
-| `KitBrushOutlineStrong` | Border of the dot in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`. |
-| `KitBrushPrimary` | Background of the dot in `TimelineItem`; background of the line in `TimelineItem:stepper:completed`. |
-| `KitBrushPrimarySubtle` | Border of the dot in `TimelineItem:stepper:current`. |
-| `KitBrushSuccess` | Background of the dot in `TimelineItem:success`. |
-| `KitBrushSurface` | Border of the dot in `TimelineItem`; background of the dot in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`. |
-| `KitBrushWarning` | Background of the dot in `TimelineItem:warning`. |
-| `KitFontSizeSm` | Text size of the time in `TimelineItem`; text size of the marker in `TimelineItem`; text size of the step text in `TimelineItem`. |
+| `MillworkBrushDanger` | Background of the dot in `TimelineItem:danger`, `TimelineItem:stepper:error`. |
+| `MillworkBrushDangerText` | Text of the header in `TimelineItem:stepper:error`. |
+| `MillworkBrushForeground` | Text of `TimelineItem`. |
+| `MillworkBrushForegroundMuted` | Text of the time in `TimelineItem`; text of the content in `TimelineItem`; text of the marker in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`; text of the step text in `TimelineItem:stepper:upcoming`; and 1 more. |
+| `MillworkBrushForegroundOnAccent` | Text of the marker in `TimelineItem`; text of the step text in `TimelineItem`. |
+| `MillworkBrushForegroundOnStatus` | Text of the marker in `TimelineItem:success`, `TimelineItem:warning`, `TimelineItem:danger` and 1 more states; text of the step text in `TimelineItem:success`, `TimelineItem:warning`, `TimelineItem:danger` and 1 more states. |
+| `MillworkBrushOutline` | Background of the line in `TimelineItem`. |
+| `MillworkBrushOutlineStrong` | Border of the dot in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`. |
+| `MillworkBrushPrimary` | Background of the dot in `TimelineItem`; background of the line in `TimelineItem:stepper:completed`. |
+| `MillworkBrushPrimarySubtle` | Border of the dot in `TimelineItem:stepper:current`. |
+| `MillworkBrushSuccess` | Background of the dot in `TimelineItem:success`. |
+| `MillworkBrushSurface` | Border of the dot in `TimelineItem`; background of the dot in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`. |
+| `MillworkBrushWarning` | Background of the dot in `TimelineItem:warning`. |
+| `MillworkFontSizeSm` | Text size of the time in `TimelineItem`; text size of the marker in `TimelineItem`; text size of the step text in `TimelineItem`. |

@@ -1,13 +1,13 @@
 ---
-title: Introducing AvaloniaControls.Kit 0.1
+title: Introducing Millwork 0.1
 date: 2026-09-30
 description: What the first release contains, what it is built on, and what it deliberately leaves out.
 tags: [Release]
 ---
 
-# Introducing AvaloniaControls.Kit 0.1
+# Introducing Millwork 0.1
 
-AvaloniaControls.Kit is a control library for Avalonia 11.3 on .NET 10. 0.1.0 is the first version, so
+Millwork is a component library for Avalonia 11.3 on .NET 10. 0.1.0 is the first version, so
 this post is the overview: what is in it, how it is put together, and where it stops.
 
 ::: info Not published yet
@@ -48,5 +48,5 @@ API layer yet ([why](/blog/api-shape)).
 
 ## Trying it
 
-Add the package and `KitTheme`, then follow [Getting started](/guide/getting-started). The
+Add the package and `MillworkTheme`, then follow [Getting started](/guide/getting-started). The
 [playground](/playground/index.html) runs the library itself, compiled to WebAssembly.

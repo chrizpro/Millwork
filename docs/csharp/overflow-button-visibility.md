@@ -2,8 +2,8 @@
 
 When `Tabs` shows the buttons that scroll its headers.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum OverflowButtonVisibility
@@ -26,4 +26,4 @@ public enum OverflowButtonVisibility
 ## See also
 
 - [Tabs component](/components/tabs)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

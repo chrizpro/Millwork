@@ -1,6 +1,6 @@
 # Chart data types
 
-**Namespace:** `AvaloniaControls.Kit.Controls`
+**Namespace:** `Millwork.Controls`
 
 These public immutable value types let code-created charts receive strongly typed data. They are
 data records, not visual controls or observable view models.
@@ -15,7 +15,7 @@ data records, not visual controls or observable view models.
 Each is a `public readonly record struct`; constructor arguments become read-only properties.
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var scatter = new ScatterPlot
 {

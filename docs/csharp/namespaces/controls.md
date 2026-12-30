@@ -1,6 +1,6 @@
-# AvaloniaControls.Kit.Controls Namespace
+# Millwork.Controls Namespace
 
-Contains the Kit controls, their item containers, and the enumerations, event data, and data types they use.
+Contains the Millwork controls, their item containers, and the enumerations, event data, and data types they use.
 
 ## Classes
 
@@ -133,7 +133,7 @@ Contains the Kit controls, their item containers, and the enumerations, event da
 | [Knob](/csharp/knob) | A physical rotary control with a raised disc and a short indicator on its face. |
 | [KnobFace](/csharp/knob-face) | The raised face and short indicator drawn for a `Knob`. |
 | [LineChart](/csharp/line-chart) | Values joined by a line, for one series or several. |
-| [List](/csharp/list) | A selectable, data-driven collection of `ListItem` rows with the kit's list treatment. |
+| [List](/csharp/list) | A selectable, data-driven collection of `ListItem` rows with Millwork's list treatment. |
 | [ListItem](/csharp/list-item) | One row, with optional leading, supporting and trailing content and an optional value at the trailing edge. It is the row a `List` is made of, and it works equally well on its own. |
 | [ListSection](/csharp/list-section) | A captioned group of rows on one raised surface, as settings and contact lists are built. |
 | [LogarithmicSliderScale](/csharp/logarithmic-slider-scale) | A logarithmic domain; minimum and maximum must both be positive. |

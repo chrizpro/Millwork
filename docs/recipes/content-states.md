@@ -8,24 +8,24 @@ useful existing content.
 
 ```xml
 <StackPanel Spacing="16">
-  <kit:Alert Severity="Error" Title="Report unavailable"
-             Content="{Binding Error}" IsVisible="{Binding HasError}" />
+  <mw:Alert Severity="Error" Title="Report unavailable"
+            Content="{Binding Error}" IsVisible="{Binding HasError}" />
 
-  <kit:Card Title="Latest report" IsLoading="{Binding IsLoading}"
-            IsBusy="{Binding IsRefreshing}" BusyContent="Refreshing…"
-            Content="{Binding CurrentReport}">
-    <kit:Card.ContentTemplate>
+  <mw:Card Title="Latest report" IsLoading="{Binding IsLoading}"
+           IsBusy="{Binding IsRefreshing}" BusyContent="Refreshing…"
+           Content="{Binding CurrentReport}">
+    <mw:Card.ContentTemplate>
       <DataTemplate DataType="models:Report">
         <TextBlock Text="{Binding Summary}" TextWrapping="Wrap" />
       </DataTemplate>
-    </kit:Card.ContentTemplate>
-    <kit:Card.EmptyContent>
-      <kit:EmptyState Title="No report yet"
-                      Description="Refresh after your first activity is recorded." />
-    </kit:Card.EmptyContent>
-  </kit:Card>
+    </mw:Card.ContentTemplate>
+    <mw:Card.EmptyContent>
+      <mw:EmptyState Title="No report yet"
+                     Description="Refresh after your first activity is recorded." />
+    </mw:Card.EmptyContent>
+  </mw:Card>
 
-  <kit:Button Content="Refresh" Command="{Binding RefreshCommand}" />
+  <mw:Button Content="Refresh" Command="{Binding RefreshCommand}" />
 </StackPanel>
 ```
 

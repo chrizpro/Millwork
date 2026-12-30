@@ -11,19 +11,19 @@ same form with dirty tracking, [Settings with unsaved changes](/validation/unsav
 
 ```xml
 <StackPanel Spacing="16" MaxWidth="480">
-  <kit:TextField Label="Display name"
-                 Text="{Binding DisplayName, Mode=TwoWay}"
-                 HelperText="Shown to other members of your team."
-                 ErrorText="{Binding DisplayNameError}" />
+  <mw:TextField Label="Display name"
+                Text="{Binding DisplayName, Mode=TwoWay}"
+                HelperText="Shown to other members of your team."
+                ErrorText="{Binding DisplayNameError}" />
 
-  <kit:ListItem Content="Email notifications"
+  <mw:ListItem Content="Email notifications"
                    SupportingText="Receive updates about your projects.">
-    <kit:ListItem.ValueContent>
-      <kit:Switch IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
-    </kit:ListItem.ValueContent>
-  </kit:ListItem>
+    <mw:ListItem.ValueContent>
+      <mw:Switch IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
+    </mw:ListItem.ValueContent>
+  </mw:ListItem>
 
-  <kit:Button Content="Save changes" Command="{Binding SaveCommand}" />
+  <mw:Button Content="Save changes" Command="{Binding SaveCommand}" />
   <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
 </StackPanel>
 ```

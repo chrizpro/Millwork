@@ -1,4 +1,4 @@
-# AvaloniaControls.Kit.Text Namespace
+# Millwork.Text Namespace
 
 Contains helpers for editing Markdown text and rendering a lightweight preview of it.
 

@@ -18,7 +18,7 @@ progress.
 
 `DataCollectionModel` calls a loader that you write. This view model loads twenty messages at a time:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/Models.cs#feed
+<<< @/../Millwork.Tests/Documentation/Examples/Models.cs#feed
 
 The loader gets a [`DataGridQuery`](/csharp/data-grid-query) with the page, the search text, the sorts and the filters, and
 returns a [`DataGridPage`](/csharp/data-grid-page). It is the same pair that a data grid uses, so one loader can serve both.
@@ -38,7 +38,7 @@ For items that are already in memory, set `ItemsSource` instead of `DataSource`.
 
 `HierarchyModel` turns a tree into the flat list of rows that are visible now:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/Models.cs#outline
+<<< @/../Millwork.Tests/Documentation/Examples/Models.cs#outline
 
 `Rows` is an observable collection. Each [`HierarchyRow`](/csharp/hierarchy-row) has a `Node` and a `Depth`, so an
 `ItemsControl` is enough to draw it. A search keeps the parents of a match and opens them for as long as the search lasts.
@@ -49,7 +49,7 @@ Give several views the same model when they should share expansion, selection an
 
 `EditSession<T>` keeps the accepted value and the draft apart:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/Models.cs#session
+<<< @/../Millwork.Tests/Documentation/Examples/Models.cs#session
 
 Bind your form to `Draft` and call `SaveAsync` or `Cancel`. The session raises property changes for `IsDirty`, `IsSaving`
 and `Error`.
@@ -62,7 +62,7 @@ and `Error`.
 
 A `ColumnFilter` can be tested against any value, for example in a loader that filters in memory:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/Models.cs#filter
+<<< @/../Millwork.Tests/Documentation/Examples/Models.cs#filter
 
 `Validate()` returns what is wrong with a filter, such as a range whose ends are reversed. A filter that is not valid
 matches nothing.
@@ -71,14 +71,14 @@ matches nothing.
 
 Implement `ISliderScale` when neither the even scale nor [`LogarithmicSliderScale`](/csharp/logarithmic-slider-scale) fits:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/Models.cs#scale
+<<< @/../Millwork.Tests/Documentation/Examples/Models.cs#scale
 
 ```xml
-<kit:Slider Minimum="0" Maximum="100000" Value="{Binding Budget}">
-  <kit:Slider.Mapping>
+<mw:Slider Minimum="0" Maximum="100000" Value="{Binding Budget}">
+  <mw:Slider.Mapping>
     <local:SquareRootScale />
-  </kit:Slider.Mapping>
-</kit:Slider>
+  </mw:Slider.Mapping>
+</mw:Slider>
 ```
 
 The two methods have to undo each other, or the thumb moves away from the pointer.

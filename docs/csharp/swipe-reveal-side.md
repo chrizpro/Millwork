@@ -2,8 +2,8 @@
 
 SwipeRevealSide.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SwipeRevealSide
@@ -14,7 +14,7 @@ public enum SwipeRevealSide
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new SwipeActionRow { RevealSide = SwipeRevealSide.None };
 ```
@@ -34,4 +34,4 @@ var control = new SwipeActionRow { RevealSide = SwipeRevealSide.None };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

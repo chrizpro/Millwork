@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 /// <summary>
 /// Shows that one property matters: the same steps are run without it, with it set before the control
@@ -106,7 +106,7 @@ internal static class Stage
     public static object? Run<T>(T control, bool motion, Action<T> prepare, Func<Scene<T>, object?> act, Func<T, Control>? host = null) where T : class
     {
         var window = new Window { Width = 520, Height = 420, SystemDecorations = SystemDecorations.None, Background = Avalonia.Media.Brushes.White };
-        global::AvaloniaControls.Kit.KitPreferences.SetReduceMotion(window, !motion);
+        global::Millwork.MillworkPreferences.SetReduceMotion(window, !motion);
         try
         {
             prepare(control);
@@ -118,8 +118,8 @@ internal static class Stage
         }
         finally
         {
-            if (control is global::AvaloniaControls.Kit.Controls.Sheet sheet) sheet.IsOpen = false;
-            if (control is global::AvaloniaControls.Kit.Controls.Dialog dialog) dialog.IsOpen = false;
+            if (control is global::Millwork.Controls.Sheet sheet) sheet.IsOpen = false;
+            if (control is global::Millwork.Controls.Dialog dialog) dialog.IsOpen = false;
             window.Close();
             Avalonia.Threading.Dispatcher.UIThread.RunJobs();
         }

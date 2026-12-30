@@ -28,7 +28,7 @@ builder.UseInspector(new InspectorOptions
 
 ```csharp
 using System.Diagnostics;
-using AvaloniaControls.Inspector;
+using Millwork.Inspector;
 
 builder.UseInspector(new InspectorOptions
 {

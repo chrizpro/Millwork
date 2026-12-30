@@ -2,8 +2,8 @@
 
 A built-in row-selection control.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DataGridSelectionControl
@@ -14,7 +14,7 @@ public enum DataGridSelectionControl
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataGridColumn { SelectionControl = DataGridSelectionControl.None };
 ```
@@ -33,4 +33,4 @@ var control = new DataGridColumn { SelectionControl = DataGridSelectionControl.N
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

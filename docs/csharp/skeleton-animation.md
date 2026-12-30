@@ -2,8 +2,8 @@
 
 The visual motion of a loading placeholder.
 
-**Namespace:** `AvaloniaControls.Kit.Primitives`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Primitives`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SkeletonAnimation
@@ -26,4 +26,4 @@ public enum SkeletonAnimation
 ## See also
 
 - [Skeleton component](/components/skeleton)
-- [AvaloniaControls.Kit.Primitives namespace](/csharp/namespaces/primitives)
+- [Millwork.Primitives namespace](/csharp/namespaces/primitives)

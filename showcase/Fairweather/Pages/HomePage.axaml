@@ -1,35 +1,35 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky"
+             xmlns:mw="urn:millwork" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky"
              x:Class="Fairweather.Pages.HomePage" x:DataType="sky:Weather">
   <Panel>
     <Border Name="Console" Classes="console" VerticalAlignment="Bottom" MaxWidth="1160" Margin="28,0,28,28" Padding="24,20">
       <StackPanel Spacing="18">
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
           <ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled"><StackPanel Name="Recipes" Orientation="Horizontal" Spacing="8" /></ScrollViewer>
-          <kit:SplitButton Name="Surprise" Grid.Column="1" Content="Surprise me" Icon="{fw:Icon shuffle}" Variant="Tonal">
-            <kit:SplitButton.Flyout>
-              <kit:MenuFlyout Placement="TopEdgeAlignedRight">
-                <kit:MenuItem Name="StrikeItem" Header="Strike lightning" Icon="{fw:Icon zap}" />
-                <kit:MenuItem Name="PauseItem" Header="Hold the sky still" Icon="{fw:Icon pause}" />
-                <kit:MenuItem Header="-" />
-                <kit:MenuItem Name="CancelItem" Header="Cancel all weather" Icon="{fw:Icon trash-2}" IsDestructive="True" />
-              </kit:MenuFlyout>
-            </kit:SplitButton.Flyout>
-          </kit:SplitButton>
+          <mw:SplitButton Name="Surprise" Grid.Column="1" Content="Surprise me" Icon="{fw:Icon shuffle}" Variant="Tonal">
+            <mw:SplitButton.Flyout>
+              <mw:MenuFlyout Placement="TopEdgeAlignedRight">
+                <mw:MenuItem Name="StrikeItem" Header="Strike lightning" Icon="{fw:Icon zap}" />
+                <mw:MenuItem Name="PauseItem" Header="Hold the sky still" Icon="{fw:Icon pause}" />
+                <mw:MenuItem Header="-" />
+                <mw:MenuItem Name="CancelItem" Header="Cancel all weather" Icon="{fw:Icon trash-2}" IsDestructive="True" />
+              </mw:MenuFlyout>
+            </mw:SplitButton.Flyout>
+          </mw:SplitButton>
         </Grid>
 
-        <kit:Slider Name="Hour" Label="Time of day" Minimum="0" Maximum="24" Value="{Binding Hour, Mode=TwoWay}" ShowValue="True" ShowTicks="True" TickFrequency="3" Size="Large" ValueLabelMode="Drag" />
+        <mw:Slider Name="Hour" Label="Time of day" Minimum="0" Maximum="24" Value="{Binding Hour, Mode=TwoWay}" ShowValue="True" ShowTicks="True" TickFrequency="3" Size="Large" ValueLabelMode="Drag" />
 
         <Grid Name="Lower" ColumnDefinitions="Auto,*" ColumnSpacing="36">
           <StackPanel Name="Dials" Orientation="Horizontal" Spacing="22">
-            <kit:Dial Label="Cloud" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Cloud, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
-            <kit:Dial Label="Wind" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Wind, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
-            <kit:Dial Label="Rain" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Rain, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
-            <kit:Dial Label="Snow" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Snow, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
+            <mw:Dial Label="Cloud" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Cloud, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
+            <mw:Dial Label="Wind" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Wind, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
+            <mw:Dial Label="Rain" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Rain, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
+            <mw:Dial Label="Snow" Minimum="0" Maximum="1" SmallChange="0.05" Value="{Binding Snow, Mode=TwoWay}" FormatString="P0" TickFrequency="0.125" />
           </StackPanel>
           <StackPanel Name="ConfirmSide" Grid.Column="1" Spacing="12" VerticalAlignment="Center">
             <TextBlock Name="Forecast" Classes="muted" />
-            <kit:SlideToConfirm Name="Send" Content="Slide to release over Bregmoor" ConfirmedContent="Released. Look up." AutoReset="True" HoldDuration="0:0:0" Size="Large" />
+            <mw:SlideToConfirm Name="Send" Content="Slide to release over Bregmoor" ConfirmedContent="Released. Look up." AutoReset="True" HoldDuration="0:0:0" Size="Large" />
           </StackPanel>
         </Grid>
       </StackPanel>

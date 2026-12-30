@@ -2,8 +2,8 @@
 
 Validation feedback, independently of application-provided error text.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class SelectionValidationEventArgs : EventArgs
@@ -35,4 +35,4 @@ public SelectionValidationEventArgs(SelectionValidationReason reason, string? me
 ## See also
 
 - [DateTimeField component](/components/date-time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

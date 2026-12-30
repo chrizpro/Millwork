@@ -2,8 +2,8 @@
 
 Choose files to upload, by pressing a button or dropping them on the control, and see the chosen files listed with their sizes and progress.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class FileUpload : TemplatedControl
@@ -68,7 +68,7 @@ The button opens the file picker of the platform. Files are checked against `Acc
 | `AddEntries(IEnumerable<FileUploadEntry>)` | `IReadOnlyList<FileUploadEntry>` | Checks entries against the limits and lists the ones that pass. |
 | `AddFilesAsync(IEnumerable<IStorageFile>)` | `Task<IReadOnlyList<FileUploadEntry>>` | Checks platform files and adds the ones that pass. |
 | `BrowseAsync()` | `Task` | Opens the platform file picker and adds what is chosen. |
-| `FormatSize(long)` <span class="kit-access">static</span> | `string` | Formats a size the way a row shows it. |
+| `FormatSize(long)` <span class="millwork-access">static</span> | `string` | Formats a size the way a row shows it. |
 | `Remove(FileUploadEntry)` | `bool` | Takes a file off the list. |
 
 ::: details Declarations
@@ -92,4 +92,4 @@ public bool Remove(FileUploadEntry entry);
 ## See also
 
 - [FileUpload component](/components/file-upload)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

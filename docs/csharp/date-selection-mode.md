@@ -2,8 +2,8 @@
 
 How many days a `Calendar` lets a person choose, and how.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DateSelectionMode
@@ -14,7 +14,7 @@ public enum DateSelectionMode
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Calendar { SelectionMode = DateSelectionMode.Single };
 ```
@@ -34,4 +34,4 @@ var control = new Calendar { SelectionMode = DateSelectionMode.Single };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

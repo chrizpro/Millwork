@@ -5,14 +5,14 @@ using Avalonia.Input.Platform;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 using CommunityToolkit.Mvvm.Input;
 using Fairweather.Controls;
 using Fairweather.Data;
 using Fairweather.Sky;
 using Fairweather.Themes;
-using Button = AvaloniaControls.Kit.Controls.Button;
-using MenuItem = AvaloniaControls.Kit.Controls.MenuItem;
+using Button = Millwork.Controls.Button;
+using MenuItem = Millwork.Controls.MenuItem;
 
 namespace Fairweather.Pages;
 
@@ -85,7 +85,7 @@ public partial class AlmanacPage : SkyPage
                 Media = new SkyStill { Recipe = cloud.Recipe, Seed = cloud.Seed, Height = 136 }, Title = cloud.Name, Subtitle = cloud.Altitude, Command = new RelayCommand(() => Open(cloud)),
             };
             card.AttachedToVisualTree += (_, _) => card.Width = _cardWidth;
-            card.ContextMenu = new AvaloniaControls.Kit.Controls.ContextMenu
+            card.ContextMenu = new Millwork.Controls.ContextMenu
             {
                 Items =
                 {

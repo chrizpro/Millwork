@@ -2,8 +2,8 @@
 
 A menu that opens where the pointer or finger asked for it: right-click, long press, or the menu key. Assign it to any control's ContextMenu.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ContextMenu : Avalonia.Controls.ContextMenu
@@ -15,7 +15,7 @@ public class ContextMenu : Avalonia.Controls.ContextMenu
 
 ## Remarks
 
-Opening, placement, keyboard navigation and submenus come from Avalonia's ContextMenu. Use the Kit's `MenuItem` for the items.
+Opening, placement, keyboard navigation and submenus come from Avalonia's ContextMenu. Use Millwork's `MenuItem` for the items.
 
 ## Constructors
 
@@ -26,4 +26,4 @@ Opening, placement, keyboard navigation and submenus come from Avalonia's Contex
 ## See also
 
 - [ContextMenu component](/components/context-menu)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 A clipped activation ripple used by the default button template.
 
-**Namespace:** `AvaloniaControls.Kit.Primitives`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Primitives`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class RipplePresenter : Control
@@ -37,4 +37,4 @@ public sealed class RipplePresenter : Control
 
 ## See also
 
-- [AvaloniaControls.Kit.Primitives namespace](/csharp/namespaces/primitives)
+- [Millwork.Primitives namespace](/csharp/namespaces/primitives)

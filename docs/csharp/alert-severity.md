@@ -2,8 +2,8 @@
 
 Semantic meaning and visual treatment of an `Alert`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum AlertSeverity
@@ -14,7 +14,7 @@ public enum AlertSeverity
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Alert { Severity = AlertSeverity.Info };
 ```
@@ -36,4 +36,4 @@ var control = new Alert { Severity = AlertSeverity.Info };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

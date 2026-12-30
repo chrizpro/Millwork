@@ -2,8 +2,8 @@
 
 Two lists side by side: what is available, and what has been chosen, with buttons to move items between them and to order the chosen ones. Columns for a report, members for a group.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class PickList : TemplatedControl
@@ -92,4 +92,4 @@ public void SelectAllVisibleTarget(bool select = true);
 ## See also
 
 - [PickList component](/components/pick-list)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

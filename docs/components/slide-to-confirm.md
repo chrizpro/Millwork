@@ -16,8 +16,8 @@ accident on a touch screen: sending a payment, ending a shift, deleting an accou
   caption="Drag the circle to the end and keep it there for a moment. Let go sooner and it springs back." />
 
 ```xml
-<kit:SlideToConfirm Content="Slide to pay" ConfirmedContent="Paid"
-                    Confirmed="OnPaid" />
+<mw:SlideToConfirm Content="Slide to pay" ConfirmedContent="Paid"
+                   Confirmed="OnPaid" />
 ```
 
 A tap does nothing. A drag that stops short springs back. The action happens only after the circle has
@@ -29,9 +29,9 @@ circle arrives.
 same moment, so a view model can handle it without code-behind.
 
 ```xml
-<kit:SlideToConfirm Content="Slide to end shift"
-                    Command="{Binding EndShiftCommand}"
-                    IsConfirmed="{Binding ShiftEnded}" />
+<mw:SlideToConfirm Content="Slide to end shift"
+                   Command="{Binding EndShiftCommand}"
+                   IsConfirmed="{Binding ShiftEnded}" />
 ```
 
 ### After it confirms
@@ -52,7 +52,7 @@ confirmation dialog or an undo.
 
 `Size` takes `Small`, `Medium` or `Large` and scales the track and the circle together. `IsReadOnly`
 shows the control in its current state but ignores dragging and the keyboard. Under
-`KitPreferences.ReduceMotion` the circle jumps instead of sliding.
+`MillworkPreferences.ReduceMotion` the circle jumps instead of sliding.
 
 ## Usage notes
 
@@ -73,7 +73,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `Command` | `ICommand?` | `null` | Executed when the action is confirmed. |
 | `CommandParameter` | `object?` | `null` | Passed to `Command`. |
 | `ConfirmedContent` | `object?` | `null` | What the track says once confirmed. Unset keeps showing `Content`. |
-| `Content` | `object?` | `null` | What the track says before it is confirmed, such as "Slide to pay". <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | What the track says before it is confirmed, such as "Slide to pay". <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `HoldDuration` | `TimeSpan` | `600 ms` | How long the circle must be held at the end before the action fires. Zero fires on arrival. |
 | `IsConfirmed` | `bool` | `false` | True once confirmed, with the circle at the end. Binds two-way. |
 | `IsReadOnly` | `bool` | `false` | Prevents dragging and keyboard confirmation. |
@@ -98,16 +98,16 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|SlideToConfirm`. A name with a colon is a state: add it to the type, as in `kit|SlideToConfirm:confirmed`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|SlideToConfirm`. A name with a colon is a state: add it to the type, as in `mw|SlideToConfirm:confirmed`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushSurfaceVariant` | The track. |
-| `KitBrushPrimary` | The circle. |
-| `KitBrushPrimarySubtle` | The fill behind the circle. |
-| `KitBrushSuccess` | The circle once confirmed. |
-| `KitBrushSuccessSubtle` | The fill once confirmed. |
-| `KitBrushFocusRing` | The track's outline when focused from the keyboard. |
+| `MillworkBrushSurfaceVariant` | The track. |
+| `MillworkBrushPrimary` | The circle. |
+| `MillworkBrushPrimarySubtle` | The fill behind the circle. |
+| `MillworkBrushSuccess` | The circle once confirmed. |
+| `MillworkBrushSuccessSubtle` | The fill once confirmed. |
+| `MillworkBrushFocusRing` | The track's outline when focused from the keyboard. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -125,12 +125,12 @@ Style the control through its type, `kit|SlideToConfirm`. A name with a colon is
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushFocusRing` | Border of the track in `:focus-visible`. |
-| `KitBrushForegroundMuted` | Text. |
-| `KitBrushForegroundOnAccent` | Text of the glyph. |
-| `KitBrushPrimary` | Background of the thumb. |
-| `KitBrushPrimaryPressed` | Background of the thumb in `:holding`. |
-| `KitBrushPrimarySubtle` | Background of the fill. |
-| `KitBrushSuccess` | Background of the thumb in `:confirmed`. |
-| `KitBrushSuccessSubtle` | Background of the fill in `:confirmed`. |
-| `KitBrushSurfaceVariant` | Background. |
+| `MillworkBrushFocusRing` | Border of the track in `:focus-visible`. |
+| `MillworkBrushForegroundMuted` | Text. |
+| `MillworkBrushForegroundOnAccent` | Text of the glyph. |
+| `MillworkBrushPrimary` | Background of the thumb. |
+| `MillworkBrushPrimaryPressed` | Background of the thumb in `:holding`. |
+| `MillworkBrushPrimarySubtle` | Background of the fill. |
+| `MillworkBrushSuccess` | Background of the thumb in `:confirmed`. |
+| `MillworkBrushSuccessSubtle` | Background of the fill in `:confirmed`. |
+| `MillworkBrushSurfaceVariant` | Background. |

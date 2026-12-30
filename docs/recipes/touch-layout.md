@@ -12,18 +12,18 @@ wide tablet may still use touch.
                HorizontalAlignment="Stretch">
     <TextBlock Text="Preferences" FontSize="24" TextWrapping="Wrap" />
 
-    <kit:TextField Label="Display name" Text="{Binding DisplayName, Mode=TwoWay}" />
+    <mw:TextField Label="Display name" Text="{Binding DisplayName, Mode=TwoWay}" />
 
-    <kit:ListItem Content="Notifications"
+    <mw:ListItem Content="Notifications"
                      SupportingText="Updates about the projects you follow.">
-      <kit:ListItem.ValueContent>
-        <kit:Switch IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
-      </kit:ListItem.ValueContent>
-    </kit:ListItem>
+      <mw:ListItem.ValueContent>
+        <mw:Switch IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
+      </mw:ListItem.ValueContent>
+    </mw:ListItem>
 
     <WrapPanel>
-      <kit:Button Content="Cancel" Variant="Outlined" Margin="0,0,8,8" />
-      <kit:Button Content="Save changes" Command="{Binding SaveCommand}" Margin="0,0,8,8" />
+      <mw:Button Content="Cancel" Variant="Outlined" Margin="0,0,8,8" />
+      <mw:Button Content="Save changes" Command="{Binding SaveCommand}" Margin="0,0,8,8" />
     </WrapPanel>
   </StackPanel>
 </ScrollViewer>
@@ -34,7 +34,7 @@ allows the form to grow vertically, and the action panel can wrap instead of squ
 The Cancel action is intentionally unwired here; connect it to your application's navigation or
 reset command before shipping the screen.
 
-The Kit's adaptive controls follow window width and pointer modality, but they do not automatically
+Millwork's adaptive controls follow window width and pointer modality, but they do not automatically
 rearrange an arbitrary application view. Wrapping, scrolling, content constraints, and any alternate
 page structure remain application layout decisions.
 
@@ -43,13 +43,13 @@ page structure remain application layout decisions.
 For a deterministic preview, wrap the content in:
 
 ```xml
-<Border kit:KitAdaptive.FormFactor="Compact"
-         kit:KitAdaptive.InputMode="Touch">
+<Border mw:MillworkAdaptive.FormFactor="Compact"
+         mw:MillworkAdaptive.InputMode="Touch">
   <!-- The settings content goes here. -->
 </Border>
 ```
 
-These inherited attached properties override adaptive decisions for participating Kit controls.
+These inherited attached properties override adaptive decisions for participating Millwork controls.
 They do not resize the window, make a mouse event into a native touch event, or retrofit arbitrary
 third-party controls. Also test actual narrow bounds, such as a 390px-wide host.
 

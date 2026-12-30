@@ -2,9 +2,9 @@ using Android.App;
 using Android.Content.PM;
 using Avalonia;
 using Avalonia.Android;
-using AvaloniaControls.Verification;
+using Millwork.Verification;
 
-[Activity(Label = "Kit verification", Theme = "@android:style/Theme.Material.Light.NoActionBar", MainLauncher = true,
+[Activity(Label = "Millwork verification", Theme = "@android:style/Theme.Material.Light.NoActionBar", MainLauncher = true,
     ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.UiMode)]
 public class MainActivity : AvaloniaMainActivity<App>
 {

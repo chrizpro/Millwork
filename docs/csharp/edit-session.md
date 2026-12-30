@@ -2,8 +2,8 @@
 
 Isolated record draft with asynchronous validation/persistence and accepted-value restoration.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class EditSession<T> : IDisposable, IEditSession
@@ -73,4 +73,4 @@ public Task<bool> SaveAsync(CancellationToken cancellationToken = default);
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

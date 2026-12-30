@@ -2,8 +2,8 @@
 
 A single bar divided into labeled segments, each a share of a whole, with a legend that names them.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class MeterGroup : TemplatedControl
@@ -16,7 +16,7 @@ public class MeterGroup : TemplatedControl
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var meter = new MeterGroup { Maximum = 128, ValueSuffix = " GB" };
 meter.Items.Add(new MeterItem("Apps", 34));
@@ -64,4 +64,4 @@ meter.Items.Add(new MeterItem("Photos", 28));
 ## See also
 
 - [MeterGroup component](/components/meter-group)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

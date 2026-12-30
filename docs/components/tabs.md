@@ -22,11 +22,11 @@ fixed order, use [Steps](/components/steps).
   />
 
 ```xml
-<kit:Tabs SelectedIndex="{Binding Tab}">
-    <kit:Tab Header="Overview"><views:OverviewView /></kit:Tab>
-    <kit:Tab Header="Activity"><views:ActivityView /></kit:Tab>
-    <kit:Tab Header="Files"><views:FilesView /></kit:Tab>
-</kit:Tabs>
+<mw:Tabs SelectedIndex="{Binding Tab}">
+    <mw:Tab Header="Overview"><views:OverviewView /></mw:Tab>
+    <mw:Tab Header="Activity"><views:ActivityView /></mw:Tab>
+    <mw:Tab Header="Files"><views:FilesView /></mw:Tab>
+</mw:Tabs>
 ```
 
 To create tabs from a collection, set `ItemsSource`, and `ContentTemplate` for the page of each item.
@@ -36,12 +36,12 @@ To create tabs from a collection, set `ItemsSource`, and `ContentTemplate` for t
 <Figure src="/snapshots/fig-tabs-variants-light.png" dark="/snapshots/fig-tabs-variants-dark.png" alt="Tabs in the line, pills and enclosed variants, and tabs with the strip on the left" />
 
 ```xml
-<kit:Tabs Variant="Pills">
-    <kit:Tab Header="Overview" />
-    <kit:Tab Header="Activity" />
-</kit:Tabs>
+<mw:Tabs Variant="Pills">
+    <mw:Tab Header="Overview" />
+    <mw:Tab Header="Activity" />
+</mw:Tabs>
 
-<kit:Tabs Variant="Line" TabStripPlacement="Left">...</kit:Tabs>
+<mw:Tabs Variant="Line" TabStripPlacement="Left">...</mw:Tabs>
 ```
 
 `Variant` is the look:
@@ -81,15 +81,15 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `ActivationMode` | [`TabActivationMode`](/csharp/tab-activation-mode) | `Automatic` | Automatic activation selects on arrow navigation. Manual activation waits for Enter or Space. |
 | `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which tabs can be chosen by a tap, a key, a swipe or a method. |
 | `IsFitted` | `bool` | `true` | Stretches headers to equal widths. False sizes each header to its content. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `LoopFocus` | `bool` | `true` | Arrow navigation wraps when true and skips disabled tabs. |
 | `ScrollButtons` | [`OverflowButtonVisibility`](/csharp/overflow-button-visibility) | `Auto` | When to show buttons that scroll the headers. |
-| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `ShowHeaderScrollbar` | `bool` | `false` | Shows a scrollbar under the headers when they do not fit. |
-| `Tab.Content` | `object?` | `null` | What the tab selects. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
-| `Tab.Header` | `object?` | `null` | What the tab shows in the strip. <span class="kit-from kit-from--avalonia">(Inherited from [HeaderedContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_HeaderedContentControl))</span> |
+| `Tab.Content` | `object?` | `null` | What the tab selects. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Tab.Header` | `object?` | `null` | What the tab shows in the strip. <span class="millwork-from millwork-from--avalonia">(Inherited from [HeaderedContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_HeaderedContentControl))</span> |
 | `Variant` | [`TabsVariant`](/csharp/tabs-variant) | `Line` | Line, Pills or Enclosed. Each tab inherits it. |
 
 ### Methods
@@ -107,13 +107,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `SelectionCommitted` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | The selected tab changed, with previous and current indexes. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Tabs`. A name with a colon is a state: add it to the type, as in `kit|Tabs:enclosed`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Tabs`. A name with a colon is a state: add it to the type, as in `mw|Tabs:enclosed`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -134,18 +134,18 @@ Style the control through its type, `kit|Tabs`. A name with a colon is a state: 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDisabledForeground` | Text of `Tab:disabled`. |
-| `KitBrushForeground` | Text of `Tab:enclosed:selected`. |
-| `KitBrushForegroundMuted` | Text of `Tab`. |
-| `KitBrushHover` | Background of `Tab:pills:pointerover`, `Tab:enclosed:pointerover`, `Tab:focus-visible`. |
-| `KitBrushOutline` | Border of the strip in `Tabs`. |
-| `KitBrushPressed` | Background of `Tab:pressed`. |
-| `KitBrushPrimary` | Background of the indicator in `Tab`. |
-| `KitBrushPrimarySubtle` | Background of `Tab:pills:selected`. |
-| `KitBrushPrimaryText` | Text of `Tab:selected`. |
-| `KitBrushSurfaceRaised` | Background of the strip in `Tabs`; background of `Tab:enclosed:selected`. |
-| `KitBrushSurfaceVariant` | Background of the strip in `Tabs:enclosed`. |
-| `KitFontSizeMd` | Text size of `Tab`. |
-| `KitRadiusMd` | Corners of the strip in `Tabs:enclosed`. |
-| `KitRadiusPill` | Corners of `Tab:pills`. |
-| `KitRadiusSm` | Corners of `Tab:enclosed`. |
+| `MillworkBrushDisabledForeground` | Text of `Tab:disabled`. |
+| `MillworkBrushForeground` | Text of `Tab:enclosed:selected`. |
+| `MillworkBrushForegroundMuted` | Text of `Tab`. |
+| `MillworkBrushHover` | Background of `Tab:pills:pointerover`, `Tab:enclosed:pointerover`, `Tab:focus-visible`. |
+| `MillworkBrushOutline` | Border of the strip in `Tabs`. |
+| `MillworkBrushPressed` | Background of `Tab:pressed`. |
+| `MillworkBrushPrimary` | Background of the indicator in `Tab`. |
+| `MillworkBrushPrimarySubtle` | Background of `Tab:pills:selected`. |
+| `MillworkBrushPrimaryText` | Text of `Tab:selected`. |
+| `MillworkBrushSurfaceRaised` | Background of the strip in `Tabs`; background of `Tab:enclosed:selected`. |
+| `MillworkBrushSurfaceVariant` | Background of the strip in `Tabs:enclosed`. |
+| `MillworkFontSizeMd` | Text size of `Tab`. |
+| `MillworkRadiusMd` | Corners of the strip in `Tabs:enclosed`. |
+| `MillworkRadiusPill` | Corners of `Tab:pills`. |
+| `MillworkRadiusSm` | Corners of `Tab:enclosed`. |

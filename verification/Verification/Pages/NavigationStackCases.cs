@@ -1,16 +1,16 @@
-// Editable consumer examples for AvaloniaControls.Kit.Controls.NavigationStack.
+// Editable consumer examples for Millwork.Controls.NavigationStack.
 // Generated once from the installed NuGet API. Regeneration overwrites this file.
 #nullable enable
 #pragma warning disable CS0618, CS8625, CS8600, CS8601, CS8602, CS8603, CS8604
 using Avalonia;
 using Avalonia.Controls;
-using AvaloniaControls.Verification;
-namespace AvaloniaControls.Verification.Pages;
+using Millwork.Verification;
+namespace Millwork.Verification.Pages;
 public static class NavigationStackCases
 {
     public static object Create()
     {
-        var control = new global::AvaloniaControls.Kit.Controls.NavigationStack();
+        var control = new global::Millwork.Controls.NavigationStack();
         SampleSetup.Initialize(control);
         return control;
     }
@@ -20,91 +20,91 @@ public static class NavigationStackCases
 
         // NavigationStack.BackCommand
         yield return new(
-            "BackCommand/0", "BackCommand", "Kit Observe",
+            "BackCommand/0", "BackCommand", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.BackCommand;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BackCommand);
+            o => ((global::Millwork.Controls.NavigationStack)o).BackCommand);
 
         // NavigationStack.CanGoBack
         yield return new(
-            "CanGoBack/0", "CanGoBack", "Kit Observe",
+            "CanGoBack/0", "CanGoBack", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.CanGoBack;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).CanGoBack);
+            o => ((global::Millwork.Controls.NavigationStack)o).CanGoBack);
 
         // NavigationStack.CurrentPage
         yield return new(
-            "CurrentPage/0", "CurrentPage", "Kit Observe",
+            "CurrentPage/0", "CurrentPage", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.CurrentPage;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).CurrentPage);
+            o => ((global::Millwork.Controls.NavigationStack)o).CurrentPage);
 
         // NavigationStack.Depth
         yield return new(
-            "Depth/0", "Depth", "Kit Observe",
+            "Depth/0", "Depth", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Depth;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Depth);
+            o => ((global::Millwork.Controls.NavigationStack)o).Depth);
 
         // NavigationStack.NavigationGuard
         yield return new(
-            "NavigationGuard/0", "NavigationGuard", "Kit Assignment",
+            "NavigationGuard/0", "NavigationGuard", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.NavigationGuard = (arg0) =\u003E false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).NavigationGuard = (arg0) => false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).NavigationGuard);
+            o => { ((global::Millwork.Controls.NavigationStack)o).NavigationGuard = (arg0) => false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).NavigationGuard);
 
         // NavigationStack.NavigationGuard
         yield return new(
-            "NavigationGuard/1", "NavigationGuard", "Kit Assignment",
+            "NavigationGuard/1", "NavigationGuard", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.NavigationGuard = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).NavigationGuard = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).NavigationGuard);
+            o => { ((global::Millwork.Controls.NavigationStack)o).NavigationGuard = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).NavigationGuard);
 
         // NavigationStack.Pages
         yield return new(
-            "Pages/0", "Pages", "Kit Observe",
+            "Pages/0", "Pages", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Pages;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Pages);
+            o => ((global::Millwork.Controls.NavigationStack)o).Pages);
 
         // NavigationStack.PageTemplate
         yield return new(
-            "PageTemplate/0", "PageTemplate", "Kit Assignment",
+            "PageTemplate/0", "PageTemplate", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.PageTemplate = SampleData.ItemTemplate();",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).PageTemplate = SampleData.ItemTemplate(); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).PageTemplate);
+            o => { ((global::Millwork.Controls.NavigationStack)o).PageTemplate = SampleData.ItemTemplate(); },
+            o => ((global::Millwork.Controls.NavigationStack)o).PageTemplate);
 
         // NavigationStack.PageTemplate
         yield return new(
-            "PageTemplate/1", "PageTemplate", "Kit Assignment",
+            "PageTemplate/1", "PageTemplate", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.PageTemplate = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).PageTemplate = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).PageTemplate);
+            o => { ((global::Millwork.Controls.NavigationStack)o).PageTemplate = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).PageTemplate);
 
         // NavigationStack.Root
         yield return new(
-            "Root/0", "Root", "Kit Assignment",
+            "Root/0", "Root", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Root = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Root = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Root);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Root = "Beta"; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Root);
 
         // NavigationStack.Root
         yield return new(
-            "Root/1", "Root", "Kit Assignment",
+            "Root/1", "Root", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Root = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Root = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Root);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Root = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Root);
 
         // StyledElement.ActualThemeVariant
         yield return new(
@@ -112,71 +112,71 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.ActualThemeVariant;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ActualThemeVariant);
+            o => ((global::Millwork.Controls.NavigationStack)o).ActualThemeVariant);
 
         // TemplatedControl.Background
         yield return new(
             "Background/0", "Background", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Background = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Background = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Background);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Background = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Background);
 
         // TemplatedControl.Background
         yield return new(
             "Background/1", "Background", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Background = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Background = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Background);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Background = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Background);
 
         // TemplatedControl.BackgroundSizing
         yield return new(
             "BackgroundSizing/0", "BackgroundSizing", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BackgroundSizing = global::Avalonia.Media.BackgroundSizing.InnerBorderEdge;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.InnerBorderEdge; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BackgroundSizing);
+            o => { ((global::Millwork.Controls.NavigationStack)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.InnerBorderEdge; },
+            o => ((global::Millwork.Controls.NavigationStack)o).BackgroundSizing);
 
         // TemplatedControl.BackgroundSizing
         yield return new(
             "BackgroundSizing/1", "BackgroundSizing", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BackgroundSizing = global::Avalonia.Media.BackgroundSizing.OuterBorderEdge;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.OuterBorderEdge; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BackgroundSizing);
+            o => { ((global::Millwork.Controls.NavigationStack)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.OuterBorderEdge; },
+            o => ((global::Millwork.Controls.NavigationStack)o).BackgroundSizing);
 
         // TemplatedControl.BackgroundSizing
         yield return new(
             "BackgroundSizing/2", "BackgroundSizing", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BackgroundSizing = global::Avalonia.Media.BackgroundSizing.CenterBorder;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.CenterBorder; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BackgroundSizing);
+            o => { ((global::Millwork.Controls.NavigationStack)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.CenterBorder; },
+            o => ((global::Millwork.Controls.NavigationStack)o).BackgroundSizing);
 
         // TemplatedControl.BorderBrush
         yield return new(
             "BorderBrush/0", "BorderBrush", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BorderBrush = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BorderBrush = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BorderBrush);
+            o => { ((global::Millwork.Controls.NavigationStack)o).BorderBrush = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.NavigationStack)o).BorderBrush);
 
         // TemplatedControl.BorderBrush
         yield return new(
             "BorderBrush/1", "BorderBrush", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BorderBrush = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BorderBrush = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BorderBrush);
+            o => { ((global::Millwork.Controls.NavigationStack)o).BorderBrush = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).BorderBrush);
 
         // TemplatedControl.BorderThickness
         yield return new(
             "BorderThickness/0", "BorderThickness", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BorderThickness = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BorderThickness = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).BorderThickness);
+            o => { ((global::Millwork.Controls.NavigationStack)o).BorderThickness = new Thickness(12); },
+            o => ((global::Millwork.Controls.NavigationStack)o).BorderThickness);
 
         // Visual.Bounds
         yield return new(
@@ -184,7 +184,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Bounds;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Bounds);
+            o => ((global::Millwork.Controls.NavigationStack)o).Bounds);
 
         // StyledElement.Classes
         yield return new(
@@ -192,111 +192,111 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Classes;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Classes);
+            o => ((global::Millwork.Controls.NavigationStack)o).Classes);
 
         // Visual.Clip
         yield return new(
             "Clip/0", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = Avalonia.Media.Geometry.Parse(\u0022M 0,0 L 24,0 L 12,24 Z\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Clip);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
+            o => ((global::Millwork.Controls.NavigationStack)o).Clip);
 
         // Visual.Clip
         yield return new(
             "Clip/1", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Clip = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Clip);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Clip = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Clip);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/0", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ClipToBounds = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.NavigationStack)o).ClipToBounds = true; },
+            o => ((global::Millwork.Controls.NavigationStack)o).ClipToBounds);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/1", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ClipToBounds = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.NavigationStack)o).ClipToBounds = false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).ClipToBounds);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/0", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = \u0022Flyout content\u0022 } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.NavigationStack)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
+            o => ((global::Millwork.Controls.NavigationStack)o).ContextFlyout);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/1", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextFlyout = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.NavigationStack)o).ContextFlyout = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).ContextFlyout);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/0", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = \u0022Context action\u0022 } } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextMenu);
+            o => { ((global::Millwork.Controls.NavigationStack)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
+            o => ((global::Millwork.Controls.NavigationStack)o).ContextMenu);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/1", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextMenu = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ContextMenu);
+            o => { ((global::Millwork.Controls.NavigationStack)o).ContextMenu = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).ContextMenu);
 
         // TemplatedControl.CornerRadius
         yield return new(
             "CornerRadius/0", "CornerRadius", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CornerRadius = new Avalonia.CornerRadius(16);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).CornerRadius = new Avalonia.CornerRadius(16); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).CornerRadius);
+            o => { ((global::Millwork.Controls.NavigationStack)o).CornerRadius = new Avalonia.CornerRadius(16); },
+            o => ((global::Millwork.Controls.NavigationStack)o).CornerRadius);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/0", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Cursor);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
+            o => ((global::Millwork.Controls.NavigationStack)o).Cursor);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/1", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Cursor = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Cursor);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Cursor = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Cursor);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/0", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = new SampleRow(\u0022Beta\u0022, 42, \u0022Group B\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).DataContext);
+            o => { ((global::Millwork.Controls.NavigationStack)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
+            o => ((global::Millwork.Controls.NavigationStack)o).DataContext);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/1", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).DataContext = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).DataContext);
+            o => { ((global::Millwork.Controls.NavigationStack)o).DataContext = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).DataContext);
 
         // Control.DataTemplates
         yield return new(
@@ -304,7 +304,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DataTemplates;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).DataTemplates);
+            o => ((global::Millwork.Controls.NavigationStack)o).DataTemplates);
 
         // Layoutable.DesiredSize
         yield return new(
@@ -312,359 +312,359 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DesiredSize;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).DesiredSize);
+            o => ((global::Millwork.Controls.NavigationStack)o).DesiredSize);
 
         // Visual.Effect
         yield return new(
             "Effect/0", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = new Avalonia.Media.BlurEffect { Radius = 2 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Effect);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Effect);
 
         // Visual.Effect
         yield return new(
             "Effect/1", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Effect = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Effect);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Effect = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Effect);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/0", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FlowDirection);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FlowDirection);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/1", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FlowDirection);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FlowDirection);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/0", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Focusable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Focusable);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Focusable = true; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Focusable);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/1", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Focusable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Focusable);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Focusable = false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Focusable);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/0", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate\u003CAvalonia.Controls.Control\u003E(() =\u003E new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) });",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
+            o => ((global::Millwork.Controls.NavigationStack)o).FocusAdorner);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/1", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FocusAdorner = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FocusAdorner = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FocusAdorner);
 
         // TemplatedControl.FontFamily
         yield return new(
             "FontFamily/0", "FontFamily", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontFamily = new Avalonia.Media.FontFamily(\u0022monospace\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontFamily = new Avalonia.Media.FontFamily("monospace"); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontFamily);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontFamily = new Avalonia.Media.FontFamily("monospace"); },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontFamily);
 
         // TemplatedControl.FontFeatures
         yield return new(
             "FontFeatures/0", "FontFeatures", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontFeatures = new Avalonia.Media.FontFeatureCollection { Avalonia.Media.FontFeature.Parse(\u0022tnum\u0022) };",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontFeatures = new Avalonia.Media.FontFeatureCollection { Avalonia.Media.FontFeature.Parse("tnum") }; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontFeatures);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontFeatures = new Avalonia.Media.FontFeatureCollection { Avalonia.Media.FontFeature.Parse("tnum") }; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontFeatures);
 
         // TemplatedControl.FontFeatures
         yield return new(
             "FontFeatures/1", "FontFeatures", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontFeatures = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontFeatures = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontFeatures);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontFeatures = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontFeatures);
 
         // TemplatedControl.FontSize
         yield return new(
             "FontSize/0", "FontSize", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontSize = 22d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontSize = 22d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontSize);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontSize = 22d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontSize);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/0", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.UltraCondensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.UltraCondensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.UltraCondensed; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/1", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.ExtraCondensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraCondensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraCondensed; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/2", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.Condensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.Condensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.Condensed; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/3", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.SemiCondensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.SemiCondensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.SemiCondensed; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/4", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.Normal;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.Normal; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.Normal; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/5", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.SemiExpanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.SemiExpanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.SemiExpanded; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/6", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.Expanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.Expanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.Expanded; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/7", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.ExtraExpanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraExpanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraExpanded; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/8", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.UltraExpanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.UltraExpanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStretch);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStretch = global::Avalonia.Media.FontStretch.UltraExpanded; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStretch);
 
         // TemplatedControl.FontStyle
         yield return new(
             "FontStyle/0", "FontStyle", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStyle = global::Avalonia.Media.FontStyle.Normal;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStyle = global::Avalonia.Media.FontStyle.Normal; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStyle);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStyle = global::Avalonia.Media.FontStyle.Normal; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStyle);
 
         // TemplatedControl.FontStyle
         yield return new(
             "FontStyle/1", "FontStyle", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStyle = global::Avalonia.Media.FontStyle.Italic;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStyle = global::Avalonia.Media.FontStyle.Italic; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStyle);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStyle = global::Avalonia.Media.FontStyle.Italic; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStyle);
 
         // TemplatedControl.FontStyle
         yield return new(
             "FontStyle/2", "FontStyle", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStyle = global::Avalonia.Media.FontStyle.Oblique;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStyle = global::Avalonia.Media.FontStyle.Oblique; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontStyle);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontStyle = global::Avalonia.Media.FontStyle.Oblique; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontStyle);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/0", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Thin;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Thin; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Thin; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/1", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.ExtraLight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraLight; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraLight; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/2", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.UltraLight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.UltraLight; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.UltraLight; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/3", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Light;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Light; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Light; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/4", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.SemiLight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.SemiLight; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.SemiLight; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/5", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Normal;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Normal; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Normal; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/6", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Regular;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Regular; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Regular; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/7", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Medium;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Medium; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Medium; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/8", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.DemiBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.DemiBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.DemiBold; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/9", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.SemiBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.SemiBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.SemiBold; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/10", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Bold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Bold; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Bold; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/11", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.ExtraBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBold; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/12", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.UltraBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBold; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/13", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Black;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Black; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Black; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/14", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Heavy;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Heavy; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Heavy; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/15", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Solid;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Solid; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.Solid; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/16", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.ExtraBlack;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBlack; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBlack; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/17", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.UltraBlack;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBlack; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).FontWeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBlack; },
+            o => ((global::Millwork.Controls.NavigationStack)o).FontWeight);
 
         // TemplatedControl.Foreground
         yield return new(
             "Foreground/0", "Foreground", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Foreground = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Foreground = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Foreground);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Foreground = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Foreground);
 
         // TemplatedControl.Foreground
         yield return new(
             "Foreground/1", "Foreground", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Foreground = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Foreground = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Foreground);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Foreground = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Foreground);
 
         // InputElement.GestureRecognizers
         yield return new(
@@ -672,7 +672,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.GestureRecognizers;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).GestureRecognizers);
+            o => ((global::Millwork.Controls.NavigationStack)o).GestureRecognizers);
 
         // Visual.HasMirrorTransform
         yield return new(
@@ -680,47 +680,47 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HasMirrorTransform;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HasMirrorTransform);
+            o => ((global::Millwork.Controls.NavigationStack)o).HasMirrorTransform);
 
         // Layoutable.Height
         yield return new(
             "Height/0", "Height", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Height = 160d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Height = 160d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Height);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Height = 160d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Height);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/0", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/1", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
+            o => ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/2", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
+            o => ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/3", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
+            o => ((global::Millwork.Controls.NavigationStack)o).HorizontalAlignment);
 
         // Layoutable.IsArrangeValid
         yield return new(
@@ -728,7 +728,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsArrangeValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsArrangeValid);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsArrangeValid);
 
         // InputElement.IsEffectivelyEnabled
         yield return new(
@@ -736,7 +736,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyEnabled;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsEffectivelyEnabled);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsEffectivelyEnabled);
 
         // Visual.IsEffectivelyVisible
         yield return new(
@@ -744,23 +744,23 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyVisible;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsEffectivelyVisible);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsEffectivelyVisible);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/0", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsEnabled = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsEnabled);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsEnabled = true; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsEnabled);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/1", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsEnabled = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsEnabled);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsEnabled = false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsEnabled);
 
         // InputElement.IsFocused
         yield return new(
@@ -768,23 +768,23 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsFocused;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsFocused);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsFocused);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/0", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsHitTestVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsHitTestVisible = true; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsHitTestVisible);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/1", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsHitTestVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsHitTestVisible = false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsHitTestVisible);
 
         // StyledElement.IsInitialized
         yield return new(
@@ -792,7 +792,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsInitialized;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsInitialized);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsInitialized);
 
         // InputElement.IsKeyboardFocusWithin
         yield return new(
@@ -800,7 +800,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsKeyboardFocusWithin;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsKeyboardFocusWithin);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsKeyboardFocusWithin);
 
         // Control.IsLoaded
         yield return new(
@@ -808,7 +808,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsLoaded;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsLoaded);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsLoaded);
 
         // Layoutable.IsMeasureValid
         yield return new(
@@ -816,7 +816,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsMeasureValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsMeasureValid);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsMeasureValid);
 
         // InputElement.IsPointerOver
         yield return new(
@@ -824,39 +824,39 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsPointerOver;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsPointerOver);
+            o => ((global::Millwork.Controls.NavigationStack)o).IsPointerOver);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/0", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsTabStop = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsTabStop);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsTabStop = true; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsTabStop);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/1", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsTabStop = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsTabStop);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsTabStop = false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsTabStop);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/0", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsVisible);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsVisible = true; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsVisible);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/1", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).IsVisible);
+            o => { ((global::Millwork.Controls.NavigationStack)o).IsVisible = false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).IsVisible);
 
         // InputElement.KeyBindings
         yield return new(
@@ -864,47 +864,47 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.KeyBindings;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).KeyBindings);
+            o => ((global::Millwork.Controls.NavigationStack)o).KeyBindings);
 
         // Layoutable.Margin
         yield return new(
             "Margin/0", "Margin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Margin = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Margin = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Margin);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Margin = new Thickness(12); },
+            o => ((global::Millwork.Controls.NavigationStack)o).Margin);
 
         // Layoutable.MaxHeight
         yield return new(
             "MaxHeight/0", "MaxHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxHeight = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MaxHeight = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MaxHeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).MaxHeight = 800d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).MaxHeight);
 
         // Layoutable.MaxWidth
         yield return new(
             "MaxWidth/0", "MaxWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxWidth = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MaxWidth = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MaxWidth);
+            o => { ((global::Millwork.Controls.NavigationStack)o).MaxWidth = 800d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).MaxWidth);
 
         // Layoutable.MinHeight
         yield return new(
             "MinHeight/0", "MinHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinHeight = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MinHeight = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MinHeight);
+            o => { ((global::Millwork.Controls.NavigationStack)o).MinHeight = 0d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).MinHeight);
 
         // Layoutable.MinWidth
         yield return new(
             "MinWidth/0", "MinWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinWidth = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MinWidth = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).MinWidth);
+            o => { ((global::Millwork.Controls.NavigationStack)o).MinWidth = 0d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).MinWidth);
 
         // StyledElement.Name
         yield return new(
@@ -912,7 +912,7 @@ public static class NavigationStackCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new NavigationStack { Name = \u0022Name sample\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.NavigationStack { Name = "Name sample" }));
+            o => ((global::Millwork.Controls.NavigationStack)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.NavigationStack { Name = "Name sample" }));
 
         // StyledElement.Name
         yield return new(
@@ -920,7 +920,7 @@ public static class NavigationStackCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new NavigationStack { Name = \u0022\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.NavigationStack { Name = "" }));
+            o => ((global::Millwork.Controls.NavigationStack)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.NavigationStack { Name = "" }));
 
         // StyledElement.Name
         yield return new(
@@ -928,39 +928,39 @@ public static class NavigationStackCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new NavigationStack { Name = null };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.NavigationStack { Name = null }));
+            o => ((global::Millwork.Controls.NavigationStack)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.NavigationStack { Name = null }));
 
         // Visual.Opacity
         yield return new(
             "Opacity/0", "Opacity", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Opacity = 0.45d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Opacity = 0.45d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Opacity);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Opacity = 0.45d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Opacity);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/0", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).OpacityMask);
+            o => { ((global::Millwork.Controls.NavigationStack)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.NavigationStack)o).OpacityMask);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/1", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).OpacityMask = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).OpacityMask);
+            o => { ((global::Millwork.Controls.NavigationStack)o).OpacityMask = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).OpacityMask);
 
         // TemplatedControl.Padding
         yield return new(
             "Padding/0", "Padding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Padding = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Padding = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Padding);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Padding = new Thickness(12); },
+            o => ((global::Millwork.Controls.NavigationStack)o).Padding);
 
         // StyledElement.Parent
         yield return new(
@@ -968,39 +968,39 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Parent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Parent);
+            o => ((global::Millwork.Controls.NavigationStack)o).Parent);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/0", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = new Avalonia.Media.RotateTransform(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).RenderTransform);
+            o => { ((global::Millwork.Controls.NavigationStack)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
+            o => ((global::Millwork.Controls.NavigationStack)o).RenderTransform);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/1", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).RenderTransform = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).RenderTransform);
+            o => { ((global::Millwork.Controls.NavigationStack)o).RenderTransform = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).RenderTransform);
 
         // Visual.RenderTransformOrigin
         yield return new(
             "RenderTransformOrigin/0", "RenderTransformOrigin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).RenderTransformOrigin);
+            o => { ((global::Millwork.Controls.NavigationStack)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
+            o => ((global::Millwork.Controls.NavigationStack)o).RenderTransformOrigin);
 
         // StyledElement.Resources
         yield return new(
             "Resources/0", "Resources", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Resources = new Avalonia.Controls.ResourceDictionary { [\u0022VerificationAccent\u0022] = Avalonia.Media.Brushes.Coral };",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Resources);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Resources);
 
         // StyledElement.StyleKey
         yield return new(
@@ -1008,7 +1008,7 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.StyleKey;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).StyleKey);
+            o => ((global::Millwork.Controls.NavigationStack)o).StyleKey);
 
         // StyledElement.Styles
         yield return new(
@@ -1016,47 +1016,47 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Styles;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Styles);
+            o => ((global::Millwork.Controls.NavigationStack)o).Styles);
 
         // InputElement.TabIndex
         yield return new(
             "TabIndex/0", "TabIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TabIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).TabIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).TabIndex);
+            o => { ((global::Millwork.Controls.NavigationStack)o).TabIndex = 0; },
+            o => ((global::Millwork.Controls.NavigationStack)o).TabIndex);
 
         // Control.Tag
         yield return new(
             "Tag/0", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Tag = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Tag);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Tag = "Beta"; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Tag);
 
         // Control.Tag
         yield return new(
             "Tag/1", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Tag = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Tag);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Tag = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Tag);
 
         // TemplatedControl.Template
         yield return new(
             "Template/0", "Template", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Template = SampleData.ControlTemplate((Avalonia.Controls.Primitives.TemplatedControl)control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Template = SampleData.ControlTemplate((Avalonia.Controls.Primitives.TemplatedControl)o); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Template);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Template = SampleData.ControlTemplate((Avalonia.Controls.Primitives.TemplatedControl)o); },
+            o => ((global::Millwork.Controls.NavigationStack)o).Template);
 
         // TemplatedControl.Template
         yield return new(
             "Template/1", "Template", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Template = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Template = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Template);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Template = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Template);
 
         // StyledElement.TemplatedParent
         yield return new(
@@ -1064,107 +1064,107 @@ public static class NavigationStackCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.TemplatedParent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).TemplatedParent);
+            o => ((global::Millwork.Controls.NavigationStack)o).TemplatedParent);
 
         // StyledElement.Theme
         yield return new(
             "Theme/0", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = SampleData.Theme((Avalonia.StyledElement)control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Theme);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
+            o => ((global::Millwork.Controls.NavigationStack)o).Theme);
 
         // StyledElement.Theme
         yield return new(
             "Theme/1", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Theme = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Theme);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Theme = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Theme);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/0", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Transitions);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Transitions);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/1", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Transitions = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Transitions);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Transitions = null; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Transitions);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/0", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).UseLayoutRounding = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.NavigationStack)o).UseLayoutRounding = true; },
+            o => ((global::Millwork.Controls.NavigationStack)o).UseLayoutRounding);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/1", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).UseLayoutRounding = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.NavigationStack)o).UseLayoutRounding = false; },
+            o => ((global::Millwork.Controls.NavigationStack)o).UseLayoutRounding);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/0", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/1", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
+            o => ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/2", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
+            o => ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/3", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
+            o => ((global::Millwork.Controls.NavigationStack)o).VerticalAlignment);
 
         // Layoutable.Width
         yield return new(
             "Width/0", "Width", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Width = 280d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Width = 280d; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).Width);
+            o => { ((global::Millwork.Controls.NavigationStack)o).Width = 280d; },
+            o => ((global::Millwork.Controls.NavigationStack)o).Width);
 
         // Visual.ZIndex
         yield return new(
             "ZIndex/0", "ZIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ZIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ZIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.NavigationStack)o).ZIndex);
+            o => { ((global::Millwork.Controls.NavigationStack)o).ZIndex = 0; },
+            o => ((global::Millwork.Controls.NavigationStack)o).ZIndex);
     }
     public static void WireEvents(object instance, Action<string> log)
     {
-        var control = (global::AvaloniaControls.Kit.Controls.NavigationStack)instance;
+        var control = (global::Millwork.Controls.NavigationStack)instance;
         control.Navigated += (arg0, arg1) => log("Navigated");
         control.Navigating += (arg0, arg1) => log("Navigating");
         control.NavigationCompleted += (arg0, arg1) => log("NavigationCompleted");

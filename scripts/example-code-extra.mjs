@@ -2,14 +2,14 @@
 // builds in code, trimmed to the part worth copying. build-example-code.mjs prefers a sample written in
 // the docs and falls back to these.
 export default {
-  'validation-modes': `<kit:Form kit:Validation.Mode="Eager">
+  'validation-modes': `<mw:Form mw:Validation.Mode="Eager">
   <StackPanel Spacing="12">
-    <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
+    <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
     <!-- One control can override the form's mode. -->
-    <kit:TextField Label="Username" kit:Validation.Mode="Aggressive" kit:Validation.Rule="required|min:3" />
-    <kit:TextField IsPassword="True" Label="Password" kit:Validation.Mode="Lazy" kit:Validation.Rule="required|min:12" />
+    <mw:TextField Label="Username" mw:Validation.Mode="Aggressive" mw:Validation.Rule="required|min:3" />
+    <mw:TextField IsPassword="True" Label="Password" mw:Validation.Mode="Lazy" mw:Validation.Rule="required|min:12" />
   </StackPanel>
-</kit:Form>`,
+</mw:Form>`,
 
   'grid-filters': `var amount = new DataGridColumn
 {
@@ -171,16 +171,16 @@ foreach (var text in new[] { "Day", "Week", "Month" }) buttons.Items.Add(new But
 var paginator = new DataPaginator { TotalCount = 47, PageSize = 10 };
 var indicator = new PageIndicator { Count = 8, SelectedIndex = 2, Mode = PageIndicatorMode.Text };`,
 
-  'progress-options': `<kit:Progress Label="Upload" Value="65" ShowValue="True"
+  'progress-options': `<mw:Progress Label="Upload" Value="65" ShowValue="True"
               ValueFormat="{}{0:0.0}% complete" TrackBrush="LightSlateGray" />
-<kit:Progress Variant="Circular" Value="62" ShowValue="True" />
-<kit:Progress Variant="Gauge" Value="80" ShowValue="True" />
-<kit:Progress IsIndeterminate="True" />`,
+<mw:Progress Variant="Circular" Value="62" ShowValue="True" />
+<mw:Progress Variant="Gauge" Value="80" ShowValue="True" />
+<mw:Progress IsIndeterminate="True" />`,
 
-  'data-grid-depth': `<kit:DataGrid ItemsSource="{Binding Orders}" IsStriped="True" GridLines="All"
+  'data-grid-depth': `<mw:DataGrid ItemsSource="{Binding Orders}" IsStriped="True" GridLines="All"
               SelectionMode="Multiple" PageSize="20" ShowGroupFooters="True"
               CanUserEdit="True" CommitEditOnLostFocus="True">
-  <kit:DataGridColumn Key="id" Header="Order" FrozenPosition="Left" />
-  <kit:DataGridColumn Key="status" Header="Status" FrozenPosition="Right" />
-</kit:DataGrid>`,
+  <mw:DataGridColumn Key="id" Header="Order" FrozenPosition="Left" />
+  <mw:DataGridColumn Key="status" Header="Status" FrozenPosition="Right" />
+</mw:DataGrid>`,
 }

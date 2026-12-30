@@ -3,15 +3,15 @@ using Avalonia.Controls;
 using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
-using DataGrid = AvaloniaControls.Kit.Controls.DataGrid;
-using DataGridCell = AvaloniaControls.Kit.Controls.DataGridCell;
-using DataGridColumn = AvaloniaControls.Kit.Controls.DataGridColumn;
-using DataGridColumnHeader = AvaloniaControls.Kit.Controls.DataGridColumnHeader;
-using DataGridSelectionMode = AvaloniaControls.Kit.Controls.DataGridSelectionMode;
+using Millwork.Controls;
+using DataGrid = Millwork.Controls.DataGrid;
+using DataGridCell = Millwork.Controls.DataGridCell;
+using DataGridColumn = Millwork.Controls.DataGridColumn;
+using DataGridColumnHeader = Millwork.Controls.DataGridColumnHeader;
+using DataGridSelectionMode = Millwork.Controls.DataGridSelectionMode;
 using TextBox = Avalonia.Controls.TextBox;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {

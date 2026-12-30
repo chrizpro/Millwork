@@ -19,11 +19,11 @@ one of a few options, use a [Segmented Control](/components/segmented-control). 
 
 ```xml
 <!-- A filter: toggles, and binds like a checkbox. -->
-<kit:Chip Content="Unread" IsChecked="{Binding ShowUnread}" />
+<mw:Chip Content="Unread" IsChecked="{Binding ShowUnread}" />
 
 <!-- An entered value: does not toggle, can be removed. -->
-<kit:Chip Content="mara@example.com" IsSelectable="False" IsRemovable="True"
-          RemoveCommand="{Binding RemoveRecipientCommand}" RemoveCommandParameter="{Binding}" />
+<mw:Chip Content="mara@example.com" IsSelectable="False" IsRemovable="True"
+         RemoveCommand="{Binding RemoveRecipientCommand}" RemoveCommandParameter="{Binding}" />
 ```
 
 A chip is a `ToggleButton`, so `IsChecked`, `Command` and `Click` work as they do there. Put several in a `WrapPanel`.
@@ -37,8 +37,8 @@ switches the chip on or off.
 ### Surface, size and icon
 
 ```xml
-<kit:Chip Content="Recipient" Variant="Filled" Size="Small"
-          IsSelectable="False" IsRemovable="True" RemoveIcon="−" />
+<mw:Chip Content="Recipient" Variant="Filled" Size="Small"
+         IsSelectable="False" IsRemovable="True" RemoveIcon="−" />
 ```
 
 `RemoveIcon` changes the character on the remove button, and `Size` the height. With touch the chip is always at least 44
@@ -47,8 +47,8 @@ pixels tall.
 ### Stronger surfaces
 
 ```xml
-<kit:Chip Content="Design" Variant="Tonal" />
-<kit:Chip Content="Design" Variant="Solid" IsChecked="True" />
+<mw:Chip Content="Design" Variant="Tonal" />
+<mw:Chip Content="Design" Variant="Solid" IsChecked="True" />
 ```
 
 From weakest to strongest: `Outlined`, `Filled`, `Tonal`, `Solid`. The [Badge](/components/badge#color-and-emphasis) page
@@ -68,12 +68,12 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `Content` | `object?` | `null` | The text of the chip. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Content` | `object?` | `null` | The text of the chip. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Icon` | `object?` | `null` | Content shown before the label. |
 | `IconTemplate` | `IDataTemplate?` | `null` | Custom rendering for Icon. |
-| `IsChecked` | `bool?` | `false` | Whether the chip is on. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `IsChecked` | `bool?` | `false` | Whether the chip is on. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
 | `IsClickable` | `bool` | `true` | Allows body activation; removal remains independently available. |
 | `IsRemovable` | `bool` | `false` | Shows a remove button after the label. |
 | `IsSelectable` | `bool` | `true` | Whether a press toggles IsChecked. |
@@ -96,15 +96,15 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `Removed` | `RoutedEventArgs` | The remove button was pressed. |
-| `Checked` | `RoutedEventArgs` | Raised when it is switched on. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
-| `Unchecked` | `RoutedEventArgs` | Raised when it is switched off. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
-| `Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Checked` | `RoutedEventArgs` | Raised when it is switched on. <span class="millwork-from millwork-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Unchecked` | `RoutedEventArgs` | Raised when it is switched off. <span class="millwork-from millwork-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Chip`. A name with a colon is a state: add it to the type, as in `kit|Chip:clickable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Chip`. A name with a colon is a state: add it to the type, as in `mw|Chip:clickable`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -127,21 +127,21 @@ Style the control through its type, `kit|Chip`. A name with a colon is a state: 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDisabledForeground` | Text in `:disabled`. |
-| `KitBrushDisabledOutline` | Border in `:disabled`. |
-| `KitBrushFocusRing` | Border in `:focus-visible`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundOnAccent` | Text in `:solid`, `:solid:checked`. |
-| `KitBrushHover` | Background of the frame. |
-| `KitBrushOutlineStrong` | Border. |
-| `KitBrushPressed` | Background in `:clickable:pressed`. |
-| `KitBrushPrimary` | Background in `:solid`; border in `:checked`. |
-| `KitBrushPrimaryPressed` | Background in `:solid:checked`. |
-| `KitBrushPrimarySubtle` | Background in `:tonal`, `:checked`. |
-| `KitBrushPrimaryText` | Text in `:tonal`, `:checked`. |
-| `KitBrushSurfaceVariant` | Background in `:filled`. |
-| `KitBorderThin` | Border thickness. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size in `:small`. |
-| `KitRadiusPill` | Corners. |
-| `KitTouchTargetMin` | Minimum height in `:touch`; minimum height of the remove button in `:touch`. |
+| `MillworkBrushDisabledForeground` | Text in `:disabled`. |
+| `MillworkBrushDisabledOutline` | Border in `:disabled`. |
+| `MillworkBrushFocusRing` | Border in `:focus-visible`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundOnAccent` | Text in `:solid`, `:solid:checked`. |
+| `MillworkBrushHover` | Background of the frame. |
+| `MillworkBrushOutlineStrong` | Border. |
+| `MillworkBrushPressed` | Background in `:clickable:pressed`. |
+| `MillworkBrushPrimary` | Background in `:solid`; border in `:checked`. |
+| `MillworkBrushPrimaryPressed` | Background in `:solid:checked`. |
+| `MillworkBrushPrimarySubtle` | Background in `:tonal`, `:checked`. |
+| `MillworkBrushPrimaryText` | Text in `:tonal`, `:checked`. |
+| `MillworkBrushSurfaceVariant` | Background in `:filled`. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size in `:small`. |
+| `MillworkRadiusPill` | Corners. |
+| `MillworkTouchTargetMin` | Minimum height in `:touch`; minimum height of the remove button in `:touch`. |

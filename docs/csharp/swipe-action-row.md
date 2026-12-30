@@ -2,8 +2,8 @@
 
 A mobile row that exposes contextual actions from either edge.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SwipeActionRow : ContentControl
@@ -42,7 +42,7 @@ public class SwipeActionRow : ContentControl
 | Name | Returns | Description |
 | --- | --- | --- |
 | `CloseActions()` | `bool` | Covers the actions again. |
-| `OnRevealChanged()` <span class="kit-access">protected</span> | `void` | Raises `RevealChanged`. |
+| `OnRevealChanged()` <span class="millwork-access">protected</span> | `void` | Raises `RevealChanged`. |
 | `Reveal(SwipeRevealSide)` | `bool` | Uncovers a side, keeping the binding. Returns false when nothing changes or it is refused. |
 | `RevealLeading()` | `bool` | Uncovers the leading actions. |
 | `RevealTrailing()` | `bool` | Uncovers the trailing actions. |
@@ -74,4 +74,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [SwipeActionRow component](/components/swipe-action-row)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

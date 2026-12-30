@@ -1,6 +1,6 @@
 # Markdown helpers
 
-**Namespace:** `AvaloniaControls.Kit.Text`
+**Namespace:** `Millwork.Text`
 
 Use these existing public helpers to build a small editor toolbar or a code-created preview without
 subclassing a component.
@@ -13,7 +13,7 @@ It does not modify an editor for you.
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Text;
+using Millwork.Text;
 
 var editor = new TextBox { Text = "hello", SelectionStart = 0, SelectionEnd = 5 };
 var edit = MarkdownSyntax.ToggleWrap(

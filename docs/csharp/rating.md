@@ -2,8 +2,8 @@
 
 An accessible, keyboard-operable rating selector rendered as a row of stars.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Rating : TemplatedControl
@@ -17,7 +17,7 @@ public class Rating : TemplatedControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var rating = new Rating
 {
@@ -83,7 +83,7 @@ rating.RatingCommitted += (_, _) => System.Diagnostics.Debug.WriteLine(rating.Va
 | Name | Returns | Description |
 | --- | --- | --- |
 | `ClearRating()` | `bool` | Clears the rating to zero. |
-| `OnRatingCommitted()` <span class="kit-access">protected</span> | `void` | Raises `RatingCommitted`. |
+| `OnRatingCommitted()` <span class="millwork-access">protected</span> | `void` | Raises `RatingCommitted`. |
 | `SetRating(double)` | `bool` | Requests a rating between zero and `Maximum`. |
 
 ::: details Declarations
@@ -112,4 +112,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Rating component](/components/rating)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

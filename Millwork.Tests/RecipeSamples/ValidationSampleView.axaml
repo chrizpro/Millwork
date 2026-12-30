@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork"
+             x:Class="Millwork.Tests.RecipeSamples.ValidationSampleView">
+    <!-- Exactly what the validation page shows, compiled: if this stops building, so does the example. -->
+    <mw:Form Name="SignUp">
+        <StackPanel Spacing="12">
+            <mw:TextField Name="Email" Label="Email">
+                <mw:Validation.Rules>
+                    <mw:RequiredRule />
+                    <mw:EmailRule Message="That is not an email address." />
+                </mw:Validation.Rules>
+            </mw:TextField>
+            <TextBlock Name="Checking" Text="Checking…" IsVisible="{Binding #Email.(mw:Validation.IsValidating)}" />
+            <mw:TextField IsPassword="True" Name="Password" Label="Password" mw:Validation.Rule="required|min:12" />
+            <mw:TextField IsPassword="True" Name="Confirm" Label="Confirm password" mw:Validation.Rule="required|matches:Password" />
+            <mw:TextField Name="zipCode" Label="ZIP code" mw:Validation.Rule="pattern:\d{5}" mw:Validation.Mode="Aggressive" />
+            <mw:CheckBox Name="Terms" Content="I agree to the terms" mw:Validation.Rule="required" mw:Validation.Name="The terms" />
+            <mw:ValidationMessage For="{Binding #Terms}" />
+            <mw:ValidationSummary />
+            <mw:Button Name="Submit" Content="Create account" Command="{Binding #SignUp.SubmitCommand}" />
+        </StackPanel>
+    </mw:Form>
+</UserControl>

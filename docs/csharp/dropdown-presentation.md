@@ -2,8 +2,8 @@
 
 How a `Dropdown` presents its list.
 
-**Namespace:** `AvaloniaControls.Kit.Adaptive`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Adaptive`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DropdownPresentation
@@ -14,8 +14,8 @@ public enum DropdownPresentation
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Adaptive;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Adaptive;
+using Millwork.Controls;
 
 var control = new Dropdown { Presentation = DropdownPresentation.Auto };
 ```
@@ -34,4 +34,4 @@ var control = new Dropdown { Presentation = DropdownPresentation.Auto };
 
 ## See also
 
-- [AvaloniaControls.Kit.Adaptive namespace](/csharp/namespaces/adaptive)
+- [Millwork.Adaptive namespace](/csharp/namespaces/adaptive)

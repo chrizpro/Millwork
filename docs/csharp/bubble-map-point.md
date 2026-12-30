@@ -2,8 +2,8 @@
 
 One bubble of a `BubbleMap`: where it is and how much it stands for.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct BubbleMapPoint
@@ -38,4 +38,4 @@ public BubbleMapPoint(double X, double Y, double Value);
 ## See also
 
 - [BubbleMap component](/components/bubble-map)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

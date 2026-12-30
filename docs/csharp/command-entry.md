@@ -2,8 +2,8 @@
 
 An action or navigation entry. Supply Command or ExecuteAsync; hosts choose opening shortcuts.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record CommandEntry
@@ -45,4 +45,4 @@ public CommandEntry(object Key, string Label, ICommand? Command = null, object? 
 ## See also
 
 - [CommandPalette component](/components/command-palette)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

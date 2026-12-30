@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork"
+             xmlns:models="clr-namespace:Millwork.Tests.RecipeSamples"
+             xmlns:vm="clr-namespace:Millwork.Tests.RecipeSamples"
+             x:Class="Millwork.Tests.RecipeSamples.TouchRecipeView"
+             x:DataType="vm:SettingsViewModel" x:CompileBindings="True">
+<ScrollViewer HorizontalScrollBarVisibility="Disabled">
+  <StackPanel Margin="16" Spacing="20" MaxWidth="640"
+               HorizontalAlignment="Stretch">
+    <TextBlock Text="Preferences" FontSize="24" TextWrapping="Wrap" />
+
+    <mw:TextField Label="Display name" Text="{Binding DisplayName, Mode=TwoWay}" />
+
+    <mw:ListItem Content="Notifications"
+                     SupportingText="Updates about the projects you follow.">
+      <mw:ListItem.ValueContent>
+        <mw:Switch IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
+      </mw:ListItem.ValueContent>
+    </mw:ListItem>
+
+    <WrapPanel>
+      <mw:Button Content="Cancel" Variant="Outlined" Margin="0,0,8,8" />
+      <mw:Button Content="Save changes" Command="{Binding SaveCommand}" Margin="0,0,8,8" />
+    </WrapPanel>
+  </StackPanel>
+</ScrollViewer>
+</UserControl>

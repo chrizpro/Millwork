@@ -13,7 +13,7 @@ For steps with names, use [Steps](/components/steps). For the pages of a table, 
 ### Basic use
 
 ```xml
-<kit:PageIndicator Count="5" SelectedIndex="{Binding CurrentPage, Mode=TwoWay}" />
+<mw:PageIndicator Count="5" SelectedIndex="{Binding CurrentPage, Mode=TwoWay}" />
 ```
 
 <Example example="page-indicator" poster="/snapshots/fig-page-indicator-light.png" posterDark="/snapshots/fig-page-indicator-dark.png" :height="300" caption="Press a dot to select its page." />
@@ -58,7 +58,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|PageIndicator`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|PageIndicator`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
@@ -68,5 +68,5 @@ Use the properties above for presentation options and [theme tokens](/guide/them
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushOutlineStrong` | The other pages. |
-| `KitBrushPrimary` | The current page. |
+| `MillworkBrushOutlineStrong` | The other pages. |
+| `MillworkBrushPrimary` | The current page. |

@@ -14,10 +14,10 @@ window, use a [Navigation Drawer](/components/navigation-drawer).
 <Example example="bottom-navigation" poster="/snapshots/fig-bottom-navigation-light.png" posterDark="/snapshots/fig-bottom-navigation-dark.png" :height="560" phoneOnly />
 
 ```xml
-<kit:BottomNavigation SelectedIndex="0">
-  <kit:BottomNavigationItem Icon="⌂" Label="Home" />
-  <kit:BottomNavigationItem Icon="✉" Label="Inbox" Badge="3" />
-</kit:BottomNavigation>
+<mw:BottomNavigation SelectedIndex="0">
+  <mw:BottomNavigationItem Icon="⌂" Label="Home" />
+  <mw:BottomNavigationItem Icon="✉" Label="Inbox" Badge="3" />
+</mw:BottomNavigation>
 ```
 
 Bind `SelectedIndex` or `SelectedItem`, and show the page that belongs to it above the bar. `Badge` is a short text, such as
@@ -40,16 +40,16 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `BottomNavigationItem.Badge` | `string?` | `null` | Optional short badge displayed on the destination. |
-| `BottomNavigationItem.Content` | `object?` | `null` | The label under the icon. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `BottomNavigationItem.Content` | `object?` | `null` | The label under the icon. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `BottomNavigationItem.Icon` | `object?` | `null` | Content displayed beside the destination label. |
 | `BottomNavigationItem.Label` | `string?` | `null` | Text naming the destination. |
 | `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which destinations can be chosen by a tap, a key or `SelectIndex()`. A refused item still raises `Tapped`, so it can open a menu instead. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `LabelPolicy` | [`BottomNavigationLabelPolicy`](/csharp/bottom-navigation-label-policy) | `Always` | Which items show their label. |
-| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="kit-from kit-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="millwork-from millwork-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
 
 ### Methods
 
@@ -62,17 +62,17 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `SelectionCommitted` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | Reports the previous and current selection after a committed change. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|BottomNavigation`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|BottomNavigation`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+| `MillworkBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -86,11 +86,11 @@ Style the control through its type, `kit|BottomNavigation`. A name that starts w
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Background of the badge in `BottomNavigationItem`. |
-| `KitBrushForegroundMuted` | Text of `BottomNavigationItem`. |
-| `KitBrushForegroundOnStatus` | Text of the badge in `BottomNavigationItem`. |
-| `KitBrushOutline` | Border of `BottomNavigation`. |
-| `KitBrushPrimarySubtle` | Background of the pill in `BottomNavigationItem:selected`. |
-| `KitBrushPrimaryText` | Text of `BottomNavigationItem:selected`. |
-| `KitBrushSurfaceRaised` | Background of `BottomNavigation`. |
-| `KitRadiusLg` | Corners of `BottomNavigationItem`. |
+| `MillworkBrushDanger` | Background of the badge in `BottomNavigationItem`. |
+| `MillworkBrushForegroundMuted` | Text of `BottomNavigationItem`. |
+| `MillworkBrushForegroundOnStatus` | Text of the badge in `BottomNavigationItem`. |
+| `MillworkBrushOutline` | Border of `BottomNavigation`. |
+| `MillworkBrushPrimarySubtle` | Background of the pill in `BottomNavigationItem:selected`. |
+| `MillworkBrushPrimaryText` | Text of `BottomNavigationItem:selected`. |
+| `MillworkBrushSurfaceRaised` | Background of `BottomNavigation`. |
+| `MillworkRadiusLg` | Corners of `BottomNavigationItem`. |

@@ -1,10 +1,10 @@
 # Validation (attached properties)
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
+**Namespace:** `Millwork.Validation`  
 **Declaration:** `public static class Validation`
 
 The static class that attaches rules to a control and reads the result. Every property here is an
-attached Avalonia property, so each can be set in XAML as `kit:Validation.Name="…"`, bound, styled,
+attached Avalonia property, so each can be set in XAML as `mw:Validation.Name="…"`, bound, styled,
 and read with the usual `Get…`/`Set…` pair.
 
 ## Attached properties

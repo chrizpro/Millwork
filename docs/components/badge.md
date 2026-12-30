@@ -11,9 +11,9 @@ control, use [`BadgeDecorator`](/components/composition-helpers). For something 
 ### Basic use
 
 ```xml
-<kit:Badge Count="{Binding UnreadCount}" />
-<kit:Badge Content="New" Variant="Primary" />
-<kit:Badge IsDot="True" Variant="Success" />
+<mw:Badge Count="{Binding UnreadCount}" />
+<mw:Badge Content="New" Variant="Primary" />
+<mw:Badge IsDot="True" Variant="Success" />
 ```
 
 <Figure src="/snapshots/fig-badge-light.png" dark="/snapshots/fig-badge-dark.png" alt="Badges showing counts, color variants, dots, and badges beside labels" />
@@ -25,7 +25,7 @@ control, use [`BadgeDecorator`](/components/composition-helpers). For something 
 ### Counts
 
 ```xml
-<kit:Badge Count="{Binding Notifications}" MaxCount="9" />
+<mw:Badge Count="{Binding Notifications}" MaxCount="9" />
 ```
 
 A count above `MaxCount` is shown as *9+* or *99+*. At zero the badge hides itself. Set `ShowZero` when zero means something.
@@ -35,8 +35,8 @@ A count above `MaxCount` is shown as *9+* or *99+*. At zero the badge hides itse
 <Figure src="/snapshots/fig-badge-appearance-light.png" dark="/snapshots/fig-badge-appearance-dark.png" alt="Badges and chips in the solid, subtle and outline appearances across the semantic colors" />
 
 ```xml
-<kit:Badge Variant="Success" Appearance="Subtle" Content="Paid" />
-<kit:Badge Variant="Danger" Appearance="Outline" Content="Overdue" />
+<mw:Badge Variant="Success" Appearance="Subtle" Content="Paid" />
+<mw:Badge Variant="Danger" Appearance="Outline" Content="Overdue" />
 ```
 
 `Variant` chooses the color. `Danger` is the default, because most badges are unread counts. `Primary` suits something new,
@@ -49,7 +49,7 @@ A count above `MaxCount` is shown as *9+* or *99+*. At zero the badge hides itse
 <Example example="badge-options" poster="/snapshots/fig-badge-options-light.png" posterDark="/snapshots/fig-badge-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Badge Count="{Binding UnreadCount}" IsInvisible="{Binding HideBadge}" />
+<mw:Badge Count="{Binding UnreadCount}" IsInvisible="{Binding HideBadge}" />
 ```
 
 `IsInvisible` hides the badge and keeps its count. `CountFormatter`, set in code, turns the number into text of your own;
@@ -69,7 +69,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Appearance` | [`Appearance`](/csharp/appearance) | `Solid` | Solid fill, subtle tint or outline. |
-| `Content` | `object?` | `null` | Short text, shown when `Count` is not set. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | Short text, shown when `Count` is not set. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Count` | `int?` | `null` | A number to show, capped at MaxCount and hidden at zero. |
 | `CountFormatter` | `Func<int, string>?` | `null` | Optional formatter for counts, including values above MaxCount. |
 | `IsDot` | `bool` | `false` | A small dot with no text. |
@@ -94,12 +94,12 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Badge`. A name with a colon is a state: add it to the type, as in `kit|Badge:danger`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Badge`. A name with a colon is a state: add it to the type, as in `mw|Badge:danger`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:subtle`, `:outline` | Pseudo-classes set from `Appearance`. |
-| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+| `MillworkBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -116,21 +116,21 @@ Style the control through its type, `kit|Badge`. A name with a colon is a state:
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Background; border in `:outline`. |
-| `KitBrushDangerSubtle` | Background in `:subtle`. |
-| `KitBrushDangerText` | Text in `:subtle`, `:outline`. |
-| `KitBrushForeground` | Text in `:warning`, `:neutral`, `:subtle:warning` and 1 more states. |
-| `KitBrushForegroundMuted` | Text in `:subtle:neutral`, `:outline:neutral`. |
-| `KitBrushForegroundOnAccent` | Text in `:primary`. |
-| `KitBrushForegroundOnStatus` | Text. |
-| `KitBrushOutlineStrong` | Border in `:outline:neutral`. |
-| `KitBrushPrimary` | Background in `:primary`; border in `:outline:primary`. |
-| `KitBrushPrimarySubtle` | Background in `:subtle:primary`. |
-| `KitBrushPrimaryText` | Text in `:subtle:primary`, `:outline:primary`. |
-| `KitBrushSuccess` | Background in `:success`; border in `:outline:success`. |
-| `KitBrushSuccessSubtle` | Background in `:subtle:success`. |
-| `KitBrushSuccessText` | Text in `:subtle:success`, `:outline:success`. |
-| `KitBrushSurfaceVariant` | Background in `:neutral`, `:subtle:neutral`. |
-| `KitBrushWarning` | Background in `:warning`; border in `:outline:warning`. |
-| `KitBrushWarningSubtle` | Background in `:subtle:warning`. |
-| `KitFontSizeXs` | Text size. |
+| `MillworkBrushDanger` | Background; border in `:outline`. |
+| `MillworkBrushDangerSubtle` | Background in `:subtle`. |
+| `MillworkBrushDangerText` | Text in `:subtle`, `:outline`. |
+| `MillworkBrushForeground` | Text in `:warning`, `:neutral`, `:subtle:warning` and 1 more states. |
+| `MillworkBrushForegroundMuted` | Text in `:subtle:neutral`, `:outline:neutral`. |
+| `MillworkBrushForegroundOnAccent` | Text in `:primary`. |
+| `MillworkBrushForegroundOnStatus` | Text. |
+| `MillworkBrushOutlineStrong` | Border in `:outline:neutral`. |
+| `MillworkBrushPrimary` | Background in `:primary`; border in `:outline:primary`. |
+| `MillworkBrushPrimarySubtle` | Background in `:subtle:primary`. |
+| `MillworkBrushPrimaryText` | Text in `:subtle:primary`, `:outline:primary`. |
+| `MillworkBrushSuccess` | Background in `:success`; border in `:outline:success`. |
+| `MillworkBrushSuccessSubtle` | Background in `:subtle:success`. |
+| `MillworkBrushSuccessText` | Text in `:subtle:success`, `:outline:success`. |
+| `MillworkBrushSurfaceVariant` | Background in `:neutral`, `:subtle:neutral`. |
+| `MillworkBrushWarning` | Background in `:warning`; border in `:outline:warning`. |
+| `MillworkBrushWarningSubtle` | Background in `:subtle:warning`. |
+| `MillworkFontSizeXs` | Text size. |

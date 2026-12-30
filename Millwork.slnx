@@ -1,0 +1,15 @@
+<Solution>
+  <Project Path="Millwork.Playground.Android/Millwork.Playground.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Millwork.Playground.Browser/Millwork.Playground.Browser.csproj" />
+  <Project Path="Millwork.Playground.Desktop/Millwork.Playground.Desktop.csproj" />
+  <Project Path="Millwork.Inspector.Tests/Millwork.Inspector.Tests.csproj" />
+  <Project Path="Millwork.Inspector/Millwork.Inspector.csproj" />
+  <Project Path="Millwork.Playground.iOS/Millwork.Playground.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="Millwork.Playground/Millwork.Playground.csproj" />
+  <Project Path="Millwork/Millwork.csproj" />
+  <Project Path="Millwork.Tests/Millwork.Tests.csproj" />
+</Solution>

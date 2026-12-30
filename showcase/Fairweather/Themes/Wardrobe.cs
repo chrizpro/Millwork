@@ -9,7 +9,7 @@ using Fairweather.Sky;
 namespace Fairweather.Themes;
 
 /// <summary>
-/// Dresses the Kit to match the sky. It replaces the Kit's color, radius and spacing tokens in the
+/// Dresses Millwork to match the sky. It replaces Millwork's color, radius and spacing tokens in the
 /// application's resources while the app runs, which restyles every control at once. The brushes
 /// are the same objects throughout, so a change of mood is a fade rather than a jump.
 /// </summary>
@@ -87,7 +87,7 @@ public sealed partial class Wardrobe : ObservableObject
     private void ApplyMetrics()
     {
         if (Application.Current is not { } app) return;
-        foreach (var (key, size) in new[] { ("KitRadiusSm", 4d), ("KitRadiusMd", 10d), ("KitRadiusLg", 14d), ("KitRadiusXl", 20d) })
+        foreach (var (key, size) in new[] { ("MillworkRadiusSm", 4d), ("MillworkRadiusMd", 10d), ("MillworkRadiusLg", 14d), ("MillworkRadiusXl", 20d) })
             app.Resources[key] = new CornerRadius(Math.Round(size * Roundness));
     }
 }
@@ -131,40 +131,40 @@ public sealed record Outfit(bool IsDark, Color Surface, Color Raised, Color Ink,
 
     private static Color Fade(Color c, double alpha) => Color.FromArgb((byte)(alpha * 255), c.R, c.G, c.B);
 
-    /// <summary>Every Kit color token, in this outfit.</summary>
+    /// <summary>Every Millwork color token, in this outfit.</summary>
     public IEnumerable<(string Key, Color Color)> Tokens()
     {
         var step = IsDark ? Colors.White : Ink;
-        yield return ("KitBrushSurface", Surface);
-        yield return ("KitBrushSurfaceRaised", Raised);
-        yield return ("KitBrushSurfaceSunken", Mix(Surface, Ink, .035));
-        yield return ("KitBrushSurfaceVariant", Mix(Raised, Ink, .12));
-        yield return ("KitBrushPopupBackground", IsDark ? Mix(Raised, Ink, .04) : Raised);
-        yield return ("KitBrushOutline", Mix(Raised, Ink, .15));
-        yield return ("KitBrushOutlineStrong", Mix(Raised, Ink, .32));
-        yield return ("KitBrushPopupBorder", Mix(Raised, Ink, .14));
-        yield return ("KitBrushForeground", Ink);
-        yield return ("KitBrushForegroundMuted", Mix(Ink, Surface, .24));
-        yield return ("KitBrushForegroundSubtle", Mix(Ink, Surface, .34));
-        yield return ("KitBrushForegroundOnAccent", OnPrimary);
-        yield return ("KitBrushPrimary", Primary);
-        yield return ("KitBrushPrimaryHover", Mix(Primary, step, .12));
-        yield return ("KitBrushPrimaryPressed", Mix(Primary, step, .24));
-        yield return ("KitBrushPrimarySubtle", Mix(Raised, Primary, IsDark ? .18 : .12));
-        yield return ("KitBrushPrimarySubtleHover", Mix(Raised, Primary, IsDark ? .26 : .19));
-        yield return ("KitBrushPrimarySubtlePressed", Mix(Raised, Primary, IsDark ? .34 : .28));
-        yield return ("KitBrushPrimaryText", PrimaryText);
-        yield return ("KitBrushHover", Fade(Ink, .06));
-        yield return ("KitBrushPressed", Fade(Ink, .12));
-        yield return ("KitBrushScrim", Fade(Mix(Surface, Colors.Black, IsDark ? .3 : .55), .58));
-        yield return ("KitBrushFocusRing", Mix(Primary, Raised, .2));
-        yield return ("KitBrushSelectionRing", Primary);
-        yield return ("KitBrushDisabledBackground", Mix(Surface, Ink, .08));
-        yield return ("KitBrushDisabledForeground", Mix(Surface, Ink, .42));
-        yield return ("KitBrushDisabledOutline", Mix(Surface, Ink, .1));
-        yield return ("KitBrushSkeletonBase", Mix(Surface, Ink, .08));
-        yield return ("KitBrushSkeletonHighlight", Mix(Surface, Raised, .8));
-        // Not the Kit's: panels that let some sky through, and marks on them.
+        yield return ("MillworkBrushSurface", Surface);
+        yield return ("MillworkBrushSurfaceRaised", Raised);
+        yield return ("MillworkBrushSurfaceSunken", Mix(Surface, Ink, .035));
+        yield return ("MillworkBrushSurfaceVariant", Mix(Raised, Ink, .12));
+        yield return ("MillworkBrushPopupBackground", IsDark ? Mix(Raised, Ink, .04) : Raised);
+        yield return ("MillworkBrushOutline", Mix(Raised, Ink, .15));
+        yield return ("MillworkBrushOutlineStrong", Mix(Raised, Ink, .32));
+        yield return ("MillworkBrushPopupBorder", Mix(Raised, Ink, .14));
+        yield return ("MillworkBrushForeground", Ink);
+        yield return ("MillworkBrushForegroundMuted", Mix(Ink, Surface, .24));
+        yield return ("MillworkBrushForegroundSubtle", Mix(Ink, Surface, .34));
+        yield return ("MillworkBrushForegroundOnAccent", OnPrimary);
+        yield return ("MillworkBrushPrimary", Primary);
+        yield return ("MillworkBrushPrimaryHover", Mix(Primary, step, .12));
+        yield return ("MillworkBrushPrimaryPressed", Mix(Primary, step, .24));
+        yield return ("MillworkBrushPrimarySubtle", Mix(Raised, Primary, IsDark ? .18 : .12));
+        yield return ("MillworkBrushPrimarySubtleHover", Mix(Raised, Primary, IsDark ? .26 : .19));
+        yield return ("MillworkBrushPrimarySubtlePressed", Mix(Raised, Primary, IsDark ? .34 : .28));
+        yield return ("MillworkBrushPrimaryText", PrimaryText);
+        yield return ("MillworkBrushHover", Fade(Ink, .06));
+        yield return ("MillworkBrushPressed", Fade(Ink, .12));
+        yield return ("MillworkBrushScrim", Fade(Mix(Surface, Colors.Black, IsDark ? .3 : .55), .58));
+        yield return ("MillworkBrushFocusRing", Mix(Primary, Raised, .2));
+        yield return ("MillworkBrushSelectionRing", Primary);
+        yield return ("MillworkBrushDisabledBackground", Mix(Surface, Ink, .08));
+        yield return ("MillworkBrushDisabledForeground", Mix(Surface, Ink, .42));
+        yield return ("MillworkBrushDisabledOutline", Mix(Surface, Ink, .1));
+        yield return ("MillworkBrushSkeletonBase", Mix(Surface, Ink, .08));
+        yield return ("MillworkBrushSkeletonHighlight", Mix(Surface, Raised, .8));
+        // Not Millwork's: panels that let some sky through, and marks on them.
         yield return ("SkyPanel", Fade(Raised, IsDark ? .84 : .88));
         // Chart inks, chosen to stay apart from each other and from the accent in every mood.
         yield return ("SkyTeal", IsDark ? C(0x4FD1A5) : C(0x0B8A6A));

@@ -2,8 +2,8 @@
 
 The place of a cell in a `DataGrid`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct DataGridCellAddress
@@ -38,4 +38,4 @@ public DataGridCellAddress(int Row, int Column);
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

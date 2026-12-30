@@ -1,6 +1,6 @@
 # Overridable members
 
-Every method and property the Kit lets a subclass override, by the class that introduces it.
+Every method and property Millwork lets a subclass override, by the class that introduces it.
 [Derive from a control](/csharp/derive) explains when to use one instead of an event or a property.
 
 The names follow the .NET pattern:

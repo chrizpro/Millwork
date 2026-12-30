@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
+  <ControlTheme x:Key="{x:Type mw:Avatar}" TargetType="mw:Avatar">
+    <Setter Property="Width" Value="38" />
+    <Setter Property="Height" Value="38" />
+    <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
+    <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusPill}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Border Name="PART_Root" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" ClipToBounds="True" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+            <Grid>
+              <Image Name="PART_Image" Source="{TemplateBinding Source}" Stretch="{TemplateBinding ImageStretch}" IsVisible="False" />
+              <ContentPresenter Name="PART_Initials" Content="{TemplateBinding Initials}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" />
+              <ContentPresenter Name="PART_Fallback" Content="{TemplateBinding FallbackContent}" ContentTemplate="{TemplateBinding FallbackContentTemplate}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" IsVisible="False" />
+              <ContentPresenter Name="PART_Content" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" IsVisible="False" />
+            </Grid>
+          </Border>
+          <Border Name="PART_Status" Width="10" Height="10" CornerRadius="{DynamicResource MillworkRadiusPill}" BorderBrush="{DynamicResource MillworkBrushSurface}" BorderThickness="2" HorizontalAlignment="Right" VerticalAlignment="Bottom" IsVisible="False" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:small"><Setter Property="Width" Value="30" /><Setter Property="Height" Value="30" /><Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" /></Style>
+    <Style Selector="^:large"><Setter Property="Width" Value="46" /><Setter Property="Height" Value="46" /><Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeLg}" /></Style>
+    <!-- AutoColor: tone 0 is the primary tint above; the others come from the semantic tokens. -->
+    <Style Selector="^:tone-1"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushSuccessText}" /></Style>
+    <Style Selector="^:tone-1"><Setter Property="Background" Value="{DynamicResource MillworkBrushSuccessSubtle}" /></Style>
+    <Style Selector="^:tone-2"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /></Style>
+    <Style Selector="^:tone-2"><Setter Property="Background" Value="{DynamicResource MillworkBrushWarningSubtle}" /></Style>
+    <Style Selector="^:tone-3"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" /></Style>
+    <Style Selector="^:tone-3"><Setter Property="Background" Value="{DynamicResource MillworkBrushDangerSubtle}" /></Style>
+    <Style Selector="^:tone-4"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /></Style>
+    <Style Selector="^:tone-4"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" /></Style>
+    <Style Selector="^:square"><Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" /></Style>
+    <Style Selector="^:has-source /template/ Image#PART_Image"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-source /template/ ContentPresenter#PART_Initials"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:has-fallback /template/ ContentPresenter#PART_Initials"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:has-fallback:not(:has-source) /template/ ContentPresenter#PART_Fallback"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-content /template/ ContentPresenter#PART_Initials"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:has-content /template/ ContentPresenter#PART_Content"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-status /template/ Border#PART_Status"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:status-success /template/ Border#PART_Status"><Setter Property="Background" Value="{DynamicResource MillworkBrushSuccess}" /></Style>
+    <Style Selector="^:status-warning /template/ Border#PART_Status"><Setter Property="Background" Value="{DynamicResource MillworkBrushWarning}" /></Style>
+    <Style Selector="^:status-danger /template/ Border#PART_Status"><Setter Property="Background" Value="{DynamicResource MillworkBrushDanger}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>
+

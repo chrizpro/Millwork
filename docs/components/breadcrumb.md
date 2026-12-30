@@ -10,10 +10,10 @@ on. Use it when pages are nested three or more levels deep. For steps in a task,
 ### Basic use
 
 ```xml
-<kit:Breadcrumb ItemsSource="{Binding Path}"
-                MaxItems="4"
-                Command="{Binding NavigateToAncestorCommand}"
-                ItemInvoked="OnCrumbInvoked" />
+<mw:Breadcrumb ItemsSource="{Binding Path}"
+               MaxItems="4"
+               Command="{Binding NavigateToAncestorCommand}"
+               ItemInvoked="OnCrumbInvoked" />
 ```
 
 <Example example="breadcrumb" poster="/snapshots/fig-breadcrumb-light.png" posterDark="/snapshots/fig-breadcrumb-dark.png" :height="300" caption="Long paths collapse their middle while preserving the root and recent context." />
@@ -30,8 +30,8 @@ When there are more items than `MaxItems`, an ellipsis takes the place of the mi
 <Example example="breadcrumb-options" poster="/snapshots/fig-breadcrumb-options-light.png" posterDark="/snapshots/fig-breadcrumb-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Breadcrumb MaxItems="3" CollapsedLabel="More" Separator="›"
-                ItemsSource="{Binding CurrentPath}" />
+<mw:Breadcrumb MaxItems="3" CollapsedLabel="More" Separator="›"
+               ItemsSource="{Binding CurrentPath}" />
 ```
 
 `Separator` is the character between two steps, and `SeparatorTemplate` draws it from a template. `CollapsedLabel` replaces
@@ -51,8 +51,8 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsExpanded` | `bool` | `false` | Whether a collapsed path has been disclosed. |
 | `ItemsAfterCollapse` | `int` | `0` | How many items stay at the end when the trail is too long and the middle collapses. |
 | `ItemsBeforeCollapse` | `int` | `1` | How many items stay at the start when the trail is too long and the middle collapses. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `MaxItems` | `int` | `0` | Visible item budget; zero never collapses. |
 | `Separator` | `object?` | `"/"` | Content drawn between crumbs. |
 | `SeparatorTemplate` | `IDataTemplate?` | `null` | Template used to render the separator. |
@@ -73,7 +73,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Breadcrumb`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Breadcrumb`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
@@ -92,11 +92,11 @@ Use the properties above for presentation options and [theme tokens](/guide/them
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushFocusRing` | Border of `BreadcrumbItem:focus-visible`. |
-| `KitBrushForeground` | Text of `BreadcrumbItem:current`. |
-| `KitBrushForegroundSubtle` | Text of the separator in `BreadcrumbItem`. |
-| `KitBrushHover` | Background of `BreadcrumbItem:pointerover`. |
-| `KitBrushPressed` | Background of `BreadcrumbItem:pressed`. |
-| `KitBrushPrimaryText` | Text of `BreadcrumbItem`. |
-| `KitFontSizeMd` | Text size of `BreadcrumbItem`. |
-| `KitRadiusSm` | Corners of `BreadcrumbItem`. |
+| `MillworkBrushFocusRing` | Border of `BreadcrumbItem:focus-visible`. |
+| `MillworkBrushForeground` | Text of `BreadcrumbItem:current`. |
+| `MillworkBrushForegroundSubtle` | Text of the separator in `BreadcrumbItem`. |
+| `MillworkBrushHover` | Background of `BreadcrumbItem:pointerover`. |
+| `MillworkBrushPressed` | Background of `BreadcrumbItem:pressed`. |
+| `MillworkBrushPrimaryText` | Text of `BreadcrumbItem`. |
+| `MillworkFontSizeMd` | Text size of `BreadcrumbItem`. |
+| `MillworkRadiusSm` | Corners of `BreadcrumbItem`. |

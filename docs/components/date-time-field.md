@@ -20,11 +20,11 @@ For a time without a date, use a [Time Field](/components/time-field). For a per
 
 ```xml
 <!-- A date -->
-<kit:DateTimeField Label="Due date" SelectedDate="{Binding Due}" ErrorText="{Binding DueError}" />
+<mw:DateTimeField Label="Due date" SelectedDate="{Binding Due}" ErrorText="{Binding DueError}" />
 
 <!-- A date and a time -->
-<kit:DateTimeField Label="Appointment" IncludeTime="True" MinuteIncrement="15"
-                   SelectedDate="{Binding Appointment}" />
+<mw:DateTimeField Label="Appointment" IncludeTime="True" MinuteIncrement="15"
+                  SelectedDate="{Binding Appointment}" />
 ```
 
 `SelectedDate` binds two-way and is null when nothing is chosen. Set `UseCalendar="True"` for a calendar in place of the wheels, and
@@ -93,19 +93,19 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `DisableFuture` | `bool` | `false` | Makes days after today unavailable. |
 | `DisablePast` | `bool` | `false` | Makes days before today unavailable. |
 | `DraftValue` | `DateTimeOffset?` | `null` | The date being chosen, before it is accepted. Read-only. |
-| `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ExcludedDates` | `ObservableCollection<DateTimeOffset>` | empty | Unavailable calendar dates; collection changes refresh constraints. |
 | `FirstDayOfWeek` | `DayOfWeek` | `Sunday` | First weekday in calendar mode. |
-| `HelperText` | `string?` | `null` | Guidance below the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `HelperText` | `string?` | `null` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IncludeTime` | `bool` | `false` | Adds a time picker under the date, so `SelectedDate` carries the time of day too. |
 | `Is24Hour` | `bool` | `false` | Uses a 24-hour clock for the time picker instead of AM and PM. |
 | `IsClearable` | `bool` | `false` | Offers a button to clear the selected date. |
 | `IsDateUnavailable` | `Func<DateTimeOffset, bool>?` | `null` | Returns true for a date that cannot be selected, such as a weekend. Call RefreshConstraints after external rule data changes. |
 | `IsEditing` | `bool` | `false` | Whether a draft is in progress. Read-only. |
 | `IsMonthUnavailable` | `Func<int, int, bool>?` | `null` | Decides which months cannot be chosen, given the year and the month. |
-| `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IsYearUnavailable` | `Func<int, bool>?` | `null` | Decides which years cannot be chosen. |
-| `Label` | `string?` | `null` | Caption above the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `Label` | `string?` | `null` | Caption above the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `MaxDate` | `DateTimeOffset?` | `null` | Inclusive latest date. Only the local calendar date is compared. |
 | `MaxYear` | `DateTimeOffset` | `12/31/2100 00:00:00 +00:00` | The latest year offered. |
 | `MinDate` | `DateTimeOffset?` | `null` | Inclusive earliest date. Only the local calendar date is compared. |
@@ -117,7 +117,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `RequireConfirmation` | `bool` | `false` | Keeps a new date as a draft until it is applied, with Apply and Cancel buttons in the picker. |
 | `SelectedDate` | `DateTimeOffset?` | `null` | The chosen date, with its time of day when `IncludeTime` is on. Binds two-way. |
 | `Shortcuts` | `ObservableCollection<`[`PickerShortcut`](/csharp/picker-shortcut)`<DateTimeOffset>>` | `empty` | One-press choices such as Today or Next week, listed in the picker. |
-| `SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `UseCalendar` | `bool` | `false` | Shows a calendar with unavailable days disabled. False preserves the wheel picker. |
 | `UseTextEntry` | `bool` | `false` | Lets the date be typed as well as picked. |
 | `ValidationReason` | [`SelectionValidationReason`](/csharp/selection-validation-reason) | `None` | Why the draft cannot be accepted, or `None`. Read-only. |
@@ -151,7 +151,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|DateTimeField`. A name with a colon is a state: add it to the type, as in `kit|DateTimeField:error`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|DateTimeField`. A name with a colon is a state: add it to the type, as in `mw|DateTimeField:error`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -168,12 +168,12 @@ Style the control through its type, `kit|DateTimeField`. A name with a colon is 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the picker in `:error`; border of the calendar in `:error`. |
-| `KitBrushDangerText` | Text of the helper in `:error`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the label. |
-| `KitBrushForegroundSubtle` | Text of the helper. |
-| `KitBrushOutline` | Border of the picker. |
-| `KitFontSizeSm` | Text size of the label; text size of the helper. |
-| `KitRadiusMd` | Corners of the picker. |
-| `KitTouchTargetMin` | Minimum height of the picker; minimum height of the calendar. |
+| `MillworkBrushDanger` | Border of the picker in `:error`; border of the calendar in `:error`. |
+| `MillworkBrushDangerText` | Text of the helper in `:error`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the label. |
+| `MillworkBrushForegroundSubtle` | Text of the helper. |
+| `MillworkBrushOutline` | Border of the picker. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the helper. |
+| `MillworkRadiusMd` | Corners of the picker. |
+| `MillworkTouchTargetMin` | Minimum height of the picker; minimum height of the calendar. |

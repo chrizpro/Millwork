@@ -34,8 +34,8 @@ your pinned values. A snapshot holds simple values such as text, numbers and enu
 
 ## Report your own navigation
 
-The Kit's `NavigationStack` reports completed moves, moves a guard refused, cancelled ones, and an attempt to go back
-from the first page. If your router uses the Kit, report the same events with one call:
+Millwork's `NavigationStack` reports completed moves, moves a guard refused, cancelled ones, and an attempt to go back
+from the first page. If your router uses Millwork, report the same events with one call:
 
 ```csharp
 NavigationDiagnostics.Report(
@@ -43,14 +43,14 @@ NavigationDiagnostics.Report(
     requested: "orders/41", destination: "OrderPage");
 ```
 
-Without the Kit, write to a `DiagnosticListener` with this name. The Inspector is not needed at build time, and nothing
+Without Millwork, write to a `DiagnosticListener` with this name. The Inspector is not needed at build time, and nothing
 is written while no Inspector is attached:
 
 ```csharp
 using System.Diagnostics;
 using Avalonia.Controls;
 
-private static readonly DiagnosticListener Navigation = new("AvaloniaControls.Navigation");
+private static readonly DiagnosticListener Navigation = new("Millwork.Navigation");
 
 private static void Report(Control? origin, string outcome, string? requested, string? current, int? depth)
 {

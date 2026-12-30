@@ -2,8 +2,8 @@
 
 Which way items moved in a `PickList`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum PickListDirection
@@ -26,4 +26,4 @@ public enum PickListDirection
 ## See also
 
 - [PickList component](/components/pick-list)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

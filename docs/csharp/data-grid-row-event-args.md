@@ -2,8 +2,8 @@
 
 Carries the row an event on a `DataGrid` is about.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridRowEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class DataGridRowEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataGrid();
 control.RowActivated += (sender, e) =>
@@ -45,4 +45,4 @@ public DataGridRowEventArgs(object item);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

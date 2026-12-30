@@ -2,8 +2,8 @@
 
 Which side of a `Timeline`'s line its entries are on.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum TimelineAlignment
@@ -27,4 +27,4 @@ public enum TimelineAlignment
 ## See also
 
 - [Timeline component](/components/timeline)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

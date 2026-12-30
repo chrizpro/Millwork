@@ -1,16 +1,16 @@
-// Editable consumer examples for AvaloniaControls.Kit.Controls.HeatMap.
+// Editable consumer examples for Millwork.Controls.HeatMap.
 // Generated once from the installed NuGet API. Regeneration overwrites this file.
 #nullable enable
 #pragma warning disable CS0618, CS8625, CS8600, CS8601, CS8602, CS8603, CS8604
 using Avalonia;
 using Avalonia.Controls;
-using AvaloniaControls.Verification;
-namespace AvaloniaControls.Verification.Pages;
+using Millwork.Verification;
+namespace Millwork.Verification.Pages;
 public static class HeatMapCases
 {
     public static object Create()
     {
-        var control = new global::AvaloniaControls.Kit.Controls.HeatMap();
+        var control = new global::Millwork.Controls.HeatMap();
         SampleSetup.Initialize(control);
         return control;
     }
@@ -20,195 +20,195 @@ public static class HeatMapCases
 
         // ChartBase.Accent
         yield return new(
-            "Accent/0", "Accent", "Kit Assignment",
+            "Accent/0", "Accent", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Accent = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Accent = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Accent);
+            o => { ((global::Millwork.Controls.HeatMap)o).Accent = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.HeatMap)o).Accent);
 
         // ChartBase.Accent
         yield return new(
-            "Accent/1", "Accent", "Kit Assignment",
+            "Accent/1", "Accent", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Accent = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Accent = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Accent);
+            o => { ((global::Millwork.Controls.HeatMap)o).Accent = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).Accent);
 
         // ChartBase.CategoryLabels
         yield return new(
-            "CategoryLabels/0", "CategoryLabels", "Kit Assignment",
+            "CategoryLabels/0", "CategoryLabels", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CategoryLabels = new global::System.Collections.Generic.List\u003Cglobal::System.String\u003E { \u0022Alpha\u0022, \u0022Beta\u0022, \u0022Gamma\u0022 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).CategoryLabels = new global::System.Collections.Generic.List<global::System.String> { "Alpha", "Beta", "Gamma" }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).CategoryLabels);
+            o => { ((global::Millwork.Controls.HeatMap)o).CategoryLabels = new global::System.Collections.Generic.List<global::System.String> { "Alpha", "Beta", "Gamma" }; },
+            o => ((global::Millwork.Controls.HeatMap)o).CategoryLabels);
 
         // HeatMap.CellGap
         yield return new(
-            "CellGap/0", "CellGap", "Kit Assignment",
+            "CellGap/0", "CellGap", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CellGap = 4d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).CellGap = 4d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).CellGap);
+            o => { ((global::Millwork.Controls.HeatMap)o).CellGap = 4d; },
+            o => ((global::Millwork.Controls.HeatMap)o).CellGap);
 
         // HeatMap.Cells
         yield return new(
-            "Cells/0", "Cells", "Kit Assignment",
+            "Cells/0", "Cells", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Cells = new global::System.Collections.Generic.List\u003Cglobal::AvaloniaControls.Kit.Controls.HeatMapCell\u003E { new global::AvaloniaControls.Kit.Controls.HeatMapCell(0, 0, 5) };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Cells = new global::System.Collections.Generic.List<global::AvaloniaControls.Kit.Controls.HeatMapCell> { new global::AvaloniaControls.Kit.Controls.HeatMapCell(0, 0, 5) }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Cells);
+            "control.Cells = new global::System.Collections.Generic.List\u003Cglobal::Millwork.Controls.HeatMapCell\u003E { new global::Millwork.Controls.HeatMapCell(0, 0, 5) };",
+            o => { ((global::Millwork.Controls.HeatMap)o).Cells = new global::System.Collections.Generic.List<global::Millwork.Controls.HeatMapCell> { new global::Millwork.Controls.HeatMapCell(0, 0, 5) }; },
+            o => ((global::Millwork.Controls.HeatMap)o).Cells);
 
         // HeatMap.Columns
         yield return new(
-            "Columns/0", "Columns", "Kit Assignment",
+            "Columns/0", "Columns", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Columns = 3;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Columns = 3; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Columns);
+            o => { ((global::Millwork.Controls.HeatMap)o).Columns = 3; },
+            o => ((global::Millwork.Controls.HeatMap)o).Columns);
 
         // ChartBase.DataItemsProvider
         yield return new(
-            "DataItemsProvider/0", "DataItemsProvider", "Kit Assignment",
+            "DataItemsProvider/0", "DataItemsProvider", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.DataItemsProvider = () =\u003E new global::System.Collections.Generic.List\u003Cglobal::AvaloniaControls.Kit.Controls.ChartDataItem\u003E { new global::AvaloniaControls.Kit.Controls.ChartDataItem(\u0022series\u0022, 0, \u0022Alpha\u0022, 5, new Avalonia.Point(20, 20)) };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataItemsProvider = () => new global::System.Collections.Generic.List<global::AvaloniaControls.Kit.Controls.ChartDataItem> { new global::AvaloniaControls.Kit.Controls.ChartDataItem("series", 0, "Alpha", 5, new Avalonia.Point(20, 20)) }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataItemsProvider);
+            "control.DataItemsProvider = () =\u003E new global::System.Collections.Generic.List\u003Cglobal::Millwork.Controls.ChartDataItem\u003E { new global::Millwork.Controls.ChartDataItem(\u0022series\u0022, 0, \u0022Alpha\u0022, 5, new Avalonia.Point(20, 20)) };",
+            o => { ((global::Millwork.Controls.HeatMap)o).DataItemsProvider = () => new global::System.Collections.Generic.List<global::Millwork.Controls.ChartDataItem> { new global::Millwork.Controls.ChartDataItem("series", 0, "Alpha", 5, new Avalonia.Point(20, 20)) }; },
+            o => ((global::Millwork.Controls.HeatMap)o).DataItemsProvider);
 
         // ChartBase.DataItemsProvider
         yield return new(
-            "DataItemsProvider/1", "DataItemsProvider", "Kit Assignment",
+            "DataItemsProvider/1", "DataItemsProvider", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataItemsProvider = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataItemsProvider = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataItemsProvider);
+            o => { ((global::Millwork.Controls.HeatMap)o).DataItemsProvider = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).DataItemsProvider);
 
         // HeatMap.HighBrush
         yield return new(
-            "HighBrush/0", "HighBrush", "Kit Assignment",
+            "HighBrush/0", "HighBrush", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HighBrush = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HighBrush = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HighBrush);
+            o => { ((global::Millwork.Controls.HeatMap)o).HighBrush = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.HeatMap)o).HighBrush);
 
         // HeatMap.HighBrush
         yield return new(
-            "HighBrush/1", "HighBrush", "Kit Assignment",
+            "HighBrush/1", "HighBrush", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HighBrush = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HighBrush = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HighBrush);
+            o => { ((global::Millwork.Controls.HeatMap)o).HighBrush = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).HighBrush);
 
         // ChartBase.HighlightedItem
         yield return new(
-            "HighlightedItem/0", "HighlightedItem", "Kit Observe",
+            "HighlightedItem/0", "HighlightedItem", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HighlightedItem;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HighlightedItem);
+            o => ((global::Millwork.Controls.HeatMap)o).HighlightedItem);
 
         // ChartBase.IsInteractive
         yield return new(
-            "IsInteractive/0", "IsInteractive", "Kit Assignment",
+            "IsInteractive/0", "IsInteractive", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsInteractive = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsInteractive = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsInteractive);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsInteractive = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsInteractive);
 
         // ChartBase.IsInteractive
         yield return new(
-            "IsInteractive/1", "IsInteractive", "Kit Assignment",
+            "IsInteractive/1", "IsInteractive", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsInteractive = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsInteractive = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsInteractive);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsInteractive = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsInteractive);
 
         // HeatMap.LowBrush
         yield return new(
-            "LowBrush/0", "LowBrush", "Kit Assignment",
+            "LowBrush/0", "LowBrush", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.LowBrush = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).LowBrush = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).LowBrush);
+            o => { ((global::Millwork.Controls.HeatMap)o).LowBrush = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.HeatMap)o).LowBrush);
 
         // HeatMap.LowBrush
         yield return new(
-            "LowBrush/1", "LowBrush", "Kit Assignment",
+            "LowBrush/1", "LowBrush", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.LowBrush = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).LowBrush = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).LowBrush);
+            o => { ((global::Millwork.Controls.HeatMap)o).LowBrush = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).LowBrush);
 
         // HeatMap.Maximum
         yield return new(
-            "Maximum/0", "Maximum", "Kit Assignment",
+            "Maximum/0", "Maximum", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Maximum = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Maximum = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Maximum);
+            o => { ((global::Millwork.Controls.HeatMap)o).Maximum = 800d; },
+            o => ((global::Millwork.Controls.HeatMap)o).Maximum);
 
         // HeatMap.Minimum
         yield return new(
-            "Minimum/0", "Minimum", "Kit Assignment",
+            "Minimum/0", "Minimum", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Minimum = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Minimum = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Minimum);
+            o => { ((global::Millwork.Controls.HeatMap)o).Minimum = 0d; },
+            o => ((global::Millwork.Controls.HeatMap)o).Minimum);
 
         // ChartBase.PlotPadding
         yield return new(
-            "PlotPadding/0", "PlotPadding", "Kit Assignment",
+            "PlotPadding/0", "PlotPadding", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.PlotPadding = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).PlotPadding = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).PlotPadding);
+            o => { ((global::Millwork.Controls.HeatMap)o).PlotPadding = new Thickness(12); },
+            o => ((global::Millwork.Controls.HeatMap)o).PlotPadding);
 
         // HeatMap.Rows
         yield return new(
-            "Rows/0", "Rows", "Kit Assignment",
+            "Rows/0", "Rows", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Rows = 3;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Rows = 3; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Rows);
+            o => { ((global::Millwork.Controls.HeatMap)o).Rows = 3; },
+            o => ((global::Millwork.Controls.HeatMap)o).Rows);
 
         // ChartBase.TooltipFormatter
         yield return new(
-            "TooltipFormatter/0", "TooltipFormatter", "Kit Assignment",
+            "TooltipFormatter/0", "TooltipFormatter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TooltipFormatter = (arg0) =\u003E \u0022Sample callback result\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipFormatter = (arg0) => "Sample callback result"; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipFormatter);
+            o => { ((global::Millwork.Controls.HeatMap)o).TooltipFormatter = (arg0) => "Sample callback result"; },
+            o => ((global::Millwork.Controls.HeatMap)o).TooltipFormatter);
 
         // ChartBase.TooltipFormatter
         yield return new(
-            "TooltipFormatter/1", "TooltipFormatter", "Kit Assignment",
+            "TooltipFormatter/1", "TooltipFormatter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TooltipFormatter = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipFormatter = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipFormatter);
+            o => { ((global::Millwork.Controls.HeatMap)o).TooltipFormatter = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).TooltipFormatter);
 
         // ChartBase.TooltipMode
         yield return new(
-            "TooltipMode/0", "TooltipMode", "Kit Assignment",
+            "TooltipMode/0", "TooltipMode", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Item;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Item; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipMode);
+            "control.TooltipMode = global::Millwork.Controls.ChartTooltipMode.Item;",
+            o => { ((global::Millwork.Controls.HeatMap)o).TooltipMode = global::Millwork.Controls.ChartTooltipMode.Item; },
+            o => ((global::Millwork.Controls.HeatMap)o).TooltipMode);
 
         // ChartBase.TooltipMode
         yield return new(
-            "TooltipMode/1", "TooltipMode", "Kit Assignment",
+            "TooltipMode/1", "TooltipMode", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TooltipMode);
+            "control.TooltipMode = global::Millwork.Controls.ChartTooltipMode.Axis;",
+            o => { ((global::Millwork.Controls.HeatMap)o).TooltipMode = global::Millwork.Controls.ChartTooltipMode.Axis; },
+            o => ((global::Millwork.Controls.HeatMap)o).TooltipMode);
 
         // ChartBase.Values
         yield return new(
-            "Values/0", "Values", "Kit Assignment",
+            "Values/0", "Values", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Values = new global::System.Collections.Generic.List\u003Cglobal::System.Double\u003E { 2d, 8d, 5d, 11d, 7d };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Values = new global::System.Collections.Generic.List<global::System.Double> { 2d, 8d, 5d, 11d, 7d }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Values);
+            o => { ((global::Millwork.Controls.HeatMap)o).Values = new global::System.Collections.Generic.List<global::System.Double> { 2d, 8d, 5d, 11d, 7d }; },
+            o => ((global::Millwork.Controls.HeatMap)o).Values);
 
         // StyledElement.ActualThemeVariant
         yield return new(
@@ -216,7 +216,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.ActualThemeVariant;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ActualThemeVariant);
+            o => ((global::Millwork.Controls.HeatMap)o).ActualThemeVariant);
 
         // Visual.Bounds
         yield return new(
@@ -224,7 +224,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Bounds;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Bounds);
+            o => ((global::Millwork.Controls.HeatMap)o).Bounds);
 
         // StyledElement.Classes
         yield return new(
@@ -232,103 +232,103 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Classes;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Classes);
+            o => ((global::Millwork.Controls.HeatMap)o).Classes);
 
         // Visual.Clip
         yield return new(
             "Clip/0", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = Avalonia.Media.Geometry.Parse(\u0022M 0,0 L 24,0 L 12,24 Z\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Clip);
+            o => { ((global::Millwork.Controls.HeatMap)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
+            o => ((global::Millwork.Controls.HeatMap)o).Clip);
 
         // Visual.Clip
         yield return new(
             "Clip/1", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Clip = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Clip);
+            o => { ((global::Millwork.Controls.HeatMap)o).Clip = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).Clip);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/0", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ClipToBounds = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.HeatMap)o).ClipToBounds = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).ClipToBounds);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/1", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ClipToBounds = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.HeatMap)o).ClipToBounds = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).ClipToBounds);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/0", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = \u0022Flyout content\u0022 } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.HeatMap)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
+            o => ((global::Millwork.Controls.HeatMap)o).ContextFlyout);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/1", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextFlyout = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.HeatMap)o).ContextFlyout = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).ContextFlyout);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/0", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = \u0022Context action\u0022 } } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextMenu);
+            o => { ((global::Millwork.Controls.HeatMap)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
+            o => ((global::Millwork.Controls.HeatMap)o).ContextMenu);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/1", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextMenu = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ContextMenu);
+            o => { ((global::Millwork.Controls.HeatMap)o).ContextMenu = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).ContextMenu);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/0", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Cursor);
+            o => { ((global::Millwork.Controls.HeatMap)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
+            o => ((global::Millwork.Controls.HeatMap)o).Cursor);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/1", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Cursor = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Cursor);
+            o => { ((global::Millwork.Controls.HeatMap)o).Cursor = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).Cursor);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/0", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = new SampleRow(\u0022Beta\u0022, 42, \u0022Group B\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataContext);
+            o => { ((global::Millwork.Controls.HeatMap)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
+            o => ((global::Millwork.Controls.HeatMap)o).DataContext);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/1", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataContext = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataContext);
+            o => { ((global::Millwork.Controls.HeatMap)o).DataContext = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).DataContext);
 
         // Control.DataTemplates
         yield return new(
@@ -336,7 +336,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DataTemplates;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DataTemplates);
+            o => ((global::Millwork.Controls.HeatMap)o).DataTemplates);
 
         // Layoutable.DesiredSize
         yield return new(
@@ -344,71 +344,71 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DesiredSize;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).DesiredSize);
+            o => ((global::Millwork.Controls.HeatMap)o).DesiredSize);
 
         // Visual.Effect
         yield return new(
             "Effect/0", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = new Avalonia.Media.BlurEffect { Radius = 2 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Effect);
+            o => { ((global::Millwork.Controls.HeatMap)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
+            o => ((global::Millwork.Controls.HeatMap)o).Effect);
 
         // Visual.Effect
         yield return new(
             "Effect/1", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Effect = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Effect);
+            o => { ((global::Millwork.Controls.HeatMap)o).Effect = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).Effect);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/0", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FlowDirection);
+            o => { ((global::Millwork.Controls.HeatMap)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
+            o => ((global::Millwork.Controls.HeatMap)o).FlowDirection);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/1", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FlowDirection);
+            o => { ((global::Millwork.Controls.HeatMap)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
+            o => ((global::Millwork.Controls.HeatMap)o).FlowDirection);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/0", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Focusable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Focusable);
+            o => { ((global::Millwork.Controls.HeatMap)o).Focusable = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).Focusable);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/1", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Focusable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Focusable);
+            o => { ((global::Millwork.Controls.HeatMap)o).Focusable = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).Focusable);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/0", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate\u003CAvalonia.Controls.Control\u003E(() =\u003E new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) });",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.HeatMap)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
+            o => ((global::Millwork.Controls.HeatMap)o).FocusAdorner);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/1", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FocusAdorner = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.HeatMap)o).FocusAdorner = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).FocusAdorner);
 
         // InputElement.GestureRecognizers
         yield return new(
@@ -416,7 +416,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.GestureRecognizers;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).GestureRecognizers);
+            o => ((global::Millwork.Controls.HeatMap)o).GestureRecognizers);
 
         // Visual.HasMirrorTransform
         yield return new(
@@ -424,47 +424,47 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HasMirrorTransform;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HasMirrorTransform);
+            o => ((global::Millwork.Controls.HeatMap)o).HasMirrorTransform);
 
         // Layoutable.Height
         yield return new(
             "Height/0", "Height", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Height = 160d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Height = 160d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Height);
+            o => { ((global::Millwork.Controls.HeatMap)o).Height = 160d; },
+            o => ((global::Millwork.Controls.HeatMap)o).Height);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/0", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/1", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
+            o => ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/2", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
+            o => ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/3", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
+            o => ((global::Millwork.Controls.HeatMap)o).HorizontalAlignment);
 
         // Layoutable.IsArrangeValid
         yield return new(
@@ -472,7 +472,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsArrangeValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsArrangeValid);
+            o => ((global::Millwork.Controls.HeatMap)o).IsArrangeValid);
 
         // InputElement.IsEffectivelyEnabled
         yield return new(
@@ -480,7 +480,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyEnabled;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsEffectivelyEnabled);
+            o => ((global::Millwork.Controls.HeatMap)o).IsEffectivelyEnabled);
 
         // Visual.IsEffectivelyVisible
         yield return new(
@@ -488,23 +488,23 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyVisible;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsEffectivelyVisible);
+            o => ((global::Millwork.Controls.HeatMap)o).IsEffectivelyVisible);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/0", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsEnabled = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsEnabled);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsEnabled = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsEnabled);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/1", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsEnabled = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsEnabled);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsEnabled = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsEnabled);
 
         // InputElement.IsFocused
         yield return new(
@@ -512,23 +512,23 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsFocused;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsFocused);
+            o => ((global::Millwork.Controls.HeatMap)o).IsFocused);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/0", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsHitTestVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsHitTestVisible = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsHitTestVisible);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/1", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsHitTestVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsHitTestVisible = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsHitTestVisible);
 
         // StyledElement.IsInitialized
         yield return new(
@@ -536,7 +536,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsInitialized;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsInitialized);
+            o => ((global::Millwork.Controls.HeatMap)o).IsInitialized);
 
         // InputElement.IsKeyboardFocusWithin
         yield return new(
@@ -544,7 +544,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsKeyboardFocusWithin;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsKeyboardFocusWithin);
+            o => ((global::Millwork.Controls.HeatMap)o).IsKeyboardFocusWithin);
 
         // Control.IsLoaded
         yield return new(
@@ -552,7 +552,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsLoaded;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsLoaded);
+            o => ((global::Millwork.Controls.HeatMap)o).IsLoaded);
 
         // Layoutable.IsMeasureValid
         yield return new(
@@ -560,7 +560,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsMeasureValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsMeasureValid);
+            o => ((global::Millwork.Controls.HeatMap)o).IsMeasureValid);
 
         // InputElement.IsPointerOver
         yield return new(
@@ -568,39 +568,39 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsPointerOver;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsPointerOver);
+            o => ((global::Millwork.Controls.HeatMap)o).IsPointerOver);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/0", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsTabStop = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsTabStop);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsTabStop = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsTabStop);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/1", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsTabStop = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsTabStop);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsTabStop = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsTabStop);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/0", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsVisible);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsVisible = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsVisible);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/1", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).IsVisible);
+            o => { ((global::Millwork.Controls.HeatMap)o).IsVisible = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).IsVisible);
 
         // InputElement.KeyBindings
         yield return new(
@@ -608,47 +608,47 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.KeyBindings;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).KeyBindings);
+            o => ((global::Millwork.Controls.HeatMap)o).KeyBindings);
 
         // Layoutable.Margin
         yield return new(
             "Margin/0", "Margin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Margin = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Margin = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Margin);
+            o => { ((global::Millwork.Controls.HeatMap)o).Margin = new Thickness(12); },
+            o => ((global::Millwork.Controls.HeatMap)o).Margin);
 
         // Layoutable.MaxHeight
         yield return new(
             "MaxHeight/0", "MaxHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxHeight = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MaxHeight = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MaxHeight);
+            o => { ((global::Millwork.Controls.HeatMap)o).MaxHeight = 800d; },
+            o => ((global::Millwork.Controls.HeatMap)o).MaxHeight);
 
         // Layoutable.MaxWidth
         yield return new(
             "MaxWidth/0", "MaxWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxWidth = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MaxWidth = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MaxWidth);
+            o => { ((global::Millwork.Controls.HeatMap)o).MaxWidth = 800d; },
+            o => ((global::Millwork.Controls.HeatMap)o).MaxWidth);
 
         // Layoutable.MinHeight
         yield return new(
             "MinHeight/0", "MinHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinHeight = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MinHeight = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MinHeight);
+            o => { ((global::Millwork.Controls.HeatMap)o).MinHeight = 0d; },
+            o => ((global::Millwork.Controls.HeatMap)o).MinHeight);
 
         // Layoutable.MinWidth
         yield return new(
             "MinWidth/0", "MinWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinWidth = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MinWidth = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).MinWidth);
+            o => { ((global::Millwork.Controls.HeatMap)o).MinWidth = 0d; },
+            o => ((global::Millwork.Controls.HeatMap)o).MinWidth);
 
         // StyledElement.Name
         yield return new(
@@ -656,7 +656,7 @@ public static class HeatMapCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new HeatMap { Name = \u0022Name sample\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.HeatMap { Name = "Name sample" }));
+            o => ((global::Millwork.Controls.HeatMap)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.HeatMap { Name = "Name sample" }));
 
         // StyledElement.Name
         yield return new(
@@ -664,7 +664,7 @@ public static class HeatMapCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new HeatMap { Name = \u0022\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.HeatMap { Name = "" }));
+            o => ((global::Millwork.Controls.HeatMap)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.HeatMap { Name = "" }));
 
         // StyledElement.Name
         yield return new(
@@ -672,31 +672,31 @@ public static class HeatMapCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new HeatMap { Name = null };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.HeatMap { Name = null }));
+            o => ((global::Millwork.Controls.HeatMap)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.HeatMap { Name = null }));
 
         // Visual.Opacity
         yield return new(
             "Opacity/0", "Opacity", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Opacity = 0.45d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Opacity = 0.45d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Opacity);
+            o => { ((global::Millwork.Controls.HeatMap)o).Opacity = 0.45d; },
+            o => ((global::Millwork.Controls.HeatMap)o).Opacity);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/0", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).OpacityMask);
+            o => { ((global::Millwork.Controls.HeatMap)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.HeatMap)o).OpacityMask);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/1", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).OpacityMask = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).OpacityMask);
+            o => { ((global::Millwork.Controls.HeatMap)o).OpacityMask = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).OpacityMask);
 
         // StyledElement.Parent
         yield return new(
@@ -704,39 +704,39 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Parent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Parent);
+            o => ((global::Millwork.Controls.HeatMap)o).Parent);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/0", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = new Avalonia.Media.RotateTransform(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).RenderTransform);
+            o => { ((global::Millwork.Controls.HeatMap)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
+            o => ((global::Millwork.Controls.HeatMap)o).RenderTransform);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/1", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).RenderTransform = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).RenderTransform);
+            o => { ((global::Millwork.Controls.HeatMap)o).RenderTransform = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).RenderTransform);
 
         // Visual.RenderTransformOrigin
         yield return new(
             "RenderTransformOrigin/0", "RenderTransformOrigin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).RenderTransformOrigin);
+            o => { ((global::Millwork.Controls.HeatMap)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
+            o => ((global::Millwork.Controls.HeatMap)o).RenderTransformOrigin);
 
         // StyledElement.Resources
         yield return new(
             "Resources/0", "Resources", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Resources = new Avalonia.Controls.ResourceDictionary { [\u0022VerificationAccent\u0022] = Avalonia.Media.Brushes.Coral };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Resources);
+            o => { ((global::Millwork.Controls.HeatMap)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
+            o => ((global::Millwork.Controls.HeatMap)o).Resources);
 
         // StyledElement.StyleKey
         yield return new(
@@ -744,7 +744,7 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.StyleKey;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).StyleKey);
+            o => ((global::Millwork.Controls.HeatMap)o).StyleKey);
 
         // StyledElement.Styles
         yield return new(
@@ -752,31 +752,31 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Styles;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Styles);
+            o => ((global::Millwork.Controls.HeatMap)o).Styles);
 
         // InputElement.TabIndex
         yield return new(
             "TabIndex/0", "TabIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TabIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TabIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TabIndex);
+            o => { ((global::Millwork.Controls.HeatMap)o).TabIndex = 0; },
+            o => ((global::Millwork.Controls.HeatMap)o).TabIndex);
 
         // Control.Tag
         yield return new(
             "Tag/0", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Tag = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Tag);
+            o => { ((global::Millwork.Controls.HeatMap)o).Tag = "Beta"; },
+            o => ((global::Millwork.Controls.HeatMap)o).Tag);
 
         // Control.Tag
         yield return new(
             "Tag/1", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Tag = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Tag);
+            o => { ((global::Millwork.Controls.HeatMap)o).Tag = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).Tag);
 
         // StyledElement.TemplatedParent
         yield return new(
@@ -784,107 +784,107 @@ public static class HeatMapCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.TemplatedParent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).TemplatedParent);
+            o => ((global::Millwork.Controls.HeatMap)o).TemplatedParent);
 
         // StyledElement.Theme
         yield return new(
             "Theme/0", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = SampleData.Theme((Avalonia.StyledElement)control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Theme);
+            o => { ((global::Millwork.Controls.HeatMap)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
+            o => ((global::Millwork.Controls.HeatMap)o).Theme);
 
         // StyledElement.Theme
         yield return new(
             "Theme/1", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Theme = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Theme);
+            o => { ((global::Millwork.Controls.HeatMap)o).Theme = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).Theme);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/0", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Transitions);
+            o => { ((global::Millwork.Controls.HeatMap)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
+            o => ((global::Millwork.Controls.HeatMap)o).Transitions);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/1", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Transitions = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Transitions);
+            o => { ((global::Millwork.Controls.HeatMap)o).Transitions = null; },
+            o => ((global::Millwork.Controls.HeatMap)o).Transitions);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/0", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).UseLayoutRounding = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.HeatMap)o).UseLayoutRounding = true; },
+            o => ((global::Millwork.Controls.HeatMap)o).UseLayoutRounding);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/1", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).UseLayoutRounding = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.HeatMap)o).UseLayoutRounding = false; },
+            o => ((global::Millwork.Controls.HeatMap)o).UseLayoutRounding);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/0", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.HeatMap)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/1", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
+            o => ((global::Millwork.Controls.HeatMap)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/2", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
+            o => ((global::Millwork.Controls.HeatMap)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/3", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.HeatMap)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
+            o => ((global::Millwork.Controls.HeatMap)o).VerticalAlignment);
 
         // Layoutable.Width
         yield return new(
             "Width/0", "Width", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Width = 280d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Width = 280d; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).Width);
+            o => { ((global::Millwork.Controls.HeatMap)o).Width = 280d; },
+            o => ((global::Millwork.Controls.HeatMap)o).Width);
 
         // Visual.ZIndex
         yield return new(
             "ZIndex/0", "ZIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ZIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ZIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.HeatMap)o).ZIndex);
+            o => { ((global::Millwork.Controls.HeatMap)o).ZIndex = 0; },
+            o => ((global::Millwork.Controls.HeatMap)o).ZIndex);
     }
     public static void WireEvents(object instance, Action<string> log)
     {
-        var control = (global::AvaloniaControls.Kit.Controls.HeatMap)instance;
+        var control = (global::Millwork.Controls.HeatMap)instance;
         control.HighlightChanged += (arg0, arg1) => log("HighlightChanged");
         control.ItemActivated += (arg0, arg1) => log("ItemActivated");
         control.DataChanged += (arg0, arg1) => log("DataChanged");

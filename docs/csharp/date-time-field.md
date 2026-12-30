@@ -2,8 +2,8 @@
 
 A labeled date picker, with an optional time of day: wheels or a calendar behind a field.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DateTimeField : PickerField
@@ -31,18 +31,18 @@ Uses the framework's touch-friendly DatePicker wheels by default. `UseCalendar` 
 | `DisableFutureProperty` | `StyledProperty<bool>` | Identifies the `DisableFuture` property. |
 | `DisablePastProperty` | `StyledProperty<bool>` | Identifies the `DisablePast` property. |
 | `DraftValueProperty` | `DirectProperty<DateTimeField, DateTimeOffset?>` | Identifies the `DraftValue` property. |
-| `ErrorTextProperty` | `StyledProperty<string?>` | Identifies the `ErrorText` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ErrorTextProperty` | `StyledProperty<string?>` | Identifies the `ErrorText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `FirstDayOfWeekProperty` | `StyledProperty<DayOfWeek>` | Identifies the `FirstDayOfWeek` property. |
-| `HelperTextProperty` | `StyledProperty<string?>` | Identifies the `HelperText` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `HelperTextProperty` | `StyledProperty<string?>` | Identifies the `HelperText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IncludeTimeProperty` | `StyledProperty<bool>` | Identifies the `IncludeTime` property. |
 | `Is24HourProperty` | `StyledProperty<bool>` | Identifies the `Is24Hour` property. |
 | `IsClearableProperty` | `StyledProperty<bool>` | Identifies the `IsClearable` property. |
 | `IsDateUnavailableProperty` | `StyledProperty<Func<DateTimeOffset, bool>?>` | Identifies the `IsDateUnavailable` property. |
 | `IsEditingProperty` | `DirectProperty<DateTimeField, bool>` | Identifies the `IsEditing` property. |
 | `IsMonthUnavailableProperty` | `StyledProperty<Func<int, int, bool>?>` | Identifies the `IsMonthUnavailable` property. |
-| `IsReadOnlyProperty` | `StyledProperty<bool>` | Identifies the `IsReadOnly` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `IsReadOnlyProperty` | `StyledProperty<bool>` | Identifies the `IsReadOnly` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IsYearUnavailableProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `IsYearUnavailable` property. |
-| `LabelProperty` | `StyledProperty<string?>` | Identifies the `Label` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `LabelProperty` | `StyledProperty<string?>` | Identifies the `Label` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `MaxDateProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `MaxDate` property. |
 | `MaxYearProperty` | `StyledProperty<DateTimeOffset>` | Identifies the `MaxYear` property. |
 | `MinDateProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `MinDate` property. |
@@ -53,7 +53,7 @@ Uses the framework's touch-friendly DatePicker wheels by default. `UseCalendar` 
 | `ReferenceValueProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `ReferenceValue` property. |
 | `RequireConfirmationProperty` | `StyledProperty<bool>` | Identifies the `RequireConfirmation` property. |
 | `SelectedDateProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `SelectedDate` property. |
-| `SupportingTextProperty` | `DirectProperty<PickerField, string?>` | Identifies the `SupportingText` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `SupportingTextProperty` | `DirectProperty<PickerField, string?>` | Identifies the `SupportingText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `UseCalendarProperty` | `StyledProperty<bool>` | Identifies the `UseCalendar` property. |
 | `UseTextEntryProperty` | `StyledProperty<bool>` | Identifies the `UseTextEntry` property. |
 | `ValidationReasonProperty` | `DirectProperty<DateTimeField, SelectionValidationReason>` | Identifies the `ValidationReason` property. |
@@ -66,19 +66,19 @@ Uses the framework's touch-friendly DatePicker wheels by default. `UseCalendar` 
 | `DisableFuture` | `bool` | Makes days after today unavailable. |
 | `DisablePast` | `bool` | Makes days before today unavailable. |
 | `DraftValue` | `DateTimeOffset?` | The date being chosen, before it is accepted. Read-only. |
-| `ErrorText` | `string?` | Validation message. Non-empty switches to the error appearance and replaces `HelperText`. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ErrorText` | `string?` | Validation message. Non-empty switches to the error appearance and replaces `HelperText`. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ExcludedDates` | `ObservableCollection<DateTimeOffset>` | Individual excluded dates; collection changes update the picker automatically. |
 | `FirstDayOfWeek` | `DayOfWeek` | First weekday in calendar mode. The default is `Sunday`. |
-| `HelperText` | `string?` | Guidance below the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `HelperText` | `string?` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IncludeTime` | `bool` | Adds a time picker beside the date, so `SelectedDate` carries the time of day too. False, the default, picks a date only. |
 | `Is24Hour` | `bool` | Uses a 24-hour clock for the time part instead of AM and PM. |
 | `IsClearable` | `bool` | Offers a button to clear the selected date. |
 | `IsDateUnavailable` | `Func<DateTimeOffset, bool>?` | Returns true for a date that cannot be selected, such as a weekend. Call RefreshConstraints after external rule data changes. |
 | `IsEditing` | `bool` | Whether a draft is in progress. Read-only. |
 | `IsMonthUnavailable` | `Func<int, int, bool>?` | Decides which months cannot be chosen, given the year and the month. |
-| `IsReadOnly` | `bool` | Prevents user edits while allowing application bindings to update the displayed value. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `IsReadOnly` | `bool` | Prevents user edits while allowing application bindings to update the displayed value. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IsYearUnavailable` | `Func<int, bool>?` | Decides which years cannot be chosen. |
-| `Label` | `string?` | Caption above the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `Label` | `string?` | Caption above the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `MaxDate` | `DateTimeOffset?` | Inclusive latest date. Only the local calendar date is compared. |
 | `MaxYear` | `DateTimeOffset` | The latest year offered. |
 | `MinDate` | `DateTimeOffset?` | Inclusive earliest date. Only the local calendar date is compared. |
@@ -90,7 +90,7 @@ Uses the framework's touch-friendly DatePicker wheels by default. `UseCalendar` 
 | `RequireConfirmation` | `bool` | Keeps a new date as a draft until it is applied, with Apply and Cancel buttons in the picker. |
 | `SelectedDate` | `DateTimeOffset?` | The chosen date, or null. Binds two-way. |
 | `Shortcuts` | `ObservableCollection<PickerShortcut<DateTimeOffset>>` | One-press choices such as Today or Next week, listed in the picker. |
-| `SupportingText` | `string?` | The line under the picker: the error if there is one, the helper text otherwise. Read-only. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `SupportingText` | `string?` | The line under the picker: the error if there is one, the helper text otherwise. Read-only. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `UseCalendar` | `bool` | Shows a calendar with unavailable days disabled. False preserves the wheel picker. |
 | `UseTextEntry` | `bool` | Lets the date be typed as well as picked. |
 | `ValidationReason` | [`SelectionValidationReason`](/csharp/selection-validation-reason) | Why the draft cannot be accepted, or `None`. Read-only. |
@@ -105,10 +105,10 @@ Uses the framework's touch-friendly DatePicker wheels by default. `UseCalendar` 
 | `Cancel()` | `bool` | Abandons the draft. |
 | `ClearDate()` | `bool` | Clears the selected date. |
 | `IsDateSelectable(DateTimeOffset)` | `bool` | Reports whether a date is inside all bounds and not excluded. |
-| `OnDateCommitted()` <span class="kit-access">protected</span> | `void` | Raises `DateCommitted`. |
+| `OnDateCommitted()` <span class="millwork-access">protected</span> | `void` | Raises `DateCommitted`. |
 | `PreviewValue(DateTimeOffset?, InputChangeSource)` | `bool` | Puts a date in the draft. Returns whether it could be accepted. |
 | `RefreshConstraints()` | `void` | Rechecks the selection and refreshes disabled calendar days after external rule data changes. |
-| `ReportSelectionError(string?)` <span class="kit-access">protected</span> | `void` | Reports picker rejection without replacing an application-supplied ErrorText. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ReportSelectionError(string?)` <span class="millwork-access">protected</span> | `void` | Reports picker rejection without replacing an application-supplied ErrorText. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `SetDate(DateTimeOffset?)` | `bool` | Sets a date inside the configured year range. |
 | `ValidateDate(DateTimeOffset)` | [`SelectionValidationReason`](/csharp/selection-validation-reason) | Checks a date against every limit on the field. |
 
@@ -156,4 +156,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [DateTimeField component](/components/date-time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

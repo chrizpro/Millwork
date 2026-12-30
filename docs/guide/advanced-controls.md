@@ -114,14 +114,14 @@ Give the grid a `DataSource` and it asks for one page at a time, with the search
 Both settings are inherited, so set them once on the window:
 
 ```csharp
-KitPreferences.SetReduceMotion(window, true);
-KitPreferences.SetStrings(window, new KitStrings(
+MillworkPreferences.SetReduceMotion(window, true);
+MillworkPreferences.SetStrings(window, new MillworkStrings(
     Apply: "Anwenden", Cancel: "Abbrechen", Retry: "Erneut versuchen", Loading: "Wird geladen…",
     NoResults: "Keine Treffer", Remove: "Entfernen", ExpandPath: "Ganzen Pfad zeigen",
     Optional: "Optional", Skipped: "Übersprungen", Completed: "Abgeschlossen"));
 ```
 
-`KitStrings` covers the words that controls bring themselves. The operating system's reduced motion setting is not read
+`MillworkStrings` covers the words that controls bring themselves. The operating system's reduced motion setting is not read
 for you, so pass it on. It affects loading animations, the carousel and `SlideToConfirm`.
 
 ## Limits

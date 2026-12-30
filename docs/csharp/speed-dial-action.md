@@ -2,8 +2,8 @@
 
 One action of a SpeedDial: a small round button with a label beside it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SpeedDialAction : Button
@@ -34,4 +34,4 @@ public class SpeedDialAction : Button
 ## See also
 
 - [SpeedDial component](/components/speed-dial)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

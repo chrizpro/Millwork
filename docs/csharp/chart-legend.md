@@ -2,8 +2,8 @@
 
 Legend buttons toggle series visibility and expose their labels to keyboard users.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ChartLegend : UserControl
@@ -34,4 +34,4 @@ public class ChartLegend : UserControl
 ## See also
 
 - [LineChart component](/components/line-chart)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

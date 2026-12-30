@@ -1,6 +1,6 @@
 # Rich Text Editor
 
-Part of [Extensions](/extensions/). It is currently included in `AvaloniaControls.Kit`; a NuGet package of its own is planned.
+Part of [Extensions](/extensions/). It is currently included in `Millwork`; a NuGet package of its own is planned.
 
 ## Overview
 
@@ -16,10 +16,10 @@ itself turns bold as you type: see [What this is not](#what-this-is-not). For te
 ### Basic use
 
 ```xml
-<kit:RichTextEditor Label="Release notes"
-                    Text="{Binding Notes}"
-                    Mode="Split"
-                    HelperText="Markdown. Ctrl+B, Ctrl+I and Ctrl+K." />
+<mw:RichTextEditor Label="Release notes"
+                   Text="{Binding Notes}"
+                   Mode="Split"
+                   HelperText="Markdown. Ctrl+B, Ctrl+I and Ctrl+K." />
 ```
 
 ### Editing
@@ -68,10 +68,10 @@ Below 620 pixels, `Split` puts the preview under the editor. The preview follows
 
 ```xml
 <!-- A comment box: inline formatting only -->
-<kit:RichTextEditor Tools="Bold,Italic,Code,Link" Text="{Binding Comment}" />
+<mw:RichTextEditor Tools="Bold,Italic,Code,Link" Text="{Binding Comment}" />
 
 <!-- No toolbar at all. The shortcuts still work. -->
-<kit:RichTextEditor Tools="None" Text="{Binding Comment}" />
+<mw:RichTextEditor Tools="None" Text="{Binding Comment}" />
 ```
 
 `Tools` lists the buttons to show. A comment box, for example, rarely needs headings.
@@ -117,13 +117,13 @@ If the people who use your app should never see Markdown, this is the wrong cont
 
 ### Platform notes
 
-<div class="kit-platforms">
-  <div class="kit-platform">
-    <span class="kit-platform__name">Desktop</span>
+<div class="millwork-platforms">
+  <div class="millwork-platform">
+    <span class="millwork-platform__name">Desktop</span>
     <span>Where <code>Mode="Split"</code> earns its place. Full keyboard editing, undo and clipboard come from the underlying <code>TextBox</code>.</span>
   </div>
-  <div class="kit-platform">
-    <span class="kit-platform__name">Mobile</span>
+  <div class="millwork-platform">
+    <span class="millwork-platform__name">Mobile</span>
     <span>The toolbar buttons grow to the 44px floor on touch, and a split editor stacks into two rows rather than two half-width columns. On a phone with the keyboard up there is room for one pane, so <code>Mode="Edit"</code> is worth setting explicitly there. See <a href="/guide/adaptive">the adaptive axis</a>.</span>
   </div>
 </div>
@@ -179,11 +179,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|RichTextEditor`. A name with a colon is a state: add it to the type, as in `kit|RichTextEditor:error`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|RichTextEditor`. A name with a colon is a state: add it to the type, as in `mw|RichTextEditor:error`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitEditorToolTheme` | A toolbar button. |
+| `MillworkEditorToolTheme` | A toolbar button. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -207,16 +207,16 @@ Style the control through its type, `kit|RichTextEditor`. A name with a colon is
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the frame in `:error`. |
-| `KitBrushDangerText` | Text of the helper in `:error`; text of the label in `:error`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the label. |
-| `KitBrushForegroundSubtle` | Text of the helper. |
-| `KitBrushOutline` | Border; border of the toolbar; background of the divider. |
-| `KitBrushSurfaceRaised` | Background. |
-| `KitBrushSurfaceSunken` | Background of the toolbar. |
-| `KitBorderThin` | Border thickness. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size of the label; text size of the editor; text size of the helper. |
-| `KitRadiusMd` | Corners. |
-| `KitTouchTargetMin` | Width of the bold in `:touch`; height of the bold in `:touch`; width of the italic in `:touch`; height of the italic in `:touch`; and 14 more. |
+| `MillworkBrushDanger` | Border of the frame in `:error`. |
+| `MillworkBrushDangerText` | Text of the helper in `:error`; text of the label in `:error`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the label. |
+| `MillworkBrushForegroundSubtle` | Text of the helper. |
+| `MillworkBrushOutline` | Border; border of the toolbar; background of the divider. |
+| `MillworkBrushSurfaceRaised` | Background. |
+| `MillworkBrushSurfaceSunken` | Background of the toolbar. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the editor; text size of the helper. |
+| `MillworkRadiusMd` | Corners. |
+| `MillworkTouchTargetMin` | Width of the bold in `:touch`; height of the bold in `:touch`; width of the italic in `:touch`; height of the italic in `:touch`; and 14 more. |

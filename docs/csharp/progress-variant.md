@@ -2,8 +2,8 @@
 
 How a `Progress` is drawn.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ProgressVariant
@@ -14,7 +14,7 @@ public enum ProgressVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataGridProgressColumn { Variant = ProgressVariant.Linear };
 ```
@@ -35,4 +35,4 @@ var control = new DataGridProgressColumn { Variant = ProgressVariant.Linear };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

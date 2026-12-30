@@ -18,10 +18,10 @@ before it starts.
 <Example example="range-examples" poster="/snapshots/fig-temporal-ranges-light.png" posterDark="/snapshots/fig-temporal-ranges-dark.png" :height="760" caption="Change either end and apply, or give the time range an end earlier than its start." />
 
 ```xml
-<kit:DateRangeField x:Name="Stay"
-                    Value="{Binding Stay, Mode=TwoWay}"
-                    MinimumDuration="1.00:00:00"
-                    MaximumDuration="14.00:00:00" />
+<mw:DateRangeField x:Name="Stay"
+                   Value="{Binding Stay, Mode=TwoWay}"
+                   MinimumDuration="1.00:00:00"
+                   MaximumDuration="14.00:00:00" />
 ```
 
 ```csharp
@@ -140,11 +140,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|DateRangeField`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|DateRangeField`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| Kit surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |
+| Millwork surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -152,4 +152,4 @@ Style the control through its type, `kit|DateRangeField`. A name that starts wit
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDangerText` | The error message under the field. |
+| `MillworkBrushDangerText` | The error message under the field. |

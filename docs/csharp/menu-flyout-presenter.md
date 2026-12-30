@@ -2,8 +2,8 @@
 
 The panel a MenuFlyout shows its items in.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class MenuFlyoutPresenter : Avalonia.Controls.MenuFlyoutPresenter
@@ -22,4 +22,4 @@ public class MenuFlyoutPresenter : Avalonia.Controls.MenuFlyoutPresenter
 ## See also
 
 - [ContextMenu component](/components/context-menu)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <!-- Opts this project into the packaging item group in Directory.Build.props. The
+             properties below cannot live there: MSBuild evaluates every property before the ones a
+             project file sets are visible, so a condition on this flag would never match. Item
+             groups are evaluated later and do see it. -->
+        <PackAsMillworkNuGet>true</PackAsMillworkNuGet>
+        <IsPackable>true</IsPackable>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <IncludeSymbols>true</IncludeSymbols>
+        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+        <PublishRepositoryUrl>true</PublishRepositoryUrl>
+        <EmbedUntrackedSources>true</EmbedUntrackedSources>
+        <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+        <PackageId>Millwork</PackageId>
+        <Title>Millwork</Title>
+        <Description>70+ components for Avalonia: form fields, data grid, charts, dialogs, navigation and mobile controls, themed by design tokens for desktop, mobile and the browser. Early release: the API may change between versions. Desktop is the most tested; mobile is experimental.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- Deliberately only the core Avalonia package: a control library must stay
+             platform-agnostic so the same assembly loads on WASM, iOS and Android. -->
+        <PackageReference Include="Avalonia" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Millwork.Tests" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AvaloniaResource Include="Assets/**" />
+    </ItemGroup>
+</Project>

@@ -1,13 +1,13 @@
 # NuGet consumer verification
 
-Open **`AvaloniaControls.Verification.slnx`** at the repository root. This is the manual pre-release
-test solution. The original `AvaloniaControls.slnx` (`.sln` is its legacy equivalent) is for
-developing the Kit and its documentation playground.
+Open **`Millwork.Verification.slnx`** at the repository root. This is the manual pre-release
+test solution. The original `Millwork.slnx` (`.sln` is its legacy equivalent) is for
+developing Millwork and its documentation playground.
 
 The solutions share the repository, but this solution has its own build properties and package
-versions. The shared app references **AvaloniaControls.Kit 0.1.0-local through NuGet**. It has no
+versions. The shared app references **Millwork 0.1.0-local through NuGet**. It has no
 project reference to the library, inspector, documentation app, or their themes. Only `FluentTheme`
-and the packaged `KitTheme` are registered. All four hosts display the same test pages.
+and the packaged `MillworkTheme` are registered. All four hosts display the same test pages.
 
 ## First run and subsequent package updates
 
@@ -48,7 +48,7 @@ See [known findings](KNOWN-ISSUES.md) for these and observations from the browse
 
 ## Pages and examples
 
-Choose a component, then a property/example. The default filter shows Kit-specific properties
+Choose a component, then a property/example. The default filter shows Millwork-specific properties
 and handwritten integration scenarios. Switch to **Inherited properties** for Avalonia's public
 properties, or **All examples** to see both. Searches filter the component list and example list.
 
@@ -108,7 +108,7 @@ dotnet run --project verification/Verification.Checks -c Release
 dotnet run --project verification/Verification.Checks -c Release -- --all
 ```
 
-The first command initializes and lays out the Kit property and integration examples using the
+The first command initializes and lays out the Millwork property and integration examples using the
 NuGet assembly in a headless host. `--all` also checks the inherited examples. Both compare the
 written inventory with the installed package API and fail if a public property has no example.
 They also capture the navigation shell at desktop and phone widths under `artifacts/verification`.
@@ -128,7 +128,7 @@ dotnet run --project verification/Verification.Checks -c Release -- --text
 
 | Command | Fails when |
 | --- | --- |
-| `--effects` | A Kit property changes neither the picture nor anything its proof reads, or looks different when it is set after the control has loaded. Takes about 100 seconds. |
+| `--effects` | A Millwork property changes neither the picture nor anything its proof reads, or looks different when it is set after the control has loaded. Takes about 100 seconds. |
 | `--reach` | A control that reacts to the pointer ignores it somewhere inside its own outline. |
 | `--text` | A control ignores `Foreground` or an inherited font setting. |
 
@@ -152,6 +152,6 @@ manual edits and results first. Generation is never run automatically by build o
 The generator fails if it cannot supply a sample for a writable property type; add a concrete
 sample expression to its `Expressions` function. Handwritten integration cases remain intact.
 
-To test an official package later, set `KitPackageVersion` in `Directory.Build.props` or pass
-`-p:KitPackageVersion=<version>` to restore/build. Then run the coverage checks to confirm the
+To test an official package later, set `MillworkPackageVersion` in `Directory.Build.props` or pass
+`-p:MillworkPackageVersion=<version>` to restore/build. Then run the coverage checks to confirm the
 example inventory still matches that version.

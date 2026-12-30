@@ -3,8 +3,8 @@
 Represents a themed button with variants, sizing, icons, elevation, optional activation feedback, and
 loading protection. It retains Avalonia's command and routed-click model.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Button : Avalonia.Controls.Button
@@ -18,10 +18,10 @@ public class Button : Avalonia.Controls.Button
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using Millwork.Controls;
+using MillworkButton = Millwork.Controls.Button;
 
-var button = new KitButton
+var button = new MillworkButton
 {
     Content = "Save changes",
     Variant = ButtonVariant.Filled,
@@ -41,9 +41,9 @@ so do not reuse it in several buttons; a template should create a fresh control 
 ```csharp
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using MillworkButton = Millwork.Controls.Button;
 
-var button = new KitButton
+var button = new MillworkButton
 {
     Content = "Publish",
     Icon = "Ready",
@@ -58,7 +58,7 @@ Use either `Click` for view-owned interaction or `Command` for application actio
 save operation to both runs it twice. `IsLoading` suppresses click and command activation, but it is
 not a persistence or concurrency service; protect long-running work in the command or service too.
 
-Kit and Avalonia both define `Button`. Use a C# alias where both namespaces are imported.
+Millwork and Avalonia both define `Button`. Use a C# alias where both namespaces are imported.
 
 ## Constructors
 
@@ -123,7 +123,7 @@ Kit and Avalonia both define `Button`. Use a C# alias where both namespaces are 
 | --- | --- | --- |
 | `PART_Ripple` | `RipplePresenter` | Draws the activation ripple. A replacement control template that omits it has no ripple. Ordinary use does not need to construct it. |
 
-A subclass keeps the default theme because it inherits the Kit style key.
+A subclass keeps the default theme because it inherits the Millwork style key.
 
 ## See also
 
@@ -131,4 +131,4 @@ A subclass keeps the default theme because it inherits the Kit style key.
 - [Class index](/csharp/classes)
 - [Control themes](/recipes/control-themes)
 - [Code-first setup](/csharp/code-first)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

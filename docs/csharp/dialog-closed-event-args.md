@@ -2,8 +2,8 @@
 
 Arguments raised after a dialog closes.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DialogClosedEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class DialogClosedEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Dialog();
 control.Closed += (sender, e) =>
@@ -45,4 +45,4 @@ public DialogClosedEventArgs(DialogCloseReason reason);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

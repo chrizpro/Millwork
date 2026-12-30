@@ -2,8 +2,8 @@
 
 Where a `FileUploadEntry` is in its upload.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum FileUploadStatus
@@ -14,7 +14,7 @@ public enum FileUploadStatus
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var entry = new FileUploadEntry("report.pdf", 48_000) { Status = FileUploadStatus.Uploading, Progress = 40 };
 ```
@@ -34,4 +34,4 @@ var entry = new FileUploadEntry("report.pdf", 48_000) { Status = FileUploadStatu
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

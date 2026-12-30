@@ -2,8 +2,8 @@
 
 A filtered-data row group. Groups span pages; headers repeat on each page.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridRowGroup
@@ -28,4 +28,4 @@ public sealed class DataGridRowGroup
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

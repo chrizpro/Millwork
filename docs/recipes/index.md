@@ -22,7 +22,7 @@ Register the library theme as described in [Getting started](/guide/getting-star
 are fragments inside an Avalonia view and use:
 
 ```xml
-xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+xmlns:mw="urn:millwork"
 ```
 
 Declare `vm`, `models`, or `local` prefixes for your application's corresponding namespaces where an
@@ -31,7 +31,7 @@ type. Your view must receive that view model as its `DataContext`.
 
 C# view-model examples use `ObservableObject`, `RelayCommand`, and `AsyncRelayCommand` from
 `CommunityToolkit.Mvvm`. Add that package to your application if you choose this implementation;
-the Kit does not require you to use it. Ordinary notifying properties and your own command classes
+Millwork does not require you to use it. Ordinary notifying properties and your own command classes
 work too.
 
 Examples with injected save/load delegates intentionally leave persistence to your application.

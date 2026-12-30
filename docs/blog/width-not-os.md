@@ -59,7 +59,7 @@ Both values are **inherited attached properties**. Set either on a window, a pan
 everything beneath follows:
 
 ```xml
-<Border kit:KitAdaptive.FormFactor="Compact" kit:KitAdaptive.InputMode="Touch">
+<Border mw:MillworkAdaptive.FormFactor="Compact" mw:MillworkAdaptive.InputMode="Touch">
     <!-- everything in here lays out as if it were on a phone -->
 </Border>
 ```

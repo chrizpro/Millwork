@@ -2,8 +2,8 @@
 
 Which panes a `RichTextEditor` shows.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum RichTextEditorMode
@@ -14,7 +14,7 @@ public enum RichTextEditorMode
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new RichTextEditor { Mode = RichTextEditorMode.Edit };
 ```
@@ -33,4 +33,4 @@ var control = new RichTextEditor { Mode = RichTextEditorMode.Edit };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

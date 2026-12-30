@@ -2,8 +2,8 @@
 
 The rows included in a table summary.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DataGridSummaryScope
@@ -14,7 +14,7 @@ public enum DataGridSummaryScope
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataGridSummaryRow { Scope = DataGridSummaryScope.FilteredRows };
 ```
@@ -33,4 +33,4 @@ var control = new DataGridSummaryRow { Scope = DataGridSummaryScope.FilteredRows
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

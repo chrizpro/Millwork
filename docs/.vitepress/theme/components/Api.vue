@@ -36,7 +36,7 @@ const orderedRows = computed(() =>
 </script>
 
 <template>
-  <div class="kit-api">
+  <div class="millwork-api">
     <table>
       <thead>
         <tr>
@@ -48,9 +48,9 @@ const orderedRows = computed(() =>
       </thead>
       <tbody>
         <tr v-for="row in orderedRows" :key="row.name">
-          <td><code class="kit-api__name">{{ row.name }}</code></td>
-          <td><code class="kit-api__type">{{ row.type }}</code></td>
-          <td v-if="headings[props.kind][2]"><code class="kit-api__default">{{ row.default ?? '—' }}</code></td>
+          <td><code class="millwork-api__name">{{ row.name }}</code></td>
+          <td><code class="millwork-api__type">{{ row.type }}</code></td>
+          <td v-if="headings[props.kind][2]"><code class="millwork-api__default">{{ row.default ?? '—' }}</code></td>
           <td>{{ row.summary }}</td>
         </tr>
       </tbody>
@@ -59,18 +59,18 @@ const orderedRows = computed(() =>
 </template>
 
 <style scoped>
-.kit-api {
+.millwork-api {
   overflow-x: auto;
   margin: 24px 0;
 }
 
-.kit-api table {
+.millwork-api table {
   width: 100%;
   display: table;
   border-collapse: collapse;
 }
 
-.kit-api th {
+.millwork-api th {
   text-align: left;
   font-size: 11px;
   letter-spacing: 0.04em;
@@ -80,24 +80,24 @@ const orderedRows = computed(() =>
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.kit-api td {
+.millwork-api td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--vp-c-divider);
   vertical-align: top;
   font-size: 14px;
 }
 
-.kit-api code {
+.millwork-api code {
   font-size: 12.5px;
   background: none;
   padding: 0;
 }
 
-.kit-api__type {
-  color: var(--kit-brush-primary-text, var(--vp-c-brand-1));
+.millwork-api__type {
+  color: var(--millwork-brush-primary-text, var(--vp-c-brand-1));
 }
 
-.kit-api__default {
+.millwork-api__default {
   color: var(--vp-c-text-3);
 }
 </style>

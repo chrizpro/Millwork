@@ -2,8 +2,8 @@
 
 The shape of a line chart's observation markers.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ChartMarkerShape
@@ -14,7 +14,7 @@ public enum ChartMarkerShape
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new LineChart { MarkerShape = ChartMarkerShape.Circle };
 ```
@@ -33,4 +33,4 @@ var control = new LineChart { MarkerShape = ChartMarkerShape.Circle };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

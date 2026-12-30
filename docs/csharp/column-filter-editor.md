@@ -2,8 +2,8 @@
 
 Stages typed column constraints; Apply replaces the accepted filter, Clear removes it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ColumnFilterEditor : UserControl
@@ -48,4 +48,4 @@ public class ColumnFilterEditor : UserControl
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

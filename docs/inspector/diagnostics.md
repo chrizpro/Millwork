@@ -18,7 +18,7 @@ next.
 
 ## Find a resource
 
-Enter a key such as `KitBrushPrimary` and choose **Find resource**. The answer lists the dictionaries the control
+Enter a key such as `MillworkBrushPrimary` and choose **Find resource**. The answer lists the dictionaries the control
 searches, which one supplied the value, the theme variant it came from, and the file it was packaged in when that is
 known. Use it when a token you overrode still has its old color.
 
@@ -56,7 +56,7 @@ current route or the signed-in role:
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Inspector;
+using Millwork.Inspector;
 
 internal sealed class RouteContext(Router router) : IInspectorContextProvider
 {

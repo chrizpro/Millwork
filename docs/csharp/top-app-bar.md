@@ -2,8 +2,8 @@
 
 A mobile screen header with navigation, title, and action slots.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class TopAppBar : ContentControl
@@ -44,4 +44,4 @@ public class TopAppBar : ContentControl
 ## See also
 
 - [TopAppBar component](/components/top-app-bar)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

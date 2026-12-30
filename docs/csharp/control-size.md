@@ -2,8 +2,8 @@
 
 Size ramp shared by the interactive controls.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ControlSize
@@ -14,7 +14,7 @@ public enum ControlSize
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Avatar { Size = ControlSize.Small };
 ```
@@ -50,4 +50,4 @@ var control = new Avatar { Size = ControlSize.Small };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 A month at a glance that stays on the page, for choosing a day, several days or a range, with markers for busy days.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Calendar : TemplatedControl
@@ -16,7 +16,7 @@ public class Calendar : TemplatedControl
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var calendar = new Calendar
 {
@@ -104,4 +104,4 @@ public bool IsSelectable(DateTimeOffset date);
 ## See also
 
 - [Calendar component](/components/calendar)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

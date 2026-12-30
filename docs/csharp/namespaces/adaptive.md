@@ -1,4 +1,4 @@
-# AvaloniaControls.Kit.Adaptive Namespace
+# Millwork.Adaptive Namespace
 
 Contains the types that classify the window by width and the input device by touch or pointer.
 
@@ -6,7 +6,7 @@ Contains the types that classify the window by width and the input device by tou
 
 | Name | Description |
 | --- | --- |
-| [KitAdaptive](/csharp/kit-adaptive) | The axis every adaptive control in this library switches on: how wide the window is, and what the person is driving it with. |
+| [MillworkAdaptive](/csharp/millwork-adaptive) | The axis every adaptive control in this library switches on: how wide the window is, and what the person is driving it with. |
 
 ## Enums
 

@@ -2,8 +2,8 @@
 
 Cancelable arguments for a requested numeric value.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class NumericValueChangingEventArgs : CancelEventArgs
@@ -16,7 +16,7 @@ public sealed class NumericValueChangingEventArgs : CancelEventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new NumericField();
 control.ValueChanging += (sender, e) =>
@@ -46,4 +46,4 @@ public NumericValueChangingEventArgs(double oldValue, double newValue);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

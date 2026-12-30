@@ -2,8 +2,8 @@
 
 When a `BottomNavigation` shows the labels under its icons.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum BottomNavigationLabelPolicy
@@ -27,4 +27,4 @@ public enum BottomNavigationLabelPolicy
 ## See also
 
 - [BottomNavigation component](/components/bottom-navigation)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

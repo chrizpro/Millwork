@@ -2,8 +2,8 @@
 
 How a `CompareRule` compares a field with another.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Validation`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ComparisonOperator
@@ -14,7 +14,7 @@ public enum ComparisonOperator
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Validation;
+using Millwork.Validation;
 
 var rule = new CompareRule { Other = "Min", Operator = ComparisonOperator.GreaterOrEqual };
 ```
@@ -36,4 +36,4 @@ var rule = new CompareRule { Other = "Min", Operator = ComparisonOperator.Greate
 
 ## See also
 
-- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [Millwork.Validation namespace](/csharp/namespaces/validation)

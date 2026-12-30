@@ -2,8 +2,8 @@
 
 How a column combines its constraints.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum FilterJoin
@@ -25,4 +25,4 @@ public enum FilterJoin
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

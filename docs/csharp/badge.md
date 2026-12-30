@@ -2,8 +2,8 @@
 
 A compact count or status label used to annotate another element.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Badge : ContentControl
@@ -17,7 +17,7 @@ public class Badge : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var unread = new Badge { Count = 120, MaxCount = 99 };
 ```
@@ -62,7 +62,7 @@ Set `Count` for a number. It is capped at `MaxCount` and hidden at zero. Set the
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `FormatCount(int, int)` <span class="kit-access">static</span> | `string` | The text a `Count` is shown as: the number, or the cap followed by a plus. |
+| `FormatCount(int, int)` <span class="millwork-access">static</span> | `string` | The text a `Count` is shown as: the number, or the cap followed by a plus. |
 
 ::: details Declarations
 ```csharp
@@ -73,4 +73,4 @@ public static string FormatCount(int count, int maxCount);
 ## See also
 
 - [Badge component](/components/badge)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

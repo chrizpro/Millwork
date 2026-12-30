@@ -2,8 +2,8 @@
 
 Why a toast left its host.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ToastDismissReason
@@ -28,4 +28,4 @@ public enum ToastDismissReason
 ## See also
 
 - [ToastHost component](/components/toast-host)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

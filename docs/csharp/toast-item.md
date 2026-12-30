@@ -2,8 +2,8 @@
 
 One message in a `ToastHost`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ToastItem : ContentControl
@@ -49,4 +49,4 @@ public class ToastItem : ContentControl
 ## See also
 
 - [ToastHost component](/components/toast-host)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

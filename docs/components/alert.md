@@ -13,9 +13,9 @@ For a message that goes away by itself, use a [Toast](/components/toast-host). T
 ### Basic use
 
 ```xml
-<kit:Alert Severity="Warning" Title="Storage nearly full" IsClosable="True">
+<mw:Alert Severity="Warning" Title="Storage nearly full" IsClosable="True">
     Free space before uploading more files.
-</kit:Alert>
+</mw:Alert>
 ```
 
 <Example example="alert"
@@ -31,12 +31,12 @@ For a message that goes away by itself, use a [Toast](/components/toast-host). T
 <Example example="alert-options" poster="/snapshots/fig-alert-options-light.png" posterDark="/snapshots/fig-alert-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Alert Title="Saved" ShowIcon="False" IsClosable="True" CloseButtonText="Dismiss notification">
-  <kit:Alert.ActionContent>
-    <kit:Button Content="Undo" Command="{Binding UndoCommand}" />
-  </kit:Alert.ActionContent>
+<mw:Alert Title="Saved" ShowIcon="False" IsClosable="True" CloseButtonText="Dismiss notification">
+  <mw:Alert.ActionContent>
+    <mw:Button Content="Undo" Command="{Binding UndoCommand}" />
+  </mw:Alert.ActionContent>
   Your changes were saved.
-</kit:Alert>
+</mw:Alert>
 ```
 
 `ActionContent` can be any control. `Icon` replaces the icon, and `ShowIcon="False"` removes it. `CloseButtonText` is what a screen
@@ -45,9 +45,9 @@ reader says for the close button.
 ### Opening and closing
 
 ```xml
-<kit:Alert IsOpen="{Binding ShowBanner, Mode=TwoWay}" IsClosable="True">
+<mw:Alert IsOpen="{Binding ShowBanner, Mode=TwoWay}" IsClosable="True">
     Your trial ends in three days.
-</kit:Alert>
+</mw:Alert>
 ```
 
 An alert is open unless you set `IsOpen` to false. Bind it two-way, or use `Open()` and `Close()`. With an `AutoHideDuration` it
@@ -60,9 +60,9 @@ To keep it open, handle `Closing` and set `e.Cancel`. The `Reason` in the argume
 <Figure src="/snapshots/fig-alert-appearance-light.png" dark="/snapshots/fig-alert-appearance-dark.png" alt="Alerts in the subtle, solid and outline appearances, a neutral alert, and an alert with a spinner" />
 
 ```xml
-<kit:Alert Severity="Warning" Appearance="Solid" Title="Maintenance tonight" />
-<kit:Alert Severity="Neutral" Title="Draft saved" />
-<kit:Alert Severity="Info" IsLoading="True" Title="Importing 1,204 rows…" />
+<mw:Alert Severity="Warning" Appearance="Solid" Title="Maintenance tonight" />
+<mw:Alert Severity="Neutral" Title="Draft saved" />
+<mw:Alert Severity="Info" IsLoading="True" Title="Importing 1,204 rows…" />
 ```
 
 `Appearance` is `Subtle`, `Solid` or `Outline`. Keep `Solid` for a message that people must not miss. `IsLoading` shows a spinner in
@@ -90,7 +90,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `AutoHideDuration` | `TimeSpan` | `0` | Delay before the alert closes itself. Zero disables the timer. |
 | `CloseButtonText` | `string` | `"Dismiss"` | Accessible label for the close button. |
 | `CloseOnEscape` | `bool` | `true` | Allows Escape inside the alert to close it. |
-| `Content` | `object?` | `null` | The message. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | The message. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `DismissOnAction` | `bool` | `true` | Whether using the action closes the alert. |
 | `Icon` | `object?` | `null` | Custom icon replacing the severity glyph. |
 | `IconTemplate` | `IDataTemplate?` | `null` | Template for custom icon content. |
@@ -134,15 +134,15 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Alert`. A name with a colon is a state: add it to the type, as in `kit|Alert:closable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Alert`. A name with a colon is a state: add it to the type, as in `mw|Alert:closable`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
-Info uses the primary subtle surface. Success, warning and error map to `KitBrushSuccessSubtle`, `KitBrushWarningSubtle` and `KitBrushDangerSubtle`; override those semantic tokens to retheme alerts consistently. A snackbar uses `KitBrushForeground` for the bar and `KitBrushSurface` for its text.
+Info uses the primary subtle surface. Success, warning and error map to `MillworkBrushSuccessSubtle`, `MillworkBrushWarningSubtle` and `MillworkBrushDangerSubtle`; override those semantic tokens to retheme alerts consistently. A snackbar uses `MillworkBrushForeground` for the bar and `MillworkBrushSurface` for its text.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:neutral`, `:solid`, `:outline`, `:loading` | Pseudo-classes set from `Severity`, `Appearance` and `IsLoading`. |
-| `KitBrushForeground` | The snackbar bar. |
-| `KitBrushSurface` | The snackbar text. |
+| `MillworkBrushForeground` | The snackbar bar. |
+| `MillworkBrushSurface` | The snackbar text. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -167,26 +167,26 @@ Info uses the primary subtle surface. Success, warning and error map to `KitBrus
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border in `:error`, `:solid:error`; background in `:solid:error`; text of the error icon in `:snackbar:error`. |
-| `KitBrushDangerSubtle` | Background in `:error`. |
-| `KitBrushDangerText` | Text in `:error`. |
-| `KitBrushForeground` | Text in `:neutral`, `:solid:warning`; background in `:solid:neutral`, `:snackbar`, `:snackbar:success` and 2 more states; border in `:solid:neutral`. |
-| `KitBrushForegroundMuted` | Text of the info icon in `:neutral`. |
-| `KitBrushForegroundOnAccent` | Text in `:solid`. |
-| `KitBrushForegroundOnStatus` | Text in `:solid:success`, `:solid:error`. |
-| `KitBrushOutline` | Border in `:neutral`. |
-| `KitBrushPrimary` | Border; background in `:solid`. |
-| `KitBrushPrimarySubtle` | Background. |
-| `KitBrushPrimaryText` | Text. |
-| `KitBrushSuccess` | Border in `:success`, `:solid:success`; background in `:solid:success`; text of the success icon in `:snackbar:success`. |
-| `KitBrushSuccessSubtle` | Background in `:success`. |
-| `KitBrushSuccessText` | Text in `:success`. |
-| `KitBrushSurface` | Text in `:solid:neutral`, `:snackbar`, `:snackbar:success` and 2 more states; text of the info icon in `:solid:neutral`. |
-| `KitBrushSurfaceVariant` | Background in `:neutral`. |
-| `KitBrushWarning` | Border in `:warning`, `:solid:warning`; background in `:solid:warning`; text of the warning icon in `:snackbar:warning`. |
-| `KitBrushWarningSubtle` | Background in `:warning`. |
-| `KitBrushWarningText` | Text in `:warning`. |
-| `KitBorderThin` | Border thickness. |
-| `KitFontSizeMd` | Text size. |
-| `KitRadiusMd` | Corners. |
-| `KitRadiusSm` | Corners of the frame. |
+| `MillworkBrushDanger` | Border in `:error`, `:solid:error`; background in `:solid:error`; text of the error icon in `:snackbar:error`. |
+| `MillworkBrushDangerSubtle` | Background in `:error`. |
+| `MillworkBrushDangerText` | Text in `:error`. |
+| `MillworkBrushForeground` | Text in `:neutral`, `:solid:warning`; background in `:solid:neutral`, `:snackbar`, `:snackbar:success` and 2 more states; border in `:solid:neutral`. |
+| `MillworkBrushForegroundMuted` | Text of the info icon in `:neutral`. |
+| `MillworkBrushForegroundOnAccent` | Text in `:solid`. |
+| `MillworkBrushForegroundOnStatus` | Text in `:solid:success`, `:solid:error`. |
+| `MillworkBrushOutline` | Border in `:neutral`. |
+| `MillworkBrushPrimary` | Border; background in `:solid`. |
+| `MillworkBrushPrimarySubtle` | Background. |
+| `MillworkBrushPrimaryText` | Text. |
+| `MillworkBrushSuccess` | Border in `:success`, `:solid:success`; background in `:solid:success`; text of the success icon in `:snackbar:success`. |
+| `MillworkBrushSuccessSubtle` | Background in `:success`. |
+| `MillworkBrushSuccessText` | Text in `:success`. |
+| `MillworkBrushSurface` | Text in `:solid:neutral`, `:snackbar`, `:snackbar:success` and 2 more states; text of the info icon in `:solid:neutral`. |
+| `MillworkBrushSurfaceVariant` | Background in `:neutral`. |
+| `MillworkBrushWarning` | Border in `:warning`, `:solid:warning`; background in `:solid:warning`; text of the warning icon in `:snackbar:warning`. |
+| `MillworkBrushWarningSubtle` | Background in `:warning`. |
+| `MillworkBrushWarningText` | Text in `:warning`. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkRadiusMd` | Corners. |
+| `MillworkRadiusSm` | Corners of the frame. |

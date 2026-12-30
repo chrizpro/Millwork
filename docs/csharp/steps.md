@@ -2,8 +2,8 @@
 
 A task in numbered steps — a checkout, an onboarding, a form too long for one screen — with the progress through them drawn as a row of markers above the current step's content.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Steps : TabControl
@@ -17,7 +17,7 @@ public class Steps : TabControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var steps = new Steps
 {
@@ -73,7 +73,7 @@ A step is a tab with another header, so items, selection and the content come fr
 | --- | --- | --- |
 | `Back()` | `bool` | Moves to the previous step, if there is one. |
 | `Next()` | `bool` | Moves to the next step, if there is one. |
-| `OnCanMoveTo(int)` <span class="kit-access">protected</span> | `bool` | Checks the composed navigation policy. Override for reusable validation. |
+| `OnCanMoveTo(int)` <span class="millwork-access">protected</span> | `bool` | Checks the composed navigation policy. Override for reusable validation. |
 | `RefreshNavigation()` | `void` | Refreshes command availability after external validation state changes. |
 | `Reset()` | `void` | Returns to the first step and forgets how far the task had got. |
 
@@ -98,4 +98,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Steps component](/components/steps)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

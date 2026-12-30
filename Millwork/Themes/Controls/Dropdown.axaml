@@ -1,0 +1,347 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls"
+                    xmlns:prim="clr-namespace:Millwork.Primitives">
+
+    <!-- Item container for the popup list. Declared first so the dropdown theme below can pick it
+         up with StaticResource. -->
+    <ControlTheme x:Key="MillworkDropdownItemTheme" TargetType="ComboBoxItem">
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="Margin" Value="4,1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="ItemRoot"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Padding="{TemplateBinding Padding}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                      VerticalContentAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#ItemRoot">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#ItemRoot">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+        </Style>
+        <Style Selector="^:selected">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- Small round button used for the clear affordance. -->
+    <ControlTheme x:Key="MillworkDropdownClearTheme" TargetType="Button">
+        <Setter Property="Width" Value="20" />
+        <Setter Property="Height" Value="20" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusPill}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="ClearRoot"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <Path Data="M 0,0 L 8,8 M 8,0 L 0,8"
+                          Stroke="{DynamicResource MillworkBrushForegroundSubtle}"
+                          StrokeThickness="1.6"
+                          StrokeLineCap="Round"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#ClearRoot">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPressed}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type mw:Dropdown}" TargetType="mw:Dropdown">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightMd}" />
+        <Setter Property="MaxDropDownHeight" Value="320" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="MinWidth" Value="180" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="ItemContainerTheme" Value="{StaticResource MillworkDropdownItemTheme}" />
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Spacing="6">
+
+                    <!-- Label and helper text are not hit-testable: the base ComboBox opens the
+                         popup on a press anywhere in the control, and clicking a caption should
+                         not open a list. -->
+                    <TextBlock Name="PART_Label"
+                               IsVisible="False"
+                               IsHitTestVisible="False"
+                               Text="{TemplateBinding Label}"
+                               FontSize="{DynamicResource MillworkFontSizeSm}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
+
+                    <Panel>
+                        <Border Name="PART_FocusRing"
+                                Margin="-3"
+                                BorderThickness="2"
+                                BorderBrush="Transparent"
+                                CornerRadius="{TemplateBinding CornerRadius}" />
+
+                        <Border Name="PART_Field"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Padding="{TemplateBinding Padding}"
+                                MinHeight="{TemplateBinding MinHeight}">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                                </Transitions>
+                            </Border.Transitions>
+
+                            <!-- Margins rather than column spacing, which would also count the hidden icon and push the text in. -->
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                <ContentPresenter Name="PART_Icon"
+                                                  Grid.Column="0"
+                                                  Margin="0,0,8,0"
+                                                  IsVisible="False"
+                                                  VerticalAlignment="Center"
+                                                  Content="{TemplateBinding Icon}"
+                                                  ContentTemplate="{TemplateBinding IconTemplate}" />
+
+                                <Panel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock Name="PART_Placeholder"
+                                               Text="{TemplateBinding PlaceholderText}"
+                                               Foreground="{DynamicResource MillworkBrushForegroundSubtle}"
+                                               TextTrimming="CharacterEllipsis"
+                                               IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}" />
+                                    <ContentControl Name="PART_SelectionBox"
+                                                    Content="{TemplateBinding SelectionBoxItem}"
+                                                    ContentTemplate="{TemplateBinding ItemTemplate}"
+                                                    Foreground="{TemplateBinding Foreground}"
+                                                    VerticalAlignment="Center" />
+                                </Panel>
+
+                                <Button Name="PART_ClearButton"
+                                        Grid.Column="2"
+                                        Margin="8,0,0,0"
+                                        IsVisible="False"
+                                        VerticalAlignment="Center"
+                                        Theme="{StaticResource MillworkDropdownClearTheme}" />
+
+                                <Panel Grid.Column="3" Width="12" Margin="8,0,0,0" VerticalAlignment="Center">
+                                    <Path Name="PART_Chevron"
+                                          Data="M 0,0 L 5,5 L 10,0"
+                                          Stroke="{DynamicResource MillworkBrushForegroundMuted}"
+                                          StrokeThickness="1.8"
+                                          StrokeLineCap="Round"
+                                          StrokeJoin="Round"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          RenderTransformOrigin="50%,50%">
+                                        <Path.Transitions>
+                                            <Transitions>
+                                                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" Easing="CubicEaseOut" />
+                                            </Transitions>
+                                        </Path.Transitions>
+                                    </Path>
+                                    <mw:Progress Variant="Circular" IsIndeterminate="True" Name="PART_Loading"
+                                                       IsVisible="False"
+                                                       Diameter="14"
+                                                       StrokeThickness="2" />
+                                </Panel>
+                            </Grid>
+                        </Border>
+
+                        <Popup Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                               PlacementTarget="{Binding #PART_Field}"
+                               Placement="BottomEdgeAlignedLeft"
+                               VerticalOffset="6"
+                               MinWidth="{Binding #PART_Field.Bounds.Width}"
+                               MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                               IsLightDismissEnabled="True"
+                               InheritsTransform="True">
+                            <Border Background="{DynamicResource MillworkBrushPopupBackground}"
+                                    BorderBrush="{DynamicResource MillworkBrushPopupBorder}"
+                                    BorderThickness="1"
+                                    CornerRadius="{DynamicResource MillworkRadiusMd}"
+                                    BoxShadow="{DynamicResource MillworkShadow3}"
+                                    Padding="0,4">
+                                <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Auto">
+                                    <ItemsPresenter Name="PART_ItemsPresenter"
+                                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Panel>
+
+                    <TextBlock Name="PART_Helper"
+                               IsVisible="False"
+                               IsHitTestVisible="False"
+                               FontSize="{DynamicResource MillworkFontSizeSm}"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource MillworkBrushForegroundSubtle}"
+                               Text="{TemplateBinding HelperText}" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- slot visibility -->
+        <Style Selector="^:has-label /template/ TextBlock#PART_Label">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-helper /template/ TextBlock#PART_Helper">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-icon /template/ ContentPresenter#PART_Icon">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:clearable /template/ Button#PART_ClearButton">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <!-- size ramp -->
+        <Style Selector="^:small">
+            <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightSm}" />
+            <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
+        </Style>
+        <Style Selector="^:large">
+            <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightLg}" />
+            <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeLg}" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusLg}" />
+        </Style>
+
+        <!-- field treatments -->
+        <Style Selector="^:pointer:field-outlined:pointerover /template/ Border#PART_Field">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
+        </Style>
+        <Style Selector="^:field-filled">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:pointer:field-filled:pointerover /template/ Border#PART_Field">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceSunken}" />
+        </Style>
+        <Style Selector="^:field-flushed">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
+            <Setter Property="BorderThickness" Value="0,0,0,1" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Padding" Value="0,0,4,0" />
+        </Style>
+        <Style Selector="^:pointer:field-flushed:pointerover /template/ Border#PART_Field">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushForegroundSubtle}" />
+        </Style>
+
+        <!-- open state -->
+        <Style Selector="^:dropdownopen /template/ Path#PART_Chevron">
+            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        </Style>
+        <Style Selector="^:dropdownopen /template/ Border#PART_Field">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" />
+        </Style>
+
+        <!-- error -->
+        <Style Selector="^:error /template/ Border#PART_Field">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" />
+        </Style>
+        <Style Selector="^:error /template/ TextBlock#PART_Helper">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
+            <Setter Property="Text" Value="{Binding $parent[mw:Dropdown].ErrorText}" />
+        </Style>
+        <Style Selector="^:error /template/ TextBlock#PART_Label">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
+        </Style>
+
+        <!-- loading -->
+        <Style Selector="^:loading /template/ mw|Progress#PART_Loading">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:loading /template/ Path#PART_Chevron">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <!-- Opening a list that is still being fetched shows an empty popup, so the field stops
+             taking input while loading without going through IsEnabled - the caller keeps control
+             of that. -->
+        <Style Selector="^:loading /template/ Border#PART_Field">
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+        <Style Selector="^:loading">
+            <Setter Property="Cursor" Value="Wait" />
+        </Style>
+
+        <!-- focus -->
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" />
+        </Style>
+        <Style Selector="^:field-flushed /template/ Border#PART_FocusRing">
+            <Setter Property="BorderThickness" Value="0,0,0,2" />
+            <Setter Property="CornerRadius" Value="0" />
+        </Style>
+
+        <!-- disabled -->
+        <Style Selector="^:disabled">
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#PART_Field">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushDisabledBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDisabledOutline}" />
+        </Style>
+        <Style Selector="^:disabled /template/ ContentControl#PART_SelectionBox">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+        </Style>
+        <Style Selector="^:disabled /template/ TextBlock#PART_Placeholder">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+        </Style>
+
+        <!-- ======================= adaptive ======================= -->
+        <!-- In sheet mode the base ComboBox still sets and clears its open state in a single frame
+             on the way past, which leaves the chevron's rotation transition running toward an angle
+             it will never reach. There is no popup for the chevron to point at here, so the
+             transition comes off and the rotation is never seen. -->
+        <Style Selector="^:sheet /template/ Path#PART_Chevron">
+            <Setter Property="Transitions" Value="{x:Null}" />
+        </Style>
+
+        <Style Selector="^:touch">
+            <Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        </Style>
+
+        <!-- A field with a fixed 180px minimum is a stranded column on a phone. In a compact
+             window it takes the width it is given. -->
+        <Style Selector="^:width-compact">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="MinWidth" Value="0" />
+        </Style>
+
+    </ControlTheme>
+</ResourceDictionary>

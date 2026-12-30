@@ -5,15 +5,15 @@ using Avalonia.Controls.Templates;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Adaptive;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Adaptive;
+using Millwork.Controls;
 using CommunityToolkit.Mvvm.Input;
 using Fairweather.Controls;
 using Fairweather.Data;
 using Fairweather.Pages;
 using Fairweather.Sky;
 using Fairweather.Themes;
-using Button = AvaloniaControls.Kit.Controls.Button;
+using Button = Millwork.Controls.Button;
 
 namespace Fairweather;
 
@@ -163,7 +163,7 @@ public partial class Shell : UserControl
         Bar.Opacity = 1; Bar.IsHitTestVisible = true;
     }
 
-    private bool IsCompact => Bounds.Width < KitAdaptive.CompactMaxWidth;
+    private bool IsCompact => Bounds.Width < MillworkAdaptive.CompactMaxWidth;
 
     protected override void OnSizeChanged(SizeChangedEventArgs e)
     {

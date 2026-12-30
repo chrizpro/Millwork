@@ -11,7 +11,7 @@ The bar at the top of a screen: a back or menu button, the title, and a few acti
 <Example example="top-app-bar" poster="/snapshots/fig-top-app-bar-light.png" posterDark="/snapshots/fig-top-app-bar-dark.png" :height="560" phoneOnly />
 
 ```xml
-<kit:TopAppBar IsElevated="True" NavigationContent="←" Actions="⋮">Inbox</kit:TopAppBar>
+<mw:TopAppBar IsElevated="True" NavigationContent="←" Actions="⋮">Inbox</mw:TopAppBar>
 ```
 
 The content is the title. Without `NavigationContent`, the title moves to the edge.
@@ -19,17 +19,17 @@ The content is the title. Without `NavigationContent`, the title moves to the ed
 ### Buttons
 
 ```xml
-<kit:TopAppBar Content="Design review">
-    <kit:TopAppBar.NavigationContent>
-        <kit:Button Icon="‹" Variant="Text" Shape="Pill" Command="{Binding Stack.BackCommand}" />
-    </kit:TopAppBar.NavigationContent>
-    <kit:TopAppBar.Actions>
+<mw:TopAppBar Content="Design review">
+    <mw:TopAppBar.NavigationContent>
+        <mw:Button Icon="‹" Variant="Text" Shape="Pill" Command="{Binding Stack.BackCommand}" />
+    </mw:TopAppBar.NavigationContent>
+    <mw:TopAppBar.Actions>
         <StackPanel Orientation="Horizontal">
-            <kit:Button Icon="☆" Variant="Text" Shape="Pill" />
-            <kit:Button Icon="⋮" Variant="Text" Shape="Pill" />
+            <mw:Button Icon="☆" Variant="Text" Shape="Pill" />
+            <mw:Button Icon="⋮" Variant="Text" Shape="Pill" />
         </StackPanel>
-    </kit:TopAppBar.Actions>
-</kit:TopAppBar>
+    </mw:TopAppBar.Actions>
+</mw:TopAppBar>
 ```
 
 Bind the back button to the `BackCommand` of a [Navigation Stack](/components/navigation-stack), and it disables itself on
@@ -40,7 +40,7 @@ the first page. Keep to two or three actions, and put the rest in a [menu](/comp
 
 ```xml
 <DockPanel>
-    <kit:TopAppBar DockPanel.Dock="Top" Content="Inbox" ScrollSource="{Binding #Page}" />
+    <mw:TopAppBar DockPanel.Dock="Top" Content="Inbox" ScrollSource="{Binding #Page}" />
     <ScrollViewer x:Name="Page">
         <views:MessageList />
     </ScrollViewer>
@@ -62,7 +62,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Actions` | `object?` | `null` | Trailing action content, commonly icon buttons. |
-| `Content` | `object?` | `null` | Shown in place of `Title`, when a line of text is not enough. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | Shown in place of `Title`, when a line of text is not enough. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `ElevateOnScroll` | `bool` | `true` | Draws the shadow only after `ScrollSource` has been scrolled. |
 | `HideOnScroll` | `bool` | `false` | Hides the bar while scrolling down and shows it again when scrolling up. Its space stays. |
 | `IsElevated` | `bool` | `false` | Adds the theme elevation treatment to the app bar. |
@@ -85,7 +85,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|TopAppBar`. A name with a colon is a state: add it to the type, as in `kit|TopAppBar:elevated`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|TopAppBar`. A name with a colon is a state: add it to the type, as in `mw|TopAppBar:elevated`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -101,7 +101,7 @@ Style the control through its type, `kit|TopAppBar`. A name with a colon is a st
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushSurfaceRaised` | Background. |
-| `KitFontSizeLg` | Text size. |
-| `KitFontSizeMd` | Text size of the nav; text size of the actions. |
-| `KitShadow2` | Shadow in `:elevated`. |
+| `MillworkBrushSurfaceRaised` | Background. |
+| `MillworkFontSizeLg` | Text size. |
+| `MillworkFontSizeMd` | Text size of the nav; text size of the actions. |
+| `MillworkShadow2` | Shadow in `:elevated`. |

@@ -6,8 +6,8 @@ From a PowerShell terminal in the repository, run:
 .\scripts\pack-local.ps1
 ```
 
-This builds **AvaloniaControls.Kit** in Release, creates its `.nupkg` and symbol package,
-copies them to `%USERPROFILE%\.nuget\local-feed`, and registers **AvaloniaControls Local**
+This builds **Millwork** in Release, creates its `.nupkg` and symbol package,
+copies them to `%USERPROFILE%\.nuget\local-feed`, and registers **Millwork Local**
 in your user NuGet configuration. It then builds the desktop playground using the package
 instead of the library project and checks the restore result. Requires the .NET 10 SDK.
 The inspector is a separate package and is not included in this command.
@@ -24,28 +24,28 @@ To use a different feed directory, pass `-FeedPath C:\MyNuGetFeed`.
 
 ## Install in Rider or another project
 
-In Rider's NuGet tool window, select **AvaloniaControls Local**, enable prerelease packages,
-search for **AvaloniaControls.Kit**, and install the version printed by the script.
+In Rider's NuGet tool window, select **Millwork Local**, enable prerelease packages,
+search for **Millwork**, and install the version printed by the script.
 Refresh the sources or reopen the solution if Rider was open when the source was registered.
 
 Alternatively, in the consuming project's directory, run the install command printed by the script:
 
 ```powershell
-dotnet add package AvaloniaControls.Kit --version 0.1.0-local
+dotnet add package Millwork --version 0.1.0-local
 ```
 
 Or add this to the `.csproj`, substituting that version:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="AvaloniaControls.Kit" Version="0.1.0-local" />
+  <PackageReference Include="Millwork" Version="0.1.0-local" />
 </ItemGroup>
 ```
 
 For a project using central package management, put a `PackageVersion` with that version in
 `Directory.Packages.props` and a versionless `PackageReference` in the `.csproj`.
 Projects with a `NuGet.Config` that clears inherited sources must add the local feed themselves;
-projects using package source mapping must map `AvaloniaControls.Kit` to that source.
+projects using package source mapping must map `Millwork` to that source.
 
 After the first installation, keep the same package reference. Repack, then run these commands
 in the test solution's directory and launch the app again:
@@ -58,18 +58,18 @@ dotnet build --no-incremental
 Refreshing Rider's package list alone does not reload an installed package with the same version.
 The script clears the cache configured for its invocation. If the consumer uses a different
 `globalPackagesFolder` or `NUGET_PACKAGES`, clear that consumer's
-`avaloniacontrols.kit\0.1.0-local` cache directory too before restoring.
+`millwork\0.1.0-local` cache directory too before restoring.
 Official published packages should get a new version for each release.
 
 Use .NET 10 and Avalonia 11.3.20 or a compatible version. Register the packaged theme in `App.axaml`:
 
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+             xmlns:mw="urn:millwork"
              x:Class="MyApp.App">
   <Application.Styles>
     <FluentTheme />
-    <kit:KitTheme />
+    <mw:MillworkTheme />
   </Application.Styles>
 </Application>
 ```
@@ -80,7 +80,7 @@ For rapid development, run the desktop playground normally from Rider or the CLI
 project reference picks up library edits when you build:
 
 ```powershell
-dotnet run --project AvaloniaControls.Desktop
+dotnet run --project Millwork.Playground.Desktop
 ```
 
 To build a new package and launch the same playground against it:
@@ -100,6 +100,6 @@ properties, package versions, or documentation styles. Mobile/browser behavior s
 in the corresponding real application as well.
 
 Use `-SkipVerification` for packaging only once you are comfortable with the workflow.
-To return to rapid development, run the normal command without `LocalKitPackageVersion`;
+To return to rapid development, run the normal command without `LocalMillworkPackageVersion`;
 its build restores the project reference automatically. Build before using Rider's no-build run
 option after switching modes.

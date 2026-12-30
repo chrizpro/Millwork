@@ -2,8 +2,8 @@
 
 A virtualized, searchable presentation of a shared HierarchyModel.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class HierarchicalTree : UserControl
@@ -46,4 +46,4 @@ public class HierarchicalTree : UserControl
 ## See also
 
 - [TreeSelect component](/components/tree-select)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

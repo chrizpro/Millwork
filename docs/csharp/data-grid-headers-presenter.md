@@ -2,8 +2,8 @@
 
 The header cells of a DataGrid.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridHeadersPresenter : DataGridCellsPanel
@@ -23,18 +23,18 @@ public sealed class DataGridHeadersPresenter : DataGridCellsPanel
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Owner` <span class="kit-access">protected</span> | [`DataGrid`](/csharp/data-grid)`?` | The grid this panel belongs to, while it is in one. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
-| `VisibleColumns` <span class="kit-access">protected</span> | `IReadOnlyList<DataGridColumn>` | The visible columns in left, scrolling, right display order. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `Owner` <span class="millwork-access">protected</span> | [`DataGrid`](/csharp/data-grid)`?` | The grid this panel belongs to, while it is in one. <span class="millwork-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `VisibleColumns` <span class="millwork-access">protected</span> | `IReadOnlyList<DataGridColumn>` | The visible columns in left, scrolling, right display order. <span class="millwork-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
 
 ## Methods
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `ArrangeCell(Control, DataGridColumn, Rect)` <span class="kit-access">protected</span> | `void` | Arranges and clips a cell to its frozen or scrolling region. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
-| `CreateCell(DataGridColumn)` <span class="kit-access">protected</span> | `Control` | Builds the child for a column. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
-| `GetColumnSlots(double, double)` <span class="kit-access">protected</span> | `IReadOnlyDictionary<DataGridColumn, Rect>` | Column rectangles in content coordinates, compensating frozen positions for scrolling. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
-| `SyncCell(Control, DataGrid, bool)` <span class="kit-access">protected</span> | `void` | Pushes grid-wide appearance to one child. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `ArrangeCell(Control, DataGridColumn, Rect)` <span class="millwork-access">protected</span> | `void` | Arranges and clips a cell to its frozen or scrolling region. <span class="millwork-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `CreateCell(DataGridColumn)` <span class="millwork-access">protected</span> | `Control` | Builds the child for a column. <span class="millwork-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `GetColumnSlots(double, double)` <span class="millwork-access">protected</span> | `IReadOnlyDictionary<DataGridColumn, Rect>` | Column rectangles in content coordinates, compensating frozen positions for scrolling. <span class="millwork-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `SyncCell(Control, DataGrid, bool)` <span class="millwork-access">protected</span> | `void` | Pushes grid-wide appearance to one child. <span class="millwork-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

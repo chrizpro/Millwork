@@ -2,8 +2,8 @@
 
 Sort state of a `DataGridColumn`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DataGridSortDirection
@@ -14,7 +14,7 @@ public enum DataGridSortDirection
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var grid = new DataGrid();
 var name = new DataGridColumn { Header = "Name" };
@@ -41,4 +41,4 @@ grid.Sort(name, DataGridSortDirection.Descending);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

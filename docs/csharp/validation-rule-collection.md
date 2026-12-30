@@ -2,8 +2,8 @@
 
 The rules on one field, in the order they are checked. The first to fail supplies the message.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Validation`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ValidationRuleCollection : AvaloniaList<ValidationRule>
@@ -23,7 +23,7 @@ public sealed class ValidationRuleCollection : AvaloniaList<ValidationRule>
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `Parse(string?)` <span class="kit-access">static</span> | `IReadOnlyList<ValidationRule>` | Reads the short form used by `Validation.Rule`: rules separated by `\|`, arguments after a colon. `required\|email\|min:8\|max:40\|range:1,10\|matches:Password\|url\|pattern:\d{5}`, and the rules that look at another field: `requiredif:Type,Business`, `after:Start` (also `gt`, `gte`, `lt`, `lte`, `before`). |
+| `Parse(string?)` <span class="millwork-access">static</span> | `IReadOnlyList<ValidationRule>` | Reads the short form used by `Validation.Rule`: rules separated by `\|`, arguments after a colon. `required\|email\|min:8\|max:40\|range:1,10\|matches:Password\|url\|pattern:\d{5}`, and the rules that look at another field: `requiredif:Type,Business`, `after:Start` (also `gt`, `gte`, `lt`, `lte`, `before`). |
 
 ::: details Declarations
 ```csharp
@@ -33,4 +33,4 @@ public static IReadOnlyList<ValidationRule> Parse(string? text);
 
 ## See also
 
-- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [Millwork.Validation namespace](/csharp/namespaces/validation)

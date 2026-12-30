@@ -2,8 +2,8 @@
 
 A thumb-reachable selector for three to five primary destinations.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class BottomNavigation : ListBox
@@ -54,4 +54,4 @@ public bool SelectIndex(int index);
 ## See also
 
 - [BottomNavigation component](/components/bottom-navigation)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

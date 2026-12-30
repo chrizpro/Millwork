@@ -16,40 +16,40 @@ are added here.
 ## The view
 
 ```xml
-<kit:Form x:Name="SignUp" Command="{Binding CreateAccountCommand}">
+<mw:Form x:Name="SignUp" Command="{Binding CreateAccountCommand}">
     <StackPanel Spacing="12">
-        <kit:ValidationSummary />
+        <mw:ValidationSummary />
 
-        <kit:TextField x:Name="Email" Label="Email"
-                       Text="{Binding Email}"
-                       ErrorText="{Binding EmailError}">
-            <kit:Validation.Rules>
-                <kit:RequiredRule />
-                <kit:EmailRule Message="That is not an email address." />
-            </kit:Validation.Rules>
-        </kit:TextField>
-        <TextBlock Text="Checking…" IsVisible="{Binding #Email.(kit:Validation.IsValidating)}" />
+        <mw:TextField x:Name="Email" Label="Email"
+                      Text="{Binding Email}"
+                      ErrorText="{Binding EmailError}">
+            <mw:Validation.Rules>
+                <mw:RequiredRule />
+                <mw:EmailRule Message="That is not an email address." />
+            </mw:Validation.Rules>
+        </mw:TextField>
+        <TextBlock Text="Checking…" IsVisible="{Binding #Email.(mw:Validation.IsValidating)}" />
 
-        <kit:TextField IsPassword="True" x:Name="Password" Label="Password" Text="{Binding Password}"
-                           kit:Validation.Rule="required|min:12" />
-        <kit:TextField IsPassword="True" Label="Confirm password" Text="{Binding PasswordAgain}"
-                           kit:Validation.Rule="required|matches:Password" />
+        <mw:TextField IsPassword="True" x:Name="Password" Label="Password" Text="{Binding Password}"
+                           mw:Validation.Rule="required|min:12" />
+        <mw:TextField IsPassword="True" Label="Confirm password" Text="{Binding PasswordAgain}"
+                           mw:Validation.Rule="required|matches:Password" />
 
-        <kit:TextField Label="ZIP code" Text="{Binding ZipCode}"
-                       kit:Validation.Rule="pattern:\d{5}"
-                       kit:Validation.Mode="Aggressive" />
+        <mw:TextField Label="ZIP code" Text="{Binding ZipCode}"
+                      mw:Validation.Rule="pattern:\d{5}"
+                      mw:Validation.Mode="Aggressive" />
 
         <StackPanel Spacing="4">
-            <kit:CheckBox x:Name="Terms" Content="I agree to the terms" IsChecked="{Binding AcceptedTerms}"
-                          kit:Validation.Rule="required" kit:Validation.Name="The terms" />
-            <kit:ValidationMessage For="{Binding #Terms}" />
+            <mw:CheckBox x:Name="Terms" Content="I agree to the terms" IsChecked="{Binding AcceptedTerms}"
+                         mw:Validation.Rule="required" mw:Validation.Name="The terms" />
+            <mw:ValidationMessage For="{Binding #Terms}" />
         </StackPanel>
 
-        <kit:Button Content="Create account"
-                    Command="{Binding #SignUp.SubmitCommand}"
-                    IsLoading="{Binding #SignUp.IsSubmitting}" />
+        <mw:Button Content="Create account"
+                   Command="{Binding #SignUp.SubmitCommand}"
+                   IsLoading="{Binding #SignUp.IsSubmitting}" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 Read it field by field:

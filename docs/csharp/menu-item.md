@@ -2,8 +2,8 @@
 
 One entry in a ContextMenu or MenuFlyout. A header of - makes a separator.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class MenuItem : Avalonia.Controls.MenuItem
@@ -36,4 +36,4 @@ public class MenuItem : Avalonia.Controls.MenuItem
 ## See also
 
 - [ContextMenu component](/components/context-menu)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

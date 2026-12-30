@@ -2,8 +2,8 @@
 
 Carries where the divider of a `Splitter` came to rest.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class SplitterEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class SplitterEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Splitter();
 control.ResizeCompleted += (sender, e) =>
@@ -46,4 +46,4 @@ public SplitterEventArgs(double firstSize, bool isFirstCollapsed);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 The list that holds a DataGrid's rows.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DataGridRowsPresenter : ListBox
@@ -21,4 +21,4 @@ public class DataGridRowsPresenter : ListBox
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

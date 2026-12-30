@@ -2,8 +2,8 @@
 
 One point of a `ScatterPlot`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct ChartPoint
@@ -37,4 +37,4 @@ public ChartPoint(double X, double Y);
 ## See also
 
 - [ScatterPlot component](/components/scatter-plot)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -16,13 +16,13 @@ In a wide window a [Dialog](/components/dialog) usually fits better. For a list 
 <Panel>
     <local:PageContent />
 
-    <kit:Sheet IsOpen="{Binding IsFilterOpen}" Title="Filters">
+    <mw:Sheet IsOpen="{Binding IsFilterOpen}" Title="Filters">
         <StackPanel Spacing="10">
-            <kit:Dropdown Label="Region" ItemsSource="{Binding Regions}" />
-            <kit:Slider Label="Minimum score" ShowValue="True" ValueSuffix="%" />
-            <kit:Button Content="Apply" IsFullWidth="True" Command="{Binding ApplyCommand}" />
+            <mw:Dropdown Label="Region" ItemsSource="{Binding Regions}" />
+            <mw:Slider Label="Minimum score" ShowValue="True" ValueSuffix="%" />
+            <mw:Button Content="Apply" IsFullWidth="True" Command="{Binding ApplyCommand}" />
         </StackPanel>
-    </kit:Sheet>
+    </mw:Sheet>
 </Panel>
 ```
 
@@ -86,7 +86,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Content` | `object?` | `null` | The body of the sheet. It scrolls when it is taller than the panel. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | The body of the sheet. It scrolls when it is taller than the panel. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Detent` | [`SheetDetent`](/csharp/sheet-detent) | `Content` | Content, Half or Large — how tall it rests. |
 | `FinalFocusControl` | `Control?` | `null` | Optional focus target when the surface closes. |
 | `InitialFocusControl` | `Control?` | `null` | Optional first focus target inside the open surface. |
@@ -119,15 +119,15 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Sheet`. A name with a colon is a state: add it to the type, as in `kit|Sheet:detent-content`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Sheet`. A name with a colon is a state: add it to the type, as in `mw|Sheet:detent-content`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushScrim` | The dimmer over the page. |
-| `KitBrushPopupBackground` / `PopupBorder` | The panel. |
-| `KitBrushOutlineStrong` | The grab handle. |
-| `KitShadow4` | The panel's lift. |
-| `KitSheetTheme` | The theme the sheet and the action sheet share. Base your own on it. |
+| `MillworkBrushScrim` | The dimmer over the page. |
+| `MillworkBrushPopupBackground` / `PopupBorder` | The panel. |
+| `MillworkBrushOutlineStrong` | The grab handle. |
+| `MillworkShadow4` | The panel's lift. |
+| `MillworkSheetTheme` | The theme the sheet and the action sheet share. Base your own on it. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -144,11 +144,11 @@ Style the control through its type, `kit|Sheet`. A name with a colon is a state:
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForeground` | Text of the title. |
-| `KitBrushOutlineStrong` | Background of the grip. |
-| `KitBrushPopupBackground` | Background. |
-| `KitBrushPopupBorder` | Border. |
-| `KitBrushScrim` | Background of the scrim. |
-| `KitFontSizeLg` | Text size of the title. |
-| `KitRadiusPill` | Corners of the grip. |
-| `KitShadow4` | Shadow of the panel. |
+| `MillworkBrushForeground` | Text of the title. |
+| `MillworkBrushOutlineStrong` | Background of the grip. |
+| `MillworkBrushPopupBackground` | Background. |
+| `MillworkBrushPopupBorder` | Border. |
+| `MillworkBrushScrim` | Background of the scrim. |
+| `MillworkFontSizeLg` | Text size of the title. |
+| `MillworkRadiusPill` | Corners of the grip. |
+| `MillworkShadow4` | Shadow of the panel. |

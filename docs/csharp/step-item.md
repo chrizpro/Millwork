@@ -2,8 +2,8 @@
 
 One step of a Steps: a numbered marker, a title and a line of description.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class StepItem : TabItem
@@ -46,4 +46,4 @@ public class StepItem : TabItem
 ## See also
 
 - [Steps component](/components/steps)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

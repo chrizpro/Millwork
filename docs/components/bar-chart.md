@@ -14,15 +14,15 @@ For a trend over many dates, use a [Line Chart](/components/line-chart). For how
 <Example example="bar-chart" poster="/snapshots/fig-bar-chart-light.png" posterDark="/snapshots/fig-bar-chart-dark.png" :height="620" />
 
 ```xml
-<kit:BarChart Values="{Binding QuarterlyRevenue}" ShowGridLines="True" />
+<mw:BarChart Values="{Binding QuarterlyRevenue}" ShowGridLines="True" />
 ```
 
 ### Direction, scale and shape
 
 ```xml
-<kit:BarChart Values="{Binding Revenue}" Orientation="Horizontal" />
-<kit:BarChart Values="{Binding Margin}" Minimum="-10" Maximum="20" />
-<kit:BarChart Values="{Binding Revenue}" BarCornerRadius="0" BarWidthRatio="0.35" ShowGridLines="False" />
+<mw:BarChart Values="{Binding Revenue}" Orientation="Horizontal" />
+<mw:BarChart Values="{Binding Margin}" Minimum="-10" Maximum="20" />
+<mw:BarChart Values="{Binding Revenue}" BarCornerRadius="0" BarWidthRatio="0.35" ShowGridLines="False" />
 ```
 
 Horizontal bars suit long names. When `Minimum` is below zero, bars go up and down from zero.
@@ -45,9 +45,9 @@ amounts that people should compare. When you stack, values below zero go down fr
 
 ```xml
 <StackPanel Spacing="8">
-    <kit:BarChart x:Name="Orders" Height="260" ShowAxisLabels="True" PlotPadding="48,14,14,28"
+    <mw:BarChart x:Name="Orders" Height="260" ShowAxisLabels="True" PlotPadding="48,14,14,28"
                    CategoryLabels="{Binding Months}" Series="{Binding Series}" EnableZoom="True" />
-    <kit:ChartLegend Chart="{Binding #Orders}" />
+    <mw:ChartLegend Chart="{Binding #Orders}" />
 </StackPanel>
 ```
 
@@ -75,69 +75,69 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Accent` | `IBrush?` | `null` | Series color. Uses the active theme primary brush when unset. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Accent` | `IBrush?` | `null` | Series color. Uses the active theme primary brush when unset. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 | `BarCornerRadius` | `double` | `4` | Corner radius of each bar. |
 | `BarWidthRatio` | `double` | `0.62` | Fraction of a category slot occupied by its bar, clamped to 0.05–1. |
-| `CategoryLabels` | `IReadOnlyList<string>` | `empty` | Names of the values, by index. Shown in tooltips, read by assistive technology and, with `ShowAxisLabels`, written along the axis. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `CategoryLabels` | `IReadOnlyList<string>` | `empty` | Names of the values, by index. Shown in tooltips, read by assistive technology and, with `ShowAxisLabels`, written along the axis. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 | `ChartSeries.Brush` | `IBrush?` | `null` | Stroke/bar override; null selects a stable theme palette color. |
 | `ChartSeries.Fill` | `IBrush?` | `null` | Area fill override; null selects a translucent series color. |
 | `ChartSeries.IsVisible` | `bool` | `true` | Includes the series in rendering and automatic scale calculation. |
 | `ChartSeries.Label` | `string?` | `null` | The name of the series in a legend and in tooltips. |
 | `ChartSeries.Values` | `IReadOnlyList<double>` | `empty` | Observations at category indexes; nonfinite values are missing data. |
-| `DataItemsProvider` | `Func<IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>>?` | `null` | Supplies the items that tooltips, highlighting and assistive technology describe, in place of the ones the chart works out itself. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `EnableBrushSelection` | `bool` | `false` | Whether holding Shift and dragging selects a region. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `EnableZoom` | `bool` | `false` | Whether the wheel, the keyboard, and Ctrl with a drag zoom and pan along the category axis. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `GridLineBrush` | `IBrush?` | `null` | Color of the grid lines. Follows the theme when unset. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `GridLineCount` | `int` | `5` | Number of grid lines, from 2 to 12. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `GridLineThickness` | `double` | `1` | Thickness of the grid lines. Zero hides them. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `HighlightedItem` | [`ChartDataItem`](/csharp/chart-data-item)`?` | `null` | The value the pointer, the keyboard or `Highlight()` is on. Read-only. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `IsInteractive` | `bool` | `true` | Whether the pointer and the keyboard can highlight and activate values. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `DataItemsProvider` | `Func<IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>>?` | `null` | Supplies the items that tooltips, highlighting and assistive technology describe, in place of the ones the chart works out itself. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `EnableBrushSelection` | `bool` | `false` | Whether holding Shift and dragging selects a region. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `EnableZoom` | `bool` | `false` | Whether the wheel, the keyboard, and Ctrl with a drag zoom and pan along the category axis. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineBrush` | `IBrush?` | `null` | Color of the grid lines. Follows the theme when unset. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineCount` | `int` | `5` | Number of grid lines, from 2 to 12. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineThickness` | `double` | `1` | Thickness of the grid lines. Zero hides them. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `HighlightedItem` | [`ChartDataItem`](/csharp/chart-data-item)`?` | `null` | The value the pointer, the keyboard or `Highlight()` is on. Read-only. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `IsInteractive` | `bool` | `true` | Whether the pointer and the keyboard can highlight and activate values. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 | `Layout` | [`BarChartLayout`](/csharp/bar-chart-layout) | `Grouped` | Grouped or Stacked series, with separate positive/negative stacks. |
-| `Maximum` | `double` | `NaN` | Upper Y/value bound. NaN chooses an automatic bound. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `Minimum` | `double` | `NaN` | Lower Y/value bound. NaN chooses an automatic bound. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `Maximum` | `double` | `NaN` | Upper Y/value bound. NaN chooses an automatic bound. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `Minimum` | `double` | `NaN` | Lower Y/value bound. NaN chooses an automatic bound. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `Orientation` | [`ChartOrientation`](/csharp/chart-orientation) | `Vertical` | Vertical or horizontal layout. |
-| `PlotPadding` | `Thickness` | `12` | Insets the plotting area from the control bounds. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `ReferenceLines` | `ObservableCollection<`[`ChartReferenceLine`](/csharp/chart-reference-line)`>` | `empty` | Horizontal lines marking values of interest, such as a target. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `Series` | `IList<`[`ChartSeries`](/csharp/chart-series)`>` | `empty` | Named series; when nonempty, replaces Values. Each chart owns its default collection. <span class="kit-from">(Inherited from [CategoryChartBase](/csharp/category-chart-base))</span> |
-| `ShowAxisLabels` | `bool` | `false` | Whether tick and category labels are drawn. Leave room for them with `PlotPadding`. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `ShowGridLines` | `bool` | `true` | Shows grid lines behind the data. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `TooltipFormatter` | `Func<`[`ChartDataItem`](/csharp/chart-data-item)`, string>?` | `null` | Writes the tooltip for a value. Unset, it reads `Label: value`. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `TooltipMode` | [`ChartTooltipMode`](/csharp/chart-tooltip-mode) | `Item` | Whether a tooltip describes one value or every value at the same index. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `ValueAxis` | [`ChartAxis`](/csharp/chart-axis)`?` | `null` | Ticks, number format and scale of the value axis. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `Values` | `IReadOnlyList<double>` | `empty` | Ordered observations. Replace the list or use SetValues() to update the chart. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `PlotPadding` | `Thickness` | `12` | Insets the plotting area from the control bounds. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ReferenceLines` | `ObservableCollection<`[`ChartReferenceLine`](/csharp/chart-reference-line)`>` | `empty` | Horizontal lines marking values of interest, such as a target. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `Series` | `IList<`[`ChartSeries`](/csharp/chart-series)`>` | `empty` | Named series; when nonempty, replaces Values. Each chart owns its default collection. <span class="millwork-from">(Inherited from [CategoryChartBase](/csharp/category-chart-base))</span> |
+| `ShowAxisLabels` | `bool` | `false` | Whether tick and category labels are drawn. Leave room for them with `PlotPadding`. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ShowGridLines` | `bool` | `true` | Shows grid lines behind the data. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `TooltipFormatter` | `Func<`[`ChartDataItem`](/csharp/chart-data-item)`, string>?` | `null` | Writes the tooltip for a value. Unset, it reads `Label: value`. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `TooltipMode` | [`ChartTooltipMode`](/csharp/chart-tooltip-mode) | `Item` | Whether a tooltip describes one value or every value at the same index. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ValueAxis` | [`ChartAxis`](/csharp/chart-axis)`?` | `null` | Ticks, number format and scale of the value axis. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `Values` | `IReadOnlyList<double>` | `empty` | Ordered observations. Replace the list or use SetValues() to update the chart. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `ClearValues()` | `void` | Clears the values through SetValues(). <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `GetAccessibleData()` | `IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>` | Every item the chart shows, as data. Use it to offer the same figures as a table. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `GetValueRange()` | `(double Minimum, double Maximum)` | Shared visible-series scale, including explicit overrides. <span class="kit-from">(Inherited from [CategoryChartBase](/csharp/category-chart-base))</span> |
-| `Highlight(string? seriesId, int index = -1)` | `void` | Highlights an item as if the pointer were over it. Pass a null series to clear it. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `Refresh()` | `void` | Redraws after an in-place data edit and raises DataChanged. <span class="kit-from">(Inherited from [CategoryChartBase](/csharp/category-chart-base))</span> |
-| `ResetView()` | `void` | Shows all the data again. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `SetValues(IEnumerable<double>? values)` | `void` | Replaces the values, preserves the binding, and raises DataChanged. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `SetView(double start, double end)` | `void` | Shows part of the data. Both ends are fractions of the whole, from 0 to 1. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ClearValues()` | `void` | Clears the values through SetValues(). <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `GetAccessibleData()` | `IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>` | Every item the chart shows, as data. Use it to offer the same figures as a table. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `GetValueRange()` | `(double Minimum, double Maximum)` | Shared visible-series scale, including explicit overrides. <span class="millwork-from">(Inherited from [CategoryChartBase](/csharp/category-chart-base))</span> |
+| `Highlight(string? seriesId, int index = -1)` | `void` | Highlights an item as if the pointer were over it. Pass a null series to clear it. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Refresh()` | `void` | Redraws after an in-place data edit and raises DataChanged. <span class="millwork-from">(Inherited from [CategoryChartBase](/csharp/category-chart-base))</span> |
+| `ResetView()` | `void` | Shows all the data again. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `SetValues(IEnumerable<double>? values)` | `void` | Replaces the values, preserves the binding, and raises DataChanged. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `SetView(double start, double end)` | `void` | Shows part of the data. Both ends are fractions of the whole, from 0 to 1. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `TryGetBarBounds(int seriesIndex, int categoryIndex, out Rect bounds)` | `bool` | Returns chart-local bar bounds; false for hidden, missing, or absent entries. |
-| `TryGetValue(int index, out double value)` | `bool` | Returns whether the index exists and writes the value to the out parameter. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `TryHitTest(Point position, out ChartDataItem item)` | `bool` | Finds the item at a position in the chart's coordinates. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `Zoom(double factor, double anchor = 0.5)` | `void` | Zooms the view. A factor above 1 zooms in; the anchor, from 0 to 1, is the place along the plot that stays put. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `TryGetValue(int index, out double value)` | `bool` | Returns whether the index exists and writes the value to the out parameter. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `TryHitTest(Point position, out ChartDataItem item)` | `bool` | Finds the item at a position in the chart's coordinates. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Zoom(double factor, double anchor = 0.5)` | `void` | Zooms the view. A factor above 1 zooms in; the anchor, from 0 to 1, is the place along the plot that stays put. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `DataChanged` | `EventArgs` | Raised by data-update methods and observed series/value changes while attached. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `HighlightChanged` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when another item is highlighted by the pointer, a key or `Highlight()`. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `ItemActivated` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when an item is clicked, tapped, or chosen with Enter. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `RegionSelected` | [`ChartRegionEventArgs`](/csharp/chart-region-event-args) | Raised when someone drags out a region of the plot. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
-| `ViewChanged` | `EventArgs` | Raised when the visible part of the category axis changes. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `DataChanged` | `EventArgs` | Raised by data-update methods and observed series/value changes while attached. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `HighlightChanged` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when another item is highlighted by the pointer, a key or `Highlight()`. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ItemActivated` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when an item is clicked, tapped, or chosen with Enter. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `RegionSelected` | [`ChartRegionEventArgs`](/csharp/chart-region-event-args) | Raised when someone drags out a region of the plot. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ViewChanged` | `EventArgs` | Raised when the visible part of the category axis changes. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|BarChart`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|BarChart`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -149,10 +149,10 @@ Style the control through its type, `kit|BarChart`. A name that starts with `Kit
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | The fourth series. |
-| `KitBrushForegroundMuted` | Axis labels. |
-| `KitBrushInfo` | The fifth series; after it the colors start again. |
-| `KitBrushOutline` | Grid lines, unless `GridLineBrush` is set. |
-| `KitBrushPrimary` | The first series, unless `Accent` or the series' `Brush` is set. |
-| `KitBrushSuccess` | The second series. |
-| `KitBrushWarning` | The third series. |
+| `MillworkBrushDanger` | The fourth series. |
+| `MillworkBrushForegroundMuted` | Axis labels. |
+| `MillworkBrushInfo` | The fifth series; after it the colors start again. |
+| `MillworkBrushOutline` | Grid lines, unless `GridLineBrush` is set. |
+| `MillworkBrushPrimary` | The first series, unless `Accent` or the series' `Brush` is set. |
+| `MillworkBrushSuccess` | The second series. |
+| `MillworkBrushWarning` | The third series. |

@@ -2,8 +2,8 @@
 
 BarChartLayout.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum BarChartLayout
@@ -14,7 +14,7 @@ public enum BarChartLayout
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new BarChart { Layout = BarChartLayout.Grouped };
 ```
@@ -32,4 +32,4 @@ var control = new BarChart { Layout = BarChartLayout.Grouped };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

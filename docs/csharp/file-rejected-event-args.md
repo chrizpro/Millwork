@@ -2,8 +2,8 @@
 
 Carries a file a `FileUpload` turned away, and why.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class FileRejectedEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class FileRejectedEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new FileUpload();
 control.FileRejected += (sender, e) =>
@@ -46,4 +46,4 @@ public FileRejectedEventArgs(string name, FileRejectionReason reason);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

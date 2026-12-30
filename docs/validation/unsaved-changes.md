@@ -5,30 +5,30 @@ while any field's value differs from where it started, and `Form.Reset()` makes 
 starting point, which is all this needs.
 
 ```xml
-<kit:Form x:Name="Settings" Command="{Binding SaveCommand}">
+<mw:Form x:Name="Settings" Command="{Binding SaveCommand}">
     <StackPanel Spacing="14">
-        <kit:TextField Label="Display name" Text="{Binding DisplayName}"
-                       kit:Validation.Rule="required|max:40" />
-        <kit:TextField Label="Contact email" Text="{Binding ContactEmail}"
-                       kit:Validation.Rule="required|email" />
-        <kit:Switch Content="Email me about new activity" IsChecked="{Binding Notify}" />
+        <mw:TextField Label="Display name" Text="{Binding DisplayName}"
+                      mw:Validation.Rule="required|max:40" />
+        <mw:TextField Label="Contact email" Text="{Binding ContactEmail}"
+                      mw:Validation.Rule="required|email" />
+        <mw:Switch Content="Email me about new activity" IsChecked="{Binding Notify}" />
 
         <StackPanel Orientation="Horizontal" Spacing="8">
-            <kit:Button Content="Save" Command="{Binding #Settings.SubmitCommand}" IsEnabled="{Binding #Settings.IsDirty}" />
-            <kit:Button Content="Back" Variant="Text" Click="OnBackClicked" />
+            <mw:Button Content="Save" Command="{Binding #Settings.SubmitCommand}" IsEnabled="{Binding #Settings.IsDirty}" />
+            <mw:Button Content="Back" Variant="Text" Click="OnBackClicked" />
         </StackPanel>
     </StackPanel>
-</kit:Form>
+</mw:Form>
 
-<kit:AlertDialog x:Name="Discard" Title="Discard changes?" IsDismissible="False">
+<mw:AlertDialog x:Name="Discard" Title="Discard changes?" IsDismissible="False">
     Your changes have not been saved.
-    <kit:AlertDialog.Footer>
+    <mw:AlertDialog.Footer>
         <StackPanel Orientation="Horizontal" Spacing="8">
-            <kit:Button Content="Keep editing" Variant="Text" Click="OnKeepEditing" />
-            <kit:Button Content="Discard" Variant="Danger" Click="OnDiscard" />
+            <mw:Button Content="Keep editing" Variant="Text" Click="OnKeepEditing" />
+            <mw:Button Content="Discard" Variant="Danger" Click="OnDiscard" />
         </StackPanel>
-    </kit:AlertDialog.Footer>
-</kit:AlertDialog>
+    </mw:AlertDialog.Footer>
+</mw:AlertDialog>
 ```
 
 ```csharp
@@ -60,7 +60,7 @@ after it appears would count that fill as an edit. After loading data, call `Res
 `Reset(values)`), which makes what is on screen the starting point.
 
 Only controls with rules are fields. The `Switch` above has none, so it would not count; give it an empty rule
-list with `kit:Validation.Rule=""` to track it.
+list with `mw:Validation.Rule=""` to track it.
 
 ## Discarding and listing the changes
 

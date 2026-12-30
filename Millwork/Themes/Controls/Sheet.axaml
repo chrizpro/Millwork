@@ -1,0 +1,140 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls">
+
+    <!-- Shared by Sheet and by SelectionSheet, which derives from it. The template is written once
+         here and the derived theme only adds the list, so the two cannot drift apart. -->
+    <ControlTheme x:Key="MillworkSheetTheme" TargetType="mw:Sheet">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="IsVisible" Value="False" />
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushPopupBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPopupBorder}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+        <Setter Property="CornerRadius" Value="20,20,0,0" />
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <!-- Clipped so the panel can start below the bottom edge and slide in without
+                     painting over anything on its way. -->
+                <Panel ClipToBounds="True">
+                    <Border Name="PART_Scrim"
+                            Background="{DynamicResource MillworkBrushScrim}"
+                            Opacity="0">
+                        <Border.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.2" Easing="CubicEaseOut" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+
+                    <Border Name="PART_Panel"
+                            VerticalAlignment="Bottom"
+                            HorizontalAlignment="Stretch"
+                            MaxWidth="{TemplateBinding SurfaceMaxWidth}"
+                            Margin="0,0,0,-620"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            BoxShadow="{DynamicResource MillworkShadow4}">
+                        <!-- The slide is a margin rather than a render transform. A transform moves
+                             the panel without telling the layout system, so a list inside it
+                             computes an empty viewport while it is off screen and realizes exactly
+                             one row. Dragging uses a transform instead, and can: by then the panel
+                             is on screen and its content already realized. -->
+                        <Border.Transitions>
+                            <Transitions>
+                                <ThicknessTransition Property="Margin" Duration="0:0:0.24" Easing="CubicEaseOut" />
+                                <TransformOperationsTransition Property="RenderTransform"
+                                                               Duration="0:0:0.22"
+                                                               Easing="CubicEaseOut" />
+                            </Transitions>
+                        </Border.Transitions>
+
+                        <DockPanel LastChildFill="True">
+                            <!-- The whole strip is the drag target, not just the pill: a 36x4 grab
+                                 handle is a signal, not a touch target. -->
+                            <Border Name="PART_Handle"
+                                    DockPanel.Dock="Top"
+                                    Background="Transparent"
+                                    Cursor="SizeNorthSouth"
+                                    MinHeight="28">
+                                <Border Name="PART_Grip"
+                                        Width="36"
+                                        Height="4"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Center"
+                                        CornerRadius="{DynamicResource MillworkRadiusPill}"
+                                        Background="{DynamicResource MillworkBrushOutlineStrong}" />
+                            </Border>
+
+                            <!-- Typography set by a style below rather than by attributes here.
+                                 An attribute in a template is a local value, and a local value
+                                 outranks every style — including one in a theme that derives from
+                                 this one, which is exactly how SelectionSheet quietens its title. -->
+                            <TextBlock Name="PART_Title"
+                                       DockPanel.Dock="Top"
+                                       IsVisible="False"
+                                       Text="{TemplateBinding Title}" />
+
+                            <ScrollViewer Name="PART_ContentScroll"
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          VerticalScrollBarVisibility="Auto">
+                                <ContentPresenter Name="PART_ContentHost"
+                                                  Margin="{TemplateBinding Padding}"
+                                                  Content="{TemplateBinding Content}"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                  HorizontalContentAlignment="Stretch" />
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Setter Property="Padding" Value="20,0,20,20" />
+
+        <Style Selector="^ /template/ TextBlock#PART_Title">
+            <Setter Property="Margin" Value="20,2,20,10" />
+            <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeLg}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        </Style>
+        <Style Selector="^:has-title /template/ TextBlock#PART_Title">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:open /template/ Border#PART_Scrim">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="^:open /template/ Border#PART_Panel">
+            <Setter Property="Margin" Value="0" />
+        </Style>
+
+        <!-- Detents. Content is the default and needs no rule: the panel sizes to its content and is
+             capped so a tall sheet still leaves the page visible behind its top edge. -->
+        <Style Selector="^ /template/ Border#PART_Panel">
+            <Setter Property="MaxHeight" Value="{Binding $parent[mw:Sheet].Bounds.Height}" />
+        </Style>
+        <Style Selector="^:detent-half /template/ Border#PART_Panel">
+            <Setter Property="Height" Value="{Binding $parent[mw:Sheet].Bounds.Height, Converter={x:Static mw:SheetConverters.Half}}" />
+        </Style>
+        <Style Selector="^:detent-large /template/ Border#PART_Panel">
+            <Setter Property="Height" Value="{Binding $parent[mw:Sheet].Bounds.Height, Converter={x:Static mw:SheetConverters.Large}}" />
+        </Style>
+
+        <!-- No handle means no drag affordance, so the strip stops being one. -->
+        <Style Selector="^ /template/ Border#PART_Grip">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:Sheet].ShowHandle}" />
+        </Style>
+
+        <Style Selector="^:dragging /template/ Border#PART_Handle">
+            <Setter Property="Cursor" Value="SizeNorthSouth" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type mw:Sheet}" TargetType="mw:Sheet" BasedOn="{StaticResource MillworkSheetTheme}" />
+    <ControlTheme x:Key="{x:Type mw:ActionSheet}" TargetType="mw:ActionSheet" BasedOn="{StaticResource MillworkSheetTheme}" />
+
+</ResourceDictionary>

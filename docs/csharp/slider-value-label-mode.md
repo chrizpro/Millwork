@@ -2,8 +2,8 @@
 
 When a `Slider` shows its value in a bubble over the thumb.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SliderValueLabelMode
@@ -27,4 +27,4 @@ public enum SliderValueLabelMode
 ## See also
 
 - [Slider component](/components/slider)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

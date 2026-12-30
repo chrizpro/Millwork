@@ -2,8 +2,8 @@
 
 A hierarchy to browse and pick from: folders, an org chart, categories.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Tree : TreeView
@@ -17,7 +17,7 @@ public class Tree : TreeView
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var tree = new Tree
 {
@@ -52,4 +52,4 @@ Selection, arrow keys and TreeDataTemplate come from Avalonia's TreeView.
 ## See also
 
 - [Tree component](/components/tree)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

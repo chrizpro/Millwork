@@ -2,8 +2,8 @@
 
 Corner treatment for a `Button`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ButtonShape
@@ -14,7 +14,7 @@ public enum ButtonShape
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Button { Shape = ButtonShape.Rounded };
 ```
@@ -23,7 +23,7 @@ var control = new Button { Shape = ButtonShape.Rounded };
 
 | Name | Value | Description |
 | --- | --- | --- |
-| `Rounded` | 0 | Rounded corners from the `KitRadiusMd` token. |
+| `Rounded` | 0 | Rounded corners from the `MillworkRadiusMd` token. |
 | `Pill` | 1 | Fully rounded ends. |
 | `Square` | 2 | Square corners. |
 
@@ -33,4 +33,4 @@ var control = new Button { Shape = ButtonShape.Rounded };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

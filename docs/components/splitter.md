@@ -10,10 +10,10 @@ to one: a sidebar and its content, an editor and its preview, a list and its det
 <Example example="splitter" poster="/snapshots/fig-splitter-light.png" posterDark="/snapshots/fig-splitter-dark.png" :height="600" caption="Drag the divider, press its button to collapse the first pane, or focus it and use the arrow keys." />
 
 ```xml
-<kit:Splitter FirstSize="220" FirstMinSize="160" IsCollapsible="True">
-  <kit:Splitter.First><ListBox ItemsSource="{Binding Folders}" /></kit:Splitter.First>
-  <kit:Splitter.Second><ContentControl Content="{Binding Selected}" /></kit:Splitter.Second>
-</kit:Splitter>
+<mw:Splitter FirstSize="220" FirstMinSize="160" IsCollapsible="True">
+  <mw:Splitter.First><ListBox ItemsSource="{Binding Folders}" /></mw:Splitter.First>
+  <mw:Splitter.Second><ContentControl Content="{Binding Selected}" /></mw:Splitter.Second>
+</mw:Splitter>
 ```
 
 The first pane has a size, in pixels, that the divider changes. The second pane takes everything else, so a sidebar
@@ -34,15 +34,15 @@ Put a splitter in a pane of another. The inner one divides the space its pane wa
 its own, as in the stacked example above.
 
 ```xml
-<kit:Splitter Orientation="Vertical" FirstSize="240">
-  <kit:Splitter.First><TextBox AcceptsReturn="True" /></kit:Splitter.First>
-  <kit:Splitter.Second>
-    <kit:Splitter>
-      <kit:Splitter.First><local:PreviewPane /></kit:Splitter.First>
-      <kit:Splitter.Second><local:LogPane /></kit:Splitter.Second>
-    </kit:Splitter>
-  </kit:Splitter.Second>
-</kit:Splitter>
+<mw:Splitter Orientation="Vertical" FirstSize="240">
+  <mw:Splitter.First><TextBox AcceptsReturn="True" /></mw:Splitter.First>
+  <mw:Splitter.Second>
+    <mw:Splitter>
+      <mw:Splitter.First><local:PreviewPane /></mw:Splitter.First>
+      <mw:Splitter.Second><local:LogPane /></mw:Splitter.Second>
+    </mw:Splitter>
+  </mw:Splitter.Second>
+</mw:Splitter>
 ```
 
 ### Collapsing the first pane
@@ -101,14 +101,14 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Splitter`. A name with a colon is a state: add it to the type, as in `kit|Splitter:collapsed`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Splitter`. A name with a colon is a state: add it to the type, as in `mw|Splitter:collapsed`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushOutline` | The line along the divider. |
-| `KitBrushOutlineStrong` | The grip on the divider. |
-| `KitBrushPrimary` | The line and grip while hovered or dragged. |
-| `KitBrushPrimarySubtle` | The divider when focused from the keyboard. |
+| `MillworkBrushOutline` | The line along the divider. |
+| `MillworkBrushOutlineStrong` | The grip on the divider. |
+| `MillworkBrushPrimary` | The line and grip while hovered or dragged. |
+| `MillworkBrushPrimarySubtle` | The divider when focused from the keyboard. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -126,9 +126,9 @@ Style the control through its type, `kit|Splitter`. A name with a colon is a sta
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForegroundMuted` | Text of the collapse glyph. |
-| `KitBrushOutline` | Background of the line. |
-| `KitBrushOutlineStrong` | Background of the grip; border of the collapse button. |
-| `KitBrushPrimary` | Background of the grip in `:pointerover`, `:dragging`; background of the line in `:pointerover`, `:dragging`. |
-| `KitBrushPrimarySubtle` | Background of the handle in `:focus-visible`. |
-| `KitBrushSurfaceRaised` | Background of the collapse button. |
+| `MillworkBrushForegroundMuted` | Text of the collapse glyph. |
+| `MillworkBrushOutline` | Background of the line. |
+| `MillworkBrushOutlineStrong` | Background of the grip; border of the collapse button. |
+| `MillworkBrushPrimary` | Background of the grip in `:pointerover`, `:dragging`; background of the line in `:pointerover`, `:dragging`. |
+| `MillworkBrushPrimarySubtle` | Background of the handle in `:focus-visible`. |
+| `MillworkBrushSurfaceRaised` | Background of the collapse button. |

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds AvaloniaControls.Kit into a local NuGet feed and verifies the package consumer.
+Builds Millwork into a local NuGet feed and verifies the package consumer.
 .EXAMPLE
 .\scripts\pack-local.ps1 -RunPlayground
 #>
@@ -23,8 +23,8 @@ function Invoke-DotNet {
 }
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
-$kitProject = Join-Path $repoRoot 'AvaloniaControls.Kit\AvaloniaControls.Kit.csproj'
-$desktopProject = Join-Path $repoRoot 'AvaloniaControls.Desktop\AvaloniaControls.Desktop.csproj'
+$millworkProject = Join-Path $repoRoot 'Millwork\Millwork.csproj'
+$desktopProject = Join-Path $repoRoot 'Millwork.Playground.Desktop\Millwork.Playground.Desktop.csproj'
 [xml] $buildProps = Get-Content -LiteralPath (Join-Path $repoRoot 'Directory.Build.props') -Raw
 $baseVersion = [string] $buildProps.Project.PropertyGroup.Version
 # Keep local consumers pinned to one version; refresh its cache after replacing the package.
@@ -35,10 +35,10 @@ if ($version -notmatch '^\d+\.\d+\.\d+-local$') {
 $outputPath = Join-Path $repoRoot "artifacts\nuget\$version"
 $FeedPath = [IO.Path]::GetFullPath($FeedPath)
 $null = New-Item -ItemType Directory -Path $outputPath, $FeedPath -Force
-$packageName = "AvaloniaControls.Kit.$version.nupkg"
+$packageName = "Millwork.$version.nupkg"
 
-Write-Host "Packing AvaloniaControls.Kit $version (Release)..."
-Invoke-DotNet -Arguments @('pack', $kitProject, '--configuration', 'Release', '--output', $outputPath, "-p:PackageVersion=$version")
+Write-Host "Packing Millwork $version (Release)..."
+Invoke-DotNet -Arguments @('pack', $millworkProject, '--configuration', 'Release', '--output', $outputPath, "-p:PackageVersion=$version")
 $packagePath = Join-Path $outputPath $packageName
 if (-not (Test-Path -LiteralPath $packagePath)) {
     throw "Pack did not produce the expected package: $packagePath"
@@ -55,7 +55,7 @@ if (-not $cacheLine -or $cacheLine -notmatch '^global-packages:\s*(.+)$') {
     throw 'Could not parse the NuGet global packages cache location.'
 }
 $cacheRoot = [IO.Path]::GetFullPath($Matches[1].Trim())
-$packageCacheRoot = [IO.Path]::GetFullPath((Join-Path $cacheRoot 'avaloniacontrols.kit'))
+$packageCacheRoot = [IO.Path]::GetFullPath((Join-Path $cacheRoot 'millwork'))
 $cachedVersion = [IO.Path]::GetFullPath((Join-Path $packageCacheRoot $version))
 $expectedPrefix = $packageCacheRoot.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
 if (-not $cachedVersion.StartsWith($expectedPrefix, [StringComparison]::OrdinalIgnoreCase)) {
@@ -78,7 +78,7 @@ if (-not (Test-Path -LiteralPath $configPath)) {
     Set-Content -LiteralPath $configPath -Value '<?xml version="1.0" encoding="utf-8"?><configuration />' -Encoding UTF8
 }
 [xml] $config = Get-Content -LiteralPath $configPath -Raw
-$sourceName = 'AvaloniaControls Local'
+$sourceName = 'Millwork Local'
 $existingSource = $config.SelectSingleNode("/configuration/packageSources/add[@key='$sourceName']")
 if ($null -eq $existingSource) {
     Invoke-DotNet -Arguments @('nuget', 'add', 'source', $FeedPath, '--name', $sourceName, '--configfile', $configPath)
@@ -89,25 +89,25 @@ if ($null -eq $existingSource) {
 
 if (-not $SkipVerification -or $RunPlayground) {
     Write-Host 'Building the desktop playground against the NuGet package...'
-    Invoke-DotNet -Arguments @('restore', $desktopProject, '--force', '-p:Configuration=Release', "-p:LocalKitPackageVersion=$version")
-    Invoke-DotNet -Arguments @('build', $desktopProject, '--configuration', 'Release', '--no-restore', '--no-incremental', "-p:LocalKitPackageVersion=$version")
+    Invoke-DotNet -Arguments @('restore', $desktopProject, '--force', '-p:Configuration=Release', "-p:LocalMillworkPackageVersion=$version")
+    Invoke-DotNet -Arguments @('build', $desktopProject, '--configuration', 'Release', '--no-restore', '--no-incremental', "-p:LocalMillworkPackageVersion=$version")
     # Fail if an accidental project reference bypassed the package under test.
-    $assetsPath = Join-Path $repoRoot 'AvaloniaControls\obj\project.assets.json'
+    $assetsPath = Join-Path $repoRoot 'Millwork.Playground\obj\project.assets.json'
     $assets = Get-Content -LiteralPath $assetsPath -Raw | ConvertFrom-Json
-    $library = $assets.libraries.PSObject.Properties | Where-Object { $_.Name -eq "AvaloniaControls.Kit/$version" }
+    $library = $assets.libraries.PSObject.Properties | Where-Object { $_.Name -eq "Millwork/$version" }
     if ($null -eq $library -or $library.Value.type -ne 'package') {
-        throw 'Verification failed: the playground did not restore AvaloniaControls.Kit as a package.'
+        throw 'Verification failed: the playground did not restore Millwork as a package.'
     }
-    Write-Host 'Verified: the playground consumes AvaloniaControls.Kit through PackageReference.'
+    Write-Host 'Verified: the playground consumes Millwork through PackageReference.'
 }
 
 Write-Host "`nPackage: $(Join-Path $FeedPath $packageName)"
 Write-Host "NuGet source: $sourceName"
 Write-Host "Version: $version"
-Write-Host "Install in another project: dotnet add package AvaloniaControls.Kit --version $version"
+Write-Host "Install in another project: dotnet add package Millwork --version $version"
 Write-Host 'Refresh an existing consumer: dotnet restore --force, then dotnet build --no-incremental'
-Write-Host "Run this package again: dotnet run --project `"$desktopProject`" -c Release -p:LocalKitPackageVersion=$version"
+Write-Host "Run this package again: dotnet run --project `"$desktopProject`" -c Release -p:LocalMillworkPackageVersion=$version"
 
 if ($RunPlayground) {
-    Invoke-DotNet -Arguments @('run', '--project', $desktopProject, '--configuration', 'Release', '--no-build', "-p:LocalKitPackageVersion=$version")
+    Invoke-DotNet -Arguments @('run', '--project', $desktopProject, '--configuration', 'Release', '--no-build', "-p:LocalMillworkPackageVersion=$version")
 }

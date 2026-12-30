@@ -2,8 +2,8 @@
 
 How the panels of an `Accordion` are drawn.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum AccordionVariant
@@ -14,7 +14,7 @@ public enum AccordionVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Accordion { Variant = AccordionVariant.Plain };
 ```
@@ -34,4 +34,4 @@ var control = new Accordion { Variant = AccordionVariant.Plain };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

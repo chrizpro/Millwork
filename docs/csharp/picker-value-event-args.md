@@ -2,8 +2,8 @@
 
 Preview or acceptance context for a nullable picker value.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class PickerValueEventArgs<T> : EventArgs
@@ -37,4 +37,4 @@ public PickerValueEventArgs(T? previousValue, T? value, InputChangeSource source
 ## See also
 
 - [DateTimeField component](/components/date-time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

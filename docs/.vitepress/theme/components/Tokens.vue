@@ -25,22 +25,22 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="kit-tokens">
-    <div v-for="token in swatches" :key="token.name" class="kit-token">
-      <span class="kit-token__swatch">
-        <span class="kit-token__fill" :style="{ background: `var(--${token.name})` }" />
+  <div class="millwork-tokens">
+    <div v-for="token in swatches" :key="token.name" class="millwork-token">
+      <span class="millwork-token__swatch">
+        <span class="millwork-token__fill" :style="{ background: `var(--${token.name})` }" />
       </span>
-      <span class="kit-token__text">
-        <span class="kit-token__name">{{ token.name }}</span>
-        <span class="kit-token__desc">{{ token.desc }}<template v-if="token.value"> · {{ token.value }}</template></span>
+      <span class="millwork-token__text">
+        <span class="millwork-token__name">{{ token.name }}</span>
+        <span class="millwork-token__desc">{{ token.desc }}<template v-if="token.value"> · {{ token.value }}</template></span>
       </span>
     </div>
   </div>
 </template>
 
 <style scoped>
-.kit-token__name,
-.kit-token__desc {
+.millwork-token__name,
+.millwork-token__desc {
   display: block;
 }
 </style>

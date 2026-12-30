@@ -2,8 +2,8 @@
 
 Header/footer content held within the horizontal viewport.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridViewportPresenter : ContentControl
@@ -21,4 +21,4 @@ public sealed class DataGridViewportPresenter : ContentControl
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

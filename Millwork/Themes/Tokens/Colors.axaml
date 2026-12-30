@@ -1,0 +1,137 @@
+<!--
+    Semantic color tokens. Every control theme in this library resolves its colors through
+    these keys and never through a literal or through the raw palette, which is what makes a
+    consumer able to re-skin the whole library by overriding a handful of brushes.
+
+    The hex values mirror Palette.axaml. They are written out literally rather than pulled in
+    with StaticResource because resource lookups that cross a ThemeDictionary boundary are
+    order-sensitive; keep the two files in step when changing the palette.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+
+        <ResourceDictionary x:Key="Light">
+            <!-- Surfaces -->
+            <SolidColorBrush x:Key="MillworkBrushSurface" Color="#FFFAFAFC" />
+            <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#FFFFFFFF" />
+            <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#FFF4F4F8" />
+            <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#FFE9E9F0" />
+            <SolidColorBrush x:Key="MillworkBrushPopupBackground" Color="#FFFFFFFF" />
+
+            <!-- Outlines -->
+            <SolidColorBrush x:Key="MillworkBrushOutline" Color="#FFD8D8E3" />
+            <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#FFBFBFCE" />
+            <SolidColorBrush x:Key="MillworkBrushPopupBorder" Color="#FFD8D8E3" />
+
+            <!-- Foreground -->
+            <SolidColorBrush x:Key="MillworkBrushForeground" Color="#FF16161D" />
+            <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#FF565669" />
+            <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#FF74748A" />
+            <SolidColorBrush x:Key="MillworkBrushForegroundOnAccent" Color="#FFFFFFFF" />
+            <!-- On solid success and danger fills, which keep their color when the accent changes. -->
+            <SolidColorBrush x:Key="MillworkBrushForegroundOnStatus" Color="#FFFFFFFF" />
+
+            <!-- Primary -->
+            <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#FF5B4BD6" />
+            <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#FF4A3BC0" />
+            <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#FF3B2FA0" />
+            <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#FFEFEDFD" />
+            <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#FFDEDAFB" />
+            <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#FFC0B8F7" />
+            <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#FF4A3BC0" />
+
+            <!-- Danger -->
+            <SolidColorBrush x:Key="MillworkBrushDanger" Color="#FFC93A3A" />
+            <SolidColorBrush x:Key="MillworkBrushDangerHover" Color="#FFB02F2F" />
+            <SolidColorBrush x:Key="MillworkBrushDangerPressed" Color="#FF942A2A" />
+            <SolidColorBrush x:Key="MillworkBrushDangerSubtle" Color="#FFFDECEC" />
+            <SolidColorBrush x:Key="MillworkBrushDangerText" Color="#FFB93636" />
+
+            <!-- Neutral interaction overlays, layered over whatever surface is beneath. -->
+            <SolidColorBrush x:Key="MillworkBrushHover" Color="#0D16161D" />
+            <SolidColorBrush x:Key="MillworkBrushPressed" Color="#1A16161D" />
+            <SolidColorBrush x:Key="MillworkBrushScrim" Color="#D6FAFAFC" />
+
+            <!-- States -->
+            <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#FF7D6DE6" />
+            <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#FF5B4BD6" />
+            <SolidColorBrush x:Key="MillworkBrushDisabledBackground" Color="#FFE9E9F0" />
+            <SolidColorBrush x:Key="MillworkBrushDisabledForeground" Color="#FF9A9AAE" />
+            <SolidColorBrush x:Key="MillworkBrushDisabledOutline" Color="#FFE9E9F0" />
+
+            <!-- Skeleton shimmer -->
+            <Color x:Key="MillworkColorSkeletonHighlight">#B3FFFFFF</Color>
+            <SolidColorBrush x:Key="MillworkBrushSkeletonBase" Color="#FFE9E9F0" />
+            <SolidColorBrush x:Key="MillworkBrushSkeletonHighlight" Color="#FFF7F7FA" />
+
+            <!-- Status -->
+            <SolidColorBrush x:Key="MillworkBrushSuccess" Color="#FF2F9E6E" />
+            <SolidColorBrush x:Key="MillworkBrushSuccessSubtle" Color="#FFD9F2E6" />
+            <SolidColorBrush x:Key="MillworkBrushSuccessText" Color="#FF1B6B48" />
+            <SolidColorBrush x:Key="MillworkBrushWarning" Color="#FFD98A24" />
+            <SolidColorBrush x:Key="MillworkBrushWarningSubtle" Color="#FFFBEDD6" />
+            <SolidColorBrush x:Key="MillworkBrushWarningText" Color="#FF875008" />
+            <SolidColorBrush x:Key="MillworkBrushInfo" Color="#FF2B8FC4" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <!-- Surfaces: the raised surface is *lighter* than the page, so elevation still
+                 reads in dark mode where drop shadows alone are nearly invisible. -->
+            <SolidColorBrush x:Key="MillworkBrushSurface" Color="#FF0E0E13" />
+            <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#FF1A1A22" />
+            <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#FF16161D" />
+            <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#FF2A2A36" />
+            <SolidColorBrush x:Key="MillworkBrushPopupBackground" Color="#FF202029" />
+
+            <SolidColorBrush x:Key="MillworkBrushOutline" Color="#FF2E2E3B" />
+            <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#FF444456" />
+            <SolidColorBrush x:Key="MillworkBrushPopupBorder" Color="#FF343443" />
+
+            <SolidColorBrush x:Key="MillworkBrushForeground" Color="#FFF4F4F8" />
+            <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#FFBFBFCE" />
+            <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#FF9A9AAE" />
+            <SolidColorBrush x:Key="MillworkBrushForegroundOnAccent" Color="#FFFFFFFF" />
+            <!-- On solid success and danger fills, which keep their color when the accent changes. -->
+            <SolidColorBrush x:Key="MillworkBrushForegroundOnStatus" Color="#FFFFFFFF" />
+
+            <!-- Primary lifts a step in dark mode: #5B4BD6 on near-black is too dense to read. -->
+            <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#FF6659E0" />
+            <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#FF7D6DE6" />
+            <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#FF5346C4" />
+            <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#FF272040" />
+            <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#FF332A54" />
+            <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#FF3F3468" />
+            <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#FF9E92F0" />
+
+            <SolidColorBrush x:Key="MillworkBrushDanger" Color="#FFC43F3F" />
+            <SolidColorBrush x:Key="MillworkBrushDangerHover" Color="#FFD64545" />
+            <SolidColorBrush x:Key="MillworkBrushDangerPressed" Color="#FFB03434" />
+            <SolidColorBrush x:Key="MillworkBrushDangerSubtle" Color="#FF3A1E1E" />
+            <SolidColorBrush x:Key="MillworkBrushDangerText" Color="#FFE58585" />
+
+            <SolidColorBrush x:Key="MillworkBrushHover" Color="#12FFFFFF" />
+            <SolidColorBrush x:Key="MillworkBrushPressed" Color="#21FFFFFF" />
+            <SolidColorBrush x:Key="MillworkBrushScrim" Color="#D60E0E13" />
+
+            <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#FF9E92F0" />
+            <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#FF7D6DE6" />
+            <SolidColorBrush x:Key="MillworkBrushDisabledBackground" Color="#FF23232D" />
+            <SolidColorBrush x:Key="MillworkBrushDisabledForeground" Color="#FF565669" />
+            <SolidColorBrush x:Key="MillworkBrushDisabledOutline" Color="#FF23232D" />
+
+            <Color x:Key="MillworkColorSkeletonHighlight">#1AFFFFFF</Color>
+            <SolidColorBrush x:Key="MillworkBrushSkeletonBase" Color="#FF23232D" />
+            <SolidColorBrush x:Key="MillworkBrushSkeletonHighlight" Color="#FF2F2F3C" />
+
+            <SolidColorBrush x:Key="MillworkBrushSuccess" Color="#FF5CC496" />
+            <SolidColorBrush x:Key="MillworkBrushSuccessSubtle" Color="#FF16302A" />
+            <SolidColorBrush x:Key="MillworkBrushSuccessText" Color="#FF5CC496" />
+            <SolidColorBrush x:Key="MillworkBrushWarning" Color="#FFEDB05C" />
+            <SolidColorBrush x:Key="MillworkBrushWarningSubtle" Color="#FF33270F" />
+            <SolidColorBrush x:Key="MillworkBrushWarningText" Color="#FFEDB05C" />
+            <SolidColorBrush x:Key="MillworkBrushInfo" Color="#FF6BBDE6" />
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

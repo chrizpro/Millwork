@@ -2,8 +2,8 @@
 
 A text editor with a formatting toolbar, keyboard shortcuts and a live preview.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class RichTextEditor : TemplatedControl
@@ -65,8 +65,8 @@ The document is a Markdown string. Typing, the caret, selection, undo and the cl
 | `FocusEditor()` | `bool` | Moves keyboard focus into the source editor when it is available. |
 | `HasTool(RichTextTools)` | `bool` | Whether a given tool is switched on, for the template to bind each button's visibility. |
 | `InsertLink(string?)` | `void` | Turns the selection into a link, leaving the caret where the URL goes. |
-| `OnFormattingApplied()` <span class="kit-access">protected</span> | `void` | Raises `FormattingApplied`. |
-| `OnPreviewRebuilt()` <span class="kit-access">protected</span> | `void` | Raises `PreviewRebuilt`. |
+| `OnFormattingApplied()` <span class="millwork-access">protected</span> | `void` | Raises `FormattingApplied`. |
+| `OnPreviewRebuilt()` <span class="millwork-access">protected</span> | `void` | Raises `PreviewRebuilt`. |
 | `RefreshPreview()` | `void` | Rebuilds the preview immediately. |
 | `SetMode(RichTextEditorMode)` | `bool` | Changes mode and reports whether it changed. |
 | `ToggleBold()` | `void` | Applies bold to the selection, or removes it. |
@@ -118,4 +118,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [RichTextEditor component](/components/rich-text-editor)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

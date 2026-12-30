@@ -2,8 +2,8 @@
 
 Arguments raised after an imperative range value commits.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class RangeValueCommittedEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class RangeValueCommittedEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Dial();
 control.ValueCommitted += (sender, e) =>
@@ -47,4 +47,4 @@ public RangeValueCommittedEventArgs(double previousValue, double value, InputCha
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

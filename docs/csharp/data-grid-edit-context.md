@@ -2,8 +2,8 @@
 
 A single-cell draft. Editor templates bind Value rather than mutate the row.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridEditContext : AvaloniaObject
@@ -45,4 +45,4 @@ public sealed class DataGridEditContext : AvaloniaObject
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

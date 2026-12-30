@@ -2,8 +2,8 @@
 
 One row, with optional leading, supporting and trailing content and an optional value at the trailing edge. It is the row a List is made of, and it works equally well on its own.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ListItem : ListBoxItem
@@ -16,7 +16,7 @@ public class ListItem : ListBoxItem
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var row = new ListItem
 {
@@ -76,7 +76,7 @@ In a `List` the row is selectable, takes its density and divider from the list, 
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Deselect()` | `bool` | Clears selection while preserving its binding. |
-| `OnSelectionChanged()` <span class="kit-access">protected</span> | `void` | Raises `SelectionChanged`. |
+| `OnSelectionChanged()` <span class="millwork-access">protected</span> | `void` | Raises `SelectionChanged`. |
 | `Select()` | `bool` | Selects the item while preserving its binding. |
 | `ToggleSelection()` | `bool` | Toggles selection. |
 
@@ -97,4 +97,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [List and ListItem component](/components/list)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

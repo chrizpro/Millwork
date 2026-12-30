@@ -2,8 +2,8 @@
 
 How wide a `Dialog` can be.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DialogSize
@@ -14,7 +14,7 @@ public enum DialogSize
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Dialog { Size = DialogSize.Large };
 ```
@@ -35,4 +35,4 @@ var control = new Dialog { Size = DialogSize.Large };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

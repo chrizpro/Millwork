@@ -20,9 +20,9 @@ picker.CanSelectItem = item => item is Customer { IsArchived: false };
 
 ## Write the subclass
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/CustomerPicker.cs#customer
+<<< @/../Millwork.Tests/Documentation/Examples/CustomerPicker.cs#customer
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/CustomerPicker.cs#picker
+<<< @/../Millwork.Tests/Documentation/Examples/CustomerPicker.cs#picker
 
 `CanCommitSelection` is asked for every change of the selection: a click, a key, a binding or code. When it returns false
 the dropdown goes back to the item it had.
@@ -46,37 +46,37 @@ In XAML it is used like any control:
 
 Set a pseudo-class when a property changes, and let a style decide what it looks like:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/NoteField.cs#note
+<<< @/../Millwork.Tests/Documentation/Examples/NoteField.cs#note
 
 ```xml
-<Style Selector="kit|TextArea:nearly-full">
-  <Setter Property="Foreground" Value="{DynamicResource KitBrushWarningText}" />
+<Style Selector="mw|TextArea:nearly-full">
+  <Setter Property="Foreground" Value="{DynamicResource MillworkBrushWarningText}" />
 </Style>
 ```
 
 ## How it finds its theme
 
-A class derived from a Kit control uses the theme of that control. You do not need a `ControlTheme` or a
+A class derived from a Millwork control uses the theme of that control. You do not need a `ControlTheme` or a
 `StyleKeyOverride`.
 
-This also decides which styles apply. A selector matches the *style key*, which is still the Kit control:
+This also decides which styles apply. A selector matches the *style key*, which is still the Millwork control:
 
 | Selector | Matches a `CustomerPicker` |
 | --- | --- |
-| `kit\|Dropdown` | Yes |
+| `mw\|Dropdown` | Yes |
 | `local\|CustomerPicker` | No |
 | `:is(local\|CustomerPicker)` | No |
 
 To style only your own control, give it a class (`Classes="customer"`) or its own style key:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/CustomerPicker.cs#own-theme
+<<< @/../Millwork.Tests/Documentation/Examples/CustomerPicker.cs#own-theme
 
 It then needs a theme under that key. Base it on the original:
 
 ```xml
 <ControlTheme x:Key="{x:Type local:CompactCustomerPicker}"
               TargetType="local:CompactCustomerPicker"
-              BasedOn="{StaticResource {x:Type kit:Dropdown}}">
+              BasedOn="{StaticResource {x:Type mw:Dropdown}}">
   <Setter Property="Size" Value="Small" />
 </ControlTheme>
 ```

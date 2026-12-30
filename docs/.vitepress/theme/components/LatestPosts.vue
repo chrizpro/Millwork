@@ -23,9 +23,9 @@ const format = (time: number) =>
 
 <style scoped>
 .latest-posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0 8px; }
-.latest-posts__item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--vp-c-divider); border-radius: var(--kit-radius-lg, 14px); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); text-decoration: none; }
-.latest-posts__item:hover { border-color: var(--kit-brush-primary); }
-.latest-posts__item:focus-visible { outline: 2px solid var(--kit-brush-focus-ring); outline-offset: 2px; }
+.latest-posts__item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--vp-c-divider); border-radius: var(--millwork-radius-lg, 14px); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); text-decoration: none; }
+.latest-posts__item:hover { border-color: var(--millwork-brush-primary); }
+.latest-posts__item:focus-visible { outline: 2px solid var(--millwork-brush-focus-ring); outline-offset: 2px; }
 .latest-posts__item time { color: var(--vp-c-text-2); font-size: 12.5px; }
 .latest-posts__item strong { font-size: 16px; line-height: 1.35; }
 .latest-posts__item span { color: var(--vp-c-text-2); font-size: 13.5px; line-height: 1.55; }

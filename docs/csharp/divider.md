@@ -2,8 +2,8 @@
 
 A visual separator for groups of related content.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Divider : TemplatedControl
@@ -17,7 +17,7 @@ public class Divider : TemplatedControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var divider = new Divider { Label = "OR", LabelAlignment = Avalonia.Layout.HorizontalAlignment.Center };
 ```
@@ -49,4 +49,4 @@ var divider = new Divider { Label = "OR", LabelAlignment = Avalonia.Layout.Horiz
 ## See also
 
 - [Divider component](/components/divider)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

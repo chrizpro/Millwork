@@ -3,12 +3,12 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Transformation;
-using AvaloniaControls.Kit.Controls;
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using Millwork.Controls;
+using MillworkButton = Millwork.Controls.Button;
 
 namespace Fairweather.Controls;
 
-/// <summary>A dial's face drawn as a compass. The Kit's Dial accepts any DialGauge in its template and keeps all of its own behavior.</summary>
+/// <summary>A dial's face drawn as a compass. Millwork's Dial accepts any DialGauge in its template and keeps all of its own behavior.</summary>
 public sealed class CompassFace : DialGauge
 {
     public override void Render(DrawingContext context)
@@ -57,10 +57,10 @@ public sealed class StubbornDialog : Dialog
 }
 
 /// <summary>A button that ducks away from the pointer three times. The keyboard always works, because that would just be rude.</summary>
-public sealed class ShyButton : KitButton
+public sealed class ShyButton : MillworkButton
 {
     private int _ducks;
-    protected override Type StyleKeyOverride => typeof(KitButton);
+    protected override Type StyleKeyOverride => typeof(MillworkButton);
 
     protected override void OnPointerEntered(PointerEventArgs e)
     {

@@ -1,9 +1,9 @@
 # List Class
 
-A selectable, data-driven collection of ListItem rows with the kit's list treatment.
+A selectable, data-driven collection of ListItem rows with Millwork's list treatment.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class List : ListBox
@@ -17,7 +17,7 @@ public class List : ListBox
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var inbox = new List
 {
@@ -59,4 +59,4 @@ var inbox = new List
 ## See also
 
 - [List component](/components/list)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

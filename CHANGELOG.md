@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to AvaloniaControls.Kit are recorded here. This project follows
+All notable changes to Millwork are recorded here. This project follows
 [Semantic Versioning](https://semver.org/).
 
 Nothing has been published yet. Everything below is the contents of the first release, **0.1.0**,
@@ -11,15 +11,15 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 ### Added
 
 **Foundation**
-- Design token set with light and dark theme dictionaries, and `KitTheme` as the entry point.
-- Adaptive axis — `KitAdaptive` with the `FormFactor` (Compact/Medium/Expanded) and `InputMode`
+- Design token set with light and dark theme dictionaries, and `MillworkTheme` as the entry point.
+- Adaptive axis — `MillworkAdaptive` with the `FormFactor` (Compact/Medium/Expanded) and `InputMode`
   (Pointer/Touch) inherited attached properties, plus the `:width-compact`, `:width-medium`,
   `:width-expanded`, `:touch` and `:pointer` pseudo-classes on every control. Layout switches on
   window width and input modality, never on the operating system.
-- On touch, every interactive control is raised to the `KitTouchTargetMin` (44px) floor and hover
+- On touch, every interactive control is raised to the `MillworkTouchTargetMin` (44px) floor and hover
   styles are suppressed rather than fired by a tap.
 - `Skeleton` and `SelectionSheet` primitives.
-- `KitSymbols` — a small font with the arrows and marks the templates draw, so they also appear in a browser,
+- `MillworkSymbols` — a small font with the arrows and marks the templates draw, so they also appear in a browser,
   which has no other font to borrow them from.
 
 **Layout and display**
@@ -35,7 +35,7 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 **Actions and forms**
 - `Button` — `Variant` (Filled, Tonal, Outlined, Text, Danger, DangerOutlined), `Size`, `Shape`,
   `Icon`/`IconTemplate`/`IconPlacement`, `IsLoading`, `IsFullWidth`.
-- `SplitButton`, `ContextMenu`, `MenuFlyout` and `MenuItem`, drawn in the kit style.
+- `SplitButton`, `ContextMenu`, `MenuFlyout` and `MenuItem`, drawn in the Millwork style.
 - `Dropdown` — `Label`, `HelperText`, `ErrorText`, `Variant`, `Size`, `Icon`, `IsClearable`,
   `IsLoading`, `ClearSelection()`, imperative open/close, selection policy and lifecycle hooks;
   `Presentation` (Auto/Popup/Sheet) and `SheetTitle`, so a compact window gets a bottom sheet.
@@ -56,8 +56,8 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - `Progress` — `Label`, `ShowValue`, `Fraction` and `ValueText`; the indeterminate state animates.
 
 **Validation**
-- Rules for any form control (`kit:Validation.Rules`, or the short form
-  `kit:Validation.Rule="required|email|min:8"`): required, min/max length, pattern, email, url,
+- Rules for any form control (`mw:Validation.Rules`, or the short form
+  `mw:Validation.Rule="required|email|min:8"`): required, min/max length, pattern, email, url,
   range, matches, custom and asynchronous rules.
 - Eager, Aggressive, Lazy and Passive interaction modes.
 - `Form`, `ValidationSummary` and `ValidationMessage`.
@@ -105,7 +105,7 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 **Documentation**
 - Every component page says what the control is for, what to use in its place, and how to do the common things, with its
   members at the end.
-- The C# API has a page for each class in the .NET style, and *Build on the Kit* pages with tested examples of a chart, a
+- The C# API has a page for each class in the .NET style, and *Build on Millwork* pages with tested examples of a chart, a
   field and a control of your own.
 - Documentation site with a live playground per control, each with a device frame that runs the
   playground at real phone and tablet dimensions with the mobile code path forced.
@@ -133,7 +133,7 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - `ButtonGroup` drew a double line between outlined buttons, and stacked buttons had different widths.
 - The validation properties, such as `Validation.Error`, were registered under another type, so a binding or a selector
   could not find them by name.
-- `KitBrushInfo` was missing from the theme. The fifth series of a chart and the fifth part of a `MeterGroup` used a
+- `MillworkBrushInfo` was missing from the theme. The fifth series of a chart and the fifth part of a `MeterGroup` used a
   color that did not follow the theme.
 - `RadarChart` stretched off center when zoomed, and drew axis labels and reference lines flat across the
   circle. Labels now follow the first spoke, reference lines are rings, and it no longer zooms.
@@ -150,9 +150,9 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - The `Snackbar` action was an unstyled framework button, unreadable on the snackbar surface.
 - `TopAppBar` reserved an empty navigation slot beside a bare title.
 - The list and feedback theme (`ListItem`, `Divider`, `Badge`, `Progress`,
-  `Snackbar`, `Dialog`, `Tooltip`) was never merged into `KitTheme`, so those controls rendered as
+  `Snackbar`, `Dialog`, `Tooltip`) was never merged into `MillworkTheme`, so those controls rendered as
   plain text outside their own tests.
-- A control derived from a Kit control keeps the Kit's look. Many lost their theme before.
+- A control derived from a Millwork control keeps Millwork's look. Many lost their theme before.
 - Charts, `PageIndicator`, the slider's range track and its marks redraw when the theme changes between light and dark.
 - `PullToRefresh` no longer refreshes when people drag a list that is scrolled down. The pull starts at the top.
 

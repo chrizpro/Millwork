@@ -2,8 +2,8 @@
 
 A logarithmic domain; minimum and maximum must both be positive.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class LogarithmicSliderScale : ISliderScale
@@ -35,4 +35,4 @@ public double ToPosition(double value, double minimum, double maximum);
 ## See also
 
 - [Slider component](/components/slider)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

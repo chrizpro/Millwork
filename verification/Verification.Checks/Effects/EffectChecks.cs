@@ -1,12 +1,12 @@
 using System.Diagnostics;
 using System.Reflection;
 using Avalonia.Controls;
-using K = global::AvaloniaControls.Kit.Controls;
+using K = global::Millwork.Controls;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 /// <summary>
-/// Checks that every public property the Kit adds to a control does something. A property passes when one
+/// Checks that every public property Millwork adds to a control does something. A property passes when one
 /// of its verification examples changes the picture, or when a written proof in this folder does.
 /// </summary>
 public static class EffectChecks
@@ -51,7 +51,7 @@ public static class EffectChecks
         return result.Failures.Count == 0 ? 0 : 1;
     }
 
-    /// <summary>The properties the Kit itself declares; Avalonia's own are Avalonia's to test.</summary>
+    /// <summary>The properties Millwork itself declares; Avalonia's own are Avalonia's to test.</summary>
     private static IEnumerable<PropertyInfo> PropertiesOf(Type type) => type
         .GetProperties(BindingFlags.Public | BindingFlags.Instance)
         .Where(p => p.DeclaringType!.Assembly == typeof(K.Button).Assembly && p.GetIndexParameters().Length == 0 && p.GetMethod?.IsPublic == true)
@@ -157,7 +157,7 @@ public static class Exceptions
         ("FileUploadEntry", "SizeText", "Written from Size, which never changes; StatusText shows it."),
         ("FileUploadEntry", "File", "The platform's file. Only a real file picker supplies one."),
         ("HierarchyNode", "Key", "Given to the constructor; every selection and expansion proof goes by it."),
-        ("HierarchyNode", "Data", "Carries the application's own object. The Kit never reads it."),
+        ("HierarchyNode", "Data", "Carries the application's own object. Millwork never reads it."),
         ("ToastItem", "Lifetime", "Set by the toast host when it makes the item; the host's Duration is what an app sets."),
     ];
 

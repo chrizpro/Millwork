@@ -2,8 +2,8 @@
 
 Two moments, each with its own offset from UTC. Either end can be open.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct DateTimeRange
@@ -37,4 +37,4 @@ public DateTimeRange(DateTimeOffset? Start, DateTimeOffset? End);
 ## See also
 
 - [TemporalRanges component](/components/temporal-ranges)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

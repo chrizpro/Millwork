@@ -13,10 +13,10 @@ For a single action, use a [Floating Action Button](/components/floating-action-
 ### Basic use
 
 ```xml
-<kit:SpeedDial IsOpen="{Binding IsCreateOpen, Mode=TwoWay}" Direction="Up">
-  <kit:SpeedDialAction Icon="▣" Content="Photo" Command="{Binding AddPhotoCommand}" />
-  <kit:SpeedDialAction Icon="▤" Content="Document" Command="{Binding AddDocumentCommand}" />
-</kit:SpeedDial>
+<mw:SpeedDial IsOpen="{Binding IsCreateOpen, Mode=TwoWay}" Direction="Up">
+  <mw:SpeedDialAction Icon="▣" Content="Photo" Command="{Binding AddPhotoCommand}" />
+  <mw:SpeedDialAction Icon="▤" Content="Document" Command="{Binding AddDocumentCommand}" />
+</mw:SpeedDial>
 ```
 
 <Example example="speed-dial" poster="/snapshots/fig-speed-dial-light.png" posterDark="/snapshots/fig-speed-dial-dark.png" :height="520" caption="Open upward with labels, left without labels, or keep the dial closed." />
@@ -43,14 +43,14 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `Direction` | [`SpeedDialDirection`](/csharp/speed-dial-direction) | `Up` | Up, Down, Left or Right. |
 | `Icon` | `object?` | `"+"` | Trigger content. |
 | `IsOpen` | `bool` | `false` | Whether actions are revealed; binds two-way. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `OpenIcon` | `object?` | `null` | The icon on the button while the actions are shown. When null, the icon stays the same. |
 | `OpenOnFocus` | `bool` | `false` | Shows the actions when the button gets the keyboard focus. |
 | `OpenOnHover` | `bool` | `false` | Shows the actions when the pointer is over the button. |
-| `SpeedDialAction.Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `SpeedDialAction.CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `SpeedDialAction.Content` | `object?` | `null` | The label of the action. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `SpeedDialAction.Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `SpeedDialAction.CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `SpeedDialAction.Content` | `object?` | `null` | The label of the action. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `SpeedDialAction.Icon` | `object?` | `null` | The glyph in the round button. |
 
 ### Methods
@@ -64,13 +64,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `SpeedDialAction.Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `SpeedDialAction.Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|SpeedDial`. A name with a colon is a state: add it to the type, as in `kit|SpeedDial:down`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|SpeedDial`. A name with a colon is a state: add it to the type, as in `mw|SpeedDial:down`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -87,14 +87,14 @@ Style the control through its type, `kit|SpeedDial`. A name with a colon is a st
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushFocusRing` | Border of the round in `SpeedDialAction:focus-visible`. |
-| `KitBrushForeground` | Text of `SpeedDialAction`. |
-| `KitBrushHover` | Background of the state in `SpeedDialAction:pointerover`. |
-| `KitBrushPressed` | Background of the state in `SpeedDialAction:pressed`. |
-| `KitBrushPrimary` | Background of `SpeedDial`. |
-| `KitBrushPrimaryText` | Text of the icon in `SpeedDialAction`. |
-| `KitBrushSurfaceRaised` | Background of `SpeedDialAction`; background of the label in `SpeedDialAction`. |
-| `KitFontSizeSm` | Text size of the content in `SpeedDialAction`. |
-| `KitRadiusSm` | Corners of the label in `SpeedDialAction`. |
-| `KitShadow1` | Shadow of the label in `SpeedDialAction`. |
-| `KitShadow2` | Shadow of the round in `SpeedDialAction`. |
+| `MillworkBrushFocusRing` | Border of the round in `SpeedDialAction:focus-visible`. |
+| `MillworkBrushForeground` | Text of `SpeedDialAction`. |
+| `MillworkBrushHover` | Background of the state in `SpeedDialAction:pointerover`. |
+| `MillworkBrushPressed` | Background of the state in `SpeedDialAction:pressed`. |
+| `MillworkBrushPrimary` | Background of `SpeedDial`. |
+| `MillworkBrushPrimaryText` | Text of the icon in `SpeedDialAction`. |
+| `MillworkBrushSurfaceRaised` | Background of `SpeedDialAction`; background of the label in `SpeedDialAction`. |
+| `MillworkFontSizeSm` | Text size of the content in `SpeedDialAction`. |
+| `MillworkRadiusSm` | Corners of the label in `SpeedDialAction`. |
+| `MillworkShadow1` | Shadow of the label in `SpeedDialAction`. |
+| `MillworkShadow2` | Shadow of the round in `SpeedDialAction`. |

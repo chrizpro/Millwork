@@ -145,14 +145,14 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="kit-example">
-    <div class="kit-example__bar">
-      <div class="kit-example__devices" role="group" aria-label="Preview device">
+  <div class="millwork-example">
+    <div class="millwork-example__bar">
+      <div class="millwork-example__devices" role="group" aria-label="Preview device">
         <button
           v-for="(entry, id) in DEVICES"
           :key="id"
           type="button"
-          class="kit-example__device"
+          class="millwork-example__device"
           :class="{ 'is-active': device === id }"
           :disabled="phoneOnly && id !== 'phone'"
           :aria-pressed="device === id"
@@ -162,7 +162,7 @@ onUnmounted(() => {
         <button
           v-if="isDeviceFrame"
           type="button"
-          class="kit-example__device kit-example__rotate"
+          class="millwork-example__device millwork-example__rotate"
           :class="{ 'is-active': landscape }"
           :aria-pressed="landscape"
           title="Rotate"
@@ -170,74 +170,74 @@ onUnmounted(() => {
         >&#10561;</button>
       </div>
 
-      <div class="kit-example__actions">
+      <div class="millwork-example__actions">
         <a
           v-if="running"
-          class="kit-example__link"
+          class="millwork-example__link"
           :href="url()"
           target="_blank"
           rel="noopener"
         >Full screen &#8599;</a>
 
-        <button v-if="running" type="button" class="kit-example__stop" @click="stop">Stop</button>
-        <button v-else type="button" class="kit-example__run" @click="start">Try it</button>
+        <button v-if="running" type="button" class="millwork-example__stop" @click="stop">Stop</button>
+        <button v-else type="button" class="millwork-example__run" @click="start">Try it</button>
       </div>
     </div>
 
-    <div ref="frame" class="kit-example__body">
+    <div ref="frame" class="millwork-example__body">
       <!-- Not running: the section's own figure, which is what "Try it" replaces in place. -->
-      <button v-if="!running" type="button" class="kit-example__poster" @click="start">
-        <img class="kit-example__img kit-example__img--light" :src="withBase(poster)" alt="" />
+      <button v-if="!running" type="button" class="millwork-example__poster" @click="start">
+        <img class="millwork-example__img millwork-example__img--light" :src="withBase(poster)" alt="" />
         <img
           v-if="posterDark"
-          class="kit-example__img kit-example__img--dark"
+          class="millwork-example__img millwork-example__img--dark"
           :src="withBase(posterDark)"
           alt=""
         />
       </button>
 
       <!-- Running on desktop: the app fills the column. -->
-      <div v-else-if="!isDeviceFrame" class="kit-example__fluid" :style="{ height: `${frameHeight}px` }">
+      <div v-else-if="!isDeviceFrame" class="millwork-example__fluid" :style="{ height: `${frameHeight}px` }">
         <iframe :src="src" :title="`${example} example`" loading="lazy" />
       </div>
 
       <!-- Running on a device: a fixed-size screen inside a neutral bezel, scaled to fit. -->
-      <div v-else class="kit-example__stage" :style="{ height: `${(size.height + 24) * scale}px` }">
+      <div v-else class="millwork-example__stage" :style="{ height: `${(size.height + 24) * scale}px` }">
         <div
-          class="kit-example__device-frame"
+          class="millwork-example__device-frame"
           :style="{
             width: `${size.width + 24}px`,
             height: `${size.height + 24}px`,
             transform: `scale(${scale})`,
           }"
         >
-          <div class="kit-example__screen">
+          <div class="millwork-example__screen">
             <iframe :src="src" :title="`${example} example`" loading="lazy" />
           </div>
         </div>
       </div>
     </div>
 
-    <p v-if="running && isDeviceFrame" class="kit-example__caption">
+    <p v-if="running && isDeviceFrame" class="millwork-example__caption">
       Real layout at {{ size.width }}&times;{{ size.height }} with touch input and compact density
       forced &mdash; the same code path a phone runs. Your mouse still fires hover states that a
       finger never would, and there is no system keyboard or safe-area inset here.
     </p>
 
-    <p v-else-if="caption && !running" class="kit-example__caption">{{ caption }}</p>
+    <p v-else-if="caption && !running" class="millwork-example__caption">{{ caption }}</p>
   </div>
 </template>
 
 <style scoped>
-.kit-example {
+.millwork-example {
   margin: 20px 0;
   border: 1px solid var(--vp-c-divider);
-  border-radius: var(--kit-radius-lg, 14px);
+  border-radius: var(--millwork-radius-lg, 14px);
   background: var(--vp-c-bg-soft);
   overflow: hidden;
 }
 
-.kit-example__bar {
+.millwork-example__bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -246,7 +246,7 @@ onUnmounted(() => {
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.kit-example__devices {
+.millwork-example__devices {
   display: flex;
   gap: 2px;
   padding: 2px;
@@ -254,7 +254,7 @@ onUnmounted(() => {
   background: var(--vp-c-bg-alt);
 }
 
-.kit-example__device {
+.millwork-example__device {
   padding: 4px 11px;
   border: 0;
   border-radius: 999px;
@@ -265,34 +265,34 @@ onUnmounted(() => {
   cursor: pointer;
 }
 
-.kit-example__device:hover {
+.millwork-example__device:hover {
   color: var(--vp-c-text-1);
 }
 
-.kit-example__device:disabled {
+.millwork-example__device:disabled {
   opacity: 0.38;
   cursor: not-allowed;
 }
 
-.kit-example__device.is-active {
+.millwork-example__device.is-active {
   background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
 }
 
-.kit-example__rotate {
+.millwork-example__rotate {
   padding: 4px 9px;
   font-size: 14px;
   line-height: 1;
 }
 
-.kit-example__actions {
+.millwork-example__actions {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.kit-example__link {
+.millwork-example__link {
   color: var(--vp-c-text-2);
   font-size: 12.5px;
   font-weight: 500;
@@ -300,12 +300,12 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 
-.kit-example__link:hover {
+.millwork-example__link:hover {
   color: var(--vp-c-text-1);
 }
 
-.kit-example__run,
-.kit-example__stop {
+.millwork-example__run,
+.millwork-example__stop {
   padding: 5px 14px;
   border: 0;
   border-radius: 999px;
@@ -314,27 +314,27 @@ onUnmounted(() => {
   cursor: pointer;
 }
 
-.kit-example__run {
-  background: var(--kit-brush-primary, var(--vp-c-brand-1));
-  color: var(--kit-brush-foreground-on-accent, #fff);
+.millwork-example__run {
+  background: var(--millwork-brush-primary, var(--vp-c-brand-1));
+  color: var(--millwork-brush-foreground-on-accent, #fff);
 }
 
-.kit-example__stop {
+.millwork-example__stop {
   background: transparent;
   border: 1px solid var(--vp-c-divider);
   color: var(--vp-c-text-2);
 }
 
-.kit-example__stop:hover {
+.millwork-example__stop:hover {
   color: var(--vp-c-text-1);
 }
 
-.kit-example__body {
-  background: var(--kit-brush-surface, var(--vp-c-bg));
+.millwork-example__body {
+  background: var(--millwork-brush-surface, var(--vp-c-bg));
 }
 
-.kit-example__fluid iframe,
-.kit-example__screen iframe {
+.millwork-example__fluid iframe,
+.millwork-example__screen iframe {
   display: block;
   width: 100%;
   height: 100%;
@@ -343,7 +343,7 @@ onUnmounted(() => {
 
 /* The poster is the section's own figure, so the still frame and the live frame are painted by the
    same controls. Clicking it is the same as pressing "Try it". */
-.kit-example__poster {
+.millwork-example__poster {
   display: block;
   width: 100%;
   padding: 10px 6px;
@@ -352,7 +352,7 @@ onUnmounted(() => {
   cursor: pointer;
 }
 
-.kit-example__img {
+.millwork-example__img {
   display: block;
   width: 100%;
   max-width: 100%;
@@ -360,28 +360,28 @@ onUnmounted(() => {
   margin-inline: auto;
 }
 
-.kit-example__img--dark {
+.millwork-example__img--dark {
   display: none;
 }
 
-.dark .kit-example__img--light {
+.dark .millwork-example__img--light {
   display: none;
 }
 
-.dark .kit-example__img--dark {
+.dark .millwork-example__img--dark {
   display: block;
 }
 
 /* The stage reserves the scaled height; the frame keeps its true pixel size so the app inside lays
    out at real device dimensions. */
-.kit-example__stage {
+.millwork-example__stage {
   display: flex;
   justify-content: center;
   padding: 16px 0;
   background: var(--vp-c-bg-alt);
 }
 
-.kit-example__device-frame {
+.millwork-example__device-frame {
   flex: none;
   padding: 12px;
   border-radius: 30px;
@@ -390,13 +390,13 @@ onUnmounted(() => {
   transform-origin: top center;
 }
 
-.dark .kit-example__device-frame {
+.dark .millwork-example__device-frame {
   background: #2a2a30;
 }
 
 /* Deliberately a plain bezel. A photorealistic handset would imply a fidelity this does not have,
    and would look dated long before the controls do. */
-.kit-example__screen {
+.millwork-example__screen {
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -404,7 +404,7 @@ onUnmounted(() => {
   background: var(--vp-c-bg);
 }
 
-.kit-example__caption {
+.millwork-example__caption {
   margin: 0;
   padding: 10px 14px 12px;
   border-top: 1px solid var(--vp-c-divider);

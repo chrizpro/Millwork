@@ -12,9 +12,9 @@ For many cards that load from a server, put them in a [Data View](/components/da
 ### Basic use
 
 ```xml
-<kit:Card Title="Quarterly report" Subtitle="Updated 2 minutes ago">
+<mw:Card Title="Quarterly report" Subtitle="Updated 2 minutes ago">
     <TextBlock Text="Revenue is up 12% on the previous quarter." TextWrapping="Wrap" />
-</kit:Card>
+</mw:Card>
 ```
 
 ### Surface
@@ -43,20 +43,20 @@ In the dark theme a raised card is lighter than the page, because a shadow is ha
   caption="Turn slots off one at a time — nothing leaves a gap behind it." />
 
 ```xml
-<kit:Card Title="Quarterly report" Subtitle="Updated 2 minutes ago" Icon="◆">
+<mw:Card Title="Quarterly report" Subtitle="Updated 2 minutes ago" Icon="◆">
     <TextBlock Text="Revenue is up 12% on the previous quarter." TextWrapping="Wrap" />
 
-    <kit:Card.Footer>
+    <mw:Card.Footer>
         <TextBlock Text="Source: finance warehouse" FontSize="12" />
-    </kit:Card.Footer>
+    </mw:Card.Footer>
 
-    <kit:Card.Actions>
+    <mw:Card.Actions>
         <StackPanel Orientation="Horizontal" Spacing="8">
-            <kit:Button Content="Dismiss" Variant="Text" Size="Small" />
-            <kit:Button Content="Open" Size="Small" />
+            <mw:Button Content="Dismiss" Variant="Text" Size="Small" />
+            <mw:Button Content="Open" Size="Small" />
         </StackPanel>
-    </kit:Card.Actions>
-</kit:Card>
+    </mw:Card.Actions>
+</mw:Card>
 ```
 
 `Title`, `Subtitle` and `Icon` fill the header. Set `Header` instead for content of your own. `ActionsAlignment` places the
@@ -72,12 +72,12 @@ actions at the `Start`, `Center` or `End`, or stretches them.
   caption="Move MediaPlacement around — the corner radius follows the media to whichever edge it lands on." />
 
 ```xml
-<kit:Card Title="Sales by region" MediaPlacement="Left" MediaSize="88">
-    <kit:Card.Media>
+<mw:Card Title="Sales by region" MediaPlacement="Left" MediaSize="88">
+    <mw:Card.Media>
         <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
-    </kit:Card.Media>
+    </mw:Card.Media>
     <TextBlock Text="Up 12% quarter on quarter." TextWrapping="Wrap" />
-</kit:Card>
+</mw:Card>
 ```
 
 Media reaches the edges of the card. `MediaPlacement` puts it on any side. `MediaSize` is its height at the top or bottom, and
@@ -93,10 +93,10 @@ its width at the left or right.
   caption="Run it, press the card, then turn the action strip on and press Open instead — the count does not move." />
 
 ```xml
-<kit:Card Title="Deployment"
-          IsClickable="True"
-          Command="{Binding OpenCommand}"
-          CommandParameter="{Binding Deployment}" />
+<mw:Card Title="Deployment"
+         IsClickable="True"
+         Command="{Binding OpenCommand}"
+         CommandParameter="{Binding Deployment}" />
 ```
 
 - `IsClickable` makes the whole card work like a button: it can be focused, responds to <kbd>Enter</kbd> and
@@ -126,14 +126,14 @@ can also be pressed, the arrow only expands.
   :height="520" />
 
 ```xml
-<kit:Card Title="Results" IsLoading="{Binding IsFirstLoad}" IsBusy="{Binding IsRefreshing}">
-    <kit:Card.EmptyContent>
+<mw:Card Title="Results" IsLoading="{Binding IsFirstLoad}" IsBusy="{Binding IsRefreshing}">
+    <mw:Card.EmptyContent>
         <StackPanel Spacing="8">
             <TextBlock Text="No results" HorizontalAlignment="Center" />
-            <kit:Button Content="Clear filters" Variant="Text" Size="Small" />
+            <mw:Button Content="Clear filters" Variant="Text" Size="Small" />
         </StackPanel>
-    </kit:Card.EmptyContent>
-</kit:Card>
+    </mw:Card.EmptyContent>
+</mw:Card>
 ```
 
 | Property | Use it | Shows |
@@ -147,7 +147,7 @@ can also be pressed, the arrow only expands.
 <Figure src="/snapshots/fig-card-sizes-light.png" dark="/snapshots/fig-card-sizes-dark.png" alt="Three cards with small, medium and large inner padding" />
 
 ```xml
-<kit:Card Size="Large" Title="Plan">...</kit:Card>
+<mw:Card Size="Large" Title="Plan">...</mw:Card>
 ```
 
 `Size` sets the room inside the card: 12 pixels for `Small` and 28 for `Large`. In a compact window a card has less padding
@@ -172,7 +172,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `BusyContent` | `object?` | `null` | Optional message shown beside the progress ring while `IsBusy` is set. |
 | `Command` | `ICommand?` | `null` | Command run when a clickable card is activated. |
 | `CommandParameter` | `object?` | `null` | Parameter passed to `Command`. |
-| `Content` | `object?` | `null` | The body of the card. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | The body of the card. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Elevation` | `int` | `1` | Shadow depth 0-4, clamped. Elevated variant only. |
 | `EmptyContent` | `object?` | `null` | Shown when Content is null and the card is not loading. |
 | `ExpandedContent` | `object?` | `null` | Content revealed when expanded. |
@@ -222,11 +222,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Card`. A name with a colon is a state: add it to the type, as in `kit|Card:busy`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Card`. A name with a colon is a state: add it to the type, as in `mw|Card:busy`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitCardChevronTheme` | The expand button in the header. |
+| `MillworkCardChevronTheme` | The expand button in the header. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -261,29 +261,29 @@ Style the control through its type, `kit|Card`. A name with a colon is a state: 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushFocusRing` | Border of the ring in `:focus-visible`. |
-| `KitBrushForeground` | Text; text of the title. |
-| `KitBrushForegroundMuted` | Text of the subtitle; text of the busy content. |
-| `KitBrushForegroundSubtle` | Text of the empty in `:empty`. |
-| `KitBrushOutline` | Background of the frame; border in `:outlined`, `:touch:clickable`. |
-| `KitBrushOutlineStrong` | Border in `:pointer:outlined:clickable:pointerover`. |
-| `KitBrushPrimarySubtle` | Background in `:selected`. |
-| `KitBrushScrim` | Background of the busy overlay. |
-| `KitBrushSelectionRing` | Border of the ring in `:selected`. |
-| `KitBrushSurfaceRaised` | Background; background of the frame. |
-| `KitBrushSurfaceSunken` | Background in `:pointer:clickable:pointerover`, `:pointer:selectable:pointerover`. |
-| `KitBrushSurfaceVariant` | Background in `:filled`. |
-| `KitBorderThin` | Border thickness. |
-| `KitCardPadding` | Padding. |
-| `KitCardPaddingCompact` | Padding in `:width-compact`. |
-| `KitFontSizeLg` | Text size of the title. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size of the subtitle. |
-| `KitRadiusLg` | Corners. |
-| `KitRadiusMd` | Corners in `:width-compact`. |
-| `KitRadiusPill` | Corners of the frame. |
-| `KitShadow0` | Shadow in `:elev-0`, `:outlined`, `:filled`. |
-| `KitShadow1` | Shadow in `:elev-1`, `:elevated:clickable:pressed`. |
-| `KitShadow2` | Shadow of the frame; shadow in `:elev-2`. |
-| `KitShadow3` | Shadow in `:elev-3`, `:pointer:elevated:clickable:pointerover`. |
-| `KitShadow4` | Shadow in `:elev-4`. |
+| `MillworkBrushFocusRing` | Border of the ring in `:focus-visible`. |
+| `MillworkBrushForeground` | Text; text of the title. |
+| `MillworkBrushForegroundMuted` | Text of the subtitle; text of the busy content. |
+| `MillworkBrushForegroundSubtle` | Text of the empty in `:empty`. |
+| `MillworkBrushOutline` | Background of the frame; border in `:outlined`, `:touch:clickable`. |
+| `MillworkBrushOutlineStrong` | Border in `:pointer:outlined:clickable:pointerover`. |
+| `MillworkBrushPrimarySubtle` | Background in `:selected`. |
+| `MillworkBrushScrim` | Background of the busy overlay. |
+| `MillworkBrushSelectionRing` | Border of the ring in `:selected`. |
+| `MillworkBrushSurfaceRaised` | Background; background of the frame. |
+| `MillworkBrushSurfaceSunken` | Background in `:pointer:clickable:pointerover`, `:pointer:selectable:pointerover`. |
+| `MillworkBrushSurfaceVariant` | Background in `:filled`. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkCardPadding` | Padding. |
+| `MillworkCardPaddingCompact` | Padding in `:width-compact`. |
+| `MillworkFontSizeLg` | Text size of the title. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size of the subtitle. |
+| `MillworkRadiusLg` | Corners. |
+| `MillworkRadiusMd` | Corners in `:width-compact`. |
+| `MillworkRadiusPill` | Corners of the frame. |
+| `MillworkShadow0` | Shadow in `:elev-0`, `:outlined`, `:filled`. |
+| `MillworkShadow1` | Shadow in `:elev-1`, `:elevated:clickable:pressed`. |
+| `MillworkShadow2` | Shadow of the frame; shadow in `:elev-2`. |
+| `MillworkShadow3` | Shadow in `:elev-3`, `:pointer:elevated:clickable:pointerover`. |
+| `MillworkShadow4` | Shadow in `:elev-4`. |

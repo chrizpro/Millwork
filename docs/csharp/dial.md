@@ -2,8 +2,8 @@
 
 An instrument dial: a bounded value read against a scale and needle.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Dial : RangeBase
@@ -68,7 +68,7 @@ The value follows the angle of the pointer around the center.
 | --- | --- | --- |
 | `Decrease()` | `bool` | Moves one effective step counter-clockwise. |
 | `Increase()` | `bool` | Moves one effective step clockwise. |
-| `OnValueCommitted(RangeValueCommittedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `ValueCommitted`. |
+| `OnValueCommitted(RangeValueCommittedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `ValueCommitted`. |
 | `SetDialValue(double)` | `bool` | Requests a value through snapping, clamping, and the configured policy. |
 
 ::: details Declarations
@@ -97,4 +97,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Dial component](/components/dial)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

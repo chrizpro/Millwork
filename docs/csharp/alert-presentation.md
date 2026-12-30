@@ -2,8 +2,8 @@
 
 How an `Alert` is presented.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum AlertPresentation
@@ -14,7 +14,7 @@ public enum AlertPresentation
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Alert { Presentation = AlertPresentation.Inline };
 ```
@@ -32,4 +32,4 @@ var control = new Alert { Presentation = AlertPresentation.Inline };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

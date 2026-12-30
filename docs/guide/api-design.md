@@ -3,12 +3,12 @@
 The controls follow the same conventions, so what you learn from one applies to the next. They are ordinary Avalonia
 controls: everything you know about binding, styles and templates works here.
 
-<div class="kit-api-path" role="list" aria-label="The five parts of a control's API">
-  <div class="kit-api-path__item" role="listitem"><strong>Properties</strong><span>what a control is or has</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Methods</strong><span>do something now</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Events</strong><span>what happened, or is about to</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Templates</strong><span>what is drawn</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Overrides</strong><span>how a subclass decides</span></div>
+<div class="millwork-api-path" role="list" aria-label="The five parts of a control's API">
+  <div class="millwork-api-path__item" role="listitem"><strong>Properties</strong><span>what a control is or has</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Methods</strong><span>do something now</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Events</strong><span>what happened, or is about to</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Templates</strong><span>what is drawn</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Overrides</strong><span>how a subclass decides</span></div>
 </div>
 
 ## Properties
@@ -16,7 +16,7 @@ controls: everything you know about binding, styles and templates works here.
 State that lasts is a property, so it can be bound, styled and animated:
 
 ```xml
-<kit:Sheet IsOpen="{Binding IsFiltersOpen}" Detent="Half" IsDismissable="True" />
+<mw:Sheet IsOpen="{Binding IsFiltersOpen}" Detent="Half" IsDismissable="True" />
 ```
 
 A property that a person can change through the control, such as a selection, a value or `IsOpen`, binds two-way unless you
@@ -57,7 +57,7 @@ events.
 Controls publish a command where a button in your view would need one. It disables that button by itself:
 
 ```xml
-<kit:Button Content="Back" Command="{Binding #Stack.BackCommand}" />
+<mw:Button Content="Back" Command="{Binding #Stack.BackCommand}" />
 ```
 
 ## Events
@@ -79,11 +79,11 @@ handling keys yourself.
 A region takes a control, or data with a template for it:
 
 ```xml
-<kit:Card>
-    <kit:Card.Header>
+<mw:Card>
+    <mw:Card.Header>
         <views:AccountSummary />
-    </kit:Card.Header>
-</kit:Card>
+    </mw:Card.Header>
+</mw:Card>
 ```
 
 The controls have no fixed look. Behavior is in C#, and the look is in a `ControlTheme` that you can adjust or replace. The
@@ -97,7 +97,7 @@ A subclass can take over a decision (`CanCommitSelection`) or a moment (`OnClosi
 ## Base classes
 
 Controls derive from the Avalonia control they specialize: `TextField` is a `TextBox`, `Dropdown` is a `ComboBox`, and
-`Tabs` is a `TabControl`. Code that works with the Avalonia control also works with the Kit's.
+`Tabs` is a `TabControl`. Code that works with the Avalonia control also works with Millwork's.
 
 This is why there is no `Field` base class. The fields share their properties instead: `TextField.LabelProperty` and
 `Dropdown.LabelProperty` are the same property, defined by [`FieldProperties`](/csharp/field-properties). The charts, and

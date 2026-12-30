@@ -11,7 +11,7 @@ control will do:
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Validation;
+using Millwork.Validation;
 using Xunit;
 
 public class ZipCodeRuleTests
@@ -107,7 +107,7 @@ button.
 ## Testing your XAML
 
 The documentation's own examples are compiled into this repository's test project and exercised:
-`AvaloniaControls.Kit.Tests/RecipeSamples/ValidationSampleView.axaml` is the sign-up form shown on
+`Millwork.Tests/RecipeSamples/ValidationSampleView.axaml` is the sign-up form shown on
 [A sign-up form](/validation/sign-up-form), and `ValidationTests` loads it, types into it and
 presses Submit. If the sample stopped building, or stopped behaving as the page says, the suite
 would fail.

@@ -2,8 +2,8 @@
 
 ChartOrientation.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ChartOrientation
@@ -14,7 +14,7 @@ public enum ChartOrientation
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new BarChart { Orientation = ChartOrientation.Vertical };
 ```
@@ -32,4 +32,4 @@ var control = new BarChart { Orientation = ChartOrientation.Vertical };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

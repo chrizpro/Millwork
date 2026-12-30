@@ -2,8 +2,8 @@
 
 A person or entity representation with image, initials fallback, and optional presence status.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Avatar : ContentControl
@@ -17,7 +17,7 @@ public class Avatar : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var avatar = new Avatar
 {
@@ -68,4 +68,4 @@ var avatar = new Avatar
 ## See also
 
 - [Avatar component](/components/avatar)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

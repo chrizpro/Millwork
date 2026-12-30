@@ -8,16 +8,16 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using AvaloniaControls.Kit.Controls;
-using Calendar = AvaloniaControls.Kit.Controls.Calendar;
+using Millwork.Controls;
+using Calendar = Millwork.Controls.Calendar;
 using CheckBox = Avalonia.Controls.CheckBox;
-using DataGrid = AvaloniaControls.Kit.Controls.DataGrid;
-using DataGridCell = AvaloniaControls.Kit.Controls.DataGridCell;
-using DataGridColumn = AvaloniaControls.Kit.Controls.DataGridColumn;
-using DataGridColumnHeader = AvaloniaControls.Kit.Controls.DataGridColumnHeader;
-using DataGridSelectionMode = AvaloniaControls.Kit.Controls.DataGridSelectionMode;
+using DataGrid = Millwork.Controls.DataGrid;
+using DataGridCell = Millwork.Controls.DataGridCell;
+using DataGridColumn = Millwork.Controls.DataGridColumn;
+using DataGridColumnHeader = Millwork.Controls.DataGridColumnHeader;
+using DataGridSelectionMode = Millwork.Controls.DataGridSelectionMode;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {

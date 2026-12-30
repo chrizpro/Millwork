@@ -2,8 +2,8 @@
 
 Shows one field's message, for a control with nowhere of its own to show it: a check box, a switch, a chip group.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ValidationMessage : TemplatedControl
@@ -35,4 +35,4 @@ public class ValidationMessage : TemplatedControl
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

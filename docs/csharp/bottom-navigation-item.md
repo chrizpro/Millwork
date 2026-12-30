@@ -2,8 +2,8 @@
 
 One destination in a BottomNavigation.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class BottomNavigationItem : ListBoxItem
@@ -40,4 +40,4 @@ public class BottomNavigationItem : ListBoxItem
 ## See also
 
 - [BottomNavigation component](/components/bottom-navigation)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

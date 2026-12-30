@@ -13,14 +13,14 @@ sections, show them all, or use [Tabs](/components/tabs).
 ### Basic use
 
 ```xml
-<kit:Accordion>
-  <kit:AccordionItem Header="What is included?" IsExpanded="True">
+<mw:Accordion>
+  <mw:AccordionItem Header="What is included?" IsExpanded="True">
     Every plan includes desktop, mobile and browser support.
-  </kit:AccordionItem>
-  <kit:AccordionItem Header="Can I change plans?">
+  </mw:AccordionItem>
+  <mw:AccordionItem Header="Can I change plans?">
     Yes. Changes take effect at the next billing cycle.
-  </kit:AccordionItem>
-</kit:Accordion>
+  </mw:AccordionItem>
+</mw:Accordion>
 ```
 
 <Example example="accordion" poster="/snapshots/fig-accordion-light.png" posterDark="/snapshots/fig-accordion-dark.png" :height="460" caption="Opening one item closes the previous item." />
@@ -30,10 +30,10 @@ Opening a section closes the one that was open. Set `AllowMultiple="True"` to le
 ### A single section
 
 ```xml
-<kit:AccordionItem Header="Advanced settings" Subtitle="Optional controls"
-                   IsExpanded="{Binding ShowAdvanced, Mode=TwoWay}">
-  <kit:Switch Content="Use compact spacing" />
-</kit:AccordionItem>
+<mw:AccordionItem Header="Advanced settings" Subtitle="Optional controls"
+                  IsExpanded="{Binding ShowAdvanced, Mode=TwoWay}">
+  <mw:Switch Content="Use compact spacing" />
+</mw:AccordionItem>
 ```
 
 <Example example="accordion-item" poster="/snapshots/fig-accordion-item-light.png" posterDark="/snapshots/fig-accordion-item-dark.png" :height="380" caption="An open panel and a closed panel share the same header treatment." />
@@ -45,7 +45,7 @@ Opening a section closes the one that was open. Set `AllowMultiple="True"` to le
 <Figure src="/snapshots/fig-accordion-variants-light.png" dark="/snapshots/fig-accordion-variants-dark.png" alt="Accordions in the outlined, plain and filled variants" />
 
 ```xml
-<kit:Accordion Variant="Plain">...</kit:Accordion>
+<mw:Accordion Variant="Plain">...</mw:Accordion>
 ```
 
 `Variant` is `Outlined`, with a border around each section, `Plain`, with a line between them, or `Filled`, with a tinted
@@ -54,11 +54,11 @@ surface. Set it on the accordion and all of its sections follow.
 ### Icon and spacing
 
 ```xml
-<kit:AccordionItem Header="Advanced" HeaderPadding="12,6"
-                   ContentPadding="12,4,12,8" ShowDivider="False"
-                   ExpandIcon="+" CollapseIcon="−">
+<mw:AccordionItem Header="Advanced" HeaderPadding="12,6"
+                  ContentPadding="12,4,12,8" ShowDivider="False"
+                  ExpandIcon="+" CollapseIcon="−">
   <TextBox Watermark="Optional setting" />
-</kit:AccordionItem>
+</mw:AccordionItem>
 ```
 
 `ExpandIcon` and `CollapseIcon` take text or a control. `ShowExpandIcon="False"` removes the icon, and `ShowDivider` the line
@@ -80,7 +80,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `AccordionItem.CollapseIcon` | `object?` | `null` | Indicator content when expanded, used together with `ExpandIcon`. |
-| `AccordionItem.Content` | `object?` | `null` | Body content and its template. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `AccordionItem.Content` | `object?` | `null` | Body content and its template. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `AccordionItem.ContentPadding` | `Thickness` | `16,4,16,16` | Padding around the disclosed content. |
 | `AccordionItem.ExpandIcon` | `object?` | `null` | Indicator content when collapsed. Unset, an arrow is drawn that turns over when the panel opens. |
 | `AccordionItem.HeaderPadding` | `Thickness` | `16,12,16,12` | Padding around the header. |
@@ -93,10 +93,10 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `AllowMultiple` | `bool` | `false` | Allows several panels to remain open. |
 | `ExpandedIndex` | `int` | `-1` | Two-way index of the first open panel. Set -1 to collapse all; in multiple mode selecting another index leaves existing panels open. |
 | `IsCollapsible` | `bool` | `true` | When false, requests to collapse the last open panel are rejected. Switching panels remains allowed. |
-| `Items` | `ItemCollection` | `empty` | AccordionItem controls in disclosure order. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `Items` | `ItemCollection` | `empty` | AccordionItem controls in disclosure order. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ItemSpacing` | `double` | `8` | Nonnegative gap between panels; zero creates a joined group. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `Variant` | [`AccordionVariant`](/csharp/accordion-variant) | `Outlined` | Outlined, Plain or Filled items. |
 
 ### Methods
@@ -124,7 +124,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Accordion`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Accordion`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -146,10 +146,10 @@ Style the control through its type, `kit|Accordion`. A name that starts with `Ki
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForeground` | Text of `AccordionItem`. |
-| `KitBrushForegroundMuted` | Text of the subtitle in `AccordionItem`; text of the chevron in `AccordionItem`; line of the arrow in `AccordionItem`. |
-| `KitBrushOutline` | Border of `AccordionItem`. |
-| `KitBrushSurfaceRaised` | Background of `AccordionItem`. |
-| `KitBrushSurfaceVariant` | Background of `AccordionItem:filled`. |
-| `KitFontSizeSm` | Text size of the subtitle in `AccordionItem`. |
-| `KitRadiusMd` | Corners of `AccordionItem`. |
+| `MillworkBrushForeground` | Text of `AccordionItem`. |
+| `MillworkBrushForegroundMuted` | Text of the subtitle in `AccordionItem`; text of the chevron in `AccordionItem`; line of the arrow in `AccordionItem`. |
+| `MillworkBrushOutline` | Border of `AccordionItem`. |
+| `MillworkBrushSurfaceRaised` | Background of `AccordionItem`. |
+| `MillworkBrushSurfaceVariant` | Background of `AccordionItem:filled`. |
+| `MillworkFontSizeSm` | Text size of the subtitle in `AccordionItem`. |
+| `MillworkRadiusMd` | Corners of `AccordionItem`. |

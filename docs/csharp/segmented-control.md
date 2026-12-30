@@ -2,8 +2,8 @@
 
 A track of mutually exclusive segments, one of which is selected.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SegmentedControl : ListBox
@@ -45,7 +45,7 @@ Items, selection and arrow keys come from Avalonia's ListBox.
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `OnSelectionCommitted(IndexSelectionChangedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `SelectionCommitted`. |
+| `OnSelectionCommitted(IndexSelectionChangedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `SelectionCommitted`. |
 | `SelectIndex(int)` | `bool` | Selects a segment by index. |
 | `SelectNext()` | `bool` | Selects the next segment. |
 | `SelectPrevious()` | `bool` | Selects the previous segment. |
@@ -76,4 +76,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [SegmentedControl component](/components/segmented-control)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

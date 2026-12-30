@@ -2,8 +2,8 @@
 
 A visible node and how deep it is, as a tree view lists it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class HierarchyRow
@@ -37,4 +37,4 @@ public HierarchyRow(HierarchyNode node, int depth);
 ## See also
 
 - [TreeSelect component](/components/tree-select)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

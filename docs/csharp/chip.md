@@ -2,8 +2,8 @@
 
 A compact pill for a filter, a choice or an entered value. Toggles like a filter chip by default; turn IsSelectable off and IsRemovable on for an input chip.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Chip : ToggleButton
@@ -17,7 +17,7 @@ public class Chip : ToggleButton
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var chip = new Chip
 {
@@ -73,7 +73,7 @@ chip.Removed += (_, _) => System.Diagnostics.Debug.WriteLine("Removed");
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Invoke()` | `bool` | Activates the chip through its normal click/command path. |
-| `OnRemoved()` <span class="kit-access">protected</span> | `void` | Raises `Removed`. Override to customize a reusable chip family. |
+| `OnRemoved()` <span class="millwork-access">protected</span> | `void` | Raises `Removed`. Override to customize a reusable chip family. |
 | `RequestRemove()` | `bool` | Invokes the remove command and event without removing the control from its parent. |
 
 ## Events
@@ -93,4 +93,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Chip component](/components/chip)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

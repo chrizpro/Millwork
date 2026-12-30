@@ -2,8 +2,8 @@
 
 A surface that groups related content. Beyond the usual content slot it offers a header with title/subtitle/icon, a media slot, a footer, an action strip, three surface variants with an elevation ramp, optional click and selection behavior, an expandable region, and loading, busy and empty states.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Card : ContentControl
@@ -17,7 +17,7 @@ public class Card : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var card = new Card
 {
@@ -121,9 +121,9 @@ Every part is optional, and a part that is not set takes no room.
 | `Activate()` | `bool` | Activates the card exactly as pointer or keyboard input would. |
 | `Collapse()` | `bool` | Closes the expandable region. |
 | `Expand()` | `bool` | Opens the expandable region. |
-| `OnActivated()` <span class="kit-access">protected</span> | `void` | Raises the clickable card event. Override to add reusable activation behavior. |
-| `OnCollapsing(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Collapsing`. |
-| `OnExpanding(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Expanding`. |
+| `OnActivated()` <span class="millwork-access">protected</span> | `void` | Raises the clickable card event. Override to add reusable activation behavior. |
+| `OnCollapsing(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Collapsing`. |
+| `OnExpanding(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Expanding`. |
 | `ToggleExpansion()` | `bool` | Toggles the expandable region. |
 
 ::: details Declarations
@@ -161,4 +161,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Card component](/components/card)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

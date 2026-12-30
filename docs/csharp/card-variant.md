@@ -2,8 +2,8 @@
 
 Surface treatment of a `Card`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum CardVariant
@@ -14,7 +14,7 @@ public enum CardVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Card { Variant = CardVariant.Elevated };
 ```
@@ -33,4 +33,4 @@ var control = new Card { Variant = CardVariant.Elevated };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

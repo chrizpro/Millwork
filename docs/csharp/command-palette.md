@@ -2,8 +2,8 @@
 
 Search/rank grouped commands, execute with policies, and compose with the existing modal dialog.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class CommandPalette : UserControl
@@ -44,7 +44,7 @@ public class CommandPalette : UserControl
 | --- | --- | --- |
 | `CancelExecution()` | `void` | Cancels the entry that is running, if it supports that. |
 | `CreateDialog(string)` | [`Dialog`](/csharp/dialog) | Add the returned dialog to the host visual tree; Open/Close retain the existing dialog focus contract. |
-| `DefaultScore(CommandEntry, string)` <span class="kit-access">static</span> | `double` | The built-in ranking: 0 for no match, more for a better one. Call it from `Score` to adjust it. |
+| `DefaultScore(CommandEntry, string)` <span class="millwork-access">static</span> | `double` | The built-in ranking: 0 for no match, more for a better one. Call it from `Score` to adjust it. |
 | `ExecuteAsync(CommandEntry)` | `Task<bool>` | Runs an entry. Returns false when it is unavailable, fails, or is canceled. |
 | `FocusQuery()` | `void` | Puts the cursor in the search field. |
 | `RefreshResults()` | `void` | Searches again. Call it when whether a command is available depends on something the palette cannot see. |
@@ -70,4 +70,4 @@ public void RefreshResults();
 ## See also
 
 - [CommandPalette component](/components/command-palette)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

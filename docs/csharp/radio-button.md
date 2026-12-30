@@ -2,8 +2,8 @@
 
 A themed radio button that retains Avalonia's standard group selection behavior.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class RadioButton : Avalonia.Controls.RadioButton
@@ -17,8 +17,8 @@ public class RadioButton : Avalonia.Controls.RadioButton
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
-using RadioButton = AvaloniaControls.Kit.Controls.RadioButton; // Avalonia has one too.
+using Millwork.Controls;
+using RadioButton = Millwork.Controls.RadioButton; // Avalonia has one too.
 
 var monthly = new RadioButton
 {
@@ -53,4 +53,4 @@ var monthly = new RadioButton
 ## See also
 
 - [RadioButton component](/components/radio-button)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

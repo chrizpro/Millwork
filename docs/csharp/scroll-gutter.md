@@ -2,8 +2,8 @@
 
 Lets a scroll viewer reach into the padding on its right, so the scroll bar runs there instead of over the content. Put the same amount of margin on the right of the content.
 
-**Namespace:** `AvaloniaControls.Kit.Primitives`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Primitives`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ScrollGutter : Decorator
@@ -37,4 +37,4 @@ A negative margin would do this for a fixed size, but layout subtracts it twice 
 
 ## See also
 
-- [AvaloniaControls.Kit.Primitives namespace](/csharp/namespaces/primitives)
+- [Millwork.Primitives namespace](/csharp/namespaces/primitives)

@@ -2,8 +2,8 @@
 
 A disclosure panel with an independent header and body: one item of an Accordion, or a standalone panel.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class AccordionItem : HeaderedContentControl
@@ -57,10 +57,10 @@ public class AccordionItem : HeaderedContentControl
 | --- | --- | --- |
 | `Collapse()` | `void` | Closes the body while preserving an existing binding. |
 | `Expand()` | `void` | Opens the body while preserving an existing binding. |
-| `OnCollapsed()` <span class="kit-access">protected</span> | `void` | Raises `Collapsed`. Override for a reusable panel family. |
-| `OnCollapsing(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises the cancelable closing event. |
-| `OnExpanded()` <span class="kit-access">protected</span> | `void` | Raises `Expanded`. Override for a reusable panel family. |
-| `OnExpanding(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises the cancelable opening event. |
+| `OnCollapsed()` <span class="millwork-access">protected</span> | `void` | Raises `Collapsed`. Override for a reusable panel family. |
+| `OnCollapsing(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises the cancelable closing event. |
+| `OnExpanded()` <span class="millwork-access">protected</span> | `void` | Raises `Expanded`. Override for a reusable panel family. |
+| `OnExpanding(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises the cancelable opening event. |
 | `Toggle()` | `void` | Changes the disclosure state. |
 
 ::: details Declarations
@@ -98,4 +98,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [AccordionItem component](/components/accordion)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

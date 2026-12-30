@@ -2,8 +2,8 @@
 
 Why a `Sheet` was asked to close.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SheetCloseReason
@@ -28,4 +28,4 @@ public enum SheetCloseReason
 ## See also
 
 - [Sheet component](/components/sheet)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -11,10 +11,10 @@ where seeing them in the same place is the point.
 <Example example="compare" poster="/snapshots/fig-compare-light.png" posterDark="/snapshots/fig-compare-dark.png" :height="620" caption="Drag the divider, or press anywhere on the picture. Focus it and use the arrow keys." />
 
 ```xml
-<kit:Compare FirstLabel="Before" SecondLabel="After" Width="440" Height="260">
-  <kit:Compare.First><Image Source="before.jpg" Stretch="UniformToFill" /></kit:Compare.First>
-  <kit:Compare.Second><Image Source="after.jpg" Stretch="UniformToFill" /></kit:Compare.Second>
-</kit:Compare>
+<mw:Compare FirstLabel="Before" SecondLabel="After" Width="440" Height="260">
+  <mw:Compare.First><Image Source="before.jpg" Stretch="UniformToFill" /></mw:Compare.First>
+  <mw:Compare.Second><Image Source="after.jpg" Stretch="UniformToFill" /></mw:Compare.Second>
+</mw:Compare>
 ```
 
 `First` shows on the left and `Second` on the right. Both are laid out at the full size of the control, so they
@@ -26,7 +26,7 @@ right edge and only `First` showing. It binds two-way. `PositionCommitted` fires
 finishes, with the final position, which is the moment to save it.
 
 ```xml
-<kit:Compare Position="{Binding Split, Mode=TwoWay}" Orientation="Vertical" ShowHandle="False" />
+<mw:Compare Position="{Binding Split, Mode=TwoWay}" Orientation="Vertical" ShowHandle="False" />
 ```
 
 ### Direction and handle
@@ -88,14 +88,14 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Compare`. A name with a colon is a state: add it to the type, as in `kit|Compare:dragging`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Compare`. A name with a colon is a state: add it to the type, as in `mw|Compare:dragging`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushOutline` | The border around the comparison. |
-| `KitBrushForegroundOnAccent` | The divider line. |
-| `KitBrushSurfaceRaised` | The round grip. |
-| `KitBrushFocusRing` | The border and grip when focused from the keyboard. |
+| `MillworkBrushOutline` | The border around the comparison. |
+| `MillworkBrushForegroundOnAccent` | The divider line. |
+| `MillworkBrushSurfaceRaised` | The round grip. |
+| `MillworkBrushFocusRing` | The border and grip when focused from the keyboard. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -112,13 +112,13 @@ Style the control through its type, `kit|Compare`. A name with a colon is a stat
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushFocusRing` | Border in `:focus-visible`; border of the handle in `:focus-visible`. |
-| `KitBrushForeground` | Text of the grip. |
-| `KitBrushForegroundOnAccent` | Background of the line. |
-| `KitBrushOutline` | Border. |
-| `KitBrushOutlineStrong` | Border of the handle. |
-| `KitBrushPrimarySubtle` | Background of the handle in `:dragging`. |
-| `KitBrushSurfaceRaised` | Background of the handle. |
-| `KitBrushSurfaceVariant` | Background. |
-| `KitFontSizeSm` | Text size of the text. |
-| `KitRadiusMd` | Corners. |
+| `MillworkBrushFocusRing` | Border in `:focus-visible`; border of the handle in `:focus-visible`. |
+| `MillworkBrushForeground` | Text of the grip. |
+| `MillworkBrushForegroundOnAccent` | Background of the line. |
+| `MillworkBrushOutline` | Border. |
+| `MillworkBrushOutlineStrong` | Border of the handle. |
+| `MillworkBrushPrimarySubtle` | Background of the handle in `:dragging`. |
+| `MillworkBrushSurfaceRaised` | Background of the handle. |
+| `MillworkBrushSurfaceVariant` | Background. |
+| `MillworkFontSizeSm` | Text size of the text. |
+| `MillworkRadiusMd` | Corners. |

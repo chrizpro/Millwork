@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork"
+             xmlns:models="clr-namespace:Millwork.Tests.RecipeSamples"
+             xmlns:vm="clr-namespace:Millwork.Tests.RecipeSamples"
+             x:Class="Millwork.Tests.RecipeSamples.PeopleRecipeView"
+             x:DataType="vm:PeopleViewModel" x:CompileBindings="True">
+<mw:Dropdown x:Name="OwnerPicker" Label="Project owner"
+             PlaceholderText="Choose a person"
+             ItemsSource="{Binding People}"
+             SelectedItem="{Binding Owner, Mode=TwoWay}">
+  <mw:Dropdown.ItemTemplate>
+    <DataTemplate DataType="models:Person">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+        <mw:Avatar Initials="{Binding Initials}" />
+        <StackPanel Grid.Column="1" Spacing="2">
+          <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Team}" TextWrapping="Wrap" />
+          <TextBlock Text="Archived — unavailable"
+                     IsVisible="{Binding IsArchived}" />
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+  </mw:Dropdown.ItemTemplate>
+</mw:Dropdown>
+</UserControl>

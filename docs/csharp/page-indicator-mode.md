@@ -2,8 +2,8 @@
 
 Page indicator presentations.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum PageIndicatorMode
@@ -27,4 +27,4 @@ public enum PageIndicatorMode
 ## See also
 
 - [PageIndicator component](/components/page-indicator)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

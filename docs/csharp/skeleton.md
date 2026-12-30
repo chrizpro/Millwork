@@ -2,8 +2,8 @@
 
 A shimmering placeholder block, used to sketch the shape of content that has not loaded yet. Card composes several of these to mirror its own slot layout while IsLoading is set.
 
-**Namespace:** `AvaloniaControls.Kit.Primitives`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Primitives`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Skeleton : ContentControl
@@ -38,4 +38,4 @@ public class Skeleton : ContentControl
 ## See also
 
 - [Skeleton component](/components/skeleton)
-- [AvaloniaControls.Kit.Primitives namespace](/csharp/namespaces/primitives)
+- [Millwork.Primitives namespace](/csharp/namespaces/primitives)

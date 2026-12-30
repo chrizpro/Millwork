@@ -2,8 +2,8 @@
 
 Shape of a skeleton placeholder.
 
-**Namespace:** `AvaloniaControls.Kit.Primitives`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Primitives`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SkeletonVariant
@@ -14,7 +14,7 @@ public enum SkeletonVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Primitives;
+using Millwork.Primitives;
 
 var control = new Skeleton { Variant = SkeletonVariant.Rounded };
 ```
@@ -33,4 +33,4 @@ var control = new Skeleton { Variant = SkeletonVariant.Rounded };
 
 ## See also
 
-- [AvaloniaControls.Kit.Primitives namespace](/csharp/namespaces/primitives)
+- [Millwork.Primitives namespace](/csharp/namespaces/primitives)

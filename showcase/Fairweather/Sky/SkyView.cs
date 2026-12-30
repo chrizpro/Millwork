@@ -5,7 +5,7 @@ using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Rendering.SceneGraph;
 using Avalonia.Skia;
-using AvaloniaControls.Kit;
+using Millwork;
 using SkiaSharp;
 
 namespace Fairweather.Sky;
@@ -65,7 +65,7 @@ public sealed class SkyView : Control
         if (change.Property == WordProperty) { _wordAge = _attached && !IsStill ? 0 : 1; _shownWord = Word; }
     }
 
-    private bool IsStill => _weather.IsPaused || KitPreferences.GetReduceMotion(this);
+    private bool IsStill => _weather.IsPaused || MillworkPreferences.GetReduceMotion(this);
 
     protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
     {

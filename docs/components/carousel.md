@@ -19,11 +19,11 @@ People often miss what is on the later pages, so do not put anything there that 
   caption="Swipe or drag between the pages, press a dot, and try the arrows and automatic movement." />
 
 ```xml
-<kit:Carousel SelectedIndex="{Binding Page}">
+<mw:Carousel SelectedIndex="{Binding Page}">
     <views:WelcomeView />
     <views:FeaturesView />
     <views:SignInView />
-</kit:Carousel>
+</mw:Carousel>
 ```
 
 `SelectedIndex` binds two-way. To create pages from a collection, set `ItemsSource` and `ItemTemplate`.
@@ -31,9 +31,9 @@ People often miss what is on the later pages, so do not put anything there that 
 ### Arrows
 
 ```xml
-<kit:Carousel ShowArrows="True" IsLooping="True">
+<mw:Carousel ShowArrows="True" IsLooping="True">
     ...
-</kit:Carousel>
+</mw:Carousel>
 ```
 
 `ShowArrows` draws a button at each side, for people with a mouse. Each arrow disables itself at the first or last page, unless
@@ -42,22 +42,22 @@ People often miss what is on the later pages, so do not put anything there that 
 ### Moving by itself
 
 ```xml
-<kit:Carousel AutoPlay="True" AutoPlayInterval="0:0:5" IsPaused="{Binding Paused}">
+<mw:Carousel AutoPlay="True" AutoPlayInterval="0:0:5" IsPaused="{Binding Paused}">
     ...
-</kit:Carousel>
+</mw:Carousel>
 ```
 
 `AutoPlay` shows each page for `AutoPlayInterval` and then starts again from the first. It waits while the pointer is over it, while focus
 is inside it and while a finger is down. A small button beside the dots pauses it, and `IsPaused` does the same from your
 view model.
 
-It does not move when people have asked for less motion (`KitPreferences.ReduceMotion`). Avoid it for text that people need to
+It does not move when people have asked for less motion (`MillworkPreferences.ReduceMotion`). Avoid it for text that people need to
 read.
 
 ### The dots
 
 ```xml
-<kit:PageIndicator Count="4" SelectedIndex="{Binding Step}" />
+<mw:PageIndicator Count="4" SelectedIndex="{Binding Step}" />
 ```
 
 The dots are a control of their own, the [Page Indicator](/components/page-indicator). `IndicatorMode` changes them to text or a progress track, and `ShowIndicator="False"`
@@ -83,11 +83,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsLooping` | `bool` | `false` | Wraps swipe and MoveNext/MovePrevious at either end. |
 | `IsPaused` | `bool` | `false` | Holds automatic movement still. Two-way; the pause button toggles it. |
 | `IsPlaying` | `bool` | `—` | True while the timer is actually advancing pages. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `PageIndicator.Count` | `int` | `0` | How many dots. |
-| `SelectedIndex` | `int` | `0` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedIndex` | `int` | `0` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `ShowArrows` | `bool` | `false` | Shows previous and next buttons over the pages. |
 | `ShowIndicator` | `bool` | `true` | Whether the row of dots is shown. |
 
@@ -106,14 +106,14 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `PageChanged` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | The current page changed. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `PageIndicator.SelectionCommitted` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | A pointer or method selected a dot. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Carousel`. A name with a colon is a state: add it to the type, as in `kit|Carousel:arrows`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Carousel`. A name with a colon is a state: add it to the type, as in `mw|Carousel:arrows`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
@@ -131,7 +131,7 @@ Use the properties above for presentation options and [theme tokens](/guide/them
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForeground` | Text of the carousel arrow. |
-| `KitBrushForegroundMuted` | Text of the carousel playpause. |
-| `KitBrushOutline` | Border of the carousel arrow. |
-| `KitBrushSurfaceRaised` | Background of the carousel arrow. |
+| `MillworkBrushForeground` | Text of the carousel arrow. |
+| `MillworkBrushForegroundMuted` | Text of the carousel playpause. |
+| `MillworkBrushOutline` | Border of the carousel arrow. |
+| `MillworkBrushSurfaceRaised` | Background of the carousel arrow. |

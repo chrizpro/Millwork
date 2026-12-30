@@ -2,8 +2,8 @@
 
 Shared loaded hierarchy, filtering, expansion and key-based selection. Use on the UI thread.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class HierarchyModel : IDisposable
@@ -82,4 +82,4 @@ public Task<bool> SetExpandedAsync(HierarchyNode node, bool expanded);
 ## See also
 
 - [TreeSelect component](/components/tree-select)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

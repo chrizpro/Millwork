@@ -2,8 +2,8 @@
 
 How a trend connects consecutive observations.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ChartInterpolation
@@ -14,7 +14,7 @@ public enum ChartInterpolation
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var chart = new LineChart { Interpolation = ChartInterpolation.Linear };
 ```
@@ -34,4 +34,4 @@ var chart = new LineChart { Interpolation = ChartInterpolation.Linear };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

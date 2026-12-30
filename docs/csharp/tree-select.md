@@ -2,8 +2,8 @@
 
 A field popup for choosing stable keys from a loaded or lazy hierarchy.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class TreeSelect : UserControl
@@ -50,4 +50,4 @@ public class TreeSelect : UserControl
 ## See also
 
 - [TreeSelect component](/components/tree-select)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

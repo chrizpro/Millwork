@@ -7,11 +7,11 @@ You need the library registered as described in [Getting started](/guide/getting
 single XAML namespace:
 
 ```xml
-xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+xmlns:mw="urn:millwork"
 ```
 
 Validation lives in the same namespace as the controls. In C#, add
-`using AvaloniaControls.Kit.Validation;`.
+`using Millwork.Validation;`.
 
 ## 1. One field
 
@@ -19,7 +19,7 @@ Put rules on a control with the `Rule` attached property. Rules are separated by
 follow a colon.
 
 ```xml
-<kit:TextField Label="Email" kit:Validation.Rule="required|email" />
+<mw:TextField Label="Email" mw:Validation.Rule="required|email" />
 ```
 
 That is the whole of it. Type `ada@`, press Tab, and the field shows *Enter a complete email
@@ -38,8 +38,8 @@ A confirmation compares itself against another control by its `Name`.
 
 ```xml
 <StackPanel Spacing="12">
-    <kit:TextField IsPassword="True" x:Name="Password" Label="Password" kit:Validation.Rule="required|min:12" />
-    <kit:TextField IsPassword="True" Label="Confirm password" kit:Validation.Rule="required|matches:Password" />
+    <mw:TextField IsPassword="True" x:Name="Password" Label="Password" mw:Validation.Rule="required|min:12" />
+    <mw:TextField IsPassword="True" Label="Confirm password" mw:Validation.Rule="required|matches:Password" />
 </StackPanel>
 ```
 
@@ -53,14 +53,14 @@ Wrap the fields in a `Form`. It finds them by themselves — there is nothing to
 you a `SubmitCommand` that only runs your command when every field passes.
 
 ```xml
-<kit:Form Command="{Binding CreateAccountCommand}">
+<mw:Form Command="{Binding CreateAccountCommand}">
     <StackPanel Spacing="12">
-        <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
-        <kit:TextField IsPassword="True" x:Name="Password" Label="Password" kit:Validation.Rule="required|min:12" />
-        <kit:TextField IsPassword="True" Label="Confirm password" kit:Validation.Rule="required|matches:Password" />
-        <kit:Button Content="Create account" Command="{Binding $parent[kit:Form].SubmitCommand}" />
+        <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
+        <mw:TextField IsPassword="True" x:Name="Password" Label="Password" mw:Validation.Rule="required|min:12" />
+        <mw:TextField IsPassword="True" Label="Confirm password" mw:Validation.Rule="required|matches:Password" />
+        <mw:Button Content="Create account" Command="{Binding $parent[mw:Form].SubmitCommand}" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 Press the button with a field empty and nothing is submitted: every field checks itself, the first
@@ -76,27 +76,27 @@ Add a `ValidationMessage` beside any control that has nowhere of its own to show
 check box, say.
 
 ```xml
-<kit:Form Command="{Binding CreateAccountCommand}">
+<mw:Form Command="{Binding CreateAccountCommand}">
     <StackPanel Spacing="12">
-        <kit:ValidationSummary />
+        <mw:ValidationSummary />
 
-        <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
+        <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
 
         <StackPanel Spacing="4">
-            <kit:CheckBox x:Name="Terms" Content="I agree to the terms"
-                          kit:Validation.Name="The terms" kit:Validation.Rule="required" />
-            <kit:ValidationMessage For="{Binding #Terms}" />
+            <mw:CheckBox x:Name="Terms" Content="I agree to the terms"
+                         mw:Validation.Name="The terms" mw:Validation.Rule="required" />
+            <mw:ValidationMessage For="{Binding #Terms}" />
         </StackPanel>
 
-        <kit:Button Content="Create account" Command="{Binding $parent[kit:Form].SubmitCommand}" />
+        <mw:Button Content="Create account" Command="{Binding $parent[mw:Form].SubmitCommand}" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 <Figure src="/snapshots/fig-validation-form-light.png" dark="/snapshots/fig-validation-form-dark.png" alt="A form after a failed submit, with a summary of four problems above fields that each show their message" />
 
 The summary appears after the first submit, not before: it should not greet someone who has not done
-anything yet. `kit:Validation.Name` is there because a check box has no `Label` to name it by.
+anything yet. `mw:Validation.Name` is there because a check box has no `Label` to name it by.
 
 ## What next
 

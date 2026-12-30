@@ -2,8 +2,8 @@
 
 A draft being edited, with the members an editor such as `RecordEditor` needs. `EditSession` implements it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public interface IEditSession
@@ -46,4 +46,4 @@ Task<bool> SaveAsync(CancellationToken cancellationToken = default);
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

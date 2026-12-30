@@ -3,7 +3,7 @@
 The Graphs extension covers data visualization: category and trend charts, distributions,
 relationships, radial comparisons, and compact inline sparklines.
 
-These controls currently ship in `AvaloniaControls.Kit`; see [package availability](/extensions/#package-availability)
+These controls currently ship in `Millwork`; see [package availability](/extensions/#package-availability)
 for the planned extension packaging.
 
 ## Charts and plots

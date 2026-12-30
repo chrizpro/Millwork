@@ -144,10 +144,10 @@ const icons: Record<string, string> = {
 .component-index__group h2 { margin: 0 0 12px; padding: 0; border: 0; font-size: 18px; letter-spacing: 0; }
 .component-index__group h2 small { margin-left: 8px; color: var(--vp-c-text-2); font-size: 13px; font-weight: 500; }
 .component-index__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 8px; }
-.component-index__item { display: flex; min-height: 64px; align-items: center; gap: 14px; padding: 9px 12px; border: 1px solid var(--vp-c-divider); border-radius: var(--kit-radius-md, 10px); color: var(--vp-c-text-1); background: var(--vp-c-bg); text-decoration: none; font-size: 14px; font-weight: 550; line-height: 1.3; }
-.component-index__item:hover { border-color: var(--kit-brush-primary); background: var(--kit-brush-primary-subtle); color: var(--vp-c-text-1); }
-.component-index__item:focus-visible { outline: 2px solid var(--kit-brush-focus-ring); outline-offset: 2px; }
-.component-index__icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: var(--kit-radius-sm, 6px); color: var(--kit-brush-primary-text); background: var(--kit-brush-primary-subtle); }
+.component-index__item { display: flex; min-height: 64px; align-items: center; gap: 14px; padding: 9px 12px; border: 1px solid var(--vp-c-divider); border-radius: var(--millwork-radius-md, 10px); color: var(--vp-c-text-1); background: var(--vp-c-bg); text-decoration: none; font-size: 14px; font-weight: 550; line-height: 1.3; }
+.component-index__item:hover { border-color: var(--millwork-brush-primary); background: var(--millwork-brush-primary-subtle); color: var(--vp-c-text-1); }
+.component-index__item:focus-visible { outline: 2px solid var(--millwork-brush-focus-ring); outline-offset: 2px; }
+.component-index__icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: var(--millwork-radius-sm, 6px); color: var(--millwork-brush-primary-text); background: var(--millwork-brush-primary-subtle); }
 .component-index__icon svg { width: 23px; height: 23px; }
 .component-index__name { min-width: 0; }
 @media (max-width: 480px) { .component-index__grid { grid-template-columns: 1fr 1fr; } .component-index__item { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 100px; } }

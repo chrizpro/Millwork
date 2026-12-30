@@ -11,7 +11,7 @@ Choose RichTextEditor, Graphs, or Validations when your application needs them.
 
 ## Package availability
 
-These features currently ship in `AvaloniaControls.Kit`. This documentation grouping prepares
+These features currently ship in `Millwork`. This documentation grouping prepares
 for separate NuGet packages so applications can add the features they need while keeping the core
 library smaller. Package names and installation instructions will be added when that split is available.
 

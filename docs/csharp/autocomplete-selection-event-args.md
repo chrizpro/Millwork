@@ -2,8 +2,8 @@
 
 Value changes caused by selecting or removing a search option.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class AutocompleteSelectionEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class AutocompleteSelectionEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Autocomplete();
 control.SelectionCommitted += (sender, e) =>
@@ -46,4 +46,4 @@ public AutocompleteSelectionEventArgs(object? previousValue, object? value);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

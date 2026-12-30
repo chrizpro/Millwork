@@ -1,6 +1,6 @@
 # Make a field of your own
 
-A field in the Kit has a label above it, helper text or an error below it, a read-only state, and works with
+A field in Millwork has a label above it, helper text or an error below it, a read-only state, and works with
 [validation](/validation/). You can give any input the same.
 
 <Figure src="/snapshots/fig-own-field-light.png" dark="/snapshots/fig-own-field-dark.png" alt="A priority field with a label and helper text, and the same field with an error" />
@@ -10,16 +10,16 @@ A field in the Kit has a label above it, helper text or an error below it, a rea
 [`PickerField`](/csharp/picker-field) is the base of the date and time fields. It has `Label`, `HelperText`, `ErrorText`
 and `IsReadOnly`, and leaves the input itself to you:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/PriorityField.cs#field
+<<< @/../Millwork.Tests/Documentation/Examples/PriorityField.cs#field
 
-`Validation.ValueProperty` normally has to be set on a control that the Kit does not know. Overriding its default value
+`Validation.ValueProperty` normally has to be set on a control that Millwork does not know. Overriding its default value
 does that once for every `PriorityField`.
 
 ## Give it a theme
 
 A field that is not derived from a finished control has no theme yet, so it needs one:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/PriorityField.axaml{xml}
+<<< @/../Millwork.Tests/Documentation/Examples/PriorityField.axaml{xml}
 
 Add the file to the application's resources with a `ResourceInclude`:
 
@@ -50,7 +50,7 @@ It now works like any other field:
 ```xml
 <local:PriorityField Label="Priority" HelperText="How soon it is needed"
                      Value="{Binding Priority}"
-                     kit:Validation.Rule="required" />
+                     mw:Validation.Rule="required" />
 ```
 
 ## When you need another base class
@@ -62,7 +62,7 @@ that has it:
 ```csharp
 using Avalonia;
 using Avalonia.Controls.Primitives;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 public class SignatureField : TemplatedControl
 {

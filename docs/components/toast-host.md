@@ -30,7 +30,7 @@ Put one host over your page:
 ```xml
 <Panel>
     <views:InboxView />
-    <kit:ToastHost x:Name="Toasts" />
+    <mw:ToastHost x:Name="Toasts" />
 </Panel>
 ```
 
@@ -60,13 +60,13 @@ A toast stays for `Duration`, four seconds. The last argument of `Show()` is wha
   phoneOnly />
 
 ```xml
-<kit:Alert x:Name="Archived" Presentation="Snackbar" IsOpen="False"
-           AutoHideDuration="0:0:5"
-           ActionText="Undo"
-           ActionCommand="{Binding UndoCommand}"
-           ActionCommandParameter="{Binding ArchivedItem}">
+<mw:Alert x:Name="Archived" Presentation="Snackbar" IsOpen="False"
+          AutoHideDuration="0:0:5"
+          ActionText="Undo"
+          ActionCommand="{Binding UndoCommand}"
+          ActionCommandParameter="{Binding ArchivedItem}">
     Message archived
-</kit:Alert>
+</mw:Alert>
 ```
 
 Bind `IsOpen`, or call `Open()`:
@@ -114,8 +114,8 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `Alert.Presentation` | [`AlertPresentation`](/csharp/alert-presentation) | `Inline` | Set to `Snackbar` for a floating bar. |
 | `CanShowToast` | `Func<`[`ToastItem`](/csharp/toast-item)`, bool>?` | `null` | Decides whether a toast is shown. Use it to leave out a message that is already on the screen. |
 | `Duration` | `TimeSpan` | `4 s` | How long a toast stays when Show is not given a duration. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `MaxVisible` | `int` | `3` | How many toasts show at once. The rest queue. |
 | `PauseOnPointerOver` | `bool` | `true` | Keeps hovered messages available; leaving resumes their remaining lifetime. |
 | `PendingCount` | `int` | `—` | How many toasts are waiting for room. |
@@ -149,7 +149,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|ToastHost`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|ToastHost`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
@@ -166,11 +166,11 @@ Use the properties above for presentation options and [theme tokens](/guide/them
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Background of the stripe in `ToastItem:error`. |
-| `KitBrushForeground` | Background of `ToastItem`. |
-| `KitBrushPrimary` | Background of the stripe in `ToastItem`. |
-| `KitBrushSuccess` | Background of the stripe in `ToastItem:success`. |
-| `KitBrushSurface` | Text of `ToastItem`. |
-| `KitBrushWarning` | Background of the stripe in `ToastItem:warning`. |
-| `KitRadiusMd` | Corners of `ToastItem`. |
-| `KitShadow3` | Shadow of the frame in `ToastItem`. |
+| `MillworkBrushDanger` | Background of the stripe in `ToastItem:error`. |
+| `MillworkBrushForeground` | Background of `ToastItem`. |
+| `MillworkBrushPrimary` | Background of the stripe in `ToastItem`. |
+| `MillworkBrushSuccess` | Background of the stripe in `ToastItem:success`. |
+| `MillworkBrushSurface` | Text of `ToastItem`. |
+| `MillworkBrushWarning` | Background of the stripe in `ToastItem:warning`. |
+| `MillworkRadiusMd` | Corners of `ToastItem`. |
+| `MillworkShadow3` | Shadow of the frame in `ToastItem`. |

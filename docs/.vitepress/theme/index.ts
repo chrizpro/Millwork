@@ -3,7 +3,7 @@ import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 
 // Generated from the library's own resource dictionaries by
-// AvaloniaControls.Kit.Tests/TokenCssExport.cs. The site's palette is a projection of the
+// Millwork.Tests/TokenCssExport.cs. The site's palette is a projection of the
 // library's, not a copy of it.
 import './tokens.generated.css'
 import './custom.css'

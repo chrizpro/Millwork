@@ -1,0 +1,94 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls">
+  <ControlTheme x:Key="MillworkExpansionHeader" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+    <Setter Property="MinHeight" Value="48" />
+    <Setter Property="Padding" Value="16,12" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Stretch" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover /template/ Border#PART_Root">
+      <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Root">
+      <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" />
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type mw:AccordionItem}" TargetType="mw:AccordionItem">
+    <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+    <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
+                ClipToBounds="True" Padding="{TemplateBinding Padding}">
+          <StackPanel>
+            <Button Name="PART_HeaderButton" Theme="{StaticResource MillworkExpansionHeader}" Padding="{TemplateBinding HeaderPadding}" IsEnabled="{TemplateBinding IsHeaderEnabled}">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel Spacing="2">
+                  <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                    Foreground="{TemplateBinding Foreground}" TextElement.FontWeight="SemiBold" />
+                  <TextBlock Name="PART_Subtitle" Text="{TemplateBinding Subtitle}"
+                             FontSize="{DynamicResource MillworkFontSizeSm}" Foreground="{DynamicResource MillworkBrushForegroundMuted}"
+                             IsVisible="False" />
+                </StackPanel>
+                <ContentPresenter Name="PART_Chevron" Grid.Column="1" Content="{TemplateBinding ExpandIcon}" ContentTemplate="{TemplateBinding IndicatorTemplate}"
+                                  TextElement.FontSize="20" Foreground="{DynamicResource MillworkBrushForegroundMuted}" VerticalAlignment="Center" />
+                <!-- The arrow drawn when no icon is given. A letter for it would sit wherever the font puts it. -->
+                <Path Name="PART_Arrow" Grid.Column="1" Width="12" Height="7" Margin="4,0" Data="M 0.9,0.9 L 6,6 L 11.1,0.9" Stroke="{DynamicResource MillworkBrushForegroundMuted}" StrokeThickness="1.75"
+                      StrokeLineCap="Round" StrokeJoin="Round" VerticalAlignment="Center" IsVisible="{TemplateBinding ExpandIcon, Converter={x:Static ObjectConverters.IsNull}}" />
+              </Grid>
+            </Button>
+            <Border Name="PART_Body" IsVisible="{TemplateBinding IsExpanded}" Padding="{TemplateBinding ContentPadding}"
+                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,1,0,0">
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </Border>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:has-subtitle /template/ TextBlock#PART_Subtitle">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+    <Style Selector="^:expanded /template/ ContentPresenter#PART_Chevron">
+      <Setter Property="Content" Value="{Binding $parent[mw:AccordionItem].CollapseIcon}" />
+    </Style>
+    <Style Selector="^:expanded /template/ Path#PART_Arrow"><Setter Property="RenderTransform" Value="scaleY(-1)" /></Style>
+    <Style Selector="^:no-indicator /template/ ContentPresenter#PART_Chevron, ^:no-indicator /template/ Path#PART_Arrow"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:no-divider /template/ Border#PART_Body"><Setter Property="BorderThickness" Value="0" /></Style>
+
+    <!-- Plain: a rule under each panel and nothing else. Filled: a tinted card with no border. -->
+    <Style Selector="^:plain">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="^:plain /template/ Border#PART_Body, ^:filled /template/ Border#PART_Body"><Setter Property="BorderThickness" Value="0" /></Style>
+    <Style Selector="^:filled">
+      <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
+      <Setter Property="BorderThickness" Value="0" />
+    </Style>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type mw:Accordion}" TargetType="mw:Accordion">
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate><StackPanel Spacing="{Binding $parent[mw:Accordion].ItemSpacing}" /></ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}"><ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" /></Border></ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

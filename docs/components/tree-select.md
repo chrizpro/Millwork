@@ -16,9 +16,9 @@ with columns.
 <Example example="hierarchy-examples" poster="/snapshots/fig-tree-select-light.png" posterDark="/snapshots/fig-tree-select-dark.png" :height="800" caption="Open the field, search, tick a parent to include its children, and open Archive to load more." />
 
 ```xml
-<kit:TreeSelect Model="{Binding Departments}"
-                SelectedKey="{Binding DepartmentId, Mode=TwoWay}"
-                Placeholder="Choose a department" />
+<mw:TreeSelect Model="{Binding Departments}"
+               SelectedKey="{Binding DepartmentId, Mode=TwoWay}"
+               Placeholder="Choose a department" />
 ```
 
 ```csharp
@@ -52,7 +52,7 @@ Outside `Single`, read `Model.SelectedKeys`. In `Subtree` mode, selecting a depa
 the department in `SelectedKeys` and the team in `ExcludedKeys`, so save both.
 
 ```xml
-<kit:TreeSelect Model="{Binding Departments}" SelectionMode="Subtree" SelectionChanged="OnDepartmentsChanged" />
+<mw:TreeSelect Model="{Binding Departments}" SelectionMode="Subtree" SelectionChanged="OnDepartmentsChanged" />
 ```
 
 ### Loading children on demand
@@ -86,7 +86,7 @@ Search only sees children that have been loaded.
 ### The tree on the page
 
 ```xml
-<kit:HierarchicalTree Model="{Binding Departments}" NodeInvoked="OnNodeInvoked" />
+<mw:HierarchicalTree Model="{Binding Departments}" NodeInvoked="OnNodeInvoked" />
 ```
 
 Up and Down move between rows. Right opens a branch or steps into it, Left closes it or goes to its parent, and
@@ -168,11 +168,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|TreeSelect`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|TreeSelect`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| Native list, button, field and grid themes | Reuse the host theme and existing Kit tokens. |
+| Native list, button, field and grid themes | Reuse the host theme and existing Millwork tokens. |
 | Control classes / external templates | Customize composition through templates and native control styles. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
@@ -181,9 +181,9 @@ Style the control through its type, `kit|TreeSelect`. A name that starts with `K
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDangerText` | The error message under the field. |
-| `KitBrushForeground` | The names of the nodes. |
-| `KitBrushForegroundMuted` | The placeholder, and nodes that cannot be selected; nodes that cannot be selected. |
-| `KitBrushOutline` | Border of the popup. |
-| `KitBrushPrimary` | The name of the selected node. |
-| `KitBrushSurfaceRaised` | Background of the popup. |
+| `MillworkBrushDangerText` | The error message under the field. |
+| `MillworkBrushForeground` | The names of the nodes. |
+| `MillworkBrushForegroundMuted` | The placeholder, and nodes that cannot be selected; nodes that cannot be selected. |
+| `MillworkBrushOutline` | Border of the popup. |
+| `MillworkBrushPrimary` | The name of the selected node. |
+| `MillworkBrushSurfaceRaised` | Background of the popup. |

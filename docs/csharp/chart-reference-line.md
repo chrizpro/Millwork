@@ -2,8 +2,8 @@
 
 A line across the plot at a fixed value, such as a target or a limit.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record ChartReferenceLine
@@ -38,4 +38,4 @@ public ChartReferenceLine(double Value, string? Label = null, IBrush? Brush = nu
 ## See also
 
 - [LineChart component](/components/line-chart)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 A panel that rises from the bottom edge over a scrim, dismissed by dragging it down, tapping outside it, or pressing Escape.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Sheet : ContentControl
@@ -18,7 +18,7 @@ public class Sheet : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var sheet = new Sheet
 {
@@ -76,10 +76,10 @@ Make it the last child of the Panel that wraps the page, because it fills its pa
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Close(SheetCloseReason)` | `bool` | Closes the sheet, whatever `IsDismissable` says. |
-| `OnClosed(SheetClosedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises both close completion events. |
-| `OnClosing(SheetClosingEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Closing`. |
-| `OnOpened()` <span class="kit-access">protected</span> | `void` | Raises `Opened`. |
-| `OnOpening(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Opening`. |
+| `OnClosed(SheetClosedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises both close completion events. |
+| `OnClosing(SheetClosingEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Closing`. |
+| `OnOpened()` <span class="millwork-access">protected</span> | `void` | Raises `Opened`. |
+| `OnOpening(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Opening`. |
 | `Open()` | `bool` | Opens the sheet. Returns false when opening is canceled. |
 
 ::: details Declarations
@@ -117,4 +117,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Sheet component](/components/sheet)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

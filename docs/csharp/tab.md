@@ -2,8 +2,8 @@
 
 One tab of a Tabs: a header in the strip and the content it selects.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Tab : TabItem
@@ -34,4 +34,4 @@ public class Tab : TabItem
 ## See also
 
 - [Tabs component](/components/tabs)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 A group of disclosure panels, optionally restricting the group to one open item.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Accordion : ItemsControl
@@ -17,7 +17,7 @@ public class Accordion : ItemsControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var accordion = new Accordion
 {
@@ -78,4 +78,4 @@ public void ExpandAll();
 ## See also
 
 - [Accordion component](/components/accordion)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

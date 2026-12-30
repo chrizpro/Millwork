@@ -2,8 +2,8 @@
 
 A scale maps domain values to normalized track positions and back.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public interface ISliderScale
@@ -31,4 +31,4 @@ double ToPosition(double value, double minimum, double maximum);
 ## See also
 
 - [Slider component](/components/slider)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

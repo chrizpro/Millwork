@@ -2,8 +2,8 @@
 
 Arguments raised when an action-sheet item is invoked.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ActionSheetInvokedEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class ActionSheetInvokedEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new ActionSheet();
 control.ActionInvoked += (sender, e) =>
@@ -45,4 +45,4 @@ public ActionSheetInvokedEventArgs(ActionSheetItem item);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

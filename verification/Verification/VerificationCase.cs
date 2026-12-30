@@ -1,4 +1,4 @@
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 public sealed record VerificationCase(string Id, string Property, string Kind, string Expectation,
     string Code, Action<object> Apply, Func<object, object?> Read, Func<object>? CreateOverride = null)

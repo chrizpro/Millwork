@@ -2,8 +2,8 @@
 
 A digital appointment choice, with its availability.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record TimeChoice
@@ -34,4 +34,4 @@ public TimeChoice(TimeSpan Value, string Label, bool IsEnabled);
 ## See also
 
 - [TimeField component](/components/time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

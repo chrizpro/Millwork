@@ -2,8 +2,8 @@
 
 Shared numeric axis formatting and explicit bounds.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ChartAxis : AvaloniaObject
@@ -61,4 +61,4 @@ public double Normalize(double value, double minimum, double maximum);
 ## See also
 
 - [ComposedChart component](/components/composed-chart)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

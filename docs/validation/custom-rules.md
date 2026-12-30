@@ -34,7 +34,7 @@ configure.
 
 ```csharp
 using Avalonia;
-using AvaloniaControls.Kit.Validation;
+using Millwork.Validation;
 
 public sealed class ZipCodeRule : ValidationRule
 {
@@ -62,12 +62,12 @@ to produce it, as above, and double any other literal brace.
 Use it like any other:
 
 ```xml
-<kit:TextField Label="ZIP code">
-    <kit:Validation.Rules>
-        <kit:RequiredRule />
+<mw:TextField Label="ZIP code">
+    <mw:Validation.Rules>
+        <mw:RequiredRule />
         <local:ZipCodeRule Country="{Binding Country}" />
-    </kit:Validation.Rules>
-</kit:TextField>
+    </mw:Validation.Rules>
+</mw:TextField>
 ```
 
 with `xmlns:local="clr-namespace:MyApp.Validation"` declared on the view.
@@ -120,7 +120,7 @@ All of the built-in rules are sealed. To change one, derive from `ValidationRule
 
 ## Registering short names
 
-The short form (`kit:Validation.Rule="required|email"`) knows only the built-ins. For your own rule,
+The short form (`mw:Validation.Rule="required|email"`) knows only the built-ins. For your own rule,
 use the element form, or add it in code. A rule you will use on many fields can be wrapped:
 
 ```csharp

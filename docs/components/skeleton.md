@@ -12,10 +12,10 @@ work whose progress you know, use [Progress](/components/progress). A [Card](/co
 
 ```xml
 <StackPanel Orientation="Horizontal" Spacing="12">
-  <kit:Skeleton Width="44" Height="44" CornerRadius="22" />
+  <mw:Skeleton Width="44" Height="44" CornerRadius="22" />
   <StackPanel Spacing="8">
-    <kit:Skeleton Width="200" Height="14" />
-    <kit:Skeleton Width="130" Height="12" />
+    <mw:Skeleton Width="200" Height="14" />
+    <mw:Skeleton Width="130" Height="12" />
   </StackPanel>
 </StackPanel>
 ```
@@ -29,7 +29,7 @@ Give each block the size of what it stands for, and replace the whole group when
 <Example example="skeleton-options" poster="/snapshots/fig-skeleton-options-light.png" posterDark="/snapshots/fig-skeleton-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Skeleton Width="64" Height="64" Variant="Circular" IsAnimated="False" />
+<mw:Skeleton Width="64" Height="64" Variant="Circular" IsAnimated="False" />
 ```
 
 `Variant` is `Rounded`, `Rectangular` or `Circular`. A circle needs an equal width and height. `IsAnimated` turns the
@@ -37,7 +37,7 @@ shimmer off.
 
 ## Usage notes
 
-- Turn the animation off for people who prefer reduced motion. [`KitPreferences.ReduceMotion`](/guide/advanced-controls#language-and-motion)
+- Turn the animation off for people who prefer reduced motion. [`MillworkPreferences.ReduceMotion`](/guide/advanced-controls#language-and-motion)
   does that for a whole window.
 - A skeleton cannot be focused and is not read aloud. Say that the page is loading in text if it takes more than a moment.
 
@@ -50,7 +50,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Animation` | [`SkeletonAnimation`](/csharp/skeleton-animation) | `Wave` | Wave, pulse, or static presentation. Reduced motion disables both animated modes. |
-| `CornerRadius` | `CornerRadius` | `—` | How round the corners are. Half the size makes a circle. <span class="kit-from kit-from--avalonia">(Inherited from [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl))</span> |
+| `CornerRadius` | `CornerRadius` | `—` | How round the corners are. Half the size makes a circle. <span class="millwork-from millwork-from--avalonia">(Inherited from [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl))</span> |
 | `IsAnimated` | `bool` | `true` | Runs the shimmer sweep when enabled. |
 | `Variant` | [`SkeletonVariant`](/csharp/skeleton-variant) | `Rounded` | Placeholder shape: Rounded, Rectangular, or Circular. |
 
@@ -70,7 +70,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Skeleton`. A name with a colon is a state: add it to the type, as in `kit|Skeleton:animated`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Skeleton`. A name with a colon is a state: add it to the type, as in `mw|Skeleton:animated`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
@@ -87,6 +87,6 @@ Use the properties above for presentation options and [theme tokens](/guide/them
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushSkeletonBase` | Background. |
-| `KitColorSkeletonHighlight` | Color of the gradient stop. |
-| `KitRadiusSm` | Corners. |
+| `MillworkBrushSkeletonBase` | Background. |
+| `MillworkColorSkeletonHighlight` | Color of the gradient stop. |
+| `MillworkRadiusSm` | Corners. |

@@ -3,13 +3,13 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
-using AvaloniaControls.Kit.Primitives;
-using Button = AvaloniaControls.Kit.Controls.Button;
-using Carousel = AvaloniaControls.Kit.Controls.Carousel;
+using Millwork.Controls;
+using Millwork.Primitives;
+using Button = Millwork.Controls.Button;
+using Carousel = Millwork.Controls.Carousel;
 using ToolTip = Avalonia.Controls.ToolTip;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {
@@ -92,7 +92,7 @@ public static partial class Proofs
         P<Carousel>("CanSelectIndex", c => c.CanSelectIndex = i => i != 1, Pages, s => s.Control.MoveNext(), s => s.Control.SelectedIndex),
         P<Carousel>("IsLooping", c => c.IsLooping = !c.IsLooping, Pages, s => s.Control.MovePrevious(), s => s.Control.SelectedIndex),
         P<Carousel>("IsPaused", c => c.IsPaused = true, c => { Pages(c); c.AutoPlay = true; }, see: s => s.Control.IsPlaying, motion: true),
-        R<Carousel>("IsPlaying", c => c.IsPlaying, s => { global::AvaloniaControls.Kit.KitPreferences.SetReduceMotion(s.Window, false); s.Control.AutoPlay = true; }, Pages),
+        R<Carousel>("IsPlaying", c => c.IsPlaying, s => { global::Millwork.MillworkPreferences.SetReduceMotion(s.Window, false); s.Control.AutoPlay = true; }, Pages),
 
         P<SwipeActionRow>("LeadingActions", c => c.LeadingActions = Mark(), when: s => s.Control.RevealLeading(), see: s => s.Picture()),
         P<SwipeActionRow>("TrailingActions", c => c.TrailingActions = Mark(), when: s => s.Control.RevealTrailing(), see: s => s.Picture()),

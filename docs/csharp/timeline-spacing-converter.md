@@ -2,8 +2,8 @@
 
 Converts entry spacing to the timeline body's trailing margin.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class TimelineSpacingConverter : IValueConverter
@@ -22,7 +22,7 @@ public sealed class TimelineSpacingConverter : IValueConverter
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Instance` <span class="kit-access">static</span> | [`TimelineSpacingConverter`](/csharp/timeline-spacing-converter) | Shared converter instance. |
+| `Instance` <span class="millwork-access">static</span> | [`TimelineSpacingConverter`](/csharp/timeline-spacing-converter) | Shared converter instance. |
 
 ## Methods
 
@@ -40,4 +40,4 @@ public object ConvertBack(object? value, Type targetType, object? parameter, Cul
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 The shape of a radar chart's concentric grid.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum RadarGridShape
@@ -14,7 +14,7 @@ public enum RadarGridShape
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new RadarChart { GridShape = RadarGridShape.Polygon };
 ```
@@ -32,4 +32,4 @@ var control = new RadarChart { GridShape = RadarGridShape.Polygon };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

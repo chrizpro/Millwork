@@ -1,6 +1,6 @@
 # Styling
 
-Kit uses Avalonia properties, styles, and resources. Start with a control's appearance properties,
+Millwork uses Avalonia properties, styles, and resources. Start with a control's appearance properties,
 then share styles or override design tokens when you want the same treatment in several places.
 Each component page ends with a **Styling** table identifying its tokens and supported state selectors.
 
@@ -10,32 +10,32 @@ Each component page ends with a **Styling** table identifying its tokens and sup
 | --- | --- | --- |
 | One control's size, emphasis, or shape | Public properties | On the control |
 | A group of controls with shared defaults | A class selector and setters | `UserControl.Styles`, `Window.Styles`, or `Application.Styles` |
-| Colors or metrics throughout the application | Kit design-token overrides | `Application.Resources` |
+| Colors or metrics throughout the application | Millwork design-token overrides | `Application.Resources` |
 | Colors or metrics in one area | Scoped token overrides | That view or container's `Resources` |
-| An explicitly selected reusable appearance | A `ControlTheme` based on Kit's theme | `Resources`, selected with `Theme` |
+| An explicitly selected reusable appearance | A `ControlTheme` based on Millwork's theme | `Resources`, selected with `Theme` |
 | The control's visual structure | A replacement template | A control theme; see [Extending controls](/guide/extending-controls) |
 
 The examples use this namespace on their enclosing application or view:
 
 ```xml
-xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+xmlns:mw="urn:millwork"
 ```
 
 ## Register the theme first
 
-Keep your base Avalonia theme, add Kit, then add your application styles:
+Keep your base Avalonia theme, add Millwork, then add your application styles:
 
 ```xml
 <Application.Styles>
     <FluentTheme />
-    <kit:KitTheme />
-    <Style Selector="kit|Button.app-action">
+    <mw:MillworkTheme />
+    <Style Selector="mw|Button.app-action">
         <Setter Property="FontWeight" Value="Bold" />
     </Style>
 </Application.Styles>
 ```
 
-Kit themes its own controls. Your base theme still handles standard Avalonia controls. See
+Millwork themes its own controls. Your base theme still handles standard Avalonia controls. See
 [Getting started](/guide/getting-started#register-the-theme) for the complete application setup.
 
 ## Style one control with properties
@@ -43,11 +43,11 @@ Kit themes its own controls. Your base theme still handles standard Avalonia con
 Use the appearance options already exposed by the component:
 
 ```xml
-<kit:Button Content="Save changes"
-            Variant="Filled" Size="Large" Shape="Pill" />
+<mw:Button Content="Save changes"
+           Variant="Filled" Size="Large" Shape="Pill" />
 
-<kit:Button Content="Cancel"
-            Variant="Outlined" Size="Large" />
+<mw:Button Content="Cancel"
+           Variant="Outlined" Size="Large" />
 ```
 
 `Variant`, `Size`, and `Shape` are Button options; other controls have their own properties. Check
@@ -61,7 +61,7 @@ color change across states, override the relevant token family.
 
 ### The five box properties
 
-Every Kit control that has a box draws it from the standard Avalonia properties: `Background`,
+Every Millwork control that has a box draws it from the standard Avalonia properties: `Background`,
 `BorderBrush`, `BorderThickness`, `CornerRadius` and `Padding`. They apply to the control's main
 surface:
 
@@ -72,7 +72,7 @@ surface:
 | Anything else | The whole control |
 
 ```xml
-<kit:Card Variant="Filled" Background="#FFF4E5" CornerRadius="20" Padding="28" />
+<mw:Card Variant="Filled" Background="#FFF4E5" CornerRadius="20" Padding="28" />
 ```
 
 A variant or a size only chooses defaults, so your own value wins over it and stays when `Variant`
@@ -87,22 +87,22 @@ Put styles in the view that owns the controls, and opt into them with `Classes`:
 
 ```xml
 <UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:kit="https://schemas.avaloniacontrols.dev/kit">
+             xmlns:mw="urn:millwork">
     <UserControl.Styles>
-        <Style Selector="kit|Button.settings-action">
+        <Style Selector="mw|Button.settings-action">
             <Setter Property="Variant" Value="Outlined" />
             <Setter Property="Size" Value="Large" />
             <Setter Property="FontWeight" Value="Bold" />
         </Style>
-        <Style Selector="kit|Button.settings-action:disabled">
+        <Style Selector="mw|Button.settings-action:disabled">
             <Setter Property="Opacity" Value="0.65" />
         </Style>
     </UserControl.Styles>
 
     <StackPanel Orientation="Horizontal" Spacing="12">
-        <kit:Button Classes="settings-action" Content="Reset" />
-        <kit:Button Classes="settings-action" Content="Export" />
-        <kit:Button Content="Save" Variant="Filled" Size="Large" />
+        <mw:Button Classes="settings-action" Content="Reset" />
+        <mw:Button Classes="settings-action" Content="Export" />
+        <mw:Button Content="Save" Variant="Filled" Size="Large" />
     </StackPanel>
 </UserControl>
 ```
@@ -112,13 +112,13 @@ The first two buttons share defaults. The third keeps its own appearance. Move t
 
 | Selector | Matches |
 | --- | --- |
-| `kit\|Button` | Kit buttons within the style's scope |
-| `kit\|Button.settings-action` | Kit buttons with that class |
-| `kit\|Button.settings-action:disabled` | That class while disabled |
-| `kit\|Button#SaveButton` | The Kit button named `SaveButton` |
+| `mw\|Button` | Millwork buttons within the style's scope |
+| `mw\|Button.settings-action` | Millwork buttons with that class |
+| `mw\|Button.settings-action:disabled` | That class while disabled |
+| `mw\|Button#SaveButton` | The Millwork button named `SaveButton` |
 
-Use `kit:` in element names and `kit|` in selectors. `Classes` contains space-separated class names,
-without the selector's dot. Pseudo-classes such as `:disabled`, `:pointerover`, or Kit's `:loading`
+Use `mw:` in element names and `mw|` in selectors. `Classes` contains space-separated class names,
+without the selector's dot. Pseudo-classes such as `:disabled`, `:pointerover`, or Millwork's `:loading`
 describe state maintained by the control; set `IsEnabled` or `IsLoading` to change the state.
 Consult the component's Styling table for the pseudo-classes it exposes.
 
@@ -130,22 +130,22 @@ and keeps the selected state distinct:
 
 ```xml
 <UserControl.Styles>
-    <Style Selector="kit|Chip.urgent">
-        <Setter Property="Background" Value="{DynamicResource KitBrushDangerSubtle}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" />
-        <Setter Property="Foreground" Value="{DynamicResource KitBrushDangerText}" />
+    <Style Selector="mw|Chip.urgent">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushDangerSubtle}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
     </Style>
-    <Style Selector="kit|Chip.urgent:checked">
-        <Setter Property="Background" Value="{DynamicResource KitBrushDanger}" />
-        <Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" />
+    <Style Selector="mw|Chip.urgent:checked">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushDanger}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" />
     </Style>
 </UserControl.Styles>
 
-<kit:Chip Classes="urgent" Content="Overdue" />
+<mw:Chip Classes="urgent" Content="Overdue" />
 ```
 
 `Classes="urgent"` opts into the style. `Background`, `BorderBrush`, and `Foreground` are normal
-Avalonia properties inherited through `TemplatedControl`; `KitBrushDanger…` values are resources,
+Avalonia properties inherited through `TemplatedControl`; `MillworkBrushDanger…` values are resources,
 not property names. Use a `ControlTheme` only when the chip's visual structure must change—for
 example, to replace its icon or remove-button layout.
 
@@ -159,41 +159,41 @@ Light and Dark so the same controls work in either theme:
     <ResourceDictionary>
         <ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary x:Key="Light">
-                <SolidColorBrush x:Key="KitBrushPrimary" Color="#0B6754" />
-                <SolidColorBrush x:Key="KitBrushPrimaryHover" Color="#095744" />
-                <SolidColorBrush x:Key="KitBrushPrimaryPressed" Color="#074635" />
-                <SolidColorBrush x:Key="KitBrushPrimaryText" Color="#0B6754" />
-                <SolidColorBrush x:Key="KitBrushPrimarySubtle" Color="#E0F3EC" />
-                <SolidColorBrush x:Key="KitBrushPrimarySubtleHover" Color="#CBEBDD" />
-                <SolidColorBrush x:Key="KitBrushPrimarySubtlePressed" Color="#B4DFCD" />
+                <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#0B6754" />
+                <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#095744" />
+                <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#074635" />
+                <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#0B6754" />
+                <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#E0F3EC" />
+                <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#CBEBDD" />
+                <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#B4DFCD" />
             </ResourceDictionary>
             <ResourceDictionary x:Key="Dark">
-                <SolidColorBrush x:Key="KitBrushPrimary" Color="#137F68" />
-                <SolidColorBrush x:Key="KitBrushPrimaryHover" Color="#168970" />
-                <SolidColorBrush x:Key="KitBrushPrimaryPressed" Color="#0B6754" />
-                <SolidColorBrush x:Key="KitBrushPrimaryText" Color="#74DEC5" />
-                <SolidColorBrush x:Key="KitBrushPrimarySubtle" Color="#173C33" />
-                <SolidColorBrush x:Key="KitBrushPrimarySubtleHover" Color="#204B3F" />
-                <SolidColorBrush x:Key="KitBrushPrimarySubtlePressed" Color="#285B4B" />
+                <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#137F68" />
+                <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#168970" />
+                <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#0B6754" />
+                <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#74DEC5" />
+                <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#173C33" />
+                <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#204B3F" />
+                <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#285B4B" />
             </ResourceDictionary>
         </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
 </Application.Resources>
 ```
 
-This changes the primary accent family; status colors and other tokens retain their Kit defaults.
-`KitBrushPrimary` fills surfaces, while `KitBrushPrimaryText` colors text and outlines. Check both
-against their backgrounds, including the `KitBrushForegroundOnAccent` used on filled buttons.
+This changes the primary accent family; status colors and other tokens retain their Millwork defaults.
+`MillworkBrushPrimary` fills surfaces, while `MillworkBrushPrimaryText` colors text and outlines. Check both
+against their backgrounds, including the `MillworkBrushForegroundOnAccent` used on filled buttons.
 Focus, disabled, and selection tokens have their own roles; see the [token catalog](/guide/theming).
 
 Use `DynamicResource` when your own UI consumes theme-dependent tokens:
 
 ```xml
-<Border Background="{DynamicResource KitBrushSurfaceRaised}"
-        BorderBrush="{DynamicResource KitBrushOutline}"
+<Border Background="{DynamicResource MillworkBrushSurfaceRaised}"
+        BorderBrush="{DynamicResource MillworkBrushOutline}"
         BorderThickness="1" Padding="16">
     <TextBlock Text="Account settings"
-               Foreground="{DynamicResource KitBrushForeground}" />
+               Foreground="{DynamicResource MillworkBrushForeground}" />
 </Border>
 ```
 
@@ -220,16 +220,16 @@ this panel gives its text-style buttons a local green accent:
         <ResourceDictionary>
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
-                    <SolidColorBrush x:Key="KitBrushPrimaryText" Color="#0B6754" />
+                    <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#0B6754" />
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
-                    <SolidColorBrush x:Key="KitBrushPrimaryText" Color="#74DEC5" />
+                    <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#74DEC5" />
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </StackPanel.Resources>
-    <kit:Button Content="Confirm" Variant="Text" />
-    <kit:Button Content="Approve" Variant="Text" />
+    <mw:Button Content="Confirm" Variant="Text" />
+    <mw:Button Content="Approve" Variant="Text" />
 </StackPanel>
 ```
 
@@ -242,8 +242,8 @@ padding and radius tokens need `Thickness` and `CornerRadius`. For example, thes
 view's `Resources` change default padding and medium corners within that scope:
 
 ```xml
-<Thickness x:Key="KitPaddingDefault">20,12</Thickness>
-<CornerRadius x:Key="KitRadiusMd">14</CornerRadius>
+<Thickness x:Key="MillworkPaddingDefault">20,12</Thickness>
+<CornerRadius x:Key="MillworkRadiusMd">14</CornerRadius>
 ```
 
 Tokens affect the properties that reference them. A Small or Large control may reference a different
@@ -251,13 +251,13 @@ size token, and a property explicitly set on a control takes precedence over a t
 
 ## Reuse a named control theme
 
-For controls that opt into a shared appearance, base a named theme on Kit's existing theme.
-Place this in your view's `Resources` after Kit has been registered:
+For controls that opt into a shared appearance, base a named theme on Millwork's existing theme.
+Place this in your view's `Resources` after Millwork has been registered:
 
 ```xml
 <ControlTheme x:Key="QuietAction"
-              TargetType="kit:Button"
-              BasedOn="{StaticResource {x:Type kit:Button}}">
+              TargetType="mw:Button"
+              BasedOn="{StaticResource {x:Type mw:Button}}">
     <Setter Property="Variant" Value="Outlined" />
     <Setter Property="Size" Value="Small" />
     <Setter Property="IsRippleEnabled" Value="False" />
@@ -267,11 +267,11 @@ Place this in your view's `Resources` after Kit has been registered:
 Apply it explicitly:
 
 ```xml
-<kit:Button Content="Reset preferences" Theme="{StaticResource QuietAction}" />
-<kit:Button Content="Save changes" />
+<mw:Button Content="Reset preferences" Theme="{StaticResource QuietAction}" />
+<mw:Button Content="Save changes" />
 ```
 
-`BasedOn` retains Kit's template and interaction states while sharing your defaults. A named theme
+`BasedOn` retains Millwork's template and interaction states while sharing your defaults. A named theme
 without a base must supply its own visual structure. For the complete example, see
 [A reusable local control theme](/recipes/control-themes).
 
@@ -281,11 +281,11 @@ Custom-drawn charts expose brushes and rendering options rather than a template 
 mark. Style the chart itself or individual series:
 
 ```xml
-<kit:RadarChart Values="{Binding Scores}" Labels="{Binding Categories}"
-                Minimum="0" Maximum="100"
-                Accent="{DynamicResource KitBrushSuccess}"
-                GridShape="Circle" FillOpacity="0.5"
-                StrokeThickness="3" MarkerSize="8" />
+<mw:RadarChart Values="{Binding Scores}" Labels="{Binding Categories}"
+               Minimum="0" Maximum="100"
+               Accent="{DynamicResource MillworkBrushSuccess}"
+               GridShape="Circle" FillOpacity="0.5"
+               StrokeThickness="3" MarkerSize="8" />
 ```
 
 For multiple profiles, use `ChartSeries.Brush` and `ChartSeries.Fill`. For compact trends, use
@@ -295,14 +295,14 @@ Sparkline's appearance properties. Refer to each chart's API table for its suppo
 
 | Symptom | Check |
 | --- | --- |
-| A Kit control has no visual presentation | Register `KitTheme` and retain the base theme. |
-| A selector matches nothing | Use `kit\|Button` for a Kit button; check its class/name and the style's scope. |
+| A Millwork control has no visual presentation | Register `MillworkTheme` and retain the base theme. |
+| A selector matches nothing | Use `mw\|Button` for a Millwork button; check its class/name and the style's scope. |
 | A setter loses to a property on the element | Local property values override style setters; remove the local value if the style should control it. |
-| A setter on a plain type selector, such as `kit\|Card`, loses to a variant | Add a class, such as `kit\|Card.promo`. Kit chooses variants with pseudo-classes, which outrank a selector that has only a type. |
+| A setter on a plain type selector, such as `mw\|Card`, loses to a variant | Add a class, such as `mw\|Card.promo`. Millwork chooses variants with pseudo-classes, which outrank a selector that has only a type. |
 | A value changes only during hover or loading | Check pseudo-class styles and template elements for that state. |
 | Colors stay fixed when switching themes | Use `DynamicResource` and supply the appropriate Light/Dark token resources. |
 | A token override has no effect | Check its exact key, resource type, scope, and whether that control/property uses it. |
-| A custom theme removes the control's presentation | Retain Kit's theme with `BasedOn`, or supply a complete template. |
+| A custom theme removes the control's presentation | Retain Millwork's theme with `BasedOn`, or supply a complete template. |
 
 Styles are resolved by property priority, state, scope, and declaration order. Adding another setter
 does not override a local value or necessarily override a state-specific style.

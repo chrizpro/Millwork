@@ -5,7 +5,7 @@ Install one package, add one line to your app's styles, and use the controls bes
 ## Install
 
 ```sh
-dotnet add package AvaloniaControls.Kit
+dotnet add package Millwork
 ```
 
 You need .NET 10 and Avalonia 11.3. The first version is not on nuget.org yet. Until it is, build the package yourself
@@ -13,21 +13,21 @@ as described in [Testing a local NuGet package](/guide/local-nuget).
 
 ## Register the theme
 
-Add `KitTheme` in `App.axaml`, **after** the theme that styles Avalonia's own controls:
+Add `MillworkTheme` in `App.axaml`, **after** the theme that styles Avalonia's own controls:
 
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
-             xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+             xmlns:mw="urn:millwork"
              x:Class="MyApp.App">
     <Application.Styles>
         <FluentTheme />
-        <kit:KitTheme />
+        <mw:MillworkTheme />
     </Application.Styles>
 </Application>
 ```
 
-The Kit styles its own controls and leaves everything else to your theme, so nothing in an existing app changes. Keep
-the base theme: scroll bars, text boxes and popups inside the Kit's controls use it.
+Millwork styles its own controls and leaves everything else to your theme, so nothing in an existing app changes. Keep
+the base theme: scroll bars, text boxes and popups inside Millwork's controls use it.
 
 ## Build your first screen
 
@@ -36,31 +36,31 @@ One XAML namespace covers every control in the library. This is a whole window:
 ```xml
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+        xmlns:mw="urn:millwork"
         x:Class="MyApp.MainWindow"
         Title="Report settings" Width="420" Height="420"
-        Background="{DynamicResource KitBrushSurface}">
-    <kit:Card Margin="24" Title="Report settings" Subtitle="Sent every Monday">
+        Background="{DynamicResource MillworkBrushSurface}">
+    <mw:Card Margin="24" Title="Report settings" Subtitle="Sent every Monday">
         <StackPanel Spacing="16">
-            <kit:TextField Label="Report name" Text="{Binding Name}"
-                           kit:Validation.Rule="required|max:40" />
+            <mw:TextField Label="Report name" Text="{Binding Name}"
+                          mw:Validation.Rule="required|max:40" />
 
-            <kit:Dropdown Label="Environment"
-                          PlaceholderText="Choose one"
-                          ItemsSource="{Binding Environments}"
-                          SelectedItem="{Binding Environment}"
-                          IsClearable="True" />
+            <mw:Dropdown Label="Environment"
+                         PlaceholderText="Choose one"
+                         ItemsSource="{Binding Environments}"
+                         SelectedItem="{Binding Environment}"
+                         IsClearable="True" />
 
-            <kit:Switch Content="Send by email" IsChecked="{Binding SendByEmail}" />
+            <mw:Switch Content="Send by email" IsChecked="{Binding SendByEmail}" />
 
-            <kit:Button Content="Save changes" Command="{Binding SaveCommand}" />
+            <mw:Button Content="Save changes" Command="{Binding SaveCommand}" />
         </StackPanel>
-    </kit:Card>
+    </mw:Card>
 </Window>
 ```
 
 Everything here is ordinary Avalonia: properties bind, commands enable and disable the button, and your view model does
-not need to know about the Kit. An empty name shows its message under the field, because the field has a
+not need to know about Millwork. An empty name shows its message under the field, because the field has a
 [validation rule](/validation/).
 
 Prefer C#? [Code-first setup](/csharp/code-first) builds the same kind of view without XAML.
@@ -75,10 +75,10 @@ theme:
     <ResourceDictionary>
         <ResourceDictionary.ThemeDictionaries>
             <ResourceDictionary x:Key="Light">
-                <SolidColorBrush x:Key="KitBrushPrimary" Color="#0E7C66" />
+                <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#0E7C66" />
             </ResourceDictionary>
             <ResourceDictionary x:Key="Dark">
-                <SolidColorBrush x:Key="KitBrushPrimary" Color="#4FC3A8" />
+                <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#4FC3A8" />
             </ResourceDictionary>
         </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>
@@ -101,14 +101,14 @@ theme:
 
 ## When something does not work
 
-**A control is invisible, or has no style.** `KitTheme` is missing from `Application.Styles`, or it is in the styles of
+**A control is invisible, or has no style.** `MillworkTheme` is missing from `Application.Styles`, or it is in the styles of
 a window that a popup does not belong to. Put it in `App.axaml`.
 
-**The compiler says `Button` is ambiguous.** Some controls share a name with Avalonia's. In XAML the `kit:` prefix keeps
+**The compiler says `Button` is ambiguous.** Some controls share a name with Avalonia's. In XAML the `mw:` prefix keeps
 them apart. In C#, name the one you mean:
 
 ```csharp
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using MillworkButton = Millwork.Controls.Button;
 ```
 
 **A color does not change with the theme.** Refer to it with `DynamicResource`. `StaticResource` reads it once.
@@ -125,5 +125,5 @@ their phone layout. [The adaptive axis](/guide/adaptive) explains this and how t
 - [API design](/guide/api-design): how properties, methods and events are divided, so you can guess a name and be right.
 - [Extending controls](/guide/extending-controls): change one behavior without copying a control.
 - [Platforms](/guide/platforms): what differs on phones and in the browser.
-- The [Fairweather showcase](https://github.com/cbfwilliams/AvaloniaControls/tree/main/showcase): an entire app built
+- The [Fairweather showcase](https://github.com/chrizpro/Millwork/tree/main/showcase): an entire app built
   from the package, with most of the controls and a theme of its own.

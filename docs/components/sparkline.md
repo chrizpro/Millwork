@@ -12,8 +12,8 @@ For values that people need to read, use a [Line Chart](/components/line-chart).
 ### Basic use
 
 ```xml
-<kit:Sparkline Values="{Binding WeeklyOrders}" Width="150" Height="48" />
-<kit:Sparkline Values="{Binding Revenue}" Kind="Bar" Width="150" Height="48" />
+<mw:Sparkline Values="{Binding WeeklyOrders}" Width="150" Height="48" />
+<mw:Sparkline Values="{Binding Revenue}" Kind="Bar" Width="150" Height="48" />
 ```
 
 <Example example="sparkline" poster="/snapshots/fig-sparkline-graphs-light.png" posterDark="/snapshots/fig-sparkline-graphs-dark.png" :height="510" caption="Choose line, area, or bar treatment for a compact trend beside a metric." />
@@ -56,7 +56,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Sparkline`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Sparkline`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -64,5 +64,5 @@ Style the control through its type, `kit|Sparkline`. A name that starts with `Ki
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushPrimary` | Line. |
-| `KitBrushPrimarySubtle` | Fill. |
+| `MillworkBrushPrimary` | Line. |
+| `MillworkBrushPrimarySubtle` | Fill. |

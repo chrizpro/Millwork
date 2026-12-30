@@ -2,8 +2,8 @@
 
 One crumb of a Breadcrumb.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class BreadcrumbItem : Button
@@ -42,4 +42,4 @@ public class BreadcrumbItem : Button
 ## See also
 
 - [Breadcrumb component](/components/breadcrumb)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 Carries what a `PickList` moved.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class PickListMovedEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class PickListMovedEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new PickList();
 control.Moved += (sender, e) =>
@@ -46,4 +46,4 @@ public PickListMovedEventArgs(IReadOnlyList<object> items, PickListDirection dir
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

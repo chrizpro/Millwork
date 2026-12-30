@@ -4,16 +4,16 @@ A rule says whether a value is acceptable. A mode says **when to ask**. Getting 
 difference between a form that helps and one that nags, so it is its own setting rather than a
 side effect of the rules.
 
-`kit:Validation.Mode` is an inherited attached property: set it once on a form and every field
+`mw:Validation.Mode` is an inherited attached property: set it once on a form and every field
 inside it follows, or set it on one field to make an exception.
 
 ```xml
-<kit:Form kit:Validation.Mode="Lazy">
+<mw:Form mw:Validation.Mode="Lazy">
     <StackPanel>
-        <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
-        <kit:TextField Label="ZIP code" kit:Validation.Rule="pattern:\d{5}" kit:Validation.Mode="Aggressive" />
+        <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
+        <mw:TextField Label="ZIP code" mw:Validation.Rule="pattern:\d{5}" mw:Validation.Mode="Aggressive" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 ## The four modes
@@ -112,5 +112,5 @@ Three attached properties report what a mode is working from, for styles and bin
 ```xml
 <!-- A hint that appears only once someone has left the field without a value. -->
 <TextBlock Text="We need this to send your receipt."
-           IsVisible="{Binding #Email.(kit:Validation.IsTouched)}" />
+           IsVisible="{Binding #Email.(mw:Validation.IsTouched)}" />
 ```

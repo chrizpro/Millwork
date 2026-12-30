@@ -1,8 +1,8 @@
 # Validation API reference
 
-Everything public in `AvaloniaControls.Kit.Validation`, plus the `Form`, `ValidationSummary` and
-`ValidationMessage` controls in `AvaloniaControls.Kit.Controls`. Both namespaces are covered by the
-single `kit:` XAML namespace.
+Everything public in `Millwork.Validation`, plus the `Form`, `ValidationSummary` and
+`ValidationMessage` controls in `Millwork.Controls`. Both namespaces are covered by the
+single `mw:` XAML namespace.
 
 The [concept pages](/validation/rules) explain when to use each; this section answers *what is the
 exact member, and what does it do?*
@@ -18,25 +18,25 @@ exact member, and what does it do?*
 
 | Namespace | Contains |
 | --- | --- |
-| `AvaloniaControls.Kit.Validation` | `Validation`, `ValidationRule`, `AsyncValidationRule`, the rule classes, `ValidationRuleCollection`, `ValidationContext`, `ValidationError`, `ValidationMode` |
-| `AvaloniaControls.Kit.Controls` | `Form`, `ValidationSummary`, `ValidationMessage` |
+| `Millwork.Validation` | `Validation`, `ValidationRule`, `AsyncValidationRule`, the rule classes, `ValidationRuleCollection`, `ValidationContext`, `ValidationError`, `ValidationMode` |
+| `Millwork.Controls` | `Form`, `ValidationSummary`, `ValidationMessage` |
 
-In XAML both are `kit:`. In C#:
+In XAML both are `mw:`. In C#:
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
-using AvaloniaControls.Kit.Validation;
+using Millwork.Controls;
+using Millwork.Validation;
 ```
 
 ### The name `Validation`
 
 The static class and its namespace share a name. Outside the library that is harmless —
 `Validation.AddRules(...)` resolves to the class once the namespace is imported. Code *inside* a
-namespace beginning `AvaloniaControls.Kit` (the library's own tests, for one) finds the namespace
+namespace beginning `Millwork` (the library's own tests, for one) finds the namespace
 first; give the class an alias there:
 
 ```csharp
-using V = AvaloniaControls.Kit.Validation.Validation;
+using V = Millwork.Validation.Validation;
 
 V.AddRules(field, new RequiredRule());
 ```

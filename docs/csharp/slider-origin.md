@@ -2,8 +2,8 @@
 
 Where the fill of a `Slider` starts.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SliderOrigin
@@ -14,7 +14,7 @@ public enum SliderOrigin
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Slider { Minimum = -10, Maximum = 10, Origin = SliderOrigin.Center };
 ```
@@ -33,4 +33,4 @@ var control = new Slider { Minimum = -10, Maximum = 10, Origin = SliderOrigin.Ce
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

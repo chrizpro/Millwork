@@ -2,8 +2,8 @@
 
 A panel that slides in from the leading edge over a scrim, for top-level destinations.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class NavigationDrawer : ContentControl
@@ -68,10 +68,10 @@ public class NavigationDrawer : ContentControl
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Close()` | `bool` | Closes the drawer regardless of `IsDismissable`. |
-| `OnClosed()` <span class="kit-access">protected</span> | `void` | Raises `Closed`. |
-| `OnClosing(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Closing`. |
-| `OnOpened()` <span class="kit-access">protected</span> | `void` | Raises `Opened`. |
-| `OnOpening(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Opening`. |
+| `OnClosed()` <span class="millwork-access">protected</span> | `void` | Raises `Closed`. |
+| `OnClosing(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Closing`. |
+| `OnOpened()` <span class="millwork-access">protected</span> | `void` | Raises `Opened`. |
+| `OnOpening(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Opening`. |
 | `Open()` | `bool` | Opens the drawer. |
 | `Toggle()` | `bool` | Opens or closes the drawer, preserving an existing `IsOpen` binding. |
 
@@ -110,4 +110,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [NavigationDrawer component](/components/navigation-drawer)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

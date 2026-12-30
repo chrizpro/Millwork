@@ -2,8 +2,8 @@
 
 How the strip of a `Tabs` and its selected tab are drawn.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum TabsVariant
@@ -14,7 +14,7 @@ public enum TabsVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Tabs { Variant = TabsVariant.Pills };
 ```
@@ -34,4 +34,4 @@ var control = new Tabs { Variant = TabsVariant.Pills };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

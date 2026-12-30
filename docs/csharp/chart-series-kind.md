@@ -2,8 +2,8 @@
 
 How a series is drawn in a `ComposedChart`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ChartSeriesKind
@@ -26,4 +26,4 @@ public enum ChartSeriesKind
 ## See also
 
 - [ComposedChart component](/components/composed-chart)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

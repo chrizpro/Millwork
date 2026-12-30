@@ -1,16 +1,16 @@
-// Editable consumer examples for AvaloniaControls.Kit.Controls.Histogram.
+// Editable consumer examples for Millwork.Controls.Histogram.
 // Generated once from the installed NuGet API. Regeneration overwrites this file.
 #nullable enable
 #pragma warning disable CS0618, CS8625, CS8600, CS8601, CS8602, CS8603, CS8604
 using Avalonia;
 using Avalonia.Controls;
-using AvaloniaControls.Verification;
-namespace AvaloniaControls.Verification.Pages;
+using Millwork.Verification;
+namespace Millwork.Verification.Pages;
 public static class HistogramCases
 {
     public static object Create()
     {
-        var control = new global::AvaloniaControls.Kit.Controls.Histogram();
+        var control = new global::Millwork.Controls.Histogram();
         SampleSetup.Initialize(control);
         return control;
     }
@@ -20,283 +20,283 @@ public static class HistogramCases
 
         // ChartBase.Accent
         yield return new(
-            "Accent/0", "Accent", "Kit Assignment",
+            "Accent/0", "Accent", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Accent = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Accent = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Accent);
+            o => { ((global::Millwork.Controls.Histogram)o).Accent = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Histogram)o).Accent);
 
         // ChartBase.Accent
         yield return new(
-            "Accent/1", "Accent", "Kit Assignment",
+            "Accent/1", "Accent", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Accent = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Accent = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Accent);
+            o => { ((global::Millwork.Controls.Histogram)o).Accent = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Accent);
 
         // Histogram.BinGap
         yield return new(
-            "BinGap/0", "BinGap", "Kit Assignment",
+            "BinGap/0", "BinGap", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BinGap = 4d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).BinGap = 4d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).BinGap);
+            o => { ((global::Millwork.Controls.Histogram)o).BinGap = 4d; },
+            o => ((global::Millwork.Controls.Histogram)o).BinGap);
 
         // ChartBase.CategoryLabels
         yield return new(
-            "CategoryLabels/0", "CategoryLabels", "Kit Assignment",
+            "CategoryLabels/0", "CategoryLabels", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CategoryLabels = new global::System.Collections.Generic.List\u003Cglobal::System.String\u003E { \u0022Alpha\u0022, \u0022Beta\u0022, \u0022Gamma\u0022 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).CategoryLabels = new global::System.Collections.Generic.List<global::System.String> { "Alpha", "Beta", "Gamma" }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).CategoryLabels);
+            o => { ((global::Millwork.Controls.Histogram)o).CategoryLabels = new global::System.Collections.Generic.List<global::System.String> { "Alpha", "Beta", "Gamma" }; },
+            o => ((global::Millwork.Controls.Histogram)o).CategoryLabels);
 
         // ChartBase.DataItemsProvider
         yield return new(
-            "DataItemsProvider/0", "DataItemsProvider", "Kit Assignment",
+            "DataItemsProvider/0", "DataItemsProvider", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.DataItemsProvider = () =\u003E new global::System.Collections.Generic.List\u003Cglobal::AvaloniaControls.Kit.Controls.ChartDataItem\u003E { new global::AvaloniaControls.Kit.Controls.ChartDataItem(\u0022series\u0022, 0, \u0022Alpha\u0022, 5, new Avalonia.Point(20, 20)) };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataItemsProvider = () => new global::System.Collections.Generic.List<global::AvaloniaControls.Kit.Controls.ChartDataItem> { new global::AvaloniaControls.Kit.Controls.ChartDataItem("series", 0, "Alpha", 5, new Avalonia.Point(20, 20)) }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataItemsProvider);
+            "control.DataItemsProvider = () =\u003E new global::System.Collections.Generic.List\u003Cglobal::Millwork.Controls.ChartDataItem\u003E { new global::Millwork.Controls.ChartDataItem(\u0022series\u0022, 0, \u0022Alpha\u0022, 5, new Avalonia.Point(20, 20)) };",
+            o => { ((global::Millwork.Controls.Histogram)o).DataItemsProvider = () => new global::System.Collections.Generic.List<global::Millwork.Controls.ChartDataItem> { new global::Millwork.Controls.ChartDataItem("series", 0, "Alpha", 5, new Avalonia.Point(20, 20)) }; },
+            o => ((global::Millwork.Controls.Histogram)o).DataItemsProvider);
 
         // ChartBase.DataItemsProvider
         yield return new(
-            "DataItemsProvider/1", "DataItemsProvider", "Kit Assignment",
+            "DataItemsProvider/1", "DataItemsProvider", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataItemsProvider = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataItemsProvider = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataItemsProvider);
+            o => { ((global::Millwork.Controls.Histogram)o).DataItemsProvider = null; },
+            o => ((global::Millwork.Controls.Histogram)o).DataItemsProvider);
 
         // CartesianChartBase.EnableBrushSelection
         yield return new(
-            "EnableBrushSelection/0", "EnableBrushSelection", "Kit Assignment",
+            "EnableBrushSelection/0", "EnableBrushSelection", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.EnableBrushSelection = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableBrushSelection = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableBrushSelection);
+            o => { ((global::Millwork.Controls.Histogram)o).EnableBrushSelection = true; },
+            o => ((global::Millwork.Controls.Histogram)o).EnableBrushSelection);
 
         // CartesianChartBase.EnableBrushSelection
         yield return new(
-            "EnableBrushSelection/1", "EnableBrushSelection", "Kit Assignment",
+            "EnableBrushSelection/1", "EnableBrushSelection", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.EnableBrushSelection = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableBrushSelection = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableBrushSelection);
+            o => { ((global::Millwork.Controls.Histogram)o).EnableBrushSelection = false; },
+            o => ((global::Millwork.Controls.Histogram)o).EnableBrushSelection);
 
         // CartesianChartBase.EnableZoom
         yield return new(
-            "EnableZoom/0", "EnableZoom", "Kit Assignment",
+            "EnableZoom/0", "EnableZoom", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.EnableZoom = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableZoom = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableZoom);
+            o => { ((global::Millwork.Controls.Histogram)o).EnableZoom = true; },
+            o => ((global::Millwork.Controls.Histogram)o).EnableZoom);
 
         // CartesianChartBase.EnableZoom
         yield return new(
-            "EnableZoom/1", "EnableZoom", "Kit Assignment",
+            "EnableZoom/1", "EnableZoom", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.EnableZoom = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableZoom = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).EnableZoom);
+            o => { ((global::Millwork.Controls.Histogram)o).EnableZoom = false; },
+            o => ((global::Millwork.Controls.Histogram)o).EnableZoom);
 
         // CartesianChartBase.GridLineBrush
         yield return new(
-            "GridLineBrush/0", "GridLineBrush", "Kit Assignment",
+            "GridLineBrush/0", "GridLineBrush", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.GridLineBrush = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineBrush = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineBrush);
+            o => { ((global::Millwork.Controls.Histogram)o).GridLineBrush = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Histogram)o).GridLineBrush);
 
         // CartesianChartBase.GridLineBrush
         yield return new(
-            "GridLineBrush/1", "GridLineBrush", "Kit Assignment",
+            "GridLineBrush/1", "GridLineBrush", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.GridLineBrush = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineBrush = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineBrush);
+            o => { ((global::Millwork.Controls.Histogram)o).GridLineBrush = null; },
+            o => ((global::Millwork.Controls.Histogram)o).GridLineBrush);
 
         // CartesianChartBase.GridLineCount
         yield return new(
-            "GridLineCount/0", "GridLineCount", "Kit Assignment",
+            "GridLineCount/0", "GridLineCount", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.GridLineCount = 10;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineCount = 10; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineCount);
+            o => { ((global::Millwork.Controls.Histogram)o).GridLineCount = 10; },
+            o => ((global::Millwork.Controls.Histogram)o).GridLineCount);
 
         // CartesianChartBase.GridLineThickness
         yield return new(
-            "GridLineThickness/0", "GridLineThickness", "Kit Assignment",
+            "GridLineThickness/0", "GridLineThickness", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.GridLineThickness = 4d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineThickness = 4d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).GridLineThickness);
+            o => { ((global::Millwork.Controls.Histogram)o).GridLineThickness = 4d; },
+            o => ((global::Millwork.Controls.Histogram)o).GridLineThickness);
 
         // ChartBase.HighlightedItem
         yield return new(
-            "HighlightedItem/0", "HighlightedItem", "Kit Observe",
+            "HighlightedItem/0", "HighlightedItem", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HighlightedItem;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).HighlightedItem);
+            o => ((global::Millwork.Controls.Histogram)o).HighlightedItem);
 
         // ChartBase.IsInteractive
         yield return new(
-            "IsInteractive/0", "IsInteractive", "Kit Assignment",
+            "IsInteractive/0", "IsInteractive", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsInteractive = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsInteractive = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsInteractive);
+            o => { ((global::Millwork.Controls.Histogram)o).IsInteractive = true; },
+            o => ((global::Millwork.Controls.Histogram)o).IsInteractive);
 
         // ChartBase.IsInteractive
         yield return new(
-            "IsInteractive/1", "IsInteractive", "Kit Assignment",
+            "IsInteractive/1", "IsInteractive", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsInteractive = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsInteractive = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsInteractive);
+            o => { ((global::Millwork.Controls.Histogram)o).IsInteractive = false; },
+            o => ((global::Millwork.Controls.Histogram)o).IsInteractive);
 
         // CartesianChartBase.Maximum
         yield return new(
-            "Maximum/0", "Maximum", "Kit Assignment",
+            "Maximum/0", "Maximum", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Maximum = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Maximum = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Maximum);
+            o => { ((global::Millwork.Controls.Histogram)o).Maximum = 800d; },
+            o => ((global::Millwork.Controls.Histogram)o).Maximum);
 
         // CartesianChartBase.Minimum
         yield return new(
-            "Minimum/0", "Minimum", "Kit Assignment",
+            "Minimum/0", "Minimum", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Minimum = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Minimum = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Minimum);
+            o => { ((global::Millwork.Controls.Histogram)o).Minimum = 0d; },
+            o => ((global::Millwork.Controls.Histogram)o).Minimum);
 
         // Histogram.Outline
         yield return new(
-            "Outline/0", "Outline", "Kit Assignment",
+            "Outline/0", "Outline", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Outline = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Outline = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Outline);
+            o => { ((global::Millwork.Controls.Histogram)o).Outline = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Histogram)o).Outline);
 
         // Histogram.Outline
         yield return new(
-            "Outline/1", "Outline", "Kit Assignment",
+            "Outline/1", "Outline", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Outline = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Outline = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Outline);
+            o => { ((global::Millwork.Controls.Histogram)o).Outline = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Outline);
 
         // Histogram.OutlineThickness
         yield return new(
-            "OutlineThickness/0", "OutlineThickness", "Kit Assignment",
+            "OutlineThickness/0", "OutlineThickness", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OutlineThickness = 4d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).OutlineThickness = 4d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).OutlineThickness);
+            o => { ((global::Millwork.Controls.Histogram)o).OutlineThickness = 4d; },
+            o => ((global::Millwork.Controls.Histogram)o).OutlineThickness);
 
         // ChartBase.PlotPadding
         yield return new(
-            "PlotPadding/0", "PlotPadding", "Kit Assignment",
+            "PlotPadding/0", "PlotPadding", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.PlotPadding = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).PlotPadding = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).PlotPadding);
+            o => { ((global::Millwork.Controls.Histogram)o).PlotPadding = new Thickness(12); },
+            o => ((global::Millwork.Controls.Histogram)o).PlotPadding);
 
         // CartesianChartBase.ReferenceLines
         yield return new(
-            "ReferenceLines/0", "ReferenceLines", "Kit Observe",
+            "ReferenceLines/0", "ReferenceLines", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.ReferenceLines;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ReferenceLines);
+            o => ((global::Millwork.Controls.Histogram)o).ReferenceLines);
 
         // CartesianChartBase.ShowAxisLabels
         yield return new(
-            "ShowAxisLabels/0", "ShowAxisLabels", "Kit Assignment",
+            "ShowAxisLabels/0", "ShowAxisLabels", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ShowAxisLabels = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowAxisLabels = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowAxisLabels);
+            o => { ((global::Millwork.Controls.Histogram)o).ShowAxisLabels = true; },
+            o => ((global::Millwork.Controls.Histogram)o).ShowAxisLabels);
 
         // CartesianChartBase.ShowAxisLabels
         yield return new(
-            "ShowAxisLabels/1", "ShowAxisLabels", "Kit Assignment",
+            "ShowAxisLabels/1", "ShowAxisLabels", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ShowAxisLabels = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowAxisLabels = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowAxisLabels);
+            o => { ((global::Millwork.Controls.Histogram)o).ShowAxisLabels = false; },
+            o => ((global::Millwork.Controls.Histogram)o).ShowAxisLabels);
 
         // CartesianChartBase.ShowGridLines
         yield return new(
-            "ShowGridLines/0", "ShowGridLines", "Kit Assignment",
+            "ShowGridLines/0", "ShowGridLines", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ShowGridLines = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowGridLines = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowGridLines);
+            o => { ((global::Millwork.Controls.Histogram)o).ShowGridLines = true; },
+            o => ((global::Millwork.Controls.Histogram)o).ShowGridLines);
 
         // CartesianChartBase.ShowGridLines
         yield return new(
-            "ShowGridLines/1", "ShowGridLines", "Kit Assignment",
+            "ShowGridLines/1", "ShowGridLines", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ShowGridLines = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowGridLines = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ShowGridLines);
+            o => { ((global::Millwork.Controls.Histogram)o).ShowGridLines = false; },
+            o => ((global::Millwork.Controls.Histogram)o).ShowGridLines);
 
         // ChartBase.TooltipFormatter
         yield return new(
-            "TooltipFormatter/0", "TooltipFormatter", "Kit Assignment",
+            "TooltipFormatter/0", "TooltipFormatter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TooltipFormatter = (arg0) =\u003E \u0022Sample callback result\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipFormatter = (arg0) => "Sample callback result"; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipFormatter);
+            o => { ((global::Millwork.Controls.Histogram)o).TooltipFormatter = (arg0) => "Sample callback result"; },
+            o => ((global::Millwork.Controls.Histogram)o).TooltipFormatter);
 
         // ChartBase.TooltipFormatter
         yield return new(
-            "TooltipFormatter/1", "TooltipFormatter", "Kit Assignment",
+            "TooltipFormatter/1", "TooltipFormatter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TooltipFormatter = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipFormatter = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipFormatter);
+            o => { ((global::Millwork.Controls.Histogram)o).TooltipFormatter = null; },
+            o => ((global::Millwork.Controls.Histogram)o).TooltipFormatter);
 
         // ChartBase.TooltipMode
         yield return new(
-            "TooltipMode/0", "TooltipMode", "Kit Assignment",
+            "TooltipMode/0", "TooltipMode", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Item;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Item; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipMode);
+            "control.TooltipMode = global::Millwork.Controls.ChartTooltipMode.Item;",
+            o => { ((global::Millwork.Controls.Histogram)o).TooltipMode = global::Millwork.Controls.ChartTooltipMode.Item; },
+            o => ((global::Millwork.Controls.Histogram)o).TooltipMode);
 
         // ChartBase.TooltipMode
         yield return new(
-            "TooltipMode/1", "TooltipMode", "Kit Assignment",
+            "TooltipMode/1", "TooltipMode", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).TooltipMode);
+            "control.TooltipMode = global::Millwork.Controls.ChartTooltipMode.Axis;",
+            o => { ((global::Millwork.Controls.Histogram)o).TooltipMode = global::Millwork.Controls.ChartTooltipMode.Axis; },
+            o => ((global::Millwork.Controls.Histogram)o).TooltipMode);
 
         // CartesianChartBase.ValueAxis
         yield return new(
-            "ValueAxis/0", "ValueAxis", "Kit Assignment",
+            "ValueAxis/0", "ValueAxis", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.ValueAxis = new global::AvaloniaControls.Kit.Controls.ChartAxis { Label = \u0022Value axis\u0022 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ValueAxis = new global::AvaloniaControls.Kit.Controls.ChartAxis { Label = "Value axis" }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ValueAxis);
+            "control.ValueAxis = new global::Millwork.Controls.ChartAxis { Label = \u0022Value axis\u0022 };",
+            o => { ((global::Millwork.Controls.Histogram)o).ValueAxis = new global::Millwork.Controls.ChartAxis { Label = "Value axis" }; },
+            o => ((global::Millwork.Controls.Histogram)o).ValueAxis);
 
         // CartesianChartBase.ValueAxis
         yield return new(
-            "ValueAxis/1", "ValueAxis", "Kit Assignment",
+            "ValueAxis/1", "ValueAxis", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ValueAxis = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ValueAxis = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ValueAxis);
+            o => { ((global::Millwork.Controls.Histogram)o).ValueAxis = null; },
+            o => ((global::Millwork.Controls.Histogram)o).ValueAxis);
 
         // ChartBase.Values
         yield return new(
-            "Values/0", "Values", "Kit Assignment",
+            "Values/0", "Values", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Values = new global::System.Collections.Generic.List\u003Cglobal::System.Double\u003E { 2d, 8d, 5d, 11d, 7d };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Values = new global::System.Collections.Generic.List<global::System.Double> { 2d, 8d, 5d, 11d, 7d }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Values);
+            o => { ((global::Millwork.Controls.Histogram)o).Values = new global::System.Collections.Generic.List<global::System.Double> { 2d, 8d, 5d, 11d, 7d }; },
+            o => ((global::Millwork.Controls.Histogram)o).Values);
 
         // StyledElement.ActualThemeVariant
         yield return new(
@@ -304,7 +304,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.ActualThemeVariant;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ActualThemeVariant);
+            o => ((global::Millwork.Controls.Histogram)o).ActualThemeVariant);
 
         // Visual.Bounds
         yield return new(
@@ -312,7 +312,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Bounds;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Bounds);
+            o => ((global::Millwork.Controls.Histogram)o).Bounds);
 
         // StyledElement.Classes
         yield return new(
@@ -320,103 +320,103 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Classes;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Classes);
+            o => ((global::Millwork.Controls.Histogram)o).Classes);
 
         // Visual.Clip
         yield return new(
             "Clip/0", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = Avalonia.Media.Geometry.Parse(\u0022M 0,0 L 24,0 L 12,24 Z\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Clip);
+            o => { ((global::Millwork.Controls.Histogram)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
+            o => ((global::Millwork.Controls.Histogram)o).Clip);
 
         // Visual.Clip
         yield return new(
             "Clip/1", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Clip = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Clip);
+            o => { ((global::Millwork.Controls.Histogram)o).Clip = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Clip);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/0", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ClipToBounds = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.Histogram)o).ClipToBounds = true; },
+            o => ((global::Millwork.Controls.Histogram)o).ClipToBounds);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/1", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ClipToBounds = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.Histogram)o).ClipToBounds = false; },
+            o => ((global::Millwork.Controls.Histogram)o).ClipToBounds);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/0", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = \u0022Flyout content\u0022 } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.Histogram)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
+            o => ((global::Millwork.Controls.Histogram)o).ContextFlyout);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/1", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextFlyout = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.Histogram)o).ContextFlyout = null; },
+            o => ((global::Millwork.Controls.Histogram)o).ContextFlyout);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/0", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = \u0022Context action\u0022 } } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextMenu);
+            o => { ((global::Millwork.Controls.Histogram)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
+            o => ((global::Millwork.Controls.Histogram)o).ContextMenu);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/1", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextMenu = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ContextMenu);
+            o => { ((global::Millwork.Controls.Histogram)o).ContextMenu = null; },
+            o => ((global::Millwork.Controls.Histogram)o).ContextMenu);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/0", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Cursor);
+            o => { ((global::Millwork.Controls.Histogram)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
+            o => ((global::Millwork.Controls.Histogram)o).Cursor);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/1", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Cursor = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Cursor);
+            o => { ((global::Millwork.Controls.Histogram)o).Cursor = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Cursor);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/0", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = new SampleRow(\u0022Beta\u0022, 42, \u0022Group B\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataContext);
+            o => { ((global::Millwork.Controls.Histogram)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
+            o => ((global::Millwork.Controls.Histogram)o).DataContext);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/1", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataContext = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataContext);
+            o => { ((global::Millwork.Controls.Histogram)o).DataContext = null; },
+            o => ((global::Millwork.Controls.Histogram)o).DataContext);
 
         // Control.DataTemplates
         yield return new(
@@ -424,7 +424,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DataTemplates;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).DataTemplates);
+            o => ((global::Millwork.Controls.Histogram)o).DataTemplates);
 
         // Layoutable.DesiredSize
         yield return new(
@@ -432,71 +432,71 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DesiredSize;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).DesiredSize);
+            o => ((global::Millwork.Controls.Histogram)o).DesiredSize);
 
         // Visual.Effect
         yield return new(
             "Effect/0", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = new Avalonia.Media.BlurEffect { Radius = 2 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Effect);
+            o => { ((global::Millwork.Controls.Histogram)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
+            o => ((global::Millwork.Controls.Histogram)o).Effect);
 
         // Visual.Effect
         yield return new(
             "Effect/1", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Effect = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Effect);
+            o => { ((global::Millwork.Controls.Histogram)o).Effect = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Effect);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/0", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).FlowDirection);
+            o => { ((global::Millwork.Controls.Histogram)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
+            o => ((global::Millwork.Controls.Histogram)o).FlowDirection);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/1", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).FlowDirection);
+            o => { ((global::Millwork.Controls.Histogram)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
+            o => ((global::Millwork.Controls.Histogram)o).FlowDirection);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/0", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Focusable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Focusable);
+            o => { ((global::Millwork.Controls.Histogram)o).Focusable = true; },
+            o => ((global::Millwork.Controls.Histogram)o).Focusable);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/1", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Focusable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Focusable);
+            o => { ((global::Millwork.Controls.Histogram)o).Focusable = false; },
+            o => ((global::Millwork.Controls.Histogram)o).Focusable);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/0", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate\u003CAvalonia.Controls.Control\u003E(() =\u003E new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) });",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.Histogram)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
+            o => ((global::Millwork.Controls.Histogram)o).FocusAdorner);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/1", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).FocusAdorner = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.Histogram)o).FocusAdorner = null; },
+            o => ((global::Millwork.Controls.Histogram)o).FocusAdorner);
 
         // InputElement.GestureRecognizers
         yield return new(
@@ -504,7 +504,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.GestureRecognizers;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).GestureRecognizers);
+            o => ((global::Millwork.Controls.Histogram)o).GestureRecognizers);
 
         // Visual.HasMirrorTransform
         yield return new(
@@ -512,47 +512,47 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HasMirrorTransform;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).HasMirrorTransform);
+            o => ((global::Millwork.Controls.Histogram)o).HasMirrorTransform);
 
         // Layoutable.Height
         yield return new(
             "Height/0", "Height", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Height = 160d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Height = 160d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Height);
+            o => { ((global::Millwork.Controls.Histogram)o).Height = 160d; },
+            o => ((global::Millwork.Controls.Histogram)o).Height);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/0", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.Histogram)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/1", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
+            o => ((global::Millwork.Controls.Histogram)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/2", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
+            o => ((global::Millwork.Controls.Histogram)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/3", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
+            o => ((global::Millwork.Controls.Histogram)o).HorizontalAlignment);
 
         // Layoutable.IsArrangeValid
         yield return new(
@@ -560,7 +560,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsArrangeValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsArrangeValid);
+            o => ((global::Millwork.Controls.Histogram)o).IsArrangeValid);
 
         // InputElement.IsEffectivelyEnabled
         yield return new(
@@ -568,7 +568,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyEnabled;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsEffectivelyEnabled);
+            o => ((global::Millwork.Controls.Histogram)o).IsEffectivelyEnabled);
 
         // Visual.IsEffectivelyVisible
         yield return new(
@@ -576,23 +576,23 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyVisible;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsEffectivelyVisible);
+            o => ((global::Millwork.Controls.Histogram)o).IsEffectivelyVisible);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/0", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsEnabled = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsEnabled);
+            o => { ((global::Millwork.Controls.Histogram)o).IsEnabled = true; },
+            o => ((global::Millwork.Controls.Histogram)o).IsEnabled);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/1", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsEnabled = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsEnabled);
+            o => { ((global::Millwork.Controls.Histogram)o).IsEnabled = false; },
+            o => ((global::Millwork.Controls.Histogram)o).IsEnabled);
 
         // InputElement.IsFocused
         yield return new(
@@ -600,23 +600,23 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsFocused;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsFocused);
+            o => ((global::Millwork.Controls.Histogram)o).IsFocused);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/0", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsHitTestVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.Histogram)o).IsHitTestVisible = true; },
+            o => ((global::Millwork.Controls.Histogram)o).IsHitTestVisible);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/1", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsHitTestVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.Histogram)o).IsHitTestVisible = false; },
+            o => ((global::Millwork.Controls.Histogram)o).IsHitTestVisible);
 
         // StyledElement.IsInitialized
         yield return new(
@@ -624,7 +624,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsInitialized;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsInitialized);
+            o => ((global::Millwork.Controls.Histogram)o).IsInitialized);
 
         // InputElement.IsKeyboardFocusWithin
         yield return new(
@@ -632,7 +632,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsKeyboardFocusWithin;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsKeyboardFocusWithin);
+            o => ((global::Millwork.Controls.Histogram)o).IsKeyboardFocusWithin);
 
         // Control.IsLoaded
         yield return new(
@@ -640,7 +640,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsLoaded;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsLoaded);
+            o => ((global::Millwork.Controls.Histogram)o).IsLoaded);
 
         // Layoutable.IsMeasureValid
         yield return new(
@@ -648,7 +648,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsMeasureValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsMeasureValid);
+            o => ((global::Millwork.Controls.Histogram)o).IsMeasureValid);
 
         // InputElement.IsPointerOver
         yield return new(
@@ -656,39 +656,39 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsPointerOver;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsPointerOver);
+            o => ((global::Millwork.Controls.Histogram)o).IsPointerOver);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/0", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsTabStop = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsTabStop);
+            o => { ((global::Millwork.Controls.Histogram)o).IsTabStop = true; },
+            o => ((global::Millwork.Controls.Histogram)o).IsTabStop);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/1", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsTabStop = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsTabStop);
+            o => { ((global::Millwork.Controls.Histogram)o).IsTabStop = false; },
+            o => ((global::Millwork.Controls.Histogram)o).IsTabStop);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/0", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsVisible);
+            o => { ((global::Millwork.Controls.Histogram)o).IsVisible = true; },
+            o => ((global::Millwork.Controls.Histogram)o).IsVisible);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/1", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).IsVisible);
+            o => { ((global::Millwork.Controls.Histogram)o).IsVisible = false; },
+            o => ((global::Millwork.Controls.Histogram)o).IsVisible);
 
         // InputElement.KeyBindings
         yield return new(
@@ -696,47 +696,47 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.KeyBindings;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).KeyBindings);
+            o => ((global::Millwork.Controls.Histogram)o).KeyBindings);
 
         // Layoutable.Margin
         yield return new(
             "Margin/0", "Margin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Margin = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Margin = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Margin);
+            o => { ((global::Millwork.Controls.Histogram)o).Margin = new Thickness(12); },
+            o => ((global::Millwork.Controls.Histogram)o).Margin);
 
         // Layoutable.MaxHeight
         yield return new(
             "MaxHeight/0", "MaxHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxHeight = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).MaxHeight = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).MaxHeight);
+            o => { ((global::Millwork.Controls.Histogram)o).MaxHeight = 800d; },
+            o => ((global::Millwork.Controls.Histogram)o).MaxHeight);
 
         // Layoutable.MaxWidth
         yield return new(
             "MaxWidth/0", "MaxWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxWidth = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).MaxWidth = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).MaxWidth);
+            o => { ((global::Millwork.Controls.Histogram)o).MaxWidth = 800d; },
+            o => ((global::Millwork.Controls.Histogram)o).MaxWidth);
 
         // Layoutable.MinHeight
         yield return new(
             "MinHeight/0", "MinHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinHeight = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).MinHeight = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).MinHeight);
+            o => { ((global::Millwork.Controls.Histogram)o).MinHeight = 0d; },
+            o => ((global::Millwork.Controls.Histogram)o).MinHeight);
 
         // Layoutable.MinWidth
         yield return new(
             "MinWidth/0", "MinWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinWidth = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).MinWidth = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).MinWidth);
+            o => { ((global::Millwork.Controls.Histogram)o).MinWidth = 0d; },
+            o => ((global::Millwork.Controls.Histogram)o).MinWidth);
 
         // StyledElement.Name
         yield return new(
@@ -744,7 +744,7 @@ public static class HistogramCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new Histogram { Name = \u0022Name sample\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.Histogram { Name = "Name sample" }));
+            o => ((global::Millwork.Controls.Histogram)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.Histogram { Name = "Name sample" }));
 
         // StyledElement.Name
         yield return new(
@@ -752,7 +752,7 @@ public static class HistogramCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new Histogram { Name = \u0022\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.Histogram { Name = "" }));
+            o => ((global::Millwork.Controls.Histogram)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.Histogram { Name = "" }));
 
         // StyledElement.Name
         yield return new(
@@ -760,31 +760,31 @@ public static class HistogramCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new Histogram { Name = null };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.Histogram { Name = null }));
+            o => ((global::Millwork.Controls.Histogram)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.Histogram { Name = null }));
 
         // Visual.Opacity
         yield return new(
             "Opacity/0", "Opacity", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Opacity = 0.45d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Opacity = 0.45d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Opacity);
+            o => { ((global::Millwork.Controls.Histogram)o).Opacity = 0.45d; },
+            o => ((global::Millwork.Controls.Histogram)o).Opacity);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/0", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).OpacityMask);
+            o => { ((global::Millwork.Controls.Histogram)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Histogram)o).OpacityMask);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/1", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).OpacityMask = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).OpacityMask);
+            o => { ((global::Millwork.Controls.Histogram)o).OpacityMask = null; },
+            o => ((global::Millwork.Controls.Histogram)o).OpacityMask);
 
         // StyledElement.Parent
         yield return new(
@@ -792,39 +792,39 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Parent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Parent);
+            o => ((global::Millwork.Controls.Histogram)o).Parent);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/0", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = new Avalonia.Media.RotateTransform(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).RenderTransform);
+            o => { ((global::Millwork.Controls.Histogram)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
+            o => ((global::Millwork.Controls.Histogram)o).RenderTransform);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/1", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).RenderTransform = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).RenderTransform);
+            o => { ((global::Millwork.Controls.Histogram)o).RenderTransform = null; },
+            o => ((global::Millwork.Controls.Histogram)o).RenderTransform);
 
         // Visual.RenderTransformOrigin
         yield return new(
             "RenderTransformOrigin/0", "RenderTransformOrigin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).RenderTransformOrigin);
+            o => { ((global::Millwork.Controls.Histogram)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
+            o => ((global::Millwork.Controls.Histogram)o).RenderTransformOrigin);
 
         // StyledElement.Resources
         yield return new(
             "Resources/0", "Resources", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Resources = new Avalonia.Controls.ResourceDictionary { [\u0022VerificationAccent\u0022] = Avalonia.Media.Brushes.Coral };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Resources);
+            o => { ((global::Millwork.Controls.Histogram)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
+            o => ((global::Millwork.Controls.Histogram)o).Resources);
 
         // StyledElement.StyleKey
         yield return new(
@@ -832,7 +832,7 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.StyleKey;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).StyleKey);
+            o => ((global::Millwork.Controls.Histogram)o).StyleKey);
 
         // StyledElement.Styles
         yield return new(
@@ -840,31 +840,31 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Styles;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Styles);
+            o => ((global::Millwork.Controls.Histogram)o).Styles);
 
         // InputElement.TabIndex
         yield return new(
             "TabIndex/0", "TabIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TabIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).TabIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).TabIndex);
+            o => { ((global::Millwork.Controls.Histogram)o).TabIndex = 0; },
+            o => ((global::Millwork.Controls.Histogram)o).TabIndex);
 
         // Control.Tag
         yield return new(
             "Tag/0", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Tag = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Tag);
+            o => { ((global::Millwork.Controls.Histogram)o).Tag = "Beta"; },
+            o => ((global::Millwork.Controls.Histogram)o).Tag);
 
         // Control.Tag
         yield return new(
             "Tag/1", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Tag = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Tag);
+            o => { ((global::Millwork.Controls.Histogram)o).Tag = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Tag);
 
         // StyledElement.TemplatedParent
         yield return new(
@@ -872,107 +872,107 @@ public static class HistogramCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.TemplatedParent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).TemplatedParent);
+            o => ((global::Millwork.Controls.Histogram)o).TemplatedParent);
 
         // StyledElement.Theme
         yield return new(
             "Theme/0", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = SampleData.Theme((Avalonia.StyledElement)control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Theme);
+            o => { ((global::Millwork.Controls.Histogram)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
+            o => ((global::Millwork.Controls.Histogram)o).Theme);
 
         // StyledElement.Theme
         yield return new(
             "Theme/1", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Theme = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Theme);
+            o => { ((global::Millwork.Controls.Histogram)o).Theme = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Theme);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/0", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Transitions);
+            o => { ((global::Millwork.Controls.Histogram)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
+            o => ((global::Millwork.Controls.Histogram)o).Transitions);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/1", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Transitions = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Transitions);
+            o => { ((global::Millwork.Controls.Histogram)o).Transitions = null; },
+            o => ((global::Millwork.Controls.Histogram)o).Transitions);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/0", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).UseLayoutRounding = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.Histogram)o).UseLayoutRounding = true; },
+            o => ((global::Millwork.Controls.Histogram)o).UseLayoutRounding);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/1", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).UseLayoutRounding = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.Histogram)o).UseLayoutRounding = false; },
+            o => ((global::Millwork.Controls.Histogram)o).UseLayoutRounding);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/0", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.Histogram)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/1", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
+            o => ((global::Millwork.Controls.Histogram)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/2", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
+            o => ((global::Millwork.Controls.Histogram)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/3", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Histogram)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
+            o => ((global::Millwork.Controls.Histogram)o).VerticalAlignment);
 
         // Layoutable.Width
         yield return new(
             "Width/0", "Width", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Width = 280d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).Width = 280d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).Width);
+            o => { ((global::Millwork.Controls.Histogram)o).Width = 280d; },
+            o => ((global::Millwork.Controls.Histogram)o).Width);
 
         // Visual.ZIndex
         yield return new(
             "ZIndex/0", "ZIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ZIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Histogram)o).ZIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.Histogram)o).ZIndex);
+            o => { ((global::Millwork.Controls.Histogram)o).ZIndex = 0; },
+            o => ((global::Millwork.Controls.Histogram)o).ZIndex);
     }
     public static void WireEvents(object instance, Action<string> log)
     {
-        var control = (global::AvaloniaControls.Kit.Controls.Histogram)instance;
+        var control = (global::Millwork.Controls.Histogram)instance;
         control.RegionSelected += (arg0, arg1) => log("RegionSelected");
         control.ViewChanged += (arg0, arg1) => log("ViewChanged");
         control.HighlightChanged += (arg0, arg1) => log("HighlightChanged");

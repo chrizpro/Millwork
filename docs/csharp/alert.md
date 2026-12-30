@@ -2,8 +2,8 @@
 
 A message with an optional title, action and close button: inline in a page, or a transient snackbar bar.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Alert : ContentControl
@@ -16,7 +16,7 @@ public class Alert : ContentControl
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var alert = new Alert
 {
@@ -116,11 +116,11 @@ With `Presentation` set to `AlertPresentation.Snackbar` the alert becomes a tran
 | `Close()` | `bool` | Closes the alert, returning false when already closed or closing is canceled. |
 | `Close(AlertCloseReason)` | `bool` | Requests closure with an explicit reason, preserving lifecycle cancellation. |
 | `InvokeAction()` | `bool` | Runs the action. Returns false when the alert is closed or its command cannot execute. |
-| `OnActionInvoked()` <span class="kit-access">protected</span> | `void` | Raises `ActionInvoked`. Override to add reusable action behavior. |
-| `OnClosed()` <span class="kit-access">protected</span> | `void` | Raises `Closed`. |
-| `OnClosing(AlertClosingEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Closing`. Override to apply a reusable closing policy. |
-| `OnOpened()` <span class="kit-access">protected</span> | `void` | Raises `Opened`. |
-| `OnOpening(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Opening`. |
+| `OnActionInvoked()` <span class="millwork-access">protected</span> | `void` | Raises `ActionInvoked`. Override to add reusable action behavior. |
+| `OnClosed()` <span class="millwork-access">protected</span> | `void` | Raises `Closed`. |
+| `OnClosing(AlertClosingEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Closing`. Override to apply a reusable closing policy. |
+| `OnOpened()` <span class="millwork-access">protected</span> | `void` | Raises `Opened`. |
+| `OnOpening(CancelEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Opening`. |
 | `Open()` | `bool` | Opens the alert, returning false when opening is canceled. Opening an open alert restarts its timer. |
 | `PauseAutoHide()` | `void` | Pauses the timer until `ResumeAutoHide()`, independently of hover and focus. |
 | `RestartAutoHide()` | `void` | Restarts the interval, as for a new message, without reopening the alert. |
@@ -168,4 +168,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Alert component](/components/alert)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

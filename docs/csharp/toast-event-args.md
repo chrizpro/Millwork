@@ -2,8 +2,8 @@
 
 Arguments for toast host lifecycle events.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ToastEventArgs : EventArgs
@@ -17,7 +17,7 @@ public class ToastEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new ToastHost();
 control.ToastQueued += (sender, e) =>
@@ -46,4 +46,4 @@ public ToastEventArgs(ToastItem toast);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

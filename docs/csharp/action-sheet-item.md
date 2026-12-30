@@ -2,8 +2,8 @@
 
 One action in an ActionSheet: a full-width, touch-height row.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ActionSheetItem : Button
@@ -42,4 +42,4 @@ public class ActionSheetItem : Button
 ## See also
 
 - [ActionSheet component](/components/action-sheet)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

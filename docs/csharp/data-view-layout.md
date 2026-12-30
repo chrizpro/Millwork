@@ -2,8 +2,8 @@
 
 How a `DataView` arranges its items.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DataViewLayout
@@ -14,7 +14,7 @@ public enum DataViewLayout
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataView { Layout = DataViewLayout.List };
 ```
@@ -32,4 +32,4 @@ var control = new DataView { Layout = DataViewLayout.List };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

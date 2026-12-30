@@ -2,8 +2,8 @@
 
 When editable text updates the numeric value.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum NumericUpdateTrigger
@@ -14,7 +14,7 @@ public enum NumericUpdateTrigger
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new NumericField { UpdateTrigger = NumericUpdateTrigger.PropertyChanged };
 ```
@@ -33,4 +33,4 @@ var control = new NumericField { UpdateTrigger = NumericUpdateTrigger.PropertyCh
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

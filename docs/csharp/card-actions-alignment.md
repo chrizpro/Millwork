@@ -2,8 +2,8 @@
 
 Horizontal arrangement of a `Card`'s action strip.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum CardActionsAlignment
@@ -14,7 +14,7 @@ public enum CardActionsAlignment
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Card { ActionsAlignment = CardActionsAlignment.Start };
 ```
@@ -34,4 +34,4 @@ var control = new Card { ActionsAlignment = CardActionsAlignment.Start };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 What the person is most recently driving the application with.
 
-**Namespace:** `AvaloniaControls.Kit.Adaptive`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Adaptive`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum InputMode
@@ -24,4 +24,4 @@ Kept for each window, from the last pointer event. A laptop with a touch screen 
 
 ## See also
 
-- [AvaloniaControls.Kit.Adaptive namespace](/csharp/namespaces/adaptive)
+- [Millwork.Adaptive namespace](/csharp/namespaces/adaptive)

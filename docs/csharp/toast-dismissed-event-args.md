@@ -2,8 +2,8 @@
 
 Arguments raised after a toast is dismissed.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ToastDismissedEventArgs : ToastEventArgs
@@ -16,7 +16,7 @@ public sealed class ToastDismissedEventArgs : ToastEventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new ToastHost();
 control.ToastDismissed += (sender, e) =>
@@ -42,8 +42,8 @@ public ToastDismissedEventArgs(ToastItem toast, ToastDismissReason reason);
 | Name | Type | Description |
 | --- | --- | --- |
 | `Reason` | [`ToastDismissReason`](/csharp/toast-dismiss-reason) | Why the toast was removed. |
-| `Toast` | [`ToastItem`](/csharp/toast-item) | The affected toast. <span class="kit-from">(Inherited from [ToastEventArgs](/csharp/toast-event-args))</span> |
+| `Toast` | [`ToastItem`](/csharp/toast-item) | The affected toast. <span class="millwork-from">(Inherited from [ToastEventArgs](/csharp/toast-event-args))</span> |
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

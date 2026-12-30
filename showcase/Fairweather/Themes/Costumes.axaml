@@ -1,10 +1,10 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls">
+                    xmlns:mw="urn:millwork" xmlns:fw="using:Fairweather.Controls">
   <!-- Whole templates, replaced. Each control keeps its behavior, its states and its keyboard; only the drawing is ours. -->
 
   <!-- Off is night, on is day. The sun turns out to be the moon with the bite moved away. -->
-  <ControlTheme x:Key="SkySwitch" TargetType="kit:Switch">
-    <Setter Property="Cursor" Value="Hand" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /><Setter Property="HorizontalAlignment" Value="Left" />
+  <ControlTheme x:Key="SkySwitch" TargetType="mw:Switch">
+    <Setter Property="Cursor" Value="Hand" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="Template">
       <ControlTemplate>
         <StackPanel Orientation="Horizontal" Spacing="12" Background="Transparent">
@@ -41,13 +41,13 @@
     <Style Selector="^:checked /template/ Panel#Orb"><Setter Property="RenderTransform" Value="translate(40px, 0px)" /></Style>
     <Style Selector="^:checked /template/ Ellipse#Bite"><Setter Property="Opacity" Value="0" /></Style>
     <Style Selector="^:checked /template/ Ellipse#Sun"><Setter Property="Fill" Value="#FFD34D" /></Style>
-    <Style Selector="^:focus-visible /template/ Border#Ring"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushFocusRing}" /></Style>
+    <Style Selector="^:focus-visible /template/ Border#Ring"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
     <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.5" /></Style>
   </ControlTheme>
 
   <!-- A button-shaped cloud. It rains while you press it. -->
-  <ControlTheme x:Key="CloudButton" TargetType="kit:Button">
-    <Setter Property="Cursor" Value="Hand" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="15" />
+  <ControlTheme x:Key="CloudButton" TargetType="mw:Button">
+    <Setter Property="Cursor" Value="Hand" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="15" />
     <Setter Property="Template">
       <ControlTemplate>
         <Panel Width="176" Height="104">
@@ -55,7 +55,7 @@
             <StackPanel.Transitions><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.12" /><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.3" /></Transitions></StackPanel.Transitions>
             <Rectangle Width="3" Height="12" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource SkyBlue}" /><Rectangle Width="3" Height="16" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource SkyBlue}" /><Rectangle Width="3" Height="11" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource SkyBlue}" /><Rectangle Width="3" Height="15" RadiusX="1.5" RadiusY="1.5" Fill="{DynamicResource SkyBlue}" />
           </StackPanel>
-          <Path Name="Puff" Stretch="Uniform" VerticalAlignment="Top" Height="86" Fill="{DynamicResource KitBrushPrimary}" StrokeThickness="3" StrokeJoin="Round"
+          <Path Name="Puff" Stretch="Uniform" VerticalAlignment="Top" Height="86" Fill="{DynamicResource MillworkBrushPrimary}" StrokeThickness="3" StrokeJoin="Round"
                 Data="M 22,60 C 6,60 0,48 6,38 C 8,28 20,24 28,28 C 32,10 56,2 70,14 C 82,2 108,6 112,24 C 126,18 142,28 138,42 C 142,54 132,60 122,60 Z" />
           <ContentPresenter Name="PART_ContentPresenter" Margin="0,34,0,0" VerticalAlignment="Top" HorizontalAlignment="Center" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Foreground="{TemplateBinding Foreground}" />
         </Panel>
@@ -65,22 +65,22 @@
     <Style Selector="^:pointerover"><Setter Property="RenderTransform" Value="translate(0px, -4px)" /></Style>
     <Style Selector="^:pressed"><Setter Property="RenderTransform" Value="translate(0px, 2px)" /></Style>
     <Style Selector="^:pressed /template/ StackPanel#Rain"><Setter Property="Opacity" Value="1" /></Style>
-    <Style Selector="^:pressed /template/ Path#Puff"><Setter Property="Fill" Value="{DynamicResource KitBrushPrimaryPressed}" /></Style>
-    <Style Selector="^:focus-visible /template/ Path#Puff"><Setter Property="Stroke" Value="{DynamicResource KitBrushFocusRing}" /></Style>
+    <Style Selector="^:pressed /template/ Path#Puff"><Setter Property="Fill" Value="{DynamicResource MillworkBrushPrimaryPressed}" /></Style>
+    <Style Selector="^:focus-visible /template/ Path#Puff"><Setter Property="Stroke" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
   </ControlTheme>
 
   <!-- Ticked is up. -->
-  <ControlTheme x:Key="UmbrellaCheckBox" TargetType="kit:CheckBox">
-    <Setter Property="Cursor" Value="Hand" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
+  <ControlTheme x:Key="UmbrellaCheckBox" TargetType="mw:CheckBox">
+    <Setter Property="Cursor" Value="Hand" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
     <Setter Property="Template">
       <ControlTemplate>
         <StackPanel Orientation="Horizontal" Spacing="14" Background="Transparent">
-          <Border Name="Ring" Width="52" Height="52" CornerRadius="26" BorderThickness="2" BorderBrush="Transparent" Background="{DynamicResource KitBrushSurfaceVariant}">
+          <Border Name="Ring" Width="52" Height="52" CornerRadius="26" BorderThickness="2" BorderBrush="Transparent" Background="{DynamicResource MillworkBrushSurfaceVariant}">
             <Panel>
-              <Path Name="Shut" Data="M 12,2 L 12,17 C 12,21 7,21 7,17 M 12,3 L 15,14 L 9,14 Z" Stretch="Uniform" Height="28" Stroke="{DynamicResource KitBrushForegroundMuted}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransform="rotate(18deg)" />
+              <Path Name="Shut" Data="M 12,2 L 12,17 C 12,21 7,21 7,17 M 12,3 L 15,14 L 9,14 Z" Stretch="Uniform" Height="28" Stroke="{DynamicResource MillworkBrushForegroundMuted}" StrokeThickness="2" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransform="rotate(18deg)" />
               <Panel Name="Up" Opacity="0" RenderTransform="scale(0.5, 0.7)">
                 <Panel.Transitions><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.15" /><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.3" Easing="BackEaseOut" /></Transitions></Panel.Transitions>
-                <fw:Glyph Kind="umbrella" Size="30" Foreground="{DynamicResource KitBrushForegroundOnAccent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                <fw:Glyph Kind="umbrella" Size="30" Foreground="{DynamicResource MillworkBrushForegroundOnAccent}" HorizontalAlignment="Center" VerticalAlignment="Center" />
               </Panel>
             </Panel>
           </Border>
@@ -88,20 +88,20 @@
         </StackPanel>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:checked /template/ Border#Ring"><Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" /></Style>
+    <Style Selector="^:checked /template/ Border#Ring"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
     <Style Selector="^:checked /template/ Path#Shut"><Setter Property="Opacity" Value="0" /></Style>
     <Style Selector="^:checked /template/ Panel#Up"><Setter Property="Opacity" Value="1" /><Setter Property="RenderTransform" Value="scale(1, 1)" /></Style>
-    <Style Selector="^:focus-visible /template/ Border#Ring"><Setter Property="BorderBrush" Value="{DynamicResource KitBrushFocusRing}" /></Style>
+    <Style Selector="^:focus-visible /template/ Border#Ring"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
   </ControlTheme>
 
-  <!-- The Kit's dial with a compass where the needle was. -->
-  <ControlTheme x:Key="CompassDial" TargetType="kit:Dial" BasedOn="{StaticResource {x:Type kit:Dial}}">
+  <!-- Millwork's dial with a compass where the needle was. -->
+  <ControlTheme x:Key="CompassDial" TargetType="mw:Dial" BasedOn="{StaticResource {x:Type mw:Dial}}">
     <Setter Property="Diameter" Value="112" />
     <Setter Property="Template">
       <ControlTemplate>
         <StackPanel Spacing="6">
           <fw:CompassFace Name="PART_Gauge" Width="{TemplateBinding Diameter}" Height="{TemplateBinding Diameter}" Fraction="{TemplateBinding Fraction}" StartAngle="{TemplateBinding StartAngle}" SweepAngle="{TemplateBinding SweepAngle}"
-                          TrackBrush="{DynamicResource KitBrushOutlineStrong}" ValueBrush="{DynamicResource KitBrushPrimary}" ThumbBrush="{DynamicResource KitBrushSurface}" />
+                          TrackBrush="{DynamicResource MillworkBrushOutlineStrong}" ValueBrush="{DynamicResource MillworkBrushPrimary}" ThumbBrush="{DynamicResource MillworkBrushSurface}" />
           <TextBlock Text="{TemplateBinding ValueText}" Classes="h3" HorizontalAlignment="Center" />
         </StackPanel>
       </ControlTemplate>

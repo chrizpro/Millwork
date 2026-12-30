@@ -2,8 +2,8 @@
 
 An atomic pair of slider endpoints.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct SliderRange
@@ -40,4 +40,4 @@ public SliderRange(double Start, double End);
 ## See also
 
 - [Slider component](/components/slider)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

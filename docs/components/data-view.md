@@ -119,10 +119,10 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|DataView`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|DataView`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushOutline` | The border around the list. |
-| `KitBrushPrimarySubtle` | A selected item. |
-| `KitBrushSurfaceVariant` | An item under the pointer. |
+| `MillworkBrushOutline` | The border around the list. |
+| `MillworkBrushPrimarySubtle` | A selected item. |
+| `MillworkBrushSurfaceVariant` | An item under the pointer. |

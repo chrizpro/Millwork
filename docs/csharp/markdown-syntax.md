@@ -2,8 +2,8 @@
 
 Applies and removes markdown syntax around a selection.
 
-**Namespace:** `AvaloniaControls.Kit.Text`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Text`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public static class MarkdownSyntax
@@ -19,10 +19,10 @@ The methods work on a string and a selection, and need no control. They return t
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `InsertLink(string?, int, int, string?)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Turns the selection into a link. The selected text becomes the label, and with no URL yet the caret lands inside the empty parentheses, which is where the next thing typed belongs. |
-| `ToggleOrderedList(string?, int, int)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Numbers every line the selection touches, or removes the numbering when it is already there. |
-| `TogglePrefix(string?, int, int, string)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Puts `prefix` at the start of every line the selection touches, or removes it from all of them when every line already has it. |
-| `ToggleWrap(string?, int, int, string)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Wraps the selection in `marker`, or unwraps it if it is already wrapped. |
+| `InsertLink(string?, int, int, string?)` <span class="millwork-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Turns the selection into a link. The selected text becomes the label, and with no URL yet the caret lands inside the empty parentheses, which is where the next thing typed belongs. |
+| `ToggleOrderedList(string?, int, int)` <span class="millwork-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Numbers every line the selection touches, or removes the numbering when it is already there. |
+| `TogglePrefix(string?, int, int, string)` <span class="millwork-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Puts `prefix` at the start of every line the selection touches, or removes it from all of them when every line already has it. |
+| `ToggleWrap(string?, int, int, string)` <span class="millwork-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Wraps the selection in `marker`, or unwraps it if it is already wrapped. |
 
 ::: details Declarations
 ```csharp
@@ -35,4 +35,4 @@ public static MarkdownEdit ToggleWrap(string? text, int start, int length, strin
 
 ## See also
 
-- [AvaloniaControls.Kit.Text namespace](/csharp/namespaces/text)
+- [Millwork.Text namespace](/csharp/namespaces/text)

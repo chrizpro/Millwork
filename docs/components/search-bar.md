@@ -12,7 +12,7 @@ a [Command Palette](/components/command-palette).
 ### Basic use
 
 ```xml
-<kit:SearchBar Watermark="Search projects" Text="{Binding Query}" />
+<mw:SearchBar Watermark="Search projects" Text="{Binding Query}" />
 ```
 
 <Example example="search-bar" poster="/snapshots/fig-search-bar-light.png" posterDark="/snapshots/fig-search-bar-dark.png" :height="360" caption="SearchBar is independently demoable and retains native text editing behavior." />
@@ -21,10 +21,10 @@ a [Command Palette](/components/command-palette).
 
 ```xml
 <!-- Live filtering: the query is the text. -->
-<kit:SearchBar Watermark="Filter" Size="Small" Text="{Binding Filter}" />
+<mw:SearchBar Watermark="Filter" Size="Small" Text="{Binding Filter}" />
 
 <!-- An explicit search on Enter. -->
-<kit:SearchBar Watermark="Search messages" Size="Large" Submitted="OnSearchSubmitted" />
+<mw:SearchBar Watermark="Search messages" Size="Large" Submitted="OnSearchSubmitted" />
 ```
 
 Bind `Text` to filter while people type. When a search takes time, handle `Submitted`, which is raised by <kbd>Enter</kbd>.
@@ -43,45 +43,45 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `CharacterCountText` | `string` | — | The counter text, such as "17 / 80". <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `ErrorText` | `string?` | `null` | Validation text which replaces HelperText. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `IsClearable` | `bool` | `true` | Shows a clear action while text is present. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `IsRequired` | `bool` | `false` | Shows a required marker. Use Form validation to enforce required input. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Label` | `string?` | `null` | Caption displayed above the entry surface. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `LeadingContent` | `object?` | `null` | Content before the editor, such as a search icon or currency symbol. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `LeadingContentTemplate` | `IDataTemplate?` | `null` | How the content at the start is drawn. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `RequiredMarker` | `string` | `"*"` | The mark after the label of a required field. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `ReserveHelperSpace` | `bool` | `false` | Retains a supporting-text row to prevent validation layout jumps. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `ShowCharacterCount` | `bool` | `false` | Shows the length against `MaxLength` under the field. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `SubmitOnEnter` | `bool` | `true` | Whether Enter invokes Submit instead of being ignored. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Text` | `string?` | `null` | The text in the field. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
-| `TrailingContent` | `object?` | `null` | Content after the editor. Action controls retain their own keyboard focus. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `TrailingContentTemplate` | `IDataTemplate?` | `null` | How the content at the end is drawn. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined or filled treatment. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `CharacterCountText` | `string` | — | The counter text, such as "17 / 80". <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ErrorText` | `string?` | `null` | Validation text which replaces HelperText. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `IsClearable` | `bool` | `true` | Shows a clear action while text is present. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `IsRequired` | `bool` | `false` | Shows a required marker. Use Form validation to enforce required input. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Label` | `string?` | `null` | Caption displayed above the entry surface. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `LeadingContent` | `object?` | `null` | Content before the editor, such as a search icon or currency symbol. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `LeadingContentTemplate` | `IDataTemplate?` | `null` | How the content at the start is drawn. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `RequiredMarker` | `string` | `"*"` | The mark after the label of a required field. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ReserveHelperSpace` | `bool` | `false` | Retains a supporting-text row to prevent validation layout jumps. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ShowCharacterCount` | `bool` | `false` | Shows the length against `MaxLength` under the field. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `SubmitOnEnter` | `bool` | `true` | Whether Enter invokes Submit instead of being ignored. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Text` | `string?` | `null` | The text in the field. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TrailingContent` | `object?` | `null` | Content after the editor. Action controls retain their own keyboard focus. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `TrailingContentTemplate` | `IDataTemplate?` | `null` | How the content at the end is drawn. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined or filled treatment. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `ClearText()` | `bool` | Clears the current text. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `SetText(string? text)` | `void` | Replaces the text without replacing an existing binding. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Submit()` | `bool` | Commits the current text as an intent. Returns false when disabled or read-only. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ClearText()` | `bool` | Clears the current text. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `SetText(string? text)` | `void` | Replaces the text without replacing an existing binding. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Submit()` | `bool` | Commits the current text as an intent. Returns false when disabled or read-only. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Submitted` | `EventArgs` | Raised when Submit is invoked. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Submitted` | `EventArgs` | Raised when Submit is invoked. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|SearchBar`. A name with a colon is a state: add it to the type, as in `kit|SearchBar:clearable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|SearchBar`. A name with a colon is a state: add it to the type, as in `mw|SearchBar:clearable`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -107,22 +107,22 @@ Style the control through its type, `kit|SearchBar`. A name with a colon is a st
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
-| `KitBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
-| `KitBrushDisabledForeground` | Text in `:disabled`. |
-| `KitBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the label. |
-| `KitBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
-| `KitBrushOutline` | Border. |
-| `KitBrushOutlineStrong` | Border in `:field-flushed`. |
-| `KitBrushPrimaryText` | Text of the reveal button. |
-| `KitBrushSurfaceVariant` | Background. |
-| `KitBorderThin` | Border thickness. |
-| `KitControlHeightLg` | Minimum height in `:large`. |
-| `KitControlHeightMd` | Minimum height. |
-| `KitControlHeightSm` | Minimum height in `:small`. |
-| `KitFontSizeLg` | Text size in `:large`. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
-| `KitRadiusMd` | Corners. |
+| `MillworkBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
+| `MillworkBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
+| `MillworkBrushDisabledForeground` | Text in `:disabled`. |
+| `MillworkBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the label. |
+| `MillworkBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
+| `MillworkBrushOutline` | Border. |
+| `MillworkBrushOutlineStrong` | Border in `:field-flushed`. |
+| `MillworkBrushPrimaryText` | Text of the reveal button. |
+| `MillworkBrushSurfaceVariant` | Background. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkControlHeightLg` | Minimum height in `:large`. |
+| `MillworkControlHeightMd` | Minimum height. |
+| `MillworkControlHeightSm` | Minimum height in `:small`. |
+| `MillworkFontSizeLg` | Text size in `:large`. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
+| `MillworkRadiusMd` | Corners. |

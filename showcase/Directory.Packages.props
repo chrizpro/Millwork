@@ -4,7 +4,7 @@
     <AvaloniaVersion>11.3.20</AvaloniaVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="AvaloniaControls.Kit" Version="$(KitPackageVersion)" />
+    <PackageVersion Include="Millwork" Version="$(MillworkPackageVersion)" />
     <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />

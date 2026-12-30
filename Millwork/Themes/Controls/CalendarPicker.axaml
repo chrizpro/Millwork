@@ -1,0 +1,191 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- The framework's calendar picker dressed in Millwork's tokens. DateTimeField uses it when UseCalendar is
+         on. The behavior is the framework's; these themes keep every part name it looks for. -->
+
+    <ControlTheme x:Key="MillworkCalendarPickerItem" TargetType="CalendarItem">
+        <Setter Property="DayTitleTemplate">
+            <Template x:DataType="x:String">
+                <TextBlock Text="{Binding}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="{DynamicResource MillworkFontSizeSm}" Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
+            </Template>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="8">
+                    <Grid RowDefinitions="40,*" MinWidth="280">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+                            <Button Name="PART_HeaderButton" Theme="{StaticResource MillworkQuietButton}" HorizontalAlignment="Left"
+                                    FontSize="{DynamicResource MillworkFontSizeMd}" Foreground="{DynamicResource MillworkBrushForeground}" />
+                            <Button Name="PART_PreviousButton" Grid.Column="1" Theme="{StaticResource MillworkQuietButton}" Width="36" MinHeight="36" Padding="0"
+                                    AutomationProperties.Name="Previous">
+                                <Path Data="M 5,0 L 0,5 L 5,10" Stroke="{DynamicResource MillworkBrushForegroundMuted}" StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" />
+                            </Button>
+                            <Button Name="PART_NextButton" Grid.Column="2" Theme="{StaticResource MillworkQuietButton}" Width="36" MinHeight="36" Padding="0"
+                                    AutomationProperties.Name="Next">
+                                <Path Data="M 0,0 L 5,5 L 0,10" Stroke="{DynamicResource MillworkBrushForegroundMuted}" StrokeThickness="1.75" StrokeLineCap="Round" StrokeJoin="Round" />
+                            </Button>
+                        </Grid>
+                        <Grid Name="PART_MonthView" Grid.Row="1" IsVisible="False" MinHeight="272"
+                              RowDefinitions="32,Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" />
+                        <Grid Name="PART_YearView" Grid.Row="1" IsVisible="False" MinHeight="272"
+                              RowDefinitions="*,*,*" ColumnDefinitions="*,*,*,*" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MillworkCalendarPickerDay" TargetType="CalendarDayButton">
+        <Setter Property="ClickMode" Value="Release" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Margin="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}">
+                    <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:inactive"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundSubtle}" /></Style>
+        <Style Selector="^:today"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" /></Style>
+        <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
+        <Style Selector="^:pressed"><Setter Property="Background" Value="{DynamicResource MillworkBrushPressed}" /></Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" />
+        </Style>
+        <Style Selector="^:blackout">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+        <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" /></Style>
+        <Style Selector="^:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MillworkCalendarPickerMonth" TargetType="CalendarButton">
+        <Setter Property="ClickMode" Value="Release" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Margin="3" Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}">
+                    <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:inactive"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundSubtle}" /></Style>
+        <Style Selector="^:pointerover"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
+        <Style Selector="^:selected">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" />
+        </Style>
+        <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" /></Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MillworkCalendarPickerCalendar" TargetType="Calendar">
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusLg}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Name="PART_Root">
+                    <CalendarItem Name="PART_CalendarItem" Theme="{StaticResource MillworkCalendarPickerItem}"
+                                  Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                  BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}"
+                                  HeaderBackground="{TemplateBinding HeaderBackground}">
+                        <!-- The framework makes the day and month buttons in code, so they are reached by style. -->
+                        <CalendarItem.Styles>
+                            <Style Selector="CalendarDayButton"><Setter Property="Theme" Value="{StaticResource MillworkCalendarPickerDay}" /></Style>
+                            <Style Selector="CalendarButton"><Setter Property="Theme" Value="{StaticResource MillworkCalendarPickerMonth}" /></Style>
+                        </CalendarItem.Styles>
+                    </CalendarItem>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MillworkCalendarPicker" TargetType="CalendarDatePicker">
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="Padding" Value="12,0,4,0" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" />
+                    <Border Name="PART_FocusRing" IsHitTestVisible="False" CornerRadius="{TemplateBinding CornerRadius}" BorderThickness="2" BorderBrush="Transparent" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBox Name="PART_TextBox" Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}"
+                                 Padding="{TemplateBinding Padding}" Watermark="{TemplateBinding Watermark}"
+                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}">
+                            <TextBox.Template>
+                                <ControlTemplate TargetType="TextBox">
+                                    <ScrollViewer Name="PART_ScrollViewer" Background="Transparent" Padding="{TemplateBinding Padding}"
+                                                  HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                                        <Panel VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                            <TextBlock Text="{TemplateBinding Watermark}" Foreground="{DynamicResource MillworkBrushForegroundSubtle}" TextTrimming="CharacterEllipsis"
+                                                       IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}" />
+                                            <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text, Mode=TwoWay}"
+                                                           CaretIndex="{TemplateBinding CaretIndex}" CaretBrush="{DynamicResource MillworkBrushPrimaryText}"
+                                                           SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}"
+                                                           SelectionBrush="{DynamicResource MillworkBrushPrimary}" SelectionForegroundBrush="{DynamicResource MillworkBrushForegroundOnAccent}" />
+                                        </Panel>
+                                    </ScrollViewer>
+                                </ControlTemplate>
+                            </TextBox.Template>
+                        </TextBox>
+                        <Button Name="PART_Button" Grid.Column="1" Theme="{StaticResource MillworkQuietButton}" Focusable="False"
+                                Width="36" MinHeight="32" Padding="0" Margin="0,0,4,0" AutomationProperties.Name="Open calendar">
+                            <Panel Width="16" Height="16">
+                                <Border Margin="0,2,0,0" BorderThickness="1.5" CornerRadius="3" BorderBrush="{Binding $parent[Button].Foreground}" />
+                                <Border Height="1.5" Margin="0,6,0,0" VerticalAlignment="Top" Background="{Binding $parent[Button].Foreground}" />
+                                <Border Width="1.5" Height="4" Margin="4,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Background="{Binding $parent[Button].Foreground}" />
+                                <Border Width="1.5" Height="4" Margin="0,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{Binding $parent[Button].Foreground}" />
+                            </Panel>
+                        </Button>
+                        <Popup Name="PART_Popup" PlacementTarget="{TemplateBinding}" IsLightDismissEnabled="True" VerticalOffset="4">
+                            <Calendar Name="PART_Calendar" Theme="{StaticResource MillworkCalendarPickerCalendar}"
+                                      FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}" IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
+                                      SelectedDate="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedDate, Mode=TwoWay}"
+                                      DisplayDate="{TemplateBinding DisplayDate}" DisplayDateStart="{TemplateBinding DisplayDateStart}" DisplayDateEnd="{TemplateBinding DisplayDateEnd}" />
+                        </Popup>
+                    </Grid>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" /></Style>
+        <Style Selector="^:focus-within /template/ Border#PART_FocusRing"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

@@ -1,21 +1,21 @@
 <fw:SkyPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-            xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:data="using:Fairweather.Data"
+            xmlns:mw="urn:millwork" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:data="using:Fairweather.Data"
             x:Class="Fairweather.Pages.AlmanacPage" x:DataType="fw:SkyPage" Lead="Every cloud we make, with notes from the people who had to carry them.">
   <StackPanel Spacing="44">
-    <kit:Carousel Name="Picks" Height="300" ShowArrows="True" ShowIndicator="True" IsLooping="True" AutoPlay="True" AutoPlayInterval="0:0:7" />
+    <mw:Carousel Name="Picks" Height="300" ShowArrows="True" ShowIndicator="True" IsLooping="True" AutoPlay="True" AutoPlayInterval="0:0:7" />
 
     <StackPanel Spacing="16">
-      <kit:Breadcrumb Name="Trail" MaxItems="4" />
-      <kit:Splitter Name="Split" FirstSize="260" FirstMinSize="180" SecondMinSize="320" IsCollapsible="True" Height="720">
-        <kit:Splitter.First><kit:HierarchicalTree Name="Families" Margin="0,0,16,0" /></kit:Splitter.First>
-        <kit:Splitter.Second><kit:NavigationStack Name="Pages" Margin="16,0,0,0" /></kit:Splitter.Second>
-      </kit:Splitter>
+      <mw:Breadcrumb Name="Trail" MaxItems="4" />
+      <mw:Splitter Name="Split" FirstSize="260" FirstMinSize="180" SecondMinSize="320" IsCollapsible="True" Height="720">
+        <mw:Splitter.First><mw:HierarchicalTree Name="Families" Margin="0,0,16,0" /></mw:Splitter.First>
+        <mw:Splitter.Second><mw:NavigationStack Name="Pages" Margin="16,0,0,0" /></mw:Splitter.Second>
+      </mw:Splitter>
     </StackPanel>
 
     <StackPanel Spacing="16">
       <TextBlock Classes="h2" Text="Family tree" />
       <TextBlock Classes="muted" Text="Clouds marry for altitude." />
-      <kit:TreeGrid Name="Lineage" Height="420" />
+      <mw:TreeGrid Name="Lineage" Height="420" />
     </StackPanel>
   </StackPanel>
 </fw:SkyPage>

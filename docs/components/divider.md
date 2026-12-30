@@ -10,9 +10,9 @@ space between them is often enough.
 ### Basic use
 
 ```xml
-<kit:Divider />
-<kit:Divider Label="OR" />
-<kit:Divider Orientation="Vertical" Height="20" />
+<mw:Divider />
+<mw:Divider Label="OR" />
+<mw:Divider Orientation="Vertical" Height="20" />
 ```
 
 <Figure src="/snapshots/fig-divider-light.png" dark="/snapshots/fig-divider-dark.png" alt="Dividers between groups, with a label, vertical between actions, and as a date in a thread" />
@@ -24,7 +24,7 @@ A vertical divider needs a height, or a parent that gives it one.
 <Example example="divider-options" poster="/snapshots/fig-divider-options-light.png" posterDark="/snapshots/fig-divider-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Divider Label="OR" LineThickness="2" LabelAlignment="Left" />
+<mw:Divider Label="OR" LineThickness="2" LabelAlignment="Left" />
 ```
 
 `Label` puts a short text in the line, such as *or* between two ways to sign in, or a date between messages.
@@ -61,7 +61,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Divider`. A name with a colon is a state: add it to the type, as in `kit|Divider:has-label`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Divider`. A name with a colon is a state: add it to the type, as in `mw|Divider:has-label`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -76,6 +76,6 @@ Style the control through its type, `kit|Divider`. A name with a colon is a stat
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForegroundMuted` | Text of the label in `:has-label`. |
-| `KitBrushOutline` | Background. |
-| `KitFontSizeSm` | Text size of the label in `:has-label`. |
+| `MillworkBrushForegroundMuted` | Text of the label in `:has-label`. |
+| `MillworkBrushOutline` | Background. |
+| `MillworkFontSizeSm` | Text size of the label in `:has-label`. |

@@ -5,31 +5,31 @@ The view model owns visibility and persistence; the view connects the dialog's d
 
 ## Put the dialog over the page
 
-The Kit dialog is an in-tree surface, not a separate window. Put it last in a root `Panel` with enough
+The Millwork dialog is an in-tree surface, not a separate window. Put it last in a root `Panel` with enough
 space to cover the page. Its parent must not be disabled when the dialog opens.
 
 ```xml
 <Panel>
   <StackPanel IsEnabled="{Binding !IsEditorOpen}" Spacing="12">
     <TextBlock Text="Profile" FontSize="24" />
-    <kit:Button Content="Edit profile" Command="{Binding OpenEditorCommand}" />
+    <mw:Button Content="Edit profile" Command="{Binding OpenEditorCommand}" />
   </StackPanel>
 
-  <kit:Dialog Title="Edit profile" IsOpen="{Binding IsEditorOpen, Mode=TwoWay}"
-              CloseOnScrim="False" Closing="OnEditorClosing">
+  <mw:Dialog Title="Edit profile" IsOpen="{Binding IsEditorOpen, Mode=TwoWay}"
+             CloseOnScrim="False" Closing="OnEditorClosing">
     <StackPanel Spacing="12">
-      <kit:TextField Label="Name" Text="{Binding Name, Mode=TwoWay}"
-                     IsReadOnly="{Binding IsSaving}" />
+      <mw:TextField Label="Name" Text="{Binding Name, Mode=TwoWay}"
+                    IsReadOnly="{Binding IsSaving}" />
       <TextBlock Text="{Binding SaveError}" TextWrapping="Wrap" />
     </StackPanel>
-    <kit:Dialog.Footer>
+    <mw:Dialog.Footer>
       <StackPanel Orientation="Horizontal" Spacing="8">
-        <kit:Button Content="Cancel" Command="{Binding CancelCommand}" />
-        <kit:Button Content="Save" Command="{Binding SaveCommand}"
-                    IsLoading="{Binding IsSaving}" />
+        <mw:Button Content="Cancel" Command="{Binding CancelCommand}" />
+        <mw:Button Content="Save" Command="{Binding SaveCommand}"
+                   IsLoading="{Binding IsSaving}" />
       </StackPanel>
-    </kit:Dialog.Footer>
-  </kit:Dialog>
+    </mw:Dialog.Footer>
+  </mw:Dialog>
 </Panel>
 ```
 
@@ -109,7 +109,7 @@ non-concurrent `AsyncRelayCommand` behavior.
 In the view's code-behind:
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 private void OnEditorClosing(object? sender, DialogClosingEventArgs e)
 {
@@ -122,7 +122,7 @@ private void OnEditorClosing(object? sender, DialogClosingEventArgs e)
 Cancel alone would not cover those other routes. Clear `IsSaving` before setting `IsEditorOpen=false`
 after success, so your own close guard does not reject the successful close.
 
-For a reusable guard, use the [subclass recipe](/recipes/behavior-overrides). The Kit surface does not
+For a reusable guard, use the [subclass recipe](/recipes/behavior-overrides). The Millwork surface does not
 promise a full modal focus trap: test keyboard focus in your application, choose an initial editor
 focus target, and restore focus to the opener when the editor closes.
 

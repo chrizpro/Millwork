@@ -2,8 +2,8 @@
 
 The five numbers a `BoxPlot` draws for one group.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct BoxPlotItem
@@ -40,4 +40,4 @@ public BoxPlotItem(double Minimum, double FirstQuartile, double Median, double T
 ## See also
 
 - [BoxPlot component](/components/box-plot)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

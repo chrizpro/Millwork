@@ -5,7 +5,7 @@ using Avalonia.Media;
 using AvaloniaEdit;
 using AvaloniaEdit.Highlighting;
 
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 // Read the exact compiled source rather than trying to reconstruct generated assignments.
 public sealed class ExampleCodeView : UserControl

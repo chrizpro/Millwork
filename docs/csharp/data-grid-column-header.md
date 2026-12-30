@@ -2,8 +2,8 @@
 
 The header of one DataGridColumn: its caption, sort state and resize grip.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DataGridColumnHeader : ContentControl
@@ -28,4 +28,4 @@ public class DataGridColumnHeader : ContentControl
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

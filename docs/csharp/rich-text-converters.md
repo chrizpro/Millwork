@@ -2,8 +2,8 @@
 
 One converter per toolbar button, each answering "is my flag set?".
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public static class RichTextConverters
@@ -31,4 +31,4 @@ A converter apiece rather than one taking a parameter: a style setter cannot pas
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

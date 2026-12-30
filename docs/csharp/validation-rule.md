@@ -2,8 +2,8 @@
 
 One check on one field. A rule passes values it has nothing to say about — MinLengthRule passes an empty field — so that whether a field may be empty is RequiredRule's decision alone.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Validation`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public abstract class ValidationRule : AvaloniaObject
@@ -22,7 +22,7 @@ Rules are AvaloniaObjects so that Message and their settings can be bound, for a
 
 | Name | Description |
 | --- | --- |
-| `ValidationRule()` <span class="kit-access">protected</span> | Creates a `ValidationRule`. |
+| `ValidationRule()` <span class="millwork-access">protected</span> | Creates a `ValidationRule`. |
 
 ## Fields
 
@@ -41,11 +41,11 @@ Rules are AvaloniaObjects so that Message and their settings can be bound, for a
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Check(ValidationContext)` | `string?` | Checks a value. |
-| `DefaultMessage(ValidationContext)` <span class="kit-access">protected</span> | `string` | The wording used when `Message` is not set. `{0}` is the field's name. |
+| `DefaultMessage(ValidationContext)` <span class="millwork-access">protected</span> | `string` | The wording used when `Message` is not set. `{0}` is the field's name. |
 | `GetDependencies(Control)` | `IEnumerable<Control>` | The other fields this rule's answer depends on. When one of them changes, the field is checked again, so a message that is no longer true goes away and one that now is true appears. |
-| `IsEmpty(object?)` <span class="kit-access">static</span> | `bool` | Whether a value counts as not filled in: null, blank text, unchecked, NaN or an empty collection. |
-| `IsValid(ValidationContext)` <span class="kit-access">protected</span> | `bool` | Whether the value passes. |
-| `Text(object?)` <span class="kit-access">static</span> <span class="kit-access">protected</span> | `string` | The value as text, for rules about text. Empty for null. |
+| `IsEmpty(object?)` <span class="millwork-access">static</span> | `bool` | Whether a value counts as not filled in: null, blank text, unchecked, NaN or an empty collection. |
+| `IsValid(ValidationContext)` <span class="millwork-access">protected</span> | `bool` | Whether the value passes. |
+| `Text(object?)` <span class="millwork-access">static</span> <span class="millwork-access">protected</span> | `string` | The value as text, for rules about text. Empty for null. |
 
 ::: details Declarations
 ```csharp
@@ -70,4 +70,4 @@ Override these to change what the control does. Call the base method unless you 
 
 ## See also
 
-- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [Millwork.Validation namespace](/csharp/namespaces/validation)

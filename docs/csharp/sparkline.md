@@ -2,8 +2,8 @@
 
 A small chart without axes, for showing a trend alongside a number or label.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Sparkline : TemplatedControl
@@ -17,7 +17,7 @@ public class Sparkline : TemplatedControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var trend = new Sparkline
 {
@@ -64,4 +64,4 @@ var trend = new Sparkline
 ## See also
 
 - [Sparkline component](/components/sparkline)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

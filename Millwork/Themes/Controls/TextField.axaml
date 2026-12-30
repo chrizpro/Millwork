@@ -1,0 +1,89 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
+  <ControlTheme x:Key="{x:Type mw:TextField}" TargetType="mw:TextField">
+    <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+    <Setter Property="Padding" Value="12,9" />
+    <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+    <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightMd}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="6">
+          <!-- The rows above and below the field are hidden while empty. An empty row that is still visible
+               would add the panel's spacing and push the field out of line with its neighbors. -->
+          <StackPanel Name="PART_LabelRow" Orientation="Horizontal" Spacing="4" IsVisible="False">
+            <TextBlock Name="PART_Label" Text="{TemplateBinding Label}" FontSize="{DynamicResource MillworkFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource MillworkBrushForegroundMuted}" IsVisible="False" />
+            <TextBlock Name="PART_Required" Text="{TemplateBinding RequiredMarker}" FontSize="{DynamicResource MillworkFontSizeSm}" Foreground="{DynamicResource MillworkBrushDangerText}" IsVisible="False" />
+          </StackPanel>
+          <Border Name="PART_Field" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+              <ContentPresenter Name="PART_Leading" Content="{TemplateBinding LeadingContent}" ContentTemplate="{TemplateBinding LeadingContentTemplate}" VerticalAlignment="Center" />
+              <Panel Grid.Column="1">
+              <TextBlock Name="PART_Watermark" Text="{TemplateBinding Watermark}" Foreground="{DynamicResource MillworkBrushForegroundSubtle}" VerticalAlignment="Center" IsHitTestVisible="False" />
+              <ScrollViewer Name="PART_ScrollViewer" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden">
+                <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text}" TextWrapping="{TemplateBinding TextWrapping}" CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" PasswordChar="{TemplateBinding PasswordChar}" />
+              </ScrollViewer>
+              </Panel>
+              <ContentPresenter Name="PART_Trailing" Grid.Column="2" Content="{TemplateBinding TrailingContent}" ContentTemplate="{TemplateBinding TrailingContentTemplate}" VerticalAlignment="Center" />
+              <Button Grid.Column="3" Name="PART_ClearButton" Theme="{StaticResource MillworkQuietButton}" MinWidth="0" MinHeight="0" Content="×" Width="20" Height="20" Margin="6,0,0,0" Padding="0" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" IsVisible="False" AutomationProperties.Name="Clear text" />
+              <Button Grid.Column="4" Name="PART_RevealButton" Theme="{StaticResource MillworkQuietButton}" MinWidth="0" Content="Show" Margin="6,0,0,0" Padding="8,2" MinHeight="0" FontSize="{DynamicResource MillworkFontSizeSm}" FontWeight="SemiBold" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource MillworkBrushPrimaryText}" VerticalAlignment="Center" Cursor="Hand" IsVisible="False" AutomationProperties.Name="Show password" />
+            </Grid>
+          </Border>
+          <Grid Name="PART_HelperRow" ColumnDefinitions="*,Auto" ColumnSpacing="12" IsVisible="False">
+            <TextBlock Name="PART_Helper" TextAlignment="Start" Text="{TemplateBinding HelperText}" FontSize="{DynamicResource MillworkFontSizeSm}" TextWrapping="Wrap" Foreground="{DynamicResource MillworkBrushForegroundSubtle}" IsVisible="False" />
+            <TextBlock Name="PART_Counter" Grid.Column="1" Text="{TemplateBinding CharacterCountText}" FontSize="{DynamicResource MillworkFontSizeSm}" Foreground="{DynamicResource MillworkBrushForegroundSubtle}" VerticalAlignment="Top" IsVisible="False" />
+          </Grid>
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+    <!-- A single line of text sits in the middle of the field, so it stays centered when something taller
+         than the text, such as a step button, makes the field taller. -->
+    <Style Selector="^ /template/ ScrollViewer#PART_ScrollViewer"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+    <Style Selector="^:has-label /template/ StackPanel#PART_LabelRow, ^:required /template/ StackPanel#PART_LabelRow"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-helper /template/ Grid#PART_HelperRow, ^:reserve-helper /template/ Grid#PART_HelperRow, ^:show-count /template/ Grid#PART_HelperRow"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-label /template/ TextBlock#PART_Label, ^:has-helper /template/ TextBlock#PART_Helper"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:required /template/ TextBlock#PART_Required"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:reserve-helper /template/ TextBlock#PART_Helper"><Setter Property="IsVisible" Value="True" /><Setter Property="MinHeight" Value="18" /></Style>
+    <Style Selector="^:has-leading /template/ ContentPresenter#PART_Leading"><Setter Property="Margin" Value="0,0,8,0" /></Style>
+    <Style Selector="^:has-trailing /template/ ContentPresenter#PART_Trailing"><Setter Property="Margin" Value="8,0,0,0" /></Style>
+    <Style Selector="^:has-text /template/ TextBlock#PART_Watermark"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:clearable /template/ Button#PART_ClearButton"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:show-count /template/ TextBlock#PART_Counter"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:show-count:over-limit /template/ TextBlock#PART_Counter"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" /></Style>
+    <Style Selector="^:reveal-button /template/ Button#PART_RevealButton"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:field-filled"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" /><Setter Property="BorderBrush" Value="Transparent" /></Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Field"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /><Setter Property="BorderThickness" Value="2" /></Style>
+    <Style Selector="^:error /template/ Border#PART_Field"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" /></Style>
+    <!-- Flushed: a line under the text and nothing else. It comes after the focus and error rules, and is more
+         specific than them, so the line is what changes color and thickness. -->
+    <Style Selector="^:field-flushed">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="CornerRadius" Value="0" />
+      <Setter Property="Padding" Value="0,9" />
+    </Style>
+    <Style Selector="^:field-flushed:pointerover /template/ Border#PART_Field"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushForegroundSubtle}" /></Style>
+    <Style Selector="^:field-flushed:focus-visible /template/ Border#PART_Field"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /><Setter Property="BorderThickness" Value="0,0,0,2" /></Style>
+    <Style Selector="^:field-flushed:error /template/ Border#PART_Field"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" /></Style>
+    <Style Selector="^:error /template/ TextBlock#PART_Helper"><Setter Property="Text" Value="{Binding $parent[mw:TextField].ErrorText}" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" /></Style>
+    <Style Selector="^:small"><Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightSm}" /><Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" /></Style>
+    <Style Selector="^:large"><Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightLg}" /><Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeLg}" /></Style>
+    <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type mw:TextArea}" TargetType="mw:TextArea" BasedOn="{StaticResource {x:Type mw:TextField}}">
+    <Setter Property="MinHeight" Value="112" />
+    <Setter Property="VerticalContentAlignment" Value="Top" />
+    <Style Selector="^[AutoSize=True]"><Setter Property="MinHeight" Value="0" /></Style>
+    <Style Selector="^ /template/ ScrollViewer#PART_ScrollViewer"><Setter Property="VerticalScrollBarVisibility" Value="Auto" /><Setter Property="VerticalAlignment" Value="Stretch" /></Style>
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type mw:SearchBar}" TargetType="mw:SearchBar" BasedOn="{StaticResource {x:Type mw:TextField}}">
+    <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
+  </ControlTheme>
+  <ControlTheme x:Key="{x:Type mw:NumericField}" TargetType="mw:NumericField" BasedOn="{StaticResource {x:Type mw:TextField}}" />
+</ResourceDictionary>
+
+
+

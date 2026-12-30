@@ -1,32 +1,32 @@
 <fw:SkyPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-            xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:data="using:Fairweather.Data"
+            xmlns:mw="urn:millwork" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:data="using:Fairweather.Data"
             x:Class="Fairweather.Pages.SchedulePage" x:DataType="sky:Weather" Lead="When it all comes down. Step through today and the sky keeps up with you.">
   <fw:SkyPage.Actions>
     <StackPanel Orientation="Horizontal" Spacing="8">
-      <kit:Button Name="Earlier" Classes="sky" Icon="{fw:Icon arrow-left}" AutomationProperties.Name="Earlier" />
-      <kit:Button Name="Later" Classes="sky" Content="Later today" Icon="{fw:Icon arrow-right}" IconPlacement="Right" />
+      <mw:Button Name="Earlier" Classes="sky" Icon="{fw:Icon arrow-left}" AutomationProperties.Name="Earlier" />
+      <mw:Button Name="Later" Classes="sky" Content="Later today" Icon="{fw:Icon arrow-right}" IconPlacement="Right" />
     </StackPanel>
   </fw:SkyPage.Actions>
   <StackPanel Spacing="44">
     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-      <kit:Timeline Name="Today" Mode="Stepper" Orientation="Horizontal" IsInteractive="True" MinWidth="760" Margin="0,0,0,16" />
+      <mw:Timeline Name="Today" Mode="Stepper" Orientation="Horizontal" IsInteractive="True" MinWidth="760" Margin="0,0,0,16" />
     </ScrollViewer>
 
     <fw:Row Weights="1,1">
       <StackPanel Spacing="16">
         <DockPanel>
-          <kit:SegmentedControl Name="Choose" DockPanel.Dock="Right" Size="Small" SelectedIndex="0" VerticalAlignment="Center"><kit:SegmentedControlItem Content="A day" /><kit:SegmentedControlItem Content="Some days" /><kit:SegmentedControlItem Content="A stretch" /></kit:SegmentedControl>
+          <mw:SegmentedControl Name="Choose" DockPanel.Dock="Right" Size="Small" SelectedIndex="0" VerticalAlignment="Center"><mw:SegmentedControlItem Content="A day" /><mw:SegmentedControlItem Content="Some days" /><mw:SegmentedControlItem Content="A stretch" /></mw:SegmentedControl>
           <TextBlock Classes="h2" Text="The month" />
         </DockPanel>
-        <kit:Calendar Name="Month" ShowWeekNumbers="True" ShowTodayButton="False" FirstDayOfWeek="Monday" Size="Large" HorizontalAlignment="Stretch" />
+        <mw:Calendar Name="Month" ShowWeekNumbers="True" ShowTodayButton="False" FirstDayOfWeek="Monday" Size="Large" HorizontalAlignment="Stretch" />
       </StackPanel>
       <StackPanel Spacing="16">
         <TextBlock Name="DayTitle" Classes="h2" />
-        <kit:SectionedList Name="DayList" MaxHeight="470">
-          <kit:SectionedList.EmptyContent>
-            <kit:EmptyState Icon="{fw:Icon coffee, Size=40}" Title="Nothing scheduled" Description="Whatever happens that day is not our doing." />
-          </kit:SectionedList.EmptyContent>
-        </kit:SectionedList>
+        <mw:SectionedList Name="DayList" MaxHeight="470">
+          <mw:SectionedList.EmptyContent>
+            <mw:EmptyState Icon="{fw:Icon coffee, Size=40}" Title="Nothing scheduled" Description="Whatever happens that day is not our doing." />
+          </mw:SectionedList.EmptyContent>
+        </mw:SectionedList>
       </StackPanel>
     </fw:Row>
 
@@ -34,8 +34,8 @@
       <StackPanel Spacing="22">
         <StackPanel Spacing="8"><TextBlock Classes="h2" Text="Book a stretch" /><TextBlock Classes="muted" Text="Two nights at least, ten at most. After ten it is called a climate." /></StackPanel>
         <fw:Row Weights="1,1" Gap="28">
-          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="Days" /><kit:DateRangeField Name="Nights" MinimumDuration="2.00:00:00" MaximumDuration="10.00:00:00" /></StackPanel>
-          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="Hours" /><kit:TimeRangeField Name="Hours" AllowOvernight="True" MinimumDuration="01:00:00" MaximumDuration="14:00:00" /></StackPanel>
+          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="Days" /><mw:DateRangeField Name="Nights" MinimumDuration="2.00:00:00" MaximumDuration="10.00:00:00" /></StackPanel>
+          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="Hours" /><mw:TimeRangeField Name="Hours" AllowOvernight="True" MinimumDuration="01:00:00" MaximumDuration="14:00:00" /></StackPanel>
         </fw:Row>
         <StackPanel Spacing="10">
           <TextBlock Classes="h3" Text="Skip" />
@@ -43,14 +43,14 @@
         </StackPanel>
         <fw:Row Weights="3,1" Gap="20" StackBelow="560">
           <TextBlock Name="Quote" FontSize="17" TextWrapping="Wrap" VerticalAlignment="Center" />
-          <kit:Button Name="Book" Content="Book it" Size="Large" IsFullWidth="True" />
+          <mw:Button Name="Book" Content="Book it" Size="Large" IsFullWidth="True" />
         </fw:Row>
       </StackPanel>
     </Border>
 
     <StackPanel Spacing="16">
       <TextBlock Classes="h2" Text="The week, by hand" />
-      <kit:Tabs Name="Week" Variant="Pills" ActivationMode="Automatic" IsFitted="False" />
+      <mw:Tabs Name="Week" Variant="Pills" ActivationMode="Automatic" IsFitted="False" />
     </StackPanel>
   </StackPanel>
 </fw:SkyPage>

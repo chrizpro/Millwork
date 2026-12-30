@@ -10,10 +10,10 @@ grid or search result. While content is still loading, use a [Skeleton](/compone
 ### Basic use
 
 ```xml
-<kit:EmptyState Icon="▤" Title="No projects yet"
-                Description="Create a project to organize your work.">
-  <kit:Button Content="Create project" Command="{Binding CreateProjectCommand}" />
-</kit:EmptyState>
+<mw:EmptyState Icon="▤" Title="No projects yet"
+               Description="Create a project to organize your work.">
+  <mw:Button Content="Create project" Command="{Binding CreateProjectCommand}" />
+</mw:EmptyState>
 ```
 
 <Example example="empty-state" poster="/snapshots/fig-empty-state-light.png" posterDark="/snapshots/fig-empty-state-dark.png" :height="400" caption="A specific explanation and a direct next action." />
@@ -26,10 +26,10 @@ closes up around the ones you leave out.
 <Example example="empty-state-options" poster="/snapshots/fig-empty-state-options-light.png" posterDark="/snapshots/fig-empty-state-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:EmptyState Title="No documents" Description="Create your first document."
-                Icon="▤" IconSize="80" ContentSpacing="16">
-  <kit:Button Content="Create document" Command="{Binding CreateCommand}" />
-</kit:EmptyState>
+<mw:EmptyState Title="No documents" Description="Create your first document."
+               Icon="▤" IconSize="80" ContentSpacing="16">
+  <mw:Button Content="Create document" Command="{Binding CreateCommand}" />
+</mw:EmptyState>
 ```
 
 `IconTemplate` draws an illustration instead of a character. `IconSize` is the size of the surface behind it, and
@@ -49,7 +49,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Content` | `object?` | `null` | Optional action region. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | Optional action region. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `ContentSpacing` | `double` | `8` | Gap between the empty-state content sections. |
 | `Description` | `string?` | `null` | Explanation and direction. |
 | `Icon` | `object?` | `null` | Optional glyph or image above the title. |
@@ -73,7 +73,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|EmptyState`. A name with a colon is a state: add it to the type, as in `kit|EmptyState:has-action`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|EmptyState`. A name with a colon is a state: add it to the type, as in `mw|EmptyState:has-action`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -89,8 +89,8 @@ Style the control through its type, `kit|EmptyState`. A name with a colon is a s
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the description. |
-| `KitBrushPrimarySubtle` | Background of the icon. |
-| `KitBrushPrimaryText` | Text of the icon. |
-| `KitFontSizeLg` | Text size of the title. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the description. |
+| `MillworkBrushPrimarySubtle` | Background of the icon. |
+| `MillworkBrushPrimaryText` | Text of the icon. |
+| `MillworkFontSizeLg` | Text size of the title. |

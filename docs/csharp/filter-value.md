@@ -2,8 +2,8 @@
 
 A serializable typed operand. Use Parse to validate invariant text.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record FilterValue
@@ -36,7 +36,7 @@ public FilterValue(FilterValueKind Kind, string? Text = null, double? Number = n
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `Parse(FilterValueKind, string)` <span class="kit-access">static</span> | [`FilterValue`](/csharp/filter-value) | Reads a value from text, such as "2026-03-09" for a date. Throws `FormatException` when it does not fit the kind. |
+| `Parse(FilterValueKind, string)` <span class="millwork-access">static</span> | [`FilterValue`](/csharp/filter-value) | Reads a value from text, such as "2026-03-09" for a date. Throws `FormatException` when it does not fit the kind. |
 
 ::: details Declarations
 ```csharp
@@ -53,4 +53,4 @@ public static FilterValue Parse(FilterValueKind kind, string text);
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -1,4 +1,4 @@
-# AvaloniaControls.Kit.Converters Namespace
+# Millwork.Converters Namespace
 
 Contains value converters used by the control themes.
 
@@ -6,4 +6,4 @@ Contains value converters used by the control themes.
 
 | Name | Description |
 | --- | --- |
-| [KitConverters](/csharp/kit-converters) | Small converters used by the control themes. |
+| [MillworkConverters](/csharp/millwork-converters) | Small converters used by the control themes. |

@@ -2,8 +2,8 @@
 
 Searchable selectable cards/lists with shared local/remote queries and explicit load states.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DataView : UserControl
@@ -52,4 +52,4 @@ public class DataView : UserControl
 ## See also
 
 - [DataView component](/components/data-view)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

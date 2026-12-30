@@ -2,8 +2,8 @@
 
 One page of rows, returned by a data source.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record DataGridPage
@@ -39,4 +39,4 @@ public DataGridPage(IReadOnlyList<object> Items, int? TotalCount, bool HasNextPa
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

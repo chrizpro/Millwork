@@ -2,8 +2,8 @@
 
 One segment of a SegmentedControl.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SegmentedControlItem : ListBoxItem
@@ -22,4 +22,4 @@ public class SegmentedControlItem : ListBoxItem
 ## See also
 
 - [SegmentedControl component](/components/segmented-control)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

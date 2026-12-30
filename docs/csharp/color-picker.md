@@ -2,8 +2,8 @@
 
 Chooses a color three ways at once: a saturation and brightness square with a hue strip, a hex field, and a palette of swatches. All of them edit the one Color.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ColorPicker : TemplatedControl
@@ -68,10 +68,10 @@ Built on HsvColor from Avalonia's core package. It is not related to the picker 
 | Name | Returns | Description |
 | --- | --- | --- |
 | `CommitHex(string?)` | `bool` | Parses and commits a hex color. |
-| `OnColorCommitted()` <span class="kit-access">protected</span> | `void` | Raises `ColorCommitted`. |
+| `OnColorCommitted()` <span class="millwork-access">protected</span> | `void` | Raises `ColorCommitted`. |
 | `SetColor(Color)` | `bool` | Requests a color while preserving the binding. |
-| `ToHex(Color, bool)` <span class="kit-access">static</span> | `string` | Formats a color the way `HexText` does. |
-| `TryParseHex(string?, Color)` <span class="kit-access">static</span> | `bool` | Reads `RGB`, `RRGGBB` or `AARRGGBB`, with or without the leading hash. |
+| `ToHex(Color, bool)` <span class="millwork-access">static</span> | `string` | Formats a color the way `HexText` does. |
+| `TryParseHex(string?, Color)` <span class="millwork-access">static</span> | `bool` | Reads `RGB`, `RRGGBB` or `AARRGGBB`, with or without the leading hash. |
 
 ::: details Declarations
 ```csharp
@@ -101,4 +101,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [ColorPicker component](/components/color-picker)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

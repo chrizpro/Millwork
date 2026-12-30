@@ -2,8 +2,8 @@
 
 The saturation and brightness square of a ColorPicker, for one hue.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ColorSpectrum : Control
@@ -38,4 +38,4 @@ public class ColorSpectrum : Control
 ## See also
 
 - [ColorPicker component](/components/color-picker)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

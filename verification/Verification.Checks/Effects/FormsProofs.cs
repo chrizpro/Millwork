@@ -1,10 +1,10 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
-using AvaloniaControls.Kit.Controls;
-using AvaloniaControls.Kit.Validation;
+using Millwork.Controls;
+using Millwork.Validation;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {
@@ -24,7 +24,7 @@ public static partial class Proofs
         R<Form>("IsSubmitting", c => c.IsSubmitting, s => { _ = s.Control.SubmitAsync(); s.Wait(20); }, c =>
         {
             Valid(c);
-            Validation.SetRules(EmailOf(c), [new CustomAsyncRule { Predicate = async (_, t) => { await Task.Delay(3000, t); return true; } }]);
+            Millwork.Validation.Validation.SetRules(EmailOf(c), [new CustomAsyncRule { Predicate = async (_, t) => { await Task.Delay(3000, t); return true; } }]);
         }),
         R<Form>("Problems", c => c.Problems.Count, s => { Valid(s.Control); s.Settle(); }),
         R<Form>("TouchedFields", c => c.TouchedFields.Count, s => { s.Focus(EmailOf(s.Control)); s.Focus(s.All<Avalonia.Controls.Button>().First()); }),
@@ -49,10 +49,10 @@ public static partial class Proofs
     private static Form FormWith(Control extra)
     {
         var field = new TextField { Name = "Email", Label = "Email", Text = "invalid" };
-        Validation.SetRule(field, "required|email");
+        Millwork.Validation.Validation.SetRule(field, "required|email");
         return new Form { Content = new StackPanel { Children = { field, extra } } };
     }
-    private static TextField Ruled() { var field = new TextField { Name = "More" }; Validation.SetRule(field, "required"); return field; }
+    private static TextField Ruled() { var field = new TextField { Name = "More" }; Millwork.Validation.Validation.SetRule(field, "required"); return field; }
     private static Control Partner(Control message) => ((StackPanel)message.Parent!).Children[0];
     private static ValidationMessage Messages() { var message = new ValidationMessage(); FormWith(message); return message; }
     private static ValidationSummary Summed() { var summary = new ValidationSummary(); FormWith(summary); return summary; }

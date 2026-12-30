@@ -2,8 +2,8 @@
 
 Renders labeled marks below a horizontal slider without handling input.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class SliderMarksPresenter : Control
@@ -22,4 +22,4 @@ public sealed class SliderMarksPresenter : Control
 ## See also
 
 - [Slider component](/components/slider)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -15,13 +15,13 @@ People do not see that something has a context menu, so offer its actions somewh
 ```xml
 <Border>
   <Border.ContextMenu>
-    <kit:ContextMenu>
-      <kit:MenuItem Header="Copy" Icon="⧉" InputGesture="Ctrl+C"
-                    Command="{Binding CopyCommand}" />
-      <kit:MenuItem Header="-" />
-      <kit:MenuItem Header="Delete" IsDestructive="True"
-                    Command="{Binding DeleteCommand}" />
-    </kit:ContextMenu>
+    <mw:ContextMenu>
+      <mw:MenuItem Header="Copy" Icon="⧉" InputGesture="Ctrl+C"
+                   Command="{Binding CopyCommand}" />
+      <mw:MenuItem Header="-" />
+      <mw:MenuItem Header="Delete" IsDestructive="True"
+                   Command="{Binding DeleteCommand}" />
+    </mw:ContextMenu>
   </Border.ContextMenu>
 </Border>
 ```
@@ -34,16 +34,16 @@ A header of `-` is a line between items. `IsDestructive` makes an item red. `Inp
 ### From a button
 
 ```xml
-<kit:Button Content="More">
-  <kit:Button.Flyout>
-    <kit:MenuFlyout Placement="BottomEdgeAlignedLeft">
-      <kit:MenuItem Header="Rename" Command="{Binding RenameCommand}" />
-      <kit:MenuItem Header="Move to">
-        <kit:MenuItem Header="Archive" Command="{Binding ArchiveCommand}" />
-      </kit:MenuItem>
-    </kit:MenuFlyout>
-  </kit:Button.Flyout>
-</kit:Button>
+<mw:Button Content="More">
+  <mw:Button.Flyout>
+    <mw:MenuFlyout Placement="BottomEdgeAlignedLeft">
+      <mw:MenuItem Header="Rename" Command="{Binding RenameCommand}" />
+      <mw:MenuItem Header="Move to">
+        <mw:MenuItem Header="Archive" Command="{Binding ArchiveCommand}" />
+      </mw:MenuItem>
+    </mw:MenuFlyout>
+  </mw:Button.Flyout>
+</mw:Button>
 ```
 
 A `MenuItem` inside another makes a submenu.
@@ -62,21 +62,21 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection of menu items. Use it instead of writing them in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `MenuFlyout.ItemsSource` | `IEnumerable?` | `null` | Data items used to build the menu. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuFlyout](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuFlyout))</span> |
-| `MenuFlyout.ItemTemplate` | `IDataTemplate?` | `null` | Template used to present menu items. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuFlyout](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuFlyout))</span> |
-| `MenuItem.Command` | `ICommand?` | `null` | Action executed when the menu item is invoked. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
-| `MenuItem.CommandParameter` | `object?` | `null` | Value passed to Command when the action runs. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection of menu items. Use it instead of writing them in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MenuFlyout.ItemsSource` | `IEnumerable?` | `null` | Data items used to build the menu. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.MenuFlyout](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuFlyout))</span> |
+| `MenuFlyout.ItemTemplate` | `IDataTemplate?` | `null` | Template used to present menu items. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.MenuFlyout](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuFlyout))</span> |
+| `MenuItem.Command` | `ICommand?` | `null` | Action executed when the menu item is invoked. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
+| `MenuItem.CommandParameter` | `object?` | `null` | Value passed to Command when the action runs. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
 | `MenuItem.GestureText` | `string?` | `—` | InputGesture as the menu writes it, such as Ctrl+S. |
-| `MenuItem.IsChecked` | `bool` | `false` | Current checked state of a selectable menu item. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
+| `MenuItem.IsChecked` | `bool` | `false` | Current checked state of a selectable menu item. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
 | `MenuItem.IsDestructive` | `bool` | `false` | Marks an entry that deletes or cannot be undone. |
-| `MenuItem.ItemsSource` | `IEnumerable?` | `null` | The collection of items in the submenu. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `MenuItem.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `MenuItem.SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `MenuItem.SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `MenuItem.ItemsSource` | `IEnumerable?` | `null` | The collection of items in the submenu. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MenuItem.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MenuItem.SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `MenuItem.SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Methods
 
@@ -88,15 +88,15 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `MenuItem.Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
-| `MenuItem.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `MenuItem.Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
+| `MenuItem.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|ContextMenu`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|ContextMenu`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -116,19 +116,19 @@ Style the control through its type, `kit|ContextMenu`. A name that starts with `
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDangerText` | Text of `MenuItem:destructive`. |
-| `KitBrushDisabledForeground` | Text of `MenuItem:disabled`. |
-| `KitBrushForeground` | Text of `MenuItem`. |
-| `KitBrushForegroundMuted` | Line of the chevron in `MenuItem`. |
-| `KitBrushForegroundSubtle` | Text of the gesture text in `MenuItem`. |
-| `KitBrushHover` | Background of the layout root in `MenuItem:selected`, `MenuItem:open`. |
-| `KitBrushOutline` | Background of the frame in `MenuItem:separator`. |
-| `KitBrushPopupBackground` | Background of `ContextMenu`; background of `MenuFlyoutPresenter`; background of the frame in `MenuItem`. |
-| `KitBrushPopupBorder` | Border of `ContextMenu`; border of `MenuFlyoutPresenter`; border of the frame in `MenuItem`. |
-| `KitBrushPressed` | Background of the layout root in `MenuItem:pressed`. |
-| `KitBorderThin` | Border thickness of `ContextMenu`; border thickness of `MenuFlyoutPresenter`; border thickness of the frame in `MenuItem`. |
-| `KitFontSizeMd` | Text size of `MenuItem`. |
-| `KitFontSizeSm` | Text size of the gesture text in `MenuItem`. |
-| `KitRadiusMd` | Corners of `ContextMenu`; corners of `MenuFlyoutPresenter`; corners of the frame in `MenuItem`. |
-| `KitRadiusSm` | Corners of `MenuItem`. |
-| `KitShadow3` | Shadow of the frame in `ContextMenu`; shadow of the frame in `MenuFlyoutPresenter`; shadow of the frame in `MenuItem`. |
+| `MillworkBrushDangerText` | Text of `MenuItem:destructive`. |
+| `MillworkBrushDisabledForeground` | Text of `MenuItem:disabled`. |
+| `MillworkBrushForeground` | Text of `MenuItem`. |
+| `MillworkBrushForegroundMuted` | Line of the chevron in `MenuItem`. |
+| `MillworkBrushForegroundSubtle` | Text of the gesture text in `MenuItem`. |
+| `MillworkBrushHover` | Background of the layout root in `MenuItem:selected`, `MenuItem:open`. |
+| `MillworkBrushOutline` | Background of the frame in `MenuItem:separator`. |
+| `MillworkBrushPopupBackground` | Background of `ContextMenu`; background of `MenuFlyoutPresenter`; background of the frame in `MenuItem`. |
+| `MillworkBrushPopupBorder` | Border of `ContextMenu`; border of `MenuFlyoutPresenter`; border of the frame in `MenuItem`. |
+| `MillworkBrushPressed` | Background of the layout root in `MenuItem:pressed`. |
+| `MillworkBorderThin` | Border thickness of `ContextMenu`; border thickness of `MenuFlyoutPresenter`; border thickness of the frame in `MenuItem`. |
+| `MillworkFontSizeMd` | Text size of `MenuItem`. |
+| `MillworkFontSizeSm` | Text size of the gesture text in `MenuItem`. |
+| `MillworkRadiusMd` | Corners of `ContextMenu`; corners of `MenuFlyoutPresenter`; corners of the frame in `MenuItem`. |
+| `MillworkRadiusSm` | Corners of `MenuItem`. |
+| `MillworkShadow3` | Shadow of the frame in `ContextMenu`; shadow of the frame in `MenuFlyoutPresenter`; shadow of the frame in `MenuItem`. |

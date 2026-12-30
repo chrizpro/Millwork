@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Layout;
-using K = global::AvaloniaControls.Kit.Controls;
+using K = global::Millwork.Controls;
 
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 // Some exported controls are children of another component, not standalone surfaces.
 public static class SampleHost

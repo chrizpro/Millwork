@@ -2,8 +2,8 @@
 
 Shows how far something has got, or that it is busy: a bar, a ring, a gauge or a row of segments.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Progress : TemplatedControl
@@ -16,7 +16,7 @@ public class Progress : TemplatedControl
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var bar = new Progress { Label = "Uploading", ShowValue = true, Value = 42 };
 var ring = new Progress { Variant = ProgressVariant.Circular, IsIndeterminate = true, Diameter = 24 };
@@ -76,7 +76,7 @@ One control with several looks, so the same `Value`, `Minimum`, `Maximum` and `I
 | `Diameter` | `double` | Outer size of a circular or gauge variant, in device-independent pixels. The default is `40`. |
 | `EffectiveStrokeThickness` | `double` | The stroke width actually used once `StrokeThickness` is resolved. Read-only. |
 | `Fraction` | `double` | The proportion done, from 0 to 1, whatever the units. |
-| `IsAnimationEnabled` | `bool` | Allows the indeterminate sweep, spin and pulse. It is also off under `KitPreferences.ReduceMotion`. The default is `true`. |
+| `IsAnimationEnabled` | `bool` | Allows the indeterminate sweep, spin and pulse. It is also off under `MillworkPreferences.ReduceMotion`. The default is `true`. |
 | `IsIndeterminate` | `bool` | Shows that something is happening without saying how much is done. |
 | `IsStriped` | `bool` | Draws diagonal stripes over the filled part of a linear bar, a texture that reads as "work in progress". |
 | `Label` | `string?` | A caption above a linear or segmented bar. |
@@ -100,7 +100,7 @@ One control with several looks, so the same `Value`, `Minimum`, `Maximum` and `I
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Increment(double)` | `bool` | Adds an amount to determinate progress. |
-| `OnCompleted()` <span class="kit-access">protected</span> | `void` | Raises `Completed`. |
+| `OnCompleted()` <span class="millwork-access">protected</span> | `void` | Raises `Completed`. |
 | `SetProgress(double)` | `bool` | Sets determinate progress, clamps it to the range, and preserves bindings. |
 
 ::: details Declarations
@@ -128,4 +128,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Progress component](/components/progress)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

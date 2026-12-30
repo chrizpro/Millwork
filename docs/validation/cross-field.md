@@ -22,8 +22,8 @@ one that becomes true appears.
 
 ```xml
 <StackPanel Spacing="12">
-    <kit:TextField IsPassword="True" x:Name="Password" Label="Password" kit:Validation.Rule="required|min:12" />
-    <kit:TextField IsPassword="True" Label="Confirm password" kit:Validation.Rule="required|matches:Password" />
+    <mw:TextField IsPassword="True" x:Name="Password" Label="Password" mw:Validation.Rule="required|min:12" />
+    <mw:TextField IsPassword="True" Label="Confirm password" mw:Validation.Rule="required|matches:Password" />
 </StackPanel>
 ```
 
@@ -56,19 +56,19 @@ own. If nothing is found, the rule passes rather than failing against nothing.
 `RequiredIfRule` makes a field required when another says so:
 
 ```xml
-<kit:Dropdown x:Name="AccountType" Label="Account type" />
-<kit:TextField Label="Company name"
-               kit:Validation.Rule="requiredif:AccountType,Business" />
+<mw:Dropdown x:Name="AccountType" Label="Account type" />
+<mw:TextField Label="Company name"
+              mw:Validation.Rule="requiredif:AccountType,Business" />
 ```
 
 or as an element, which also accepts bound values:
 
 ```xml
-<kit:TextField Label="Company name">
-    <kit:Validation.Rules>
-        <kit:RequiredIfRule Other="AccountType" OtherValue="Business" Message="Tell us the company name." />
-    </kit:Validation.Rules>
-</kit:TextField>
+<mw:TextField Label="Company name">
+    <mw:Validation.Rules>
+        <mw:RequiredIfRule Other="AccountType" OtherValue="Business" Message="Tell us the company name." />
+    </mw:Validation.Rules>
+</mw:TextField>
 ```
 
 `OtherValue` is compared with the other field's value as text, without regard to case, so `Business`
@@ -90,8 +90,8 @@ stay correct, quietly.
 than the other.
 
 ```xml
-<kit:DateTimeField x:Name="StartDate" Label="Start" />
-<kit:DateTimeField Label="End" kit:Validation.Rule="required|after:StartDate" />
+<mw:DateTimeField x:Name="StartDate" Label="Start" />
+<mw:DateTimeField Label="End" mw:Validation.Rule="required|after:StartDate" />
 ```
 
 ```csharp

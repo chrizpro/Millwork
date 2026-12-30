@@ -2,8 +2,8 @@
 
 A summary row declaration. Calculations use column aggregates unless overridden.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridSummaryRow : AvaloniaObject
@@ -41,4 +41,4 @@ public sealed class DataGridSummaryRow : AvaloniaObject
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

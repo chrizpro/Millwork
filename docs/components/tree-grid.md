@@ -11,7 +11,7 @@ tree side works as it does in Tree Selection and the columns work as they do in 
 <Example example="hierarchy-examples" poster="/snapshots/fig-tree-grid-light.png" posterDark="/snapshots/fig-tree-grid-dark.png" :height="800" caption="Expand a branch, search, tick a parent to include its children, and open Archive to load more." />
 
 ```xml
-<kit:TreeGrid x:Name="Budgets" Model="{Binding Departments}" Height="320" />
+<mw:TreeGrid x:Name="Budgets" Model="{Binding Departments}" Height="320" />
 ```
 
 ```csharp
@@ -85,9 +85,9 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|TreeGrid`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|TreeGrid`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| Native list, button, field and grid themes | Reuse the host theme and existing Kit tokens. |
+| Native list, button, field and grid themes | Reuse the host theme and existing Millwork tokens. |
 | Control classes / external templates | Customize composition through templates and native control styles. |

@@ -1,6 +1,6 @@
 # Validation
 
-Part of [Extensions](/extensions/). Currently included in `AvaloniaControls.Kit`; separate NuGet packaging is planned.
+Part of [Extensions](/extensions/). Currently included in `Millwork`; separate NuGet packaging is planned.
 
 
 Rules you attach to any form control, a choice of when they run, and a `Form` that checks them all
@@ -9,17 +9,17 @@ what most forms need: required fields, lengths, formats, ranges, a password and 
 check that has to ask a server, and a summary of what is wrong.
 
 ```xml
-<kit:Form Command="{Binding CreateAccountCommand}">
+<mw:Form Command="{Binding CreateAccountCommand}">
     <StackPanel Spacing="14">
-        <kit:ValidationSummary />
-        <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
-        <kit:TextField IsPassword="True" x:Name="Password" Label="Password" kit:Validation.Rule="required|min:12" />
-        <kit:TextField IsPassword="True" Label="Confirm password" kit:Validation.Rule="required|matches:Password" />
-        <kit:CheckBox x:Name="Terms" Content="I agree to the terms" kit:Validation.Rule="required" />
-        <kit:ValidationMessage For="{Binding #Terms}" />
-        <kit:Button Content="Create account" Command="{Binding $parent[kit:Form].SubmitCommand}" />
+        <mw:ValidationSummary />
+        <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
+        <mw:TextField IsPassword="True" x:Name="Password" Label="Password" mw:Validation.Rule="required|min:12" />
+        <mw:TextField IsPassword="True" Label="Confirm password" mw:Validation.Rule="required|matches:Password" />
+        <mw:CheckBox x:Name="Terms" Content="I agree to the terms" mw:Validation.Rule="required" />
+        <mw:ValidationMessage For="{Binding #Terms}" />
+        <mw:Button Content="Create account" Command="{Binding $parent[mw:Form].SubmitCommand}" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 <Example
@@ -36,15 +36,15 @@ confirmation does not match, that an email is not shaped like one.
 
 ## The ideas
 
-<div class="kit-api-path" role="list" aria-label="The five parts of validation">
-  <div class="kit-api-path__item" role="listitem"><strong>Rules</strong><span>judge one value</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Modes</strong><span>decide when</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Messages</strong><span>go where errors already show</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Forms</strong><span>gather fields</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Summary</strong><span>lists what is wrong</span></div>
+<div class="millwork-api-path" role="list" aria-label="The five parts of validation">
+  <div class="millwork-api-path__item" role="listitem"><strong>Rules</strong><span>judge one value</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Modes</strong><span>decide when</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Messages</strong><span>go where errors already show</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Forms</strong><span>gather fields</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Summary</strong><span>lists what is wrong</span></div>
 </div>
 
-<p class="kit-principle">A rule says whether a value is acceptable. A mode says when to ask. The
+<p class="millwork-principle">A rule says whether a value is acceptable. A mode says when to ask. The
 control says where to put the answer. None of the three knows about the others.</p>
 
 Because those three are separate, each can be changed without touching the others: swap `Eager` for

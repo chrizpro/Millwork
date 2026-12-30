@@ -2,8 +2,8 @@
 
 Carries a committed dropdown selection.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DropdownSelectionEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class DropdownSelectionEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Dropdown();
 control.SelectionCommitted += (sender, e) =>
@@ -46,4 +46,4 @@ public DropdownSelectionEventArgs(object? previousItem, object? item);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

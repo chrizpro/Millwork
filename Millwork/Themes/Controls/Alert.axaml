@@ -1,0 +1,95 @@
+<ResourceDictionary xmlns:prim="clr-namespace:Millwork.Primitives" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
+  <ControlTheme x:Key="{x:Type mw:Alert}" TargetType="mw:Alert">
+    <Setter Property="Padding" Value="16,12" />
+    <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+    <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+    <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+            <Panel Name="PART_IconHost" Margin="0,0,10,0" VerticalAlignment="Top">
+              <TextBlock Name="PART_InfoIcon" Text="i" FontWeight="Bold" VerticalAlignment="Top" />
+              <TextBlock Name="PART_SuccessIcon" FontFamily="{x:Static prim:MillworkSymbols.Font}" Text="✓" FontWeight="Bold" VerticalAlignment="Top" IsVisible="False" />
+              <TextBlock Name="PART_WarningIcon" Text="!" FontWeight="Bold" VerticalAlignment="Top" IsVisible="False" />
+              <TextBlock Name="PART_ErrorIcon" Text="!" FontWeight="Bold" VerticalAlignment="Top" IsVisible="False" />
+              <ContentPresenter Name="PART_CustomIcon" Content="{TemplateBinding Icon}" ContentTemplate="{TemplateBinding IconTemplate}" VerticalAlignment="Top" IsVisible="False" />
+              <mw:Progress Name="PART_Spinner" Foreground="{TemplateBinding Foreground}" Variant="Circular" IsIndeterminate="True" Diameter="18" StrokeThickness="2" VerticalAlignment="Top" IsVisible="False" />
+            </Panel>
+            <StackPanel Name="PART_Body" Grid.Column="1" Spacing="3">
+              <TextBlock Name="PART_Title" Text="{TemplateBinding Title}" FontWeight="SemiBold" IsVisible="False" TextWrapping="Wrap" />
+              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextWrapping="Wrap" TextElement.Foreground="{TemplateBinding Foreground}" />
+            </StackPanel>
+            <ContentPresenter Name="PART_Action" Grid.Column="2" Content="{TemplateBinding ActionContent}" ContentTemplate="{TemplateBinding ActionContentTemplate}" VerticalAlignment="Center" IsVisible="False" />
+            <Button Name="PART_ActionButton" Grid.Column="2" Content="{TemplateBinding ActionText}" IsVisible="False" Foreground="{TemplateBinding Foreground}" FontWeight="SemiBold" Cursor="Hand" VerticalAlignment="Center">
+              <Button.Template><ControlTemplate><Border Background="Transparent" CornerRadius="{DynamicResource MillworkRadiusSm}" Padding="8,4"><ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" /></Border></ControlTemplate></Button.Template>
+            </Button>
+            <Button Name="PART_CloseButton" Grid.Column="3" Content="×" AutomationProperties.Name="{TemplateBinding CloseButtonText}" Padding="4,0" Background="Transparent" BorderThickness="0" IsVisible="False" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" /></Style>
+    <Style Selector="^:success"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushSuccessText}" /></Style>
+    <Style Selector="^:warning"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushWarningText}" /></Style>
+    <Style Selector="^:error"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" /></Style>
+    <Style Selector="^:success"><Setter Property="Background" Value="{DynamicResource MillworkBrushSuccessSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushSuccess}" /></Style>
+    <Style Selector="^:warning"><Setter Property="Background" Value="{DynamicResource MillworkBrushWarningSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushWarning}" /></Style>
+    <Style Selector="^:error"><Setter Property="Background" Value="{DynamicResource MillworkBrushDangerSubtle}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" /></Style>
+    <Style Selector="^:success /template/ TextBlock#PART_InfoIcon, ^:warning /template/ TextBlock#PART_InfoIcon, ^:error /template/ TextBlock#PART_InfoIcon"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:success /template/ TextBlock#PART_SuccessIcon, ^:warning /template/ TextBlock#PART_WarningIcon, ^:error /template/ TextBlock#PART_ErrorIcon"><Setter Property="IsVisible" Value="True" /></Style>
+    <!-- Neutral: gray, for a notice that is not news. -->
+    <Style Selector="^:neutral"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /></Style>
+    <Style Selector="^:neutral"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" /></Style>
+    <Style Selector="^:neutral /template/ TextBlock#PART_InfoIcon"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /></Style>
+
+    <!-- Appearance. Outline draws only the border and the text. Solid fills the surface with the severity color and
+         draws the text on it. Both leave a snackbar alone: it is always the inverted bar. -->
+    <Style Selector="^:outline:not(:snackbar)"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="^:solid:not(:snackbar)"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" /></Style>
+    <Style Selector="^:solid:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
+    <Style Selector="^:solid:success:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource MillworkBrushSuccess}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushSuccess}" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnStatus}" /></Style>
+    <Style Selector="^:solid:warning:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource MillworkBrushWarning}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushWarning}" /></Style>
+    <Style Selector="^:solid:error:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource MillworkBrushDanger}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnStatus}" /></Style>
+    <Style Selector="^:solid:neutral:not(:snackbar)"><Setter Property="Background" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushForeground}" /></Style>
+    <Style Selector="^:solid:neutral:not(:snackbar)"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushSurface}" /></Style>
+    <Style Selector="^:solid:warning:not(:snackbar)"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /></Style>
+    <Style Selector="^:solid:neutral:not(:snackbar) /template/ TextBlock#PART_InfoIcon"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushSurface}" /></Style>
+
+    <!-- Loading: a spinner takes the place of the icon. -->
+    <Style Selector="^:loading /template/ Panel#PART_IconHost > TextBlock, ^:loading /template/ ContentPresenter#PART_CustomIcon"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:loading /template/ mw|Progress#PART_Spinner"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-title /template/ TextBlock#PART_Title, ^:closable /template/ Button#PART_CloseButton"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:closed"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:custom-icon /template/ TextBlock#PART_InfoIcon, ^:custom-icon /template/ TextBlock#PART_SuccessIcon, ^:custom-icon /template/ TextBlock#PART_WarningIcon, ^:custom-icon /template/ TextBlock#PART_ErrorIcon, ^:no-icon /template/ TextBlock#PART_InfoIcon, ^:no-icon /template/ TextBlock#PART_SuccessIcon, ^:no-icon /template/ TextBlock#PART_WarningIcon, ^:no-icon /template/ TextBlock#PART_ErrorIcon"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:custom-icon:not(:no-icon) /template/ ContentPresenter#PART_CustomIcon, ^:custom-action /template/ ContentPresenter#PART_Action"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:has-action:not(:custom-action) /template/ Button#PART_ActionButton"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="^:full-width"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
+    <!-- Hidden icons take no room, and the action and close button keep their distance from the text. -->
+    <Style Selector="^:no-icon /template/ Panel#PART_IconHost, ^:snackbar:info:not(:custom-icon) /template/ Panel#PART_IconHost"><Setter Property="Margin" Value="0" /></Style>
+    <Style Selector="^:has-action /template/ Button#PART_ActionButton, ^:custom-action /template/ ContentPresenter#PART_Action, ^:closable /template/ Button#PART_CloseButton"><Setter Property="Margin" Value="10,0,0,0" /></Style>
+    <Style Selector="^:snackbar /template/ StackPanel#PART_Body"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+
+    <!-- Snackbar presentation: an inverted bar that floats at the bottom of the space it is given. The
+         severity still shows, as a colored icon, but it no longer tints the whole bar. -->
+    <Style Selector="^:snackbar">
+      <Setter Property="Foreground" Value="{DynamicResource MillworkBrushSurface}" />
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Bottom" />
+      <Setter Property="MaxWidth" Value="560" />
+    </Style>
+    <Style Selector="^:snackbar:success, ^:snackbar:warning, ^:snackbar:error"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushSurface}" /></Style>
+    <Style Selector="^:snackbar:full-width"><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="MaxWidth" Value="Infinity" /></Style>
+    <Style Selector="^:snackbar, ^:snackbar:success, ^:snackbar:warning, ^:snackbar:error">
+      <Setter Property="Background" Value="{DynamicResource MillworkBrushForeground}" />
+      <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="^:snackbar:info /template/ TextBlock#PART_InfoIcon"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="^:snackbar:success /template/ TextBlock#PART_SuccessIcon"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushSuccess}" /></Style>
+    <Style Selector="^:snackbar:warning /template/ TextBlock#PART_WarningIcon"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushWarning}" /></Style>
+    <Style Selector="^:snackbar:error /template/ TextBlock#PART_ErrorIcon"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDanger}" /></Style>
+  </ControlTheme>
+</ResourceDictionary>
+

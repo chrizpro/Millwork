@@ -2,8 +2,8 @@
 
 A remote grid query using stable column keys. Total count may be unknown.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record DataGridQuery
@@ -41,4 +41,4 @@ public DataGridQuery(int PageIndex, int PageSize, string? Search, IReadOnlyList<
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

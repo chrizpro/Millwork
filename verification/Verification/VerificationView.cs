@@ -9,14 +9,14 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using Avalonia.Threading;
 
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 // Plain manual-test shell. Pages are selected views, shared by every platform host.
 public sealed class VerificationView : UserControl
 {
     private readonly ComboBox _components = new() { MinWidth = 220, HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly ComboBox _cases = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
-    private readonly ComboBox _scope = new() { ItemsSource = new[] { "Kit properties", "Inherited properties", "All examples" }, SelectedIndex = 0, MinWidth = 150 };
+    private readonly ComboBox _scope = new() { ItemsSource = new[] { "Millwork properties", "Inherited properties", "All examples" }, SelectedIndex = 0, MinWidth = 150 };
     private readonly TextBox _componentSearch = new() { Watermark = "Find a component" };
     private readonly TextBox _caseSearch = new() { Watermark = "Find a property or scenario" };
     private readonly TextBlock _heading = new() { FontSize = 20, FontWeight = FontWeight.Bold };
@@ -97,8 +97,8 @@ public sealed class VerificationView : UserControl
     {
         _recording = false;
         if (_instance is FlyoutBase flyout) flyout.Hide();
-        if (_instance is global::AvaloniaControls.Kit.Controls.Sheet sheet) sheet.IsOpen = false;
-        if (_instance is global::AvaloniaControls.Kit.Controls.Dialog dialog) dialog.IsOpen = false;
+        if (_instance is global::Millwork.Controls.Sheet sheet) sheet.IsOpen = false;
+        if (_instance is global::Millwork.Controls.Dialog dialog) dialog.IsOpen = false;
         _preview.Child = null;
         _instance = null;
     }
@@ -124,11 +124,11 @@ public sealed class VerificationView : UserControl
             {
                 var host = new Grid { MinHeight = 220 };
                 host.Children.Add(SampleHost.Wrap(control));
-                if (control is global::AvaloniaControls.Kit.Controls.Sheet sheet)
+                if (control is global::Millwork.Controls.Sheet sheet)
                 {
                     var open = ActionButton("Open sheet", () => sheet.IsOpen = true); host.Children.Insert(0, open);
                 }
-                if (control is global::AvaloniaControls.Kit.Controls.Dialog dialog)
+                if (control is global::Millwork.Controls.Dialog dialog)
                 {
                     var open = ActionButton("Open dialog", () => dialog.IsOpen = true); host.Children.Insert(0, open);
                 }

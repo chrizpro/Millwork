@@ -2,8 +2,8 @@
 
 An inclusive date interval with independently nullable endpoints.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct DateRange
@@ -38,4 +38,4 @@ public DateRange(DateTimeOffset? Start, DateTimeOffset? End);
 ## See also
 
 - [TemporalRanges component](/components/temporal-ranges)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

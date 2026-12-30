@@ -2,8 +2,8 @@
 
 Which separators a `DataGrid` draws between cells.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DataGridLines
@@ -14,7 +14,7 @@ public enum DataGridLines
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataGrid { GridLines = DataGridLines.None };
 ```
@@ -33,4 +33,4 @@ var control = new DataGrid { GridLines = DataGridLines.None };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

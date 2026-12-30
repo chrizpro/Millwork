@@ -1,9 +1,9 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Data;
-using K = global::AvaloniaControls.Kit.Controls;
+using K = global::Millwork.Controls;
 
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 // Handwritten scenarios survive page regeneration. Add a scenario under any component's name.
 public static class IntegrationCases

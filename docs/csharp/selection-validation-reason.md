@@ -2,8 +2,8 @@
 
 Machine-readable reason a picker request cannot be accepted.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SelectionValidationReason
@@ -32,4 +32,4 @@ public enum SelectionValidationReason
 ## See also
 
 - [DateTimeField component](/components/date-time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

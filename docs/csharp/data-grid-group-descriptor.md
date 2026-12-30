@@ -2,8 +2,8 @@
 
 A level of row grouping. Keys use value equality, including a null key.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridGroupDescriptor : AvaloniaObject
@@ -43,4 +43,4 @@ public sealed class DataGridGroupDescriptor : AvaloniaObject
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

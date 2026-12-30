@@ -2,8 +2,8 @@
 
 A one-time code or PIN entered into a row of single-character boxes.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class OtpField : TextBox
@@ -55,8 +55,8 @@ It is one text box that draws its text in boxes. Pasting and the keyboard of a p
 | Name | Returns | Description |
 | --- | --- | --- |
 | `ClearCode(bool)` | `void` | Clears the code and, optionally, its error state without replacing bindings. |
-| `OnCompleted()` <span class="kit-access">protected</span> | `void` | Raises `Completed`. Override to add reusable completion behavior. |
-| `OnSubmitted()` <span class="kit-access">protected</span> | `void` | Raises `Submitted`. |
+| `OnCompleted()` <span class="millwork-access">protected</span> | `void` | Raises `Completed`. Override to add reusable completion behavior. |
+| `OnSubmitted()` <span class="millwork-access">protected</span> | `void` | Raises `Submitted`. |
 | `SetCode(string?)` | `void` | Sets a pasted or restored code through the same sanitization path as user input. |
 | `TrySubmit()` | `bool` | Submits the current code when complete. |
 
@@ -89,4 +89,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [OtpField component](/components/otp-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

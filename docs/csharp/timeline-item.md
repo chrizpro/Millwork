@@ -2,8 +2,8 @@
 
 One entry of a Timeline: a marker on the line, a title, a time and the detail under them.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class TimelineItem : ContentControl
@@ -60,4 +60,4 @@ public class TimelineItem : ContentControl
 ## See also
 
 - [Timeline component](/components/timeline)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

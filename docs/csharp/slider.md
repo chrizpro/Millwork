@@ -2,8 +2,8 @@
 
 A themed slider with an optional label, a live value readout, helper and error text, tick marks and a value bubble while dragging.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Slider : Avalonia.Controls.Slider
@@ -17,8 +17,8 @@ public class Slider : Avalonia.Controls.Slider
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
-using Slider = AvaloniaControls.Kit.Controls.Slider; // Avalonia has one too.
+using Millwork.Controls;
+using Slider = Millwork.Controls.Slider; // Avalonia has one too.
 
 var volume = new Slider
 {
@@ -35,7 +35,7 @@ volume.ValueCommitted += (_, e) => System.Diagnostics.Debug.WriteLine(e.Value);
 
 ## Remarks
 
-Dragging, keys and snapping come from Avalonia's Slider. The Kit adds the label, the value, marks and a range with two thumbs. A control theme of your own has to cover both orientations.
+Dragging, keys and snapping come from Avalonia's Slider. Millwork adds the label, the value, marks and a range with two thumbs. A control theme of your own has to cover both orientations.
 
 ## Constructors
 
@@ -112,7 +112,7 @@ Dragging, keys and snapping come from Avalonia's Slider. The Kit adds the label,
 | `CancelRangeInteraction()` | `bool` | Abandons a range gesture in progress and restores the range it began with. |
 | `Decrease()` | `bool` | Subtracts `SmallChange`. |
 | `Increase()` | `bool` | Adds `SmallChange`. |
-| `OnValueCommitted(RangeValueCommittedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `ValueCommitted`. |
+| `OnValueCommitted(RangeValueCommittedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `ValueCommitted`. |
 | `SetSliderValue(double)` | `bool` | Requests a value, clamped and optionally snapped by the control's range model. |
 
 ::: details Declarations
@@ -148,4 +148,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Slider component](/components/slider)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

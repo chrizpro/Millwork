@@ -2,8 +2,8 @@
 
 The result of a formatting command: new text, and where the selection should land.
 
-**Namespace:** `AvaloniaControls.Kit.Text`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Text`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct MarkdownEdit
@@ -34,4 +34,4 @@ public MarkdownEdit(string Text, int SelectionStart, int SelectionLength);
 ## See also
 
 - [RichTextEditor component](/components/rich-text-editor)
-- [AvaloniaControls.Kit.Text namespace](/csharp/namespaces/text)
+- [Millwork.Text namespace](/csharp/namespaces/text)

@@ -20,10 +20,10 @@ defineProps<{
 
 <style scoped>
 .section-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 20px 0 28px; }
-.section-cards__item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--vp-c-divider); border-radius: var(--kit-radius-lg, 14px); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); text-decoration: none; }
-.section-cards__item:hover { border-color: var(--kit-brush-primary); background: var(--kit-brush-primary-subtle); }
-.section-cards__item:focus-visible { outline: 2px solid var(--kit-brush-focus-ring); outline-offset: 2px; }
-.section-cards__tag { color: var(--kit-brush-primary-text); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.section-cards__item { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--vp-c-divider); border-radius: var(--millwork-radius-lg, 14px); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1); text-decoration: none; }
+.section-cards__item:hover { border-color: var(--millwork-brush-primary); background: var(--millwork-brush-primary-subtle); }
+.section-cards__item:focus-visible { outline: 2px solid var(--millwork-brush-focus-ring); outline-offset: 2px; }
+.section-cards__tag { color: var(--millwork-brush-primary-text); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .section-cards__item strong { font-size: 16px; line-height: 1.35; }
 .section-cards__text { color: var(--vp-c-text-2); font-size: 13.5px; line-height: 1.55; }
 </style>

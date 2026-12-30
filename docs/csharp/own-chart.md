@@ -18,7 +18,7 @@ value.
 
 Each value is a stem with a dot on the end:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/LollipopChart.cs#chart
+<<< @/../Millwork.Tests/Documentation/Examples/LollipopChart.cs#chart
 
 ```xml
 <local:LollipopChart Height="220" ShowAxisLabels="True" PlotPadding="36,14,12,28"
@@ -38,7 +38,7 @@ The two parts that matter:
 ### Colors
 
 `Primary` is the chart's `Accent`, or the primary color of the theme. For another theme color use
-`ResourceBrush("KitBrushSuccess", fallback)`. Both follow a change between light and dark.
+`ResourceBrush("MillworkBrushSuccess", fallback)`. Both follow a change between light and dark.
 
 ### Zoom
 
@@ -66,7 +66,7 @@ public class ZoomableChart : CartesianChartBase
 This one shares a hundred squares between the values. It overrides `HitTestItem`, because pointing at any square of a
 value should find that value, not only the point nearest its center:
 
-<<< @/../AvaloniaControls.Kit.Tests/Documentation/Examples/WaffleChart.cs#chart
+<<< @/../Millwork.Tests/Documentation/Examples/WaffleChart.cs#chart
 
 ## Redraw when something changes
 

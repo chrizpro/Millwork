@@ -9,12 +9,12 @@ Each rule has default wording, shown in [the catalog](/validation/rules#the-buil
 your own, set `Message` on the rule. `{0}` in a message is the field's name.
 
 ```xml
-<kit:TextField Label="Email">
-    <kit:Validation.Rules>
-        <kit:RequiredRule Message="Tell us where to send the receipt." />
-        <kit:EmailRule Message="{Binding Strings.NotAnEmail}" />
-    </kit:Validation.Rules>
-</kit:TextField>
+<mw:TextField Label="Email">
+    <mw:Validation.Rules>
+        <mw:RequiredRule Message="Tell us where to send the receipt." />
+        <mw:EmailRule Message="{Binding Strings.NotAnEmail}" />
+    </mw:Validation.Rules>
+</mw:TextField>
 ```
 
 `Message` is bindable, so a translated string reaches a rule through a binding like any other.
@@ -23,7 +23,7 @@ your own, set `Message` on the rule. `{0}` in a message is the field's name.
 
 `{0}` is filled from the first of these that is set:
 
-1. `kit:Validation.Name` on the field.
+1. `mw:Validation.Name` on the field.
 2. The control's `Label`.
 3. The control's `Name`.
 4. The words "This field".
@@ -32,7 +32,7 @@ So most fields need nothing — a `TextField` labeled Email says *Email is requi
 exceptions are the controls that have no label of their own. A check box needs one:
 
 ```xml
-<kit:CheckBox Content="I agree to the terms" kit:Validation.Name="The terms" kit:Validation.Rule="required" />
+<mw:CheckBox Content="I agree to the terms" mw:Validation.Name="The terms" mw:Validation.Rule="required" />
 ```
 
 Without it that would read "This field must be checked."
@@ -51,7 +51,7 @@ other control in the library.
 | `DateTimeField`, `TimeField`, `ColorField` | `ErrorText`. |
 | Anything else | The `invalid` class, and `Validation.Error`. Pair it with a `ValidationMessage`. |
 
-Beyond the text, every field exposes the message as `kit:Validation.Error`, and a form lists them in
+Beyond the text, every field exposes the message as `mw:Validation.Error`, and a form lists them in
 `Form.Errors`.
 
 ### A message you set yourself wins
@@ -70,10 +70,10 @@ null or empty the rules' message shows through; when it holds text, that text sh
 cleared, the rules' message returns:
 
 ```xml
-<kit:TextField Label="Email"
-               Text="{Binding Email}"
-               ErrorText="{Binding EmailServerError}"
-               kit:Validation.Rule="required|email" />
+<mw:TextField Label="Email"
+              Text="{Binding Email}"
+              ErrorText="{Binding EmailServerError}"
+              mw:Validation.Rule="required|email" />
 ```
 
 ### With `INotifyDataErrorInfo`
@@ -94,8 +94,8 @@ field's message, and takes no space when there is none:
 
 ```xml
 <StackPanel Spacing="4">
-    <kit:CheckBox x:Name="Terms" Content="I agree to the terms" kit:Validation.Rule="required" />
-    <kit:ValidationMessage For="{Binding #Terms}" />
+    <mw:CheckBox x:Name="Terms" Content="I agree to the terms" mw:Validation.Rule="required" />
+    <mw:ValidationMessage For="{Binding #Terms}" />
 </StackPanel>
 ```
 
@@ -116,12 +116,12 @@ that have no error slot of their own:
 For anything else, or to change the look, select on it:
 
 ```xml
-<Style Selector="kit|Chip.invalid">
-    <Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" />
+<Style Selector="mw|Chip.invalid">
+    <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" />
 </Style>
 
-<Style Selector="kit|DataGrid.invalid">
-    <Setter Property="BorderBrush" Value="{DynamicResource KitBrushDanger}" />
+<Style Selector="mw|DataGrid.invalid">
+    <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" />
 </Style>
 ```
 

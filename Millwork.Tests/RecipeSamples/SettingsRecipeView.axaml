@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork"
+             xmlns:vm="clr-namespace:Millwork.Tests.RecipeSamples"
+             xmlns:models="clr-namespace:Millwork.Tests.RecipeSamples"
+             x:Class="Millwork.Tests.RecipeSamples.SettingsRecipeView"
+             x:DataType="vm:SettingsViewModel" x:CompileBindings="True">
+<StackPanel Spacing="16" MaxWidth="480">
+  <mw:TextField Label="Display name"
+                Text="{Binding DisplayName, Mode=TwoWay}"
+                HelperText="Shown to other members of your team."
+                ErrorText="{Binding DisplayNameError}" />
+
+  <mw:ListItem Content="Email notifications"
+                   SupportingText="Receive updates about your projects.">
+    <mw:ListItem.ValueContent>
+      <mw:Switch IsChecked="{Binding NotificationsEnabled, Mode=TwoWay}" />
+    </mw:ListItem.ValueContent>
+  </mw:ListItem>
+
+  <mw:Button Content="Save changes" Command="{Binding SaveCommand}" />
+  <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+</StackPanel>
+</UserControl>

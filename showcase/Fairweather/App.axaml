@@ -1,11 +1,11 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+             xmlns:mw="urn:millwork"
              x:Class="Fairweather.App" Name="Fairweather">
-  <!-- The Kit's color tokens are replaced from code: see Themes/Wardrobe.cs. -->
+  <!-- Millwork's color tokens are replaced from code: see Themes/Wardrobe.cs. -->
   <Application.Styles>
     <FluentTheme />
-    <kit:KitTheme />
+    <mw:MillworkTheme />
     <StyleInclude Source="avares://Fairweather/Themes/Look.axaml" />
   </Application.Styles>
 </Application>

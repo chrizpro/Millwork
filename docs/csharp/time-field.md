@@ -2,8 +2,8 @@
 
 A labeled time picker: hour and minute wheels behind a field.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class TimeField : PickerField
@@ -26,15 +26,15 @@ public class TimeField : PickerField
 | `ClockIdentifierProperty` | `DirectProperty<TimeField, string>` | Identifies the `ClockIdentifier` property. |
 | `DigitalIncrementProperty` | `StyledProperty<TimeSpan>` | Identifies the `DigitalIncrement` property. |
 | `DraftValueProperty` | `DirectProperty<TimeField, TimeSpan?>` | Identifies the `DraftValue` property. |
-| `ErrorTextProperty` | `StyledProperty<string?>` | Identifies the `ErrorText` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
-| `HelperTextProperty` | `StyledProperty<string?>` | Identifies the `HelperText` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ErrorTextProperty` | `StyledProperty<string?>` | Identifies the `ErrorText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `HelperTextProperty` | `StyledProperty<string?>` | Identifies the `HelperText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `HideUnavailableTimesProperty` | `StyledProperty<bool>` | Identifies the `HideUnavailableTimes` property. |
 | `Is24HourProperty` | `StyledProperty<bool>` | Identifies the `Is24Hour` property. |
 | `IsClearableProperty` | `StyledProperty<bool>` | Identifies the `IsClearable` property. |
 | `IsEditingProperty` | `DirectProperty<TimeField, bool>` | Identifies the `IsEditing` property. |
-| `IsReadOnlyProperty` | `StyledProperty<bool>` | Identifies the `IsReadOnly` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `IsReadOnlyProperty` | `StyledProperty<bool>` | Identifies the `IsReadOnly` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IsTimeUnavailableProperty` | `StyledProperty<Func<TimeSpan, bool>?>` | Identifies the `IsTimeUnavailable` property. |
-| `LabelProperty` | `StyledProperty<string?>` | Identifies the `Label` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `LabelProperty` | `StyledProperty<string?>` | Identifies the `Label` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `MaxTimeProperty` | `StyledProperty<TimeSpan?>` | Identifies the `MaxTime` property. |
 | `MinTimeProperty` | `StyledProperty<TimeSpan?>` | Identifies the `MinTime` property. |
 | `MinuteIncrementProperty` | `StyledProperty<int>` | Identifies the `MinuteIncrement` property. |
@@ -42,7 +42,7 @@ public class TimeField : PickerField
 | `ReferenceValueProperty` | `StyledProperty<TimeSpan?>` | Identifies the `ReferenceValue` property. |
 | `RequireConfirmationProperty` | `StyledProperty<bool>` | Identifies the `RequireConfirmation` property. |
 | `SelectedTimeProperty` | `StyledProperty<TimeSpan?>` | Identifies the `SelectedTime` property. |
-| `SupportingTextProperty` | `DirectProperty<PickerField, string?>` | Identifies the `SupportingText` property. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `SupportingTextProperty` | `DirectProperty<PickerField, string?>` | Identifies the `SupportingText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `TimeFormatProperty` | `StyledProperty<string?>` | Identifies the `TimeFormat` property. |
 | `UseDigitalListProperty` | `StyledProperty<bool>` | Identifies the `UseDigitalList` property. |
 | `UseTextEntryProperty` | `StyledProperty<bool>` | Identifies the `UseTextEntry` property. |
@@ -55,16 +55,16 @@ public class TimeField : PickerField
 | `ClockIdentifier` | `string` | What the inner picker is told, derived from `Is24Hour`. Read-only. |
 | `DigitalIncrement` | `TimeSpan` | The gap between the times in the list. The default is `00:30:00`. |
 | `DraftValue` | `TimeSpan?` | The time being chosen, before it is accepted. Read-only. |
-| `ErrorText` | `string?` | Validation message. Non-empty switches to the error appearance and replaces `HelperText`. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ErrorText` | `string?` | Validation message. Non-empty switches to the error appearance and replaces `HelperText`. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ExcludedTimes` | `ObservableCollection<TimeSpan>` | Individual excluded times. Changes recheck the selected value. |
-| `HelperText` | `string?` | Guidance below the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `HelperText` | `string?` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `HideUnavailableTimes` | `bool` | Leaves unavailable times out of the list, rather than showing them disabled. |
 | `Is24Hour` | `bool` | Uses a 24-hour clock instead of AM and PM. |
 | `IsClearable` | `bool` | Offers a button to clear the selected time. |
 | `IsEditing` | `bool` | Whether a draft is in progress. Read-only. |
-| `IsReadOnly` | `bool` | Prevents user edits while allowing application bindings to update the displayed value. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `IsReadOnly` | `bool` | Prevents user edits while allowing application bindings to update the displayed value. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IsTimeUnavailable` | `Func<TimeSpan, bool>?` | Returns true for an unavailable time, such as a booked appointment. |
-| `Label` | `string?` | Caption above the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `Label` | `string?` | Caption above the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `MaxTime` | `TimeSpan?` | Inclusive latest accepted time. |
 | `MinTime` | `TimeSpan?` | Inclusive earliest accepted time. An earlier maximum makes an overnight interval. |
 | `MinuteIncrement` | `int` | Step between the minutes offered: 5 or 15 for appointments. The default is `1`. |
@@ -73,7 +73,7 @@ public class TimeField : PickerField
 | `RequireConfirmation` | `bool` | Keeps a new time as a draft until it is applied, with Apply and Cancel buttons in the picker. |
 | `SelectedTime` | `TimeSpan?` | The chosen time of day, or null. Binds two-way. |
 | `Shortcuts` | `ObservableCollection<PickerShortcut<TimeSpan>>` | One-press choices such as Now or Noon, listed in the picker. |
-| `SupportingText` | `string?` | The line under the picker: the error if there is one, the helper text otherwise. Read-only. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `SupportingText` | `string?` | The line under the picker: the error if there is one, the helper text otherwise. Read-only. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `TimeFormat` | `string?` | How the time is written, as a .NET format such as `HH:mm`. When null, it follows `Is24Hour`. |
 | `UseDigitalList` | `bool` | Shows a list of times in place of wheels. |
 | `UseTextEntry` | `bool` | Lets the time be typed as well as picked. |
@@ -90,10 +90,10 @@ public class TimeField : PickerField
 | `ClearTime()` | `bool` | Clears the selected time. |
 | `GetDigitalChoices()` | `IReadOnlyList<TimeChoice>` | The times the list offers. |
 | `IsTimeSelectable(TimeSpan)` | `bool` | Checks day bounds, overnight intervals, and excluded times. |
-| `OnTimeCommitted()` <span class="kit-access">protected</span> | `void` | Raises `TimeCommitted`. |
+| `OnTimeCommitted()` <span class="millwork-access">protected</span> | `void` | Raises `TimeCommitted`. |
 | `PreviewValue(TimeSpan?, InputChangeSource)` | `bool` | Puts a time in the draft. Returns whether it could be accepted. |
 | `RefreshConstraints()` | `void` | Rechecks the selection after external rule data changes. |
-| `ReportSelectionError(string?)` <span class="kit-access">protected</span> | `void` | Reports picker rejection without replacing an application-supplied ErrorText. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ReportSelectionError(string?)` <span class="millwork-access">protected</span> | `void` | Reports picker rejection without replacing an application-supplied ErrorText. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `SetTime(TimeSpan?)` | `bool` | Sets a time of day, rejecting values outside one day. |
 | `ValidateTime(TimeSpan)` | [`SelectionValidationReason`](/csharp/selection-validation-reason) | Checks a time against every limit on the field. |
 
@@ -140,4 +140,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [TimeField component](/components/time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

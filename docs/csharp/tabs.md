@@ -2,8 +2,8 @@
 
 A strip of tabs above the content of whichever is selected. Swipe the content to move between them.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Tabs : TabControl
@@ -18,7 +18,7 @@ public class Tabs : TabControl
 ```csharp
 using System;
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var tabs = new Tabs
 {
@@ -68,7 +68,7 @@ tabs.SelectNext();
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `OnSelectionCommitted(IndexSelectionChangedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `SelectionCommitted`. |
+| `OnSelectionCommitted(IndexSelectionChangedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `SelectionCommitted`. |
 | `RevealSelectedHeader()` | `void` | Scrolls the strip so that the selected header is in view. The page around the tabs stays where it is. |
 | `ScrollHeaders(int)` | `void` | Scrolls the headers: a negative direction toward the first tab, a positive one toward the last. |
 | `SelectIndex(int)` | `bool` | Selects a tab by index. Returns false for an invalid or rejected index. |
@@ -104,4 +104,4 @@ Override these to change what the control does. Call the base method unless you 
 
 - [Tabs component](/components/tabs)
 - [Class index](/csharp/classes)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

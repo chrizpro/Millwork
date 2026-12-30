@@ -9,7 +9,7 @@ A row of stars for giving or showing a score. For a number on a longer scale, us
 ### Basic use
 
 ```xml
-<kit:Rating Value="{Binding Score}" Maximum="5" />
+<mw:Rating Value="{Binding Score}" Maximum="5" />
 ```
 
 <Example example="rating"
@@ -24,7 +24,7 @@ press <kbd>Home</kbd> for none and <kbd>End</kbd> for the most.
 ### Half stars
 
 ```xml
-<kit:Rating Value="3.5" AllowHalf="True" />
+<mw:Rating Value="3.5" AllowHalf="True" />
 ```
 
 With `AllowHalf`, the left half of a star is worth half. When it is off, the value is rounded to a whole star.
@@ -34,8 +34,8 @@ With `AllowHalf`, the left half of a star is worth half. When it is off, the val
 <Example example="rating-options" poster="/snapshots/fig-rating-options-light.png" posterDark="/snapshots/fig-rating-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Rating Value="{Binding Score}" AllowClear="False" ToggleOnClick="True"
-            ActiveBrush="DeepPink" InactiveBrush="LightGray" />
+<mw:Rating Value="{Binding Score}" AllowClear="False" ToggleOnClick="True"
+           ActiveBrush="DeepPink" InactiveBrush="LightGray" />
 ```
 
 - `AllowClear="False"` stops people from going back to no stars. A binding can still set zero, for *not rated yet*.
@@ -91,9 +91,9 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Rating`. A name with a colon is a state: add it to the type, as in `kit|Rating:large`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Rating`. A name with a colon is a state: add it to the type, as in `mw|Rating:large`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
-Filled stars use `KitBrushPrimary`; empty stars use `KitBrushOutlineStrong`. Hover and focus resolve through the same semantic interaction tokens as the rest of the Kit.
+Filled stars use `MillworkBrushPrimary`; empty stars use `MillworkBrushOutlineStrong`. Hover and focus resolve through the same semantic interaction tokens as the rest of Millwork.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -109,11 +109,11 @@ Filled stars use `KitBrushPrimary`; empty stars use `KitBrushOutlineStrong`. Hov
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushHover` | Background in `:pointer:pointerover`. |
-| `KitBrushOutlineStrong` | Empty stars. |
-| `KitBrushPrimary` | Filled stars. |
-| `KitBrushPrimarySubtleHover` | Background in `:focus-visible`. |
-| `KitControlHeightLg` | Minimum height in `:large`. |
-| `KitControlHeightMd` | Minimum height. |
-| `KitControlHeightSm` | Minimum height in `:small`. |
-| `KitRadiusSm` | Corners. |
+| `MillworkBrushHover` | Background in `:pointer:pointerover`. |
+| `MillworkBrushOutlineStrong` | Empty stars. |
+| `MillworkBrushPrimary` | Filled stars. |
+| `MillworkBrushPrimarySubtleHover` | Background in `:focus-visible`. |
+| `MillworkControlHeightLg` | Minimum height in `:large`. |
+| `MillworkControlHeightMd` | Minimum height. |
+| `MillworkControlHeightSm` | Minimum height in `:small`. |
+| `MillworkRadiusSm` | Corners. |

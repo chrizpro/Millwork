@@ -1,16 +1,16 @@
-// Editable consumer examples for AvaloniaControls.Kit.Controls.Chip.
+// Editable consumer examples for Millwork.Controls.Chip.
 // Generated once from the installed NuGet API. Regeneration overwrites this file.
 #nullable enable
 #pragma warning disable CS0618, CS8625, CS8600, CS8601, CS8602, CS8603, CS8604
 using Avalonia;
 using Avalonia.Controls;
-using AvaloniaControls.Verification;
-namespace AvaloniaControls.Verification.Pages;
+using Millwork.Verification;
+namespace Millwork.Verification.Pages;
 public static class ChipCases
 {
     public static object Create()
     {
-        var control = new global::AvaloniaControls.Kit.Controls.Chip();
+        var control = new global::Millwork.Controls.Chip();
         SampleSetup.Initialize(control);
         return control;
     }
@@ -20,203 +20,203 @@ public static class ChipCases
 
         // Chip.Icon
         yield return new(
-            "Icon/0", "Icon", "Kit Assignment",
+            "Icon/0", "Icon", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Icon = SampleData.Icon();",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Icon = SampleData.Icon(); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Icon);
+            o => { ((global::Millwork.Controls.Chip)o).Icon = SampleData.Icon(); },
+            o => ((global::Millwork.Controls.Chip)o).Icon);
 
         // Chip.Icon
         yield return new(
-            "Icon/1", "Icon", "Kit Assignment",
+            "Icon/1", "Icon", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Icon = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Icon = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Icon);
+            o => { ((global::Millwork.Controls.Chip)o).Icon = null; },
+            o => ((global::Millwork.Controls.Chip)o).Icon);
 
         // Chip.IconTemplate
         yield return new(
-            "IconTemplate/0", "IconTemplate", "Kit Assignment",
+            "IconTemplate/0", "IconTemplate", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IconTemplate = SampleData.ItemTemplate();",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IconTemplate = SampleData.ItemTemplate(); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IconTemplate);
+            o => { ((global::Millwork.Controls.Chip)o).IconTemplate = SampleData.ItemTemplate(); },
+            o => ((global::Millwork.Controls.Chip)o).IconTemplate);
 
         // Chip.IconTemplate
         yield return new(
-            "IconTemplate/1", "IconTemplate", "Kit Assignment",
+            "IconTemplate/1", "IconTemplate", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IconTemplate = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IconTemplate = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IconTemplate);
+            o => { ((global::Millwork.Controls.Chip)o).IconTemplate = null; },
+            o => ((global::Millwork.Controls.Chip)o).IconTemplate);
 
         // Chip.IsClickable
         yield return new(
-            "IsClickable/0", "IsClickable", "Kit Assignment",
+            "IsClickable/0", "IsClickable", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsClickable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsClickable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsClickable);
+            o => { ((global::Millwork.Controls.Chip)o).IsClickable = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsClickable);
 
         // Chip.IsClickable
         yield return new(
-            "IsClickable/1", "IsClickable", "Kit Assignment",
+            "IsClickable/1", "IsClickable", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsClickable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsClickable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsClickable);
+            o => { ((global::Millwork.Controls.Chip)o).IsClickable = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsClickable);
 
         // Chip.IsRemovable
         yield return new(
-            "IsRemovable/0", "IsRemovable", "Kit Assignment",
+            "IsRemovable/0", "IsRemovable", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsRemovable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsRemovable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsRemovable);
+            o => { ((global::Millwork.Controls.Chip)o).IsRemovable = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsRemovable);
 
         // Chip.IsRemovable
         yield return new(
-            "IsRemovable/1", "IsRemovable", "Kit Assignment",
+            "IsRemovable/1", "IsRemovable", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsRemovable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsRemovable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsRemovable);
+            o => { ((global::Millwork.Controls.Chip)o).IsRemovable = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsRemovable);
 
         // Chip.IsSelectable
         yield return new(
-            "IsSelectable/0", "IsSelectable", "Kit Assignment",
+            "IsSelectable/0", "IsSelectable", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsSelectable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsSelectable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsSelectable);
+            o => { ((global::Millwork.Controls.Chip)o).IsSelectable = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsSelectable);
 
         // Chip.IsSelectable
         yield return new(
-            "IsSelectable/1", "IsSelectable", "Kit Assignment",
+            "IsSelectable/1", "IsSelectable", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsSelectable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsSelectable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsSelectable);
+            o => { ((global::Millwork.Controls.Chip)o).IsSelectable = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsSelectable);
 
         // Chip.RemoveCommand
         yield return new(
-            "RemoveCommand/0", "RemoveCommand", "Kit Assignment",
+            "RemoveCommand/0", "RemoveCommand", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveCommand = new SampleCommand(\u0022RemoveCommand\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommand = new SampleCommand("RemoveCommand"); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommand);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveCommand = new SampleCommand("RemoveCommand"); },
+            o => ((global::Millwork.Controls.Chip)o).RemoveCommand);
 
         // Chip.RemoveCommand
         yield return new(
-            "RemoveCommand/1", "RemoveCommand", "Kit Assignment",
+            "RemoveCommand/1", "RemoveCommand", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveCommand = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommand = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommand);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveCommand = null; },
+            o => ((global::Millwork.Controls.Chip)o).RemoveCommand);
 
         // Chip.RemoveCommandParameter
         yield return new(
-            "RemoveCommandParameter/0", "RemoveCommandParameter", "Kit Assignment",
+            "RemoveCommandParameter/0", "RemoveCommandParameter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveCommandParameter = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommandParameter = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommandParameter);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveCommandParameter = "Beta"; },
+            o => ((global::Millwork.Controls.Chip)o).RemoveCommandParameter);
 
         // Chip.RemoveCommandParameter
         yield return new(
-            "RemoveCommandParameter/1", "RemoveCommandParameter", "Kit Assignment",
+            "RemoveCommandParameter/1", "RemoveCommandParameter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveCommandParameter = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommandParameter = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveCommandParameter);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveCommandParameter = null; },
+            o => ((global::Millwork.Controls.Chip)o).RemoveCommandParameter);
 
         // Chip.RemoveIcon
         yield return new(
-            "RemoveIcon/0", "RemoveIcon", "Kit Assignment",
+            "RemoveIcon/0", "RemoveIcon", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveIcon = SampleData.Icon();",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIcon = SampleData.Icon(); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIcon);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveIcon = SampleData.Icon(); },
+            o => ((global::Millwork.Controls.Chip)o).RemoveIcon);
 
         // Chip.RemoveIcon
         yield return new(
-            "RemoveIcon/1", "RemoveIcon", "Kit Assignment",
+            "RemoveIcon/1", "RemoveIcon", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveIcon = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIcon = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIcon);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveIcon = null; },
+            o => ((global::Millwork.Controls.Chip)o).RemoveIcon);
 
         // Chip.RemoveIconTemplate
         yield return new(
-            "RemoveIconTemplate/0", "RemoveIconTemplate", "Kit Assignment",
+            "RemoveIconTemplate/0", "RemoveIconTemplate", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveIconTemplate = SampleData.ItemTemplate();",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIconTemplate = SampleData.ItemTemplate(); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIconTemplate);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveIconTemplate = SampleData.ItemTemplate(); },
+            o => ((global::Millwork.Controls.Chip)o).RemoveIconTemplate);
 
         // Chip.RemoveIconTemplate
         yield return new(
-            "RemoveIconTemplate/1", "RemoveIconTemplate", "Kit Assignment",
+            "RemoveIconTemplate/1", "RemoveIconTemplate", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RemoveIconTemplate = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIconTemplate = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RemoveIconTemplate);
+            o => { ((global::Millwork.Controls.Chip)o).RemoveIconTemplate = null; },
+            o => ((global::Millwork.Controls.Chip)o).RemoveIconTemplate);
 
         // Chip.Size
         yield return new(
-            "Size/0", "Size", "Kit Assignment",
+            "Size/0", "Size", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Size = global::AvaloniaControls.Kit.Controls.ControlSize.Small;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Size = global::AvaloniaControls.Kit.Controls.ControlSize.Small; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Size);
+            "control.Size = global::Millwork.Controls.ControlSize.Small;",
+            o => { ((global::Millwork.Controls.Chip)o).Size = global::Millwork.Controls.ControlSize.Small; },
+            o => ((global::Millwork.Controls.Chip)o).Size);
 
         // Chip.Size
         yield return new(
-            "Size/1", "Size", "Kit Assignment",
+            "Size/1", "Size", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Size = global::AvaloniaControls.Kit.Controls.ControlSize.Medium;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Size = global::AvaloniaControls.Kit.Controls.ControlSize.Medium; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Size);
+            "control.Size = global::Millwork.Controls.ControlSize.Medium;",
+            o => { ((global::Millwork.Controls.Chip)o).Size = global::Millwork.Controls.ControlSize.Medium; },
+            o => ((global::Millwork.Controls.Chip)o).Size);
 
         // Chip.Size
         yield return new(
-            "Size/2", "Size", "Kit Assignment",
+            "Size/2", "Size", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Size = global::AvaloniaControls.Kit.Controls.ControlSize.Large;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Size = global::AvaloniaControls.Kit.Controls.ControlSize.Large; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Size);
+            "control.Size = global::Millwork.Controls.ControlSize.Large;",
+            o => { ((global::Millwork.Controls.Chip)o).Size = global::Millwork.Controls.ControlSize.Large; },
+            o => ((global::Millwork.Controls.Chip)o).Size);
 
         // Chip.Variant
         yield return new(
-            "Variant/0", "Variant", "Kit Assignment",
+            "Variant/0", "Variant", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Outlined;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Outlined; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant);
+            "control.Variant = global::Millwork.Controls.ChipVariant.Outlined;",
+            o => { ((global::Millwork.Controls.Chip)o).Variant = global::Millwork.Controls.ChipVariant.Outlined; },
+            o => ((global::Millwork.Controls.Chip)o).Variant);
 
         // Chip.Variant
         yield return new(
-            "Variant/1", "Variant", "Kit Assignment",
+            "Variant/1", "Variant", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Filled;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Filled; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant);
+            "control.Variant = global::Millwork.Controls.ChipVariant.Filled;",
+            o => { ((global::Millwork.Controls.Chip)o).Variant = global::Millwork.Controls.ChipVariant.Filled; },
+            o => ((global::Millwork.Controls.Chip)o).Variant);
 
         // Chip.Variant
         yield return new(
-            "Variant/2", "Variant", "Kit Assignment",
+            "Variant/2", "Variant", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Tonal;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Tonal; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant);
+            "control.Variant = global::Millwork.Controls.ChipVariant.Tonal;",
+            o => { ((global::Millwork.Controls.Chip)o).Variant = global::Millwork.Controls.ChipVariant.Tonal; },
+            o => ((global::Millwork.Controls.Chip)o).Variant);
 
         // Chip.Variant
         yield return new(
-            "Variant/3", "Variant", "Kit Assignment",
+            "Variant/3", "Variant", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Solid;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant = global::AvaloniaControls.Kit.Controls.ChipVariant.Solid; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Variant);
+            "control.Variant = global::Millwork.Controls.ChipVariant.Solid;",
+            o => { ((global::Millwork.Controls.Chip)o).Variant = global::Millwork.Controls.ChipVariant.Solid; },
+            o => ((global::Millwork.Controls.Chip)o).Variant);
 
         // StyledElement.ActualThemeVariant
         yield return new(
@@ -224,71 +224,71 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.ActualThemeVariant;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ActualThemeVariant);
+            o => ((global::Millwork.Controls.Chip)o).ActualThemeVariant);
 
         // TemplatedControl.Background
         yield return new(
             "Background/0", "Background", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Background = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Background = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Background);
+            o => { ((global::Millwork.Controls.Chip)o).Background = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Chip)o).Background);
 
         // TemplatedControl.Background
         yield return new(
             "Background/1", "Background", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Background = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Background = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Background);
+            o => { ((global::Millwork.Controls.Chip)o).Background = null; },
+            o => ((global::Millwork.Controls.Chip)o).Background);
 
         // TemplatedControl.BackgroundSizing
         yield return new(
             "BackgroundSizing/0", "BackgroundSizing", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BackgroundSizing = global::Avalonia.Media.BackgroundSizing.InnerBorderEdge;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.InnerBorderEdge; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).BackgroundSizing);
+            o => { ((global::Millwork.Controls.Chip)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.InnerBorderEdge; },
+            o => ((global::Millwork.Controls.Chip)o).BackgroundSizing);
 
         // TemplatedControl.BackgroundSizing
         yield return new(
             "BackgroundSizing/1", "BackgroundSizing", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BackgroundSizing = global::Avalonia.Media.BackgroundSizing.OuterBorderEdge;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.OuterBorderEdge; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).BackgroundSizing);
+            o => { ((global::Millwork.Controls.Chip)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.OuterBorderEdge; },
+            o => ((global::Millwork.Controls.Chip)o).BackgroundSizing);
 
         // TemplatedControl.BackgroundSizing
         yield return new(
             "BackgroundSizing/2", "BackgroundSizing", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BackgroundSizing = global::Avalonia.Media.BackgroundSizing.CenterBorder;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.CenterBorder; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).BackgroundSizing);
+            o => { ((global::Millwork.Controls.Chip)o).BackgroundSizing = global::Avalonia.Media.BackgroundSizing.CenterBorder; },
+            o => ((global::Millwork.Controls.Chip)o).BackgroundSizing);
 
         // TemplatedControl.BorderBrush
         yield return new(
             "BorderBrush/0", "BorderBrush", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BorderBrush = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).BorderBrush = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).BorderBrush);
+            o => { ((global::Millwork.Controls.Chip)o).BorderBrush = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Chip)o).BorderBrush);
 
         // TemplatedControl.BorderBrush
         yield return new(
             "BorderBrush/1", "BorderBrush", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BorderBrush = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).BorderBrush = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).BorderBrush);
+            o => { ((global::Millwork.Controls.Chip)o).BorderBrush = null; },
+            o => ((global::Millwork.Controls.Chip)o).BorderBrush);
 
         // TemplatedControl.BorderThickness
         yield return new(
             "BorderThickness/0", "BorderThickness", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.BorderThickness = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).BorderThickness = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).BorderThickness);
+            o => { ((global::Millwork.Controls.Chip)o).BorderThickness = new Thickness(12); },
+            o => ((global::Millwork.Controls.Chip)o).BorderThickness);
 
         // Visual.Bounds
         yield return new(
@@ -296,7 +296,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Bounds;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Bounds);
+            o => ((global::Millwork.Controls.Chip)o).Bounds);
 
         // StyledElement.Classes
         yield return new(
@@ -304,191 +304,191 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Classes;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Classes);
+            o => ((global::Millwork.Controls.Chip)o).Classes);
 
         // Button.ClickMode
         yield return new(
             "ClickMode/0", "ClickMode", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClickMode = global::Avalonia.Controls.ClickMode.Release;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ClickMode = global::Avalonia.Controls.ClickMode.Release; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ClickMode);
+            o => { ((global::Millwork.Controls.Chip)o).ClickMode = global::Avalonia.Controls.ClickMode.Release; },
+            o => ((global::Millwork.Controls.Chip)o).ClickMode);
 
         // Button.ClickMode
         yield return new(
             "ClickMode/1", "ClickMode", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClickMode = global::Avalonia.Controls.ClickMode.Press;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ClickMode = global::Avalonia.Controls.ClickMode.Press; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ClickMode);
+            o => { ((global::Millwork.Controls.Chip)o).ClickMode = global::Avalonia.Controls.ClickMode.Press; },
+            o => ((global::Millwork.Controls.Chip)o).ClickMode);
 
         // Visual.Clip
         yield return new(
             "Clip/0", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = Avalonia.Media.Geometry.Parse(\u0022M 0,0 L 24,0 L 12,24 Z\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Clip);
+            o => { ((global::Millwork.Controls.Chip)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
+            o => ((global::Millwork.Controls.Chip)o).Clip);
 
         // Visual.Clip
         yield return new(
             "Clip/1", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Clip = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Clip);
+            o => { ((global::Millwork.Controls.Chip)o).Clip = null; },
+            o => ((global::Millwork.Controls.Chip)o).Clip);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/0", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ClipToBounds = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.Chip)o).ClipToBounds = true; },
+            o => ((global::Millwork.Controls.Chip)o).ClipToBounds);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/1", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ClipToBounds = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.Chip)o).ClipToBounds = false; },
+            o => ((global::Millwork.Controls.Chip)o).ClipToBounds);
 
         // Button.Command
         yield return new(
             "Command/0", "Command", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Command = new SampleCommand(\u0022Command\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Command = new SampleCommand("Command"); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Command);
+            o => { ((global::Millwork.Controls.Chip)o).Command = new SampleCommand("Command"); },
+            o => ((global::Millwork.Controls.Chip)o).Command);
 
         // Button.Command
         yield return new(
             "Command/1", "Command", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Command = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Command = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Command);
+            o => { ((global::Millwork.Controls.Chip)o).Command = null; },
+            o => ((global::Millwork.Controls.Chip)o).Command);
 
         // Button.CommandParameter
         yield return new(
             "CommandParameter/0", "CommandParameter", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CommandParameter = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).CommandParameter = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).CommandParameter);
+            o => { ((global::Millwork.Controls.Chip)o).CommandParameter = "Beta"; },
+            o => ((global::Millwork.Controls.Chip)o).CommandParameter);
 
         // Button.CommandParameter
         yield return new(
             "CommandParameter/1", "CommandParameter", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CommandParameter = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).CommandParameter = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).CommandParameter);
+            o => { ((global::Millwork.Controls.Chip)o).CommandParameter = null; },
+            o => ((global::Millwork.Controls.Chip)o).CommandParameter);
 
         // ContentControl.Content
         yield return new(
             "Content/0", "Content", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Content = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Content = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Content);
+            o => { ((global::Millwork.Controls.Chip)o).Content = "Beta"; },
+            o => ((global::Millwork.Controls.Chip)o).Content);
 
         // ContentControl.Content
         yield return new(
             "Content/1", "Content", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Content = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Content = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Content);
+            o => { ((global::Millwork.Controls.Chip)o).Content = null; },
+            o => ((global::Millwork.Controls.Chip)o).Content);
 
         // ContentControl.ContentTemplate
         yield return new(
             "ContentTemplate/0", "ContentTemplate", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContentTemplate = SampleData.ItemTemplate();",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ContentTemplate = SampleData.ItemTemplate(); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ContentTemplate);
+            o => { ((global::Millwork.Controls.Chip)o).ContentTemplate = SampleData.ItemTemplate(); },
+            o => ((global::Millwork.Controls.Chip)o).ContentTemplate);
 
         // ContentControl.ContentTemplate
         yield return new(
             "ContentTemplate/1", "ContentTemplate", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContentTemplate = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ContentTemplate = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ContentTemplate);
+            o => { ((global::Millwork.Controls.Chip)o).ContentTemplate = null; },
+            o => ((global::Millwork.Controls.Chip)o).ContentTemplate);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/0", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = \u0022Flyout content\u0022 } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.Chip)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
+            o => ((global::Millwork.Controls.Chip)o).ContextFlyout);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/1", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextFlyout = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.Chip)o).ContextFlyout = null; },
+            o => ((global::Millwork.Controls.Chip)o).ContextFlyout);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/0", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = \u0022Context action\u0022 } } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextMenu);
+            o => { ((global::Millwork.Controls.Chip)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
+            o => ((global::Millwork.Controls.Chip)o).ContextMenu);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/1", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextMenu = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ContextMenu);
+            o => { ((global::Millwork.Controls.Chip)o).ContextMenu = null; },
+            o => ((global::Millwork.Controls.Chip)o).ContextMenu);
 
         // TemplatedControl.CornerRadius
         yield return new(
             "CornerRadius/0", "CornerRadius", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CornerRadius = new Avalonia.CornerRadius(16);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).CornerRadius = new Avalonia.CornerRadius(16); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).CornerRadius);
+            o => { ((global::Millwork.Controls.Chip)o).CornerRadius = new Avalonia.CornerRadius(16); },
+            o => ((global::Millwork.Controls.Chip)o).CornerRadius);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/0", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Cursor);
+            o => { ((global::Millwork.Controls.Chip)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
+            o => ((global::Millwork.Controls.Chip)o).Cursor);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/1", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Cursor = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Cursor);
+            o => { ((global::Millwork.Controls.Chip)o).Cursor = null; },
+            o => ((global::Millwork.Controls.Chip)o).Cursor);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/0", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = new SampleRow(\u0022Beta\u0022, 42, \u0022Group B\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).DataContext);
+            o => { ((global::Millwork.Controls.Chip)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
+            o => ((global::Millwork.Controls.Chip)o).DataContext);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/1", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).DataContext = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).DataContext);
+            o => { ((global::Millwork.Controls.Chip)o).DataContext = null; },
+            o => ((global::Millwork.Controls.Chip)o).DataContext);
 
         // Control.DataTemplates
         yield return new(
@@ -496,7 +496,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DataTemplates;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).DataTemplates);
+            o => ((global::Millwork.Controls.Chip)o).DataTemplates);
 
         // Layoutable.DesiredSize
         yield return new(
@@ -504,375 +504,375 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DesiredSize;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).DesiredSize);
+            o => ((global::Millwork.Controls.Chip)o).DesiredSize);
 
         // Visual.Effect
         yield return new(
             "Effect/0", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = new Avalonia.Media.BlurEffect { Radius = 2 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Effect);
+            o => { ((global::Millwork.Controls.Chip)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
+            o => ((global::Millwork.Controls.Chip)o).Effect);
 
         // Visual.Effect
         yield return new(
             "Effect/1", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Effect = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Effect);
+            o => { ((global::Millwork.Controls.Chip)o).Effect = null; },
+            o => ((global::Millwork.Controls.Chip)o).Effect);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/0", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FlowDirection);
+            o => { ((global::Millwork.Controls.Chip)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
+            o => ((global::Millwork.Controls.Chip)o).FlowDirection);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/1", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FlowDirection);
+            o => { ((global::Millwork.Controls.Chip)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
+            o => ((global::Millwork.Controls.Chip)o).FlowDirection);
 
         // Button.Flyout
         yield return new(
             "Flyout/0", "Flyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Flyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = \u0022Flyout content\u0022 } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Flyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Flyout);
+            o => { ((global::Millwork.Controls.Chip)o).Flyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
+            o => ((global::Millwork.Controls.Chip)o).Flyout);
 
         // Button.Flyout
         yield return new(
             "Flyout/1", "Flyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Flyout = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Flyout = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Flyout);
+            o => { ((global::Millwork.Controls.Chip)o).Flyout = null; },
+            o => ((global::Millwork.Controls.Chip)o).Flyout);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/0", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Focusable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Focusable);
+            o => { ((global::Millwork.Controls.Chip)o).Focusable = true; },
+            o => ((global::Millwork.Controls.Chip)o).Focusable);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/1", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Focusable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Focusable);
+            o => { ((global::Millwork.Controls.Chip)o).Focusable = false; },
+            o => ((global::Millwork.Controls.Chip)o).Focusable);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/0", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate\u003CAvalonia.Controls.Control\u003E(() =\u003E new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) });",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.Chip)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
+            o => ((global::Millwork.Controls.Chip)o).FocusAdorner);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/1", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FocusAdorner = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.Chip)o).FocusAdorner = null; },
+            o => ((global::Millwork.Controls.Chip)o).FocusAdorner);
 
         // TemplatedControl.FontFamily
         yield return new(
             "FontFamily/0", "FontFamily", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontFamily = new Avalonia.Media.FontFamily(\u0022monospace\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontFamily = new Avalonia.Media.FontFamily("monospace"); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontFamily);
+            o => { ((global::Millwork.Controls.Chip)o).FontFamily = new Avalonia.Media.FontFamily("monospace"); },
+            o => ((global::Millwork.Controls.Chip)o).FontFamily);
 
         // TemplatedControl.FontFeatures
         yield return new(
             "FontFeatures/0", "FontFeatures", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontFeatures = new Avalonia.Media.FontFeatureCollection { Avalonia.Media.FontFeature.Parse(\u0022tnum\u0022) };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontFeatures = new Avalonia.Media.FontFeatureCollection { Avalonia.Media.FontFeature.Parse("tnum") }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontFeatures);
+            o => { ((global::Millwork.Controls.Chip)o).FontFeatures = new Avalonia.Media.FontFeatureCollection { Avalonia.Media.FontFeature.Parse("tnum") }; },
+            o => ((global::Millwork.Controls.Chip)o).FontFeatures);
 
         // TemplatedControl.FontFeatures
         yield return new(
             "FontFeatures/1", "FontFeatures", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontFeatures = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontFeatures = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontFeatures);
+            o => { ((global::Millwork.Controls.Chip)o).FontFeatures = null; },
+            o => ((global::Millwork.Controls.Chip)o).FontFeatures);
 
         // TemplatedControl.FontSize
         yield return new(
             "FontSize/0", "FontSize", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontSize = 22d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontSize = 22d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontSize);
+            o => { ((global::Millwork.Controls.Chip)o).FontSize = 22d; },
+            o => ((global::Millwork.Controls.Chip)o).FontSize);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/0", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.UltraCondensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.UltraCondensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.UltraCondensed; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/1", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.ExtraCondensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraCondensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraCondensed; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/2", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.Condensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.Condensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.Condensed; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/3", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.SemiCondensed;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.SemiCondensed; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.SemiCondensed; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/4", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.Normal;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.Normal; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.Normal; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/5", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.SemiExpanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.SemiExpanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.SemiExpanded; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/6", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.Expanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.Expanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.Expanded; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/7", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.ExtraExpanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraExpanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.ExtraExpanded; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStretch
         yield return new(
             "FontStretch/8", "FontStretch", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStretch = global::Avalonia.Media.FontStretch.UltraExpanded;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.UltraExpanded; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStretch);
+            o => { ((global::Millwork.Controls.Chip)o).FontStretch = global::Avalonia.Media.FontStretch.UltraExpanded; },
+            o => ((global::Millwork.Controls.Chip)o).FontStretch);
 
         // TemplatedControl.FontStyle
         yield return new(
             "FontStyle/0", "FontStyle", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStyle = global::Avalonia.Media.FontStyle.Normal;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStyle = global::Avalonia.Media.FontStyle.Normal; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStyle);
+            o => { ((global::Millwork.Controls.Chip)o).FontStyle = global::Avalonia.Media.FontStyle.Normal; },
+            o => ((global::Millwork.Controls.Chip)o).FontStyle);
 
         // TemplatedControl.FontStyle
         yield return new(
             "FontStyle/1", "FontStyle", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStyle = global::Avalonia.Media.FontStyle.Italic;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStyle = global::Avalonia.Media.FontStyle.Italic; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStyle);
+            o => { ((global::Millwork.Controls.Chip)o).FontStyle = global::Avalonia.Media.FontStyle.Italic; },
+            o => ((global::Millwork.Controls.Chip)o).FontStyle);
 
         // TemplatedControl.FontStyle
         yield return new(
             "FontStyle/2", "FontStyle", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontStyle = global::Avalonia.Media.FontStyle.Oblique;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStyle = global::Avalonia.Media.FontStyle.Oblique; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontStyle);
+            o => { ((global::Millwork.Controls.Chip)o).FontStyle = global::Avalonia.Media.FontStyle.Oblique; },
+            o => ((global::Millwork.Controls.Chip)o).FontStyle);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/0", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Thin;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Thin; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Thin; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/1", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.ExtraLight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraLight; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraLight; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/2", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.UltraLight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.UltraLight; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.UltraLight; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/3", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Light;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Light; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Light; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/4", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.SemiLight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.SemiLight; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.SemiLight; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/5", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Normal;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Normal; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Normal; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/6", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Regular;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Regular; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Regular; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/7", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Medium;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Medium; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Medium; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/8", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.DemiBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.DemiBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.DemiBold; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/9", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.SemiBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.SemiBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.SemiBold; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/10", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Bold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Bold; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Bold; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/11", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.ExtraBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBold; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/12", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.UltraBold;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBold; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBold; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/13", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Black;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Black; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Black; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/14", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Heavy;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Heavy; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Heavy; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/15", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.Solid;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Solid; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.Solid; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/16", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.ExtraBlack;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBlack; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.ExtraBlack; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.FontWeight
         yield return new(
             "FontWeight/17", "FontWeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FontWeight = global::Avalonia.Media.FontWeight.UltraBlack;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBlack; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).FontWeight);
+            o => { ((global::Millwork.Controls.Chip)o).FontWeight = global::Avalonia.Media.FontWeight.UltraBlack; },
+            o => ((global::Millwork.Controls.Chip)o).FontWeight);
 
         // TemplatedControl.Foreground
         yield return new(
             "Foreground/0", "Foreground", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Foreground = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Foreground = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Foreground);
+            o => { ((global::Millwork.Controls.Chip)o).Foreground = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Chip)o).Foreground);
 
         // TemplatedControl.Foreground
         yield return new(
             "Foreground/1", "Foreground", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Foreground = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Foreground = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Foreground);
+            o => { ((global::Millwork.Controls.Chip)o).Foreground = null; },
+            o => ((global::Millwork.Controls.Chip)o).Foreground);
 
         // InputElement.GestureRecognizers
         yield return new(
@@ -880,7 +880,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.GestureRecognizers;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).GestureRecognizers);
+            o => ((global::Millwork.Controls.Chip)o).GestureRecognizers);
 
         // Visual.HasMirrorTransform
         yield return new(
@@ -888,95 +888,95 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HasMirrorTransform;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HasMirrorTransform);
+            o => ((global::Millwork.Controls.Chip)o).HasMirrorTransform);
 
         // Layoutable.Height
         yield return new(
             "Height/0", "Height", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Height = 160d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Height = 160d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Height);
+            o => { ((global::Millwork.Controls.Chip)o).Height = 160d; },
+            o => ((global::Millwork.Controls.Chip)o).Height);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/0", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/1", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/2", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/3", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalAlignment);
 
         // ContentControl.HorizontalContentAlignment
         yield return new(
             "HorizontalContentAlignment/0", "HorizontalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment);
 
         // ContentControl.HorizontalContentAlignment
         yield return new(
             "HorizontalContentAlignment/1", "HorizontalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Left;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment);
 
         // ContentControl.HorizontalContentAlignment
         yield return new(
             "HorizontalContentAlignment/2", "HorizontalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment);
 
         // ContentControl.HorizontalContentAlignment
         yield return new(
             "HorizontalContentAlignment/3", "HorizontalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Right;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HorizontalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
+            o => ((global::Millwork.Controls.Chip)o).HorizontalContentAlignment);
 
         // Button.HotKey
         yield return new(
             "HotKey/0", "HotKey", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HotKey = new Avalonia.Input.KeyGesture(Avalonia.Input.Key.K, Avalonia.Input.KeyModifiers.Control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HotKey = new Avalonia.Input.KeyGesture(Avalonia.Input.Key.K, Avalonia.Input.KeyModifiers.Control); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HotKey);
+            o => { ((global::Millwork.Controls.Chip)o).HotKey = new Avalonia.Input.KeyGesture(Avalonia.Input.Key.K, Avalonia.Input.KeyModifiers.Control); },
+            o => ((global::Millwork.Controls.Chip)o).HotKey);
 
         // Button.HotKey
         yield return new(
             "HotKey/1", "HotKey", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HotKey = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).HotKey = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).HotKey);
+            o => { ((global::Millwork.Controls.Chip)o).HotKey = null; },
+            o => ((global::Millwork.Controls.Chip)o).HotKey);
 
         // Layoutable.IsArrangeValid
         yield return new(
@@ -984,63 +984,63 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsArrangeValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsArrangeValid);
+            o => ((global::Millwork.Controls.Chip)o).IsArrangeValid);
 
         // Button.IsCancel
         yield return new(
             "IsCancel/0", "IsCancel", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsCancel = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsCancel = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsCancel);
+            o => { ((global::Millwork.Controls.Chip)o).IsCancel = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsCancel);
 
         // Button.IsCancel
         yield return new(
             "IsCancel/1", "IsCancel", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsCancel = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsCancel = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsCancel);
+            o => { ((global::Millwork.Controls.Chip)o).IsCancel = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsCancel);
 
         // ToggleButton.IsChecked
         yield return new(
             "IsChecked/0", "IsChecked", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsChecked = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsChecked = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsChecked);
+            o => { ((global::Millwork.Controls.Chip)o).IsChecked = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsChecked);
 
         // ToggleButton.IsChecked
         yield return new(
             "IsChecked/1", "IsChecked", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsChecked = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsChecked = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsChecked);
+            o => { ((global::Millwork.Controls.Chip)o).IsChecked = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsChecked);
 
         // ToggleButton.IsChecked
         yield return new(
             "IsChecked/2", "IsChecked", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsChecked = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsChecked = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsChecked);
+            o => { ((global::Millwork.Controls.Chip)o).IsChecked = null; },
+            o => ((global::Millwork.Controls.Chip)o).IsChecked);
 
         // Button.IsDefault
         yield return new(
             "IsDefault/0", "IsDefault", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsDefault = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsDefault = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsDefault);
+            o => { ((global::Millwork.Controls.Chip)o).IsDefault = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsDefault);
 
         // Button.IsDefault
         yield return new(
             "IsDefault/1", "IsDefault", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsDefault = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsDefault = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsDefault);
+            o => { ((global::Millwork.Controls.Chip)o).IsDefault = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsDefault);
 
         // InputElement.IsEffectivelyEnabled
         yield return new(
@@ -1048,7 +1048,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyEnabled;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsEffectivelyEnabled);
+            o => ((global::Millwork.Controls.Chip)o).IsEffectivelyEnabled);
 
         // Visual.IsEffectivelyVisible
         yield return new(
@@ -1056,23 +1056,23 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyVisible;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsEffectivelyVisible);
+            o => ((global::Millwork.Controls.Chip)o).IsEffectivelyVisible);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/0", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsEnabled = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsEnabled);
+            o => { ((global::Millwork.Controls.Chip)o).IsEnabled = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsEnabled);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/1", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsEnabled = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsEnabled);
+            o => { ((global::Millwork.Controls.Chip)o).IsEnabled = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsEnabled);
 
         // InputElement.IsFocused
         yield return new(
@@ -1080,23 +1080,23 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsFocused;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsFocused);
+            o => ((global::Millwork.Controls.Chip)o).IsFocused);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/0", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsHitTestVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.Chip)o).IsHitTestVisible = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsHitTestVisible);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/1", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsHitTestVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.Chip)o).IsHitTestVisible = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsHitTestVisible);
 
         // StyledElement.IsInitialized
         yield return new(
@@ -1104,7 +1104,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsInitialized;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsInitialized);
+            o => ((global::Millwork.Controls.Chip)o).IsInitialized);
 
         // InputElement.IsKeyboardFocusWithin
         yield return new(
@@ -1112,7 +1112,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsKeyboardFocusWithin;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsKeyboardFocusWithin);
+            o => ((global::Millwork.Controls.Chip)o).IsKeyboardFocusWithin);
 
         // Control.IsLoaded
         yield return new(
@@ -1120,7 +1120,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsLoaded;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsLoaded);
+            o => ((global::Millwork.Controls.Chip)o).IsLoaded);
 
         // Layoutable.IsMeasureValid
         yield return new(
@@ -1128,7 +1128,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsMeasureValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsMeasureValid);
+            o => ((global::Millwork.Controls.Chip)o).IsMeasureValid);
 
         // InputElement.IsPointerOver
         yield return new(
@@ -1136,7 +1136,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsPointerOver;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsPointerOver);
+            o => ((global::Millwork.Controls.Chip)o).IsPointerOver);
 
         // Button.IsPressed
         yield return new(
@@ -1144,55 +1144,55 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsPressed;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsPressed);
+            o => ((global::Millwork.Controls.Chip)o).IsPressed);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/0", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsTabStop = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsTabStop);
+            o => { ((global::Millwork.Controls.Chip)o).IsTabStop = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsTabStop);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/1", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsTabStop = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsTabStop);
+            o => { ((global::Millwork.Controls.Chip)o).IsTabStop = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsTabStop);
 
         // ToggleButton.IsThreeState
         yield return new(
             "IsThreeState/0", "IsThreeState", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsThreeState = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsThreeState = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsThreeState);
+            o => { ((global::Millwork.Controls.Chip)o).IsThreeState = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsThreeState);
 
         // ToggleButton.IsThreeState
         yield return new(
             "IsThreeState/1", "IsThreeState", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsThreeState = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsThreeState = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsThreeState);
+            o => { ((global::Millwork.Controls.Chip)o).IsThreeState = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsThreeState);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/0", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsVisible);
+            o => { ((global::Millwork.Controls.Chip)o).IsVisible = true; },
+            o => ((global::Millwork.Controls.Chip)o).IsVisible);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/1", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).IsVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).IsVisible);
+            o => { ((global::Millwork.Controls.Chip)o).IsVisible = false; },
+            o => ((global::Millwork.Controls.Chip)o).IsVisible);
 
         // InputElement.KeyBindings
         yield return new(
@@ -1200,47 +1200,47 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.KeyBindings;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).KeyBindings);
+            o => ((global::Millwork.Controls.Chip)o).KeyBindings);
 
         // Layoutable.Margin
         yield return new(
             "Margin/0", "Margin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Margin = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Margin = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Margin);
+            o => { ((global::Millwork.Controls.Chip)o).Margin = new Thickness(12); },
+            o => ((global::Millwork.Controls.Chip)o).Margin);
 
         // Layoutable.MaxHeight
         yield return new(
             "MaxHeight/0", "MaxHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxHeight = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).MaxHeight = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).MaxHeight);
+            o => { ((global::Millwork.Controls.Chip)o).MaxHeight = 800d; },
+            o => ((global::Millwork.Controls.Chip)o).MaxHeight);
 
         // Layoutable.MaxWidth
         yield return new(
             "MaxWidth/0", "MaxWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxWidth = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).MaxWidth = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).MaxWidth);
+            o => { ((global::Millwork.Controls.Chip)o).MaxWidth = 800d; },
+            o => ((global::Millwork.Controls.Chip)o).MaxWidth);
 
         // Layoutable.MinHeight
         yield return new(
             "MinHeight/0", "MinHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinHeight = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).MinHeight = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).MinHeight);
+            o => { ((global::Millwork.Controls.Chip)o).MinHeight = 0d; },
+            o => ((global::Millwork.Controls.Chip)o).MinHeight);
 
         // Layoutable.MinWidth
         yield return new(
             "MinWidth/0", "MinWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinWidth = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).MinWidth = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).MinWidth);
+            o => { ((global::Millwork.Controls.Chip)o).MinWidth = 0d; },
+            o => ((global::Millwork.Controls.Chip)o).MinWidth);
 
         // StyledElement.Name
         yield return new(
@@ -1248,7 +1248,7 @@ public static class ChipCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new Chip { Name = \u0022Name sample\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.Chip { Name = "Name sample" }));
+            o => ((global::Millwork.Controls.Chip)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.Chip { Name = "Name sample" }));
 
         // StyledElement.Name
         yield return new(
@@ -1256,7 +1256,7 @@ public static class ChipCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new Chip { Name = \u0022\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.Chip { Name = "" }));
+            o => ((global::Millwork.Controls.Chip)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.Chip { Name = "" }));
 
         // StyledElement.Name
         yield return new(
@@ -1264,39 +1264,39 @@ public static class ChipCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new Chip { Name = null };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.Chip { Name = null }));
+            o => ((global::Millwork.Controls.Chip)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.Chip { Name = null }));
 
         // Visual.Opacity
         yield return new(
             "Opacity/0", "Opacity", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Opacity = 0.45d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Opacity = 0.45d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Opacity);
+            o => { ((global::Millwork.Controls.Chip)o).Opacity = 0.45d; },
+            o => ((global::Millwork.Controls.Chip)o).Opacity);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/0", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).OpacityMask);
+            o => { ((global::Millwork.Controls.Chip)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.Chip)o).OpacityMask);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/1", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).OpacityMask = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).OpacityMask);
+            o => { ((global::Millwork.Controls.Chip)o).OpacityMask = null; },
+            o => ((global::Millwork.Controls.Chip)o).OpacityMask);
 
         // TemplatedControl.Padding
         yield return new(
             "Padding/0", "Padding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Padding = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Padding = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Padding);
+            o => { ((global::Millwork.Controls.Chip)o).Padding = new Thickness(12); },
+            o => ((global::Millwork.Controls.Chip)o).Padding);
 
         // StyledElement.Parent
         yield return new(
@@ -1304,7 +1304,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Parent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Parent);
+            o => ((global::Millwork.Controls.Chip)o).Parent);
 
         // ContentControl.Presenter
         yield return new(
@@ -1312,39 +1312,39 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Presenter;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Presenter);
+            o => ((global::Millwork.Controls.Chip)o).Presenter);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/0", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = new Avalonia.Media.RotateTransform(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RenderTransform);
+            o => { ((global::Millwork.Controls.Chip)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
+            o => ((global::Millwork.Controls.Chip)o).RenderTransform);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/1", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RenderTransform = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RenderTransform);
+            o => { ((global::Millwork.Controls.Chip)o).RenderTransform = null; },
+            o => ((global::Millwork.Controls.Chip)o).RenderTransform);
 
         // Visual.RenderTransformOrigin
         yield return new(
             "RenderTransformOrigin/0", "RenderTransformOrigin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).RenderTransformOrigin);
+            o => { ((global::Millwork.Controls.Chip)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
+            o => ((global::Millwork.Controls.Chip)o).RenderTransformOrigin);
 
         // StyledElement.Resources
         yield return new(
             "Resources/0", "Resources", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Resources = new Avalonia.Controls.ResourceDictionary { [\u0022VerificationAccent\u0022] = Avalonia.Media.Brushes.Coral };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Resources);
+            o => { ((global::Millwork.Controls.Chip)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
+            o => ((global::Millwork.Controls.Chip)o).Resources);
 
         // StyledElement.StyleKey
         yield return new(
@@ -1352,7 +1352,7 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.StyleKey;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).StyleKey);
+            o => ((global::Millwork.Controls.Chip)o).StyleKey);
 
         // StyledElement.Styles
         yield return new(
@@ -1360,47 +1360,47 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Styles;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Styles);
+            o => ((global::Millwork.Controls.Chip)o).Styles);
 
         // InputElement.TabIndex
         yield return new(
             "TabIndex/0", "TabIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TabIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).TabIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).TabIndex);
+            o => { ((global::Millwork.Controls.Chip)o).TabIndex = 0; },
+            o => ((global::Millwork.Controls.Chip)o).TabIndex);
 
         // Control.Tag
         yield return new(
             "Tag/0", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Tag = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Tag);
+            o => { ((global::Millwork.Controls.Chip)o).Tag = "Beta"; },
+            o => ((global::Millwork.Controls.Chip)o).Tag);
 
         // Control.Tag
         yield return new(
             "Tag/1", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Tag = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Tag);
+            o => { ((global::Millwork.Controls.Chip)o).Tag = null; },
+            o => ((global::Millwork.Controls.Chip)o).Tag);
 
         // TemplatedControl.Template
         yield return new(
             "Template/0", "Template", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Template = SampleData.ControlTemplate((Avalonia.Controls.Primitives.TemplatedControl)control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Template = SampleData.ControlTemplate((Avalonia.Controls.Primitives.TemplatedControl)o); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Template);
+            o => { ((global::Millwork.Controls.Chip)o).Template = SampleData.ControlTemplate((Avalonia.Controls.Primitives.TemplatedControl)o); },
+            o => ((global::Millwork.Controls.Chip)o).Template);
 
         // TemplatedControl.Template
         yield return new(
             "Template/1", "Template", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Template = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Template = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Template);
+            o => { ((global::Millwork.Controls.Chip)o).Template = null; },
+            o => ((global::Millwork.Controls.Chip)o).Template);
 
         // StyledElement.TemplatedParent
         yield return new(
@@ -1408,139 +1408,139 @@ public static class ChipCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.TemplatedParent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).TemplatedParent);
+            o => ((global::Millwork.Controls.Chip)o).TemplatedParent);
 
         // StyledElement.Theme
         yield return new(
             "Theme/0", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = SampleData.Theme((Avalonia.StyledElement)control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Theme);
+            o => { ((global::Millwork.Controls.Chip)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
+            o => ((global::Millwork.Controls.Chip)o).Theme);
 
         // StyledElement.Theme
         yield return new(
             "Theme/1", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Theme = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Theme);
+            o => { ((global::Millwork.Controls.Chip)o).Theme = null; },
+            o => ((global::Millwork.Controls.Chip)o).Theme);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/0", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Transitions);
+            o => { ((global::Millwork.Controls.Chip)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
+            o => ((global::Millwork.Controls.Chip)o).Transitions);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/1", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Transitions = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Transitions);
+            o => { ((global::Millwork.Controls.Chip)o).Transitions = null; },
+            o => ((global::Millwork.Controls.Chip)o).Transitions);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/0", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).UseLayoutRounding = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.Chip)o).UseLayoutRounding = true; },
+            o => ((global::Millwork.Controls.Chip)o).UseLayoutRounding);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/1", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).UseLayoutRounding = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.Chip)o).UseLayoutRounding = false; },
+            o => ((global::Millwork.Controls.Chip)o).UseLayoutRounding);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/0", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/1", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/2", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/3", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalAlignment);
 
         // ContentControl.VerticalContentAlignment
         yield return new(
             "VerticalContentAlignment/0", "VerticalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalContentAlignment);
 
         // ContentControl.VerticalContentAlignment
         yield return new(
             "VerticalContentAlignment/1", "VerticalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Top;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalContentAlignment);
 
         // ContentControl.VerticalContentAlignment
         yield return new(
             "VerticalContentAlignment/2", "VerticalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalContentAlignment);
 
         // ContentControl.VerticalContentAlignment
         yield return new(
             "VerticalContentAlignment/3", "VerticalContentAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).VerticalContentAlignment);
+            o => { ((global::Millwork.Controls.Chip)o).VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
+            o => ((global::Millwork.Controls.Chip)o).VerticalContentAlignment);
 
         // Layoutable.Width
         yield return new(
             "Width/0", "Width", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Width = 280d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).Width = 280d; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).Width);
+            o => { ((global::Millwork.Controls.Chip)o).Width = 280d; },
+            o => ((global::Millwork.Controls.Chip)o).Width);
 
         // Visual.ZIndex
         yield return new(
             "ZIndex/0", "ZIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ZIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.Chip)o).ZIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.Chip)o).ZIndex);
+            o => { ((global::Millwork.Controls.Chip)o).ZIndex = 0; },
+            o => ((global::Millwork.Controls.Chip)o).ZIndex);
     }
     public static void WireEvents(object instance, Action<string> log)
     {
-        var control = (global::AvaloniaControls.Kit.Controls.Chip)instance;
+        var control = (global::Millwork.Controls.Chip)instance;
         control.Removed += (arg0, arg1) => log("Removed");
         control.Click += (arg0, arg1) => log("Click");
         control.GotFocus += (arg0, arg1) => log("GotFocus");

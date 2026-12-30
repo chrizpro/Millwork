@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+    <PropertyGroup>
+        <TargetFramework>net10.0-browser</TargetFramework>
+        <OutputType>Exe</OutputType>
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <Nullable>enable</Nullable>
+        <InvariantGlobalization>false</InvariantGlobalization>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+        <!-- The opt-in Inspector serializes diagnostic shapes from the running app. -->
+        <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Browser"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Millwork.Playground\Millwork.Playground.csproj"/>
+        <ProjectReference Include="../Millwork.Inspector/Millwork.Inspector.csproj" Condition="'$(Configuration)' == 'Debug'" />
+        <Compile Include="../Millwork.Playground.Desktop/PlaygroundInspectorContext.cs" Link="PlaygroundInspectorContext.cs" Condition="'$(Configuration)' == 'Debug'" />
+    </ItemGroup>
+</Project>

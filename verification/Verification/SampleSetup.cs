@@ -4,9 +4,9 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Data;
 using Avalonia.Layout;
 using Avalonia.Media;
-using K = global::AvaloniaControls.Kit.Controls;
+using K = global::Millwork.Controls;
 
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 // Shared consumer data, deliberately independent of the documentation app.
 // Edit this file to change the baseline context for any generated component page.
@@ -79,7 +79,7 @@ public static class SampleSetup
             case K.Avatar avatar: avatar.Initials = "AB"; break;
             case K.Form form:
                 var emailField = new K.TextField { Name = "Email", Label = "Email", Text = "invalid" };
-                global::AvaloniaControls.Kit.Validation.Validation.SetRule(emailField, "required|email");
+                global::Millwork.Validation.Validation.SetRule(emailField, "required|email");
                 form.Content = new StackPanel { Spacing = 10, Children = { emailField, new K.ValidationSummary(), new K.Button { Content = "Submit", Command = form.SubmitCommand } } };
                 break;
             case K.ActionSheet actionSheet: actionSheet.Title = "Choose action"; actionSheet.Content = new StackPanel { Children = { new K.ActionSheetItem { Content = "First action" }, new K.ActionSheetItem { Content = "Second action" } } }; break;

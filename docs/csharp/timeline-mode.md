@@ -2,8 +2,8 @@
 
 What a `Timeline` shows.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum TimelineMode
@@ -14,7 +14,7 @@ public enum TimelineMode
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Timeline { Mode = TimelineMode.Events };
 ```
@@ -32,4 +32,4 @@ var control = new Timeline { Mode = TimelineMode.Events };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

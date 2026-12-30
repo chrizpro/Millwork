@@ -1,0 +1,82 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- The wheels that a TimeField and a DateTimeField open are the framework's. This gives them Millwork's
+         surface, type and accent. Included by both fields, so other pickers in the app are left alone.
+         [IsEnabled=True] is there for its rank: a plain style loses to a value written in the framework's template,
+         a conditional one wins. -->
+    <Style Selector="TimePickerPresenter">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushPopupBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPopupBorder}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+    </Style>
+    <Style Selector="TimePickerPresenter /template/ Border#Background">
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow3}" />
+    </Style>
+    <Style Selector="TimePickerPresenter /template/ Rectangle#HighlightRect[IsEnabled=True]">
+        <Setter Property="Fill" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+    </Style>
+    <Style Selector="TimePickerPresenter /template/ Rectangle#PART_FirstSpacer[IsEnabled=True], TimePickerPresenter /template/ Rectangle#PART_SecondSpacer[IsEnabled=True], TimePickerPresenter /template/ Rectangle#PART_ThirdSpacer[IsEnabled=True], TimePickerPresenter /template/ Grid#AcceptDismissGrid > Rectangle[IsEnabled=True]">
+        <Setter Property="Fill" Value="{DynamicResource MillworkBrushOutline}" />
+    </Style>
+    <Style Selector="DateTimePickerPanel > ListBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="DateTimePickerPanel > ListBoxItem:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
+    </Style>
+    <Style Selector="DateTimePickerPanel > ListBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+    </Style>
+    <Style Selector="TimePickerPresenter /template/ RepeatButton">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushPopupBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
+    </Style>
+    <Style Selector="TimePickerPresenter /template/ Button#PART_AcceptButton">
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
+    </Style>
+    <Style Selector="TimePickerPresenter /template/ Button#PART_DismissButton">
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
+    </Style>
+    <Style Selector="TimePickerPresenter /template/ Button#PART_AcceptButton Path[IsEnabled=True], TimePickerPresenter /template/ Button#PART_DismissButton Path[IsEnabled=True]">
+        <Setter Property="StrokeThickness" Value="1.75" />
+    </Style>
+    <Style Selector="Button#PART_AcceptButton:pointerover /template/ ContentPresenter, Button#PART_DismissButton:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
+    </Style>
+    <Style Selector="DatePickerPresenter">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushPopupBackground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPopupBorder}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ Border#Background">
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow3}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ Rectangle#HighlightRect[IsEnabled=True]">
+        <Setter Property="Fill" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ Rectangle#PART_FirstSpacer[IsEnabled=True], DatePickerPresenter /template/ Rectangle#PART_SecondSpacer[IsEnabled=True], DatePickerPresenter /template/ Grid#AcceptDismissGrid > Rectangle[IsEnabled=True]">
+        <Setter Property="Fill" Value="{DynamicResource MillworkBrushOutline}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ RepeatButton">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushPopupBackground}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ Button#PART_AcceptButton">
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ Button#PART_DismissButton">
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ Button#PART_AcceptButton Path[IsEnabled=True], DatePickerPresenter /template/ Button#PART_DismissButton Path[IsEnabled=True]">
+        <Setter Property="StrokeThickness" Value="1.75" />
+    </Style>
+</Styles>

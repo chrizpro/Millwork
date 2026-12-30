@@ -2,8 +2,8 @@
 
 A field you type into that suggests matches, for one value or several, with independent query, highlight and value state.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Autocomplete : UserControl
@@ -125,4 +125,4 @@ public bool Select(object item);
 ## See also
 
 - [Autocomplete component](/components/autocomplete)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

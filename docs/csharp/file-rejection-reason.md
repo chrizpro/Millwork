@@ -2,8 +2,8 @@
 
 Why a `FileUpload` turned a file away.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum FileRejectionReason
@@ -28,4 +28,4 @@ public enum FileRejectionReason
 ## See also
 
 - [FileUpload component](/components/file-upload)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

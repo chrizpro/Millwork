@@ -13,16 +13,16 @@ rows that contain rows, use a [Tree Grid](/components/tree-grid).
 ### Basic use
 
 ```xml
-<kit:DataGrid ItemsSource="{Binding Orders}"
-              SelectedItem="{Binding Selected}"
-              FilterText="{Binding Search}"
-              PageSize="20"
-              IsStriped="True">
-    <kit:DataGridColumn Header="Order" Binding="{Binding Id}" Width="96" />
-    <kit:DataGridColumn Header="Customer" Binding="{Binding Customer}" Flex="2" />
-    <kit:DataGridColumn Header="Placed" Binding="{Binding Placed}" Format="d MMM yyyy" />
-    <kit:DataGridColumn Header="Total" Binding="{Binding Total}" Format="C2" Alignment="Right" />
-</kit:DataGrid>
+<mw:DataGrid ItemsSource="{Binding Orders}"
+             SelectedItem="{Binding Selected}"
+             FilterText="{Binding Search}"
+             PageSize="20"
+             IsStriped="True">
+    <mw:DataGridColumn Header="Order" Binding="{Binding Id}" Width="96" />
+    <mw:DataGridColumn Header="Customer" Binding="{Binding Customer}" Flex="2" />
+    <mw:DataGridColumn Header="Placed" Binding="{Binding Placed}" Format="d MMM yyyy" />
+    <mw:DataGridColumn Header="Total" Binding="{Binding Total}" Format="C2" Alignment="Right" />
+</mw:DataGrid>
 ```
 
 Add a `DataGridColumn` for each column. `Binding` says which property it shows, and `Format` how to write it. You do not need
@@ -47,8 +47,8 @@ Pressing a header sorts by it, pressing again turns the order around, and a thir
 <kbd>Ctrl</kbd> (Command on macOS) adds a second column to the sort. Set `CanUserMultiSort="False"` to allow only one.
 
 ```xml
-<kit:SearchBar Text="{Binding Search, Mode=TwoWay}" />
-<kit:DataGrid ItemsSource="{Binding Orders}" FilterText="{Binding Search}" />
+<mw:SearchBar Text="{Binding Search, Mode=TwoWay}" />
+<mw:DataGrid ItemsSource="{Binding Orders}" FilterText="{Binding Search}" />
 ```
 
 `FilterText` is a quick search. A row stays when each word is found in at least one of its columns, so `oslo paid` finds rows
@@ -77,13 +77,13 @@ grid.Sort(grid.Columns[1], DataGridSortDirection.Ascending, append: true);
 **Content.** For anything other than text, set a `CellTemplate`:
 
 ```xml
-<kit:DataGridColumn Header="Status" Binding="{Binding Status}" Width="108">
-    <kit:DataGridColumn.CellTemplate>
+<mw:DataGridColumn Header="Status" Binding="{Binding Status}" Width="108">
+    <mw:DataGridColumn.CellTemplate>
         <DataTemplate>
-            <kit:Badge Content="{Binding Status}" />
+            <mw:Badge Content="{Binding Status}" />
         </DataTemplate>
-    </kit:DataGridColumn.CellTemplate>
-</kit:DataGridColumn>
+    </mw:DataGridColumn.CellTemplate>
+</mw:DataGridColumn>
 ```
 
 Keep the `Binding` on such a column. Sorting and search use it.
@@ -122,8 +122,8 @@ To open a row, handle `RowActivated`. It is raised by a double-click, or by <kbd
 <Example example="data-grid-controls" poster="/snapshots/fig-data-grid-controls-light.png" posterDark="/snapshots/fig-data-grid-controls-dark.png" :height="590" caption="Switch between checkbox and radio selection without other grid features getting in the way." />
 
 ```xml
-<kit:DataGridColumn Header="Select" Width="58" MinWidth="40"
-                    SelectionControl="CheckBox" IsSortable="False" />
+<mw:DataGridColumn Header="Select" Width="58" MinWidth="40"
+                   SelectionControl="CheckBox" IsSortable="False" />
 ```
 
 A column with a `SelectionControl` shows a checkbox or a radio button that selects the row. Set `SelectionMode` to `Multiple` or `Toggle` for checkboxes. The
@@ -247,7 +247,7 @@ label appears once over each part. Set `HeaderTemplate` for a header that is not
 <Example example="data-grid-details" poster="/snapshots/fig-data-grid-details-light.png" posterDark="/snapshots/fig-data-grid-details-dark.png" :height="660" caption="Open an order's details and change its notification setting." />
 
 ```xml
-<kit:DataGridColumn Header="" Width="48" MinWidth="40" IsRowExpander="True" />
+<mw:DataGridColumn Header="" Width="48" MinWidth="40" IsRowExpander="True" />
 ```
 
 Add a column with `IsRowExpander="True"` and set `RowDetailsTemplate` on the grid. The template gets the item of the row, and is
@@ -274,12 +274,12 @@ it.
 A text field is the default editor. For another one, set `EditTemplate`, and bind to `Value` and `ErrorText`:
 
 ```xml
-<kit:DataGridColumn.EditTemplate>
-  <DataTemplate x:DataType="kit:DataGridEditContext">
-    <kit:NumericField Maximum="10000" Value="{Binding Value, Mode=TwoWay}"
-                      ErrorText="{Binding ErrorText}" />
+<mw:DataGridColumn.EditTemplate>
+  <DataTemplate x:DataType="mw:DataGridEditContext">
+    <mw:NumericField Maximum="10000" Value="{Binding Value, Mode=TwoWay}"
+                     ErrorText="{Binding ErrorText}" />
   </DataTemplate>
-</kit:DataGridColumn.EditTemplate>
+</mw:DataGridColumn.EditTemplate>
 ```
 
 - To save when people leave the cell, set `CommitEditOnLostFocus="True"`. Leave it off for editors that open a popup.
@@ -385,13 +385,13 @@ Empty cells are not counted. For another look, set `GroupHeaderTemplate`, `Group
 
 ### Platform notes
 
-<div class="kit-platforms">
-  <div class="kit-platform">
-    <span class="kit-platform__name">Desktop</span>
+<div class="millwork-platforms">
+  <div class="millwork-platform">
+    <span class="millwork-platform__name">Desktop</span>
     <span>Arrow keys and Home/End move through the rows; Enter activates. Sortable headers are focusable and sort on Enter or Space.</span>
   </div>
-  <div class="kit-platform">
-    <span class="kit-platform__name">Mobile</span>
+  <div class="millwork-platform">
+    <span class="millwork-platform__name">Mobile</span>
     <span>Rows and headers rise to the 44px touch floor whatever <code>Size</code> says, and hover tints are not applied. Use <code>SelectionMode="Toggle"</code> for multi-select, and keep to the columns that fit: a grid that scrolls both ways is hard work with a thumb.</span>
   </div>
 </div>
@@ -616,7 +616,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|DataGrid`. A name with a colon is a state: add it to the type, as in `kit|DataGrid:empty`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|DataGrid`. A name with a colon is a state: add it to the type, as in `mw|DataGrid:empty`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -660,19 +660,19 @@ Style the control through its type, `kit|DataGrid`. A name with a colon is a sta
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushFocusRing` | Border of `DataGridCell:active-cell`; border of the focus ring in `DataGridColumnHeader:focus-visible`; border of the state in `DataGridRow:focus-visible`. |
-| `KitBrushForeground` | Text of `DataGrid`; text of `DataGridColumnHeader:asc`, `DataGridColumnHeader:desc`. |
-| `KitBrushForegroundMuted` | Text of the empty in `DataGrid`; text of the page summary in `DataGrid`; text of `DataGridColumnHeader`. |
-| `KitBrushHover` | Background of `DataGridColumnHeader:sortable:pointerover`; background of the state in `DataGridRow:pointerover`. |
-| `KitBrushOutline` | Border of `DataGrid`; border of the header row in `DataGrid`; border of the footer in `DataGrid`; border of `DataGridCell`; and 2 more. |
-| `KitBrushOutlineStrong` | Background of the frame in `DataGridColumnHeader`. |
-| `KitBrushPrimary` | Fill of the sort glyph in `DataGridColumnHeader`. |
-| `KitBrushPrimarySubtle` | Background of `DataGridCell:cell-selected`; background of the state in `DataGridRow:selected`. |
-| `KitBrushScrim` | Background of the busy in `DataGrid`. |
-| `KitBrushSurfaceRaised` | Background of `DataGrid`. |
-| `KitBrushSurfaceSunken` | Background of the header row in `DataGrid`; background of `DataGridRow:alt`; background of the summary rows. |
-| `KitBorderThin` | Border thickness of `DataGrid`. |
-| `KitFontSizeMd` | Text size of `DataGrid`. |
-| `KitFontSizeSm` | Text size of the page summary in `DataGrid`; text size of `DataGridColumnHeader`. |
-| `KitRadiusLg` | Corners of `DataGrid`. |
-| `KitTouchTargetMin` | Minimum height of `DataGridColumnHeader:touch`; minimum height of `DataGridRow:touch`. |
+| `MillworkBrushFocusRing` | Border of `DataGridCell:active-cell`; border of the focus ring in `DataGridColumnHeader:focus-visible`; border of the state in `DataGridRow:focus-visible`. |
+| `MillworkBrushForeground` | Text of `DataGrid`; text of `DataGridColumnHeader:asc`, `DataGridColumnHeader:desc`. |
+| `MillworkBrushForegroundMuted` | Text of the empty in `DataGrid`; text of the page summary in `DataGrid`; text of `DataGridColumnHeader`. |
+| `MillworkBrushHover` | Background of `DataGridColumnHeader:sortable:pointerover`; background of the state in `DataGridRow:pointerover`. |
+| `MillworkBrushOutline` | Border of `DataGrid`; border of the header row in `DataGrid`; border of the footer in `DataGrid`; border of `DataGridCell`; and 2 more. |
+| `MillworkBrushOutlineStrong` | Background of the frame in `DataGridColumnHeader`. |
+| `MillworkBrushPrimary` | Fill of the sort glyph in `DataGridColumnHeader`. |
+| `MillworkBrushPrimarySubtle` | Background of `DataGridCell:cell-selected`; background of the state in `DataGridRow:selected`. |
+| `MillworkBrushScrim` | Background of the busy in `DataGrid`. |
+| `MillworkBrushSurfaceRaised` | Background of `DataGrid`. |
+| `MillworkBrushSurfaceSunken` | Background of the header row in `DataGrid`; background of `DataGridRow:alt`; background of the summary rows. |
+| `MillworkBorderThin` | Border thickness of `DataGrid`. |
+| `MillworkFontSizeMd` | Text size of `DataGrid`. |
+| `MillworkFontSizeSm` | Text size of the page summary in `DataGrid`; text size of `DataGridColumnHeader`. |
+| `MillworkRadiusLg` | Corners of `DataGrid`. |
+| `MillworkTouchTargetMin` | Minimum height of `DataGridColumnHeader:touch`; minimum height of `DataGridRow:touch`. |

@@ -2,8 +2,8 @@
 
 One thing a chart shows: a bar, a slice, a point. Tooltips, highlights and events use it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record ChartDataItem
@@ -42,4 +42,4 @@ public ChartDataItem(string SeriesId, int Index, string Label, double Value, Poi
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

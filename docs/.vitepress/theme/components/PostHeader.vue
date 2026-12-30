@@ -40,5 +40,5 @@ const formatted = computed(() =>
 .post-header__back { font-size: 13px; font-weight: 600; text-decoration: none; }
 .post-header__meta { display: flex; gap: 8px; margin-top: 14px; color: var(--vp-c-text-2); font-size: 14px; }
 .post-header__tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-.post-header__tags li { margin: 0; padding: 2px 10px; border-radius: 999px; background: var(--kit-brush-primary-subtle, var(--vp-c-brand-soft)); color: var(--kit-brush-primary-text, var(--vp-c-brand-1)); font-size: 12px; font-weight: 600; }
+.post-header__tags li { margin: 0; padding: 2px 10px; border-radius: 999px; background: var(--millwork-brush-primary-subtle, var(--vp-c-brand-soft)); color: var(--millwork-brush-primary-text, var(--vp-c-brand-1)); font-size: 12px; font-weight: 600; }
 </style>

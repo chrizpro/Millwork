@@ -16,7 +16,7 @@ A row of boxes for a one-time code from a text message or an app, or for a PIN.
   caption="Type, paste a code with spaces in it, or turn masking on." />
 
 ```xml
-<kit:OtpField Length="6" Text="{Binding Code}" Completed="OnCodeCompleted" />
+<mw:OtpField Length="6" Text="{Binding Code}" Completed="OnCodeCompleted" />
 ```
 
 `Completed` is raised when the last box is filled, so you can check the code without a button.
@@ -27,7 +27,7 @@ codes with letters, set `DigitsOnly="False"`.
 ### Without boxes
 
 ```xml
-<kit:OtpField Length="6" Variant="Flushed" />
+<mw:OtpField Length="6" Variant="Flushed" />
 ```
 
 `Variant` is `Outlined`, `Filled`, or `Flushed` with only a line under each digit.
@@ -55,7 +55,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsComplete` | `bool` | `—` | Whether every box is filled. |
 | `IsMasked` | `bool` | `false` | Shows a dot in place of each character. |
 | `Length` | `int` | `6` | How many boxes, from 1 to 12. |
-| `Text` | `string?` | `null` | The code typed so far. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `Text` | `string?` | `null` | The code typed so far. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 | `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | The surface of each digit box. |
 
 ### Methods
@@ -72,13 +72,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- |
 | `Completed` | `EventArgs` | The last box was filled. |
 | `Submitted` | `EventArgs` | TrySubmit accepted a complete code. |
-| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|OtpField`. A name with a colon is a state: add it to the type, as in `kit|OtpField:complete`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|OtpField`. A name with a colon is a state: add it to the type, as in `mw|OtpField:complete`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -98,11 +98,11 @@ Style the control through its type, `kit|OtpField`. A name with a colon is a sta
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the cell. |
-| `KitBrushFocusRing` | Border of the items control. |
-| `KitBrushForeground` | Text. |
-| `KitBrushOutlineStrong` | Border. |
-| `KitBrushSurfaceRaised` | Background. |
-| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
-| `KitFontSizeXl` | Text size. |
-| `KitRadiusMd` | Corners. |
+| `MillworkBrushDanger` | Border of the cell. |
+| `MillworkBrushFocusRing` | Border of the items control. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushOutlineStrong` | Border. |
+| `MillworkBrushSurfaceRaised` | Background. |
+| `MillworkBrushSurfaceVariant` | Background in `:field-filled`. |
+| `MillworkFontSizeXl` | Text size. |
+| `MillworkRadiusMd` | Corners. |

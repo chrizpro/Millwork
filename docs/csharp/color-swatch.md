@@ -2,8 +2,8 @@
 
 One swatch in a ColorPalette.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ColorSwatch : ListBoxItem
@@ -36,4 +36,4 @@ public class ColorSwatch : ListBoxItem
 ## See also
 
 - [ColorPicker component](/components/color-picker)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

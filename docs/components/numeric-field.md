@@ -12,7 +12,7 @@ such as a phone number or a card number, use a [Text Field](/components/text-fie
 ### Basic use
 
 ```xml
-<kit:NumericField Label="Quantity" Value="{Binding Quantity}" Minimum="1" Maximum="10" />
+<mw:NumericField Label="Quantity" Value="{Binding Quantity}" Minimum="1" Maximum="10" />
 ```
 
 <Example example="numeric-field" poster="/snapshots/fig-numeric-field-light.png" posterDark="/snapshots/fig-numeric-field-dark.png" :height="620" />
@@ -23,8 +23,8 @@ higher, write `Maximum` before `Value` in XAML, because each is applied in turn.
 ### Format
 
 ```xml
-<kit:NumericField Label="Budget" Maximum="100000" FormatString="N0" Value="{Binding Budget}" />
-<kit:NumericField Label="Tax rate" FormatString="0.0" Variant="Filled" Value="{Binding TaxRate}" />
+<mw:NumericField Label="Budget" Maximum="100000" FormatString="N0" Value="{Binding Budget}" />
+<mw:NumericField Label="Tax rate" FormatString="0.0" Variant="Filled" Value="{Binding TaxRate}" />
 ```
 
 `FormatString` is how the number is written when people leave the field. Use a format that can be read back, such as `N2`. Put a currency or a unit beside the
@@ -38,12 +38,12 @@ number with `LeadingContent` or `TrailingContent`.
 
 ```xml
 <!-- A counter: only the buttons and arrow keys change it -->
-<kit:NumericField ShowStepButtons="True" IsTextEditable="False"
-                  Minimum="1" Maximum="8" Value="{Binding Guests}" />
+<mw:NumericField ShowStepButtons="True" IsTextEditable="False"
+                 Minimum="1" Maximum="8" Value="{Binding Guests}" />
 
 <!-- Step buttons on a field you can still type into -->
-<kit:NumericField Label="Quantity" ShowStepButtons="True" Step="0.5" FormatString="0.0"
-                  Value="{Binding Quantity}" />
+<mw:NumericField Label="Quantity" ShowStepButtons="True" Step="0.5" FormatString="0.0"
+                 Value="{Binding Quantity}" />
 ```
 
 The buttons change the value by `Step`, and disable themselves at the limits. With `IsTextEditable="False"` you get a small
@@ -52,9 +52,9 @@ counter, for guests or copies. The buttons take the place of `LeadingContent` an
 ### When the value changes
 
 ```xml
-<kit:NumericField Label="Amount" Minimum="-1000" Maximum="1000"
-                  UpdateTrigger="LostFocus" DecimalPlaces="2"
-                  Step="0.25" LargeStep="10" FormatString="N2" />
+<mw:NumericField Label="Amount" Minimum="-1000" Maximum="1000"
+                 UpdateTrigger="LostFocus" DecimalPlaces="2"
+                 Step="0.25" LargeStep="10" FormatString="N2" />
 ```
 
 By default `Value` follows each key press. With `UpdateTrigger="LostFocus"` it changes when people leave the field or press
@@ -82,49 +82,49 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- | --- |
 | `AllowMouseWheel` | `bool` | `false` | Allows wheel stepping while focused, enabled, editable, and spin-enabled. False leaves wheel events to scrolling. |
 | `CanChangeValue` | `Func<double, bool>?` | `null` | Decides whether a method or a step button can set a value. |
-| `CharacterCountText` | `string` | — | The counter text, such as "17 / 80". <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `CharacterCountText` | `string` | — | The counter text, such as "17 / 80". <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `Culture` | `CultureInfo?` | `null` | Parsing/formatting override; null uses CurrentCulture. |
 | `DecimalPlaces` | `int` | `-1` | Rounding precision clamped to -1–15; -1 disables rounding. |
-| `ErrorText` | `string?` | `null` | Validation text which replaces HelperText. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ErrorText` | `string?` | `null` | Validation text which replaces HelperText. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `FormatString` | `string` | `"0.##"` | Standard numeric format used when synchronizing Value into text. |
-| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `IsClearable` | `bool` | `false` | Shows a clear action while text is present. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `IsEnabled` | `bool` | `true` | Enables interaction and numeric intents. <span class="kit-from kit-from--avalonia">(Inherited from [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement))</span> |
-| `IsReadOnly` | `bool` | `false` | Prevents editing and numeric intents. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
-| `IsRequired` | `bool` | `false` | Shows a required marker. Use Form validation to enforce required input. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `IsClearable` | `bool` | `false` | Shows a clear action while text is present. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `IsEnabled` | `bool` | `true` | Enables interaction and numeric intents. <span class="millwork-from millwork-from--avalonia">(Inherited from [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement))</span> |
+| `IsReadOnly` | `bool` | `false` | Prevents editing and numeric intents. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `IsRequired` | `bool` | `false` | Shows a required marker. Use Form validation to enforce required input. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `IsSpinEnabled` | `bool` | `true` | Enables keyboard arrow stepping. |
 | `IsTextEditable` | `bool` | `true` | Whether the number can be typed. Turn it off with `ShowStepButtons` for a counter. |
-| `Label` | `string?` | `null` | Caption displayed above the entry surface. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Label` | `string?` | `null` | Caption displayed above the entry surface. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `LargeStep` | `double` | `10` | Shift+Up/Down step, finite and positive. |
-| `LeadingContent` | `object?` | `null` | Content before the editor, such as a search icon or currency symbol. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `LeadingContentTemplate` | `IDataTemplate?` | `null` | How the content at the start is drawn. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `LeadingContent` | `object?` | `null` | Content before the editor, such as a search icon or currency symbol. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `LeadingContentTemplate` | `IDataTemplate?` | `null` | How the content at the start is drawn. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `Maximum` | `double` | `100` | Largest accepted value. |
 | `Minimum` | `double` | `0` | Smallest accepted value. |
-| `RequiredMarker` | `string` | `"*"` | The mark after the label of a required field. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `ReserveHelperSpace` | `bool` | `false` | Retains a supporting-text row to prevent validation layout jumps. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `ShowCharacterCount` | `bool` | `false` | Shows the length against `MaxLength` under the field. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `RequiredMarker` | `string` | `"*"` | The mark after the label of a required field. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ReserveHelperSpace` | `bool` | `false` | Retains a supporting-text row to prevent validation layout jumps. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ShowCharacterCount` | `bool` | `false` | Shows the length against `MaxLength` under the field. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `ShowStepButtons` | `bool` | `false` | Shows a minus button before the number and a plus button after it. They replace any leading and trailing content. |
-| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `Step` | `double` | `1` | How much the arrow keys, the step buttons, `Increase()` and `Decrease()` change the value. |
-| `SubmitOnEnter` | `bool` | `false` | Whether Enter also invokes Submit and its Submitted event; Enter always attempts a numeric commit. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Text` | `string?` | `"0"` | What is typed in the field, before it is read as a number. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
-| `TrailingContent` | `object?` | `null` | Content after the editor. Action controls retain their own keyboard focus. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `TrailingContentTemplate` | `IDataTemplate?` | `null` | How the content at the end is drawn. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `SubmitOnEnter` | `bool` | `false` | Whether Enter also invokes Submit and its Submitted event; Enter always attempts a numeric commit. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Text` | `string?` | `"0"` | What is typed in the field, before it is read as a number. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TrailingContent` | `object?` | `null` | Content after the editor. Action controls retain their own keyboard focus. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `TrailingContentTemplate` | `IDataTemplate?` | `null` | How the content at the end is drawn. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `UpdateTrigger` | [`NumericUpdateTrigger`](/csharp/numeric-update-trigger) | `PropertyChanged` | PropertyChanged, LostFocus, or Explicit text commits. |
 | `Value` | `double` | `0` | Two-way numeric value, constrained to Minimum through Maximum. |
-| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined or filled treatment. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined or filled treatment. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `ClearText()` | `bool` | Clears the current text. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ClearText()` | `bool` | Clears the current text. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `CommitText()` | `bool` | Parses and commits the current text. |
 | `Decrease()` | `bool` | Subtracts Step. |
 | `Increase()` | `bool` | Adds Step. |
 | `SetNumericValue(double value)` | `bool` | Requests a bounded value while preserving the binding. |
-| `SetText(string? text)` | `void` | Replaces the text without replacing an existing binding. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Submit()` | `bool` | Commits the current text as an intent. Returns false when disabled or read-only. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `SetText(string? text)` | `void` | Replaces the text without replacing an existing binding. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Submit()` | `bool` | Commits the current text as an intent. Returns false when disabled or read-only. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 
 ### Events
 
@@ -133,15 +133,15 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `ValueChanging` | [`NumericValueChangingEventArgs`](/csharp/numeric-value-changing-event-args) | Raised before a method or a step button changes the value. Set Cancel to keep the old one. |
 | `ParseFailed` | `EventArgs` | Raised when submitted text cannot be parsed in the current culture. |
 | `ValueCommitted` | `EventArgs` | Raised after a step, a method or `CommitText` changes the value. With the default `UpdateTrigger`, typing changes the value without it. |
-| `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `Submitted` | `EventArgs` | Raised when Submit is invoked. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Submitted` | `EventArgs` | Raised when Submit is invoked. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|NumericField`. A name with a colon is a state: add it to the type, as in `kit|NumericField:clearable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|NumericField`. A name with a colon is a state: add it to the type, as in `mw|NumericField:clearable`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -166,22 +166,22 @@ Style the control through its type, `kit|NumericField`. A name with a colon is a
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
-| `KitBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
-| `KitBrushDisabledForeground` | Text in `:disabled`. |
-| `KitBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the label. |
-| `KitBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
-| `KitBrushOutline` | Border. |
-| `KitBrushOutlineStrong` | Border in `:field-flushed`. |
-| `KitBrushPrimaryText` | Text of the reveal button. |
-| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
-| `KitBorderThin` | Border thickness. |
-| `KitControlHeightLg` | Minimum height in `:large`. |
-| `KitControlHeightMd` | Minimum height. |
-| `KitControlHeightSm` | Minimum height in `:small`. |
-| `KitFontSizeLg` | Text size in `:large`. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
-| `KitRadiusMd` | Corners. |
+| `MillworkBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
+| `MillworkBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
+| `MillworkBrushDisabledForeground` | Text in `:disabled`. |
+| `MillworkBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the label. |
+| `MillworkBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
+| `MillworkBrushOutline` | Border. |
+| `MillworkBrushOutlineStrong` | Border in `:field-flushed`. |
+| `MillworkBrushPrimaryText` | Text of the reveal button. |
+| `MillworkBrushSurfaceVariant` | Background in `:field-filled`. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkControlHeightLg` | Minimum height in `:large`. |
+| `MillworkControlHeightMd` | Minimum height. |
+| `MillworkControlHeightSm` | Minimum height in `:small`. |
+| `MillworkFontSizeLg` | Text size in `:large`. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
+| `MillworkRadiusMd` | Corners. |

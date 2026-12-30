@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork"
+             xmlns:models="clr-namespace:Millwork.Tests.RecipeSamples"
+             xmlns:vm="clr-namespace:Millwork.Tests.RecipeSamples"
+             x:Class="Millwork.Tests.RecipeSamples.ThemeRecipeView"
+             x:DataType="vm:SettingsViewModel" x:CompileBindings="True">
+<UserControl.Resources>
+<ControlTheme x:Key="QuietAction"
+              TargetType="mw:Button"
+              BasedOn="{StaticResource {x:Type mw:Button}}">
+  <Setter Property="Variant" Value="Outlined" />
+  <Setter Property="Size" Value="Small" />
+  <Setter Property="CornerRadius" Value="12" />
+  <Setter Property="Padding" Value="16,8" />
+  <Setter Property="IsRippleEnabled" Value="False" />
+</ControlTheme>
+</UserControl.Resources>
+<StackPanel Orientation="Horizontal" Spacing="8">
+  <mw:Button Content="Reset preferences" Theme="{StaticResource QuietAction}" />
+  <mw:Button Content="Save changes" />
+</StackPanel>
+</UserControl>

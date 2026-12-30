@@ -24,7 +24,7 @@ function blogPosts() {
 
 /**
  * The class reference as sidebar items: namespaces, and the types in each, as on Microsoft Learn. Read from the pages
- * themselves, which are generated from the library (see AvaloniaControls.Kit.Tests/Documentation), so a new type appears
+ * themselves, which are generated from the library (see Millwork.Tests/Documentation), so a new type appears
  * here without an entry.
  */
 function namespaceTree() {
@@ -127,8 +127,8 @@ const validationSidebar = [
 
 export default defineConfig({
   base,
-  title: 'AvaloniaControls.Kit',
-  description: 'A cross-platform Avalonia control library built on design tokens.',
+  title: 'Millwork',
+  description: '70+ components for Avalonia, for desktop, mobile and the browser.',
   cleanUrls: true,
   // Design notes for the people who work on the library.
   srcExclude: ['superpowers/**'],
@@ -137,13 +137,13 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: `${base}favicon.svg` }],
     // Apply reading preferences before paint; VitePress handles the color-mode bootstrap.
-    ['script', {}, `(function(){try{var p=JSON.parse(localStorage.getItem('kit-docs-reading')||'{}');var d=document.documentElement;if(['comfortable','wide'].includes(p.width))d.dataset.readingWidth=p.width;if(['default','large'].includes(p.textSize))d.dataset.textSize=p.textSize}catch(e){}})()`],
+    ['script', {}, `(function(){try{var p=JSON.parse(localStorage.getItem('millwork-docs-reading')||'{}');var d=document.documentElement;if(['comfortable','wide'].includes(p.width))d.dataset.readingWidth=p.width;if(['default','large'].includes(p.textSize))d.dataset.textSize=p.textSize}catch(e){}})()`],
   ],
 
   themeConfig: {
     outline: [2, 3],
     logo: '/favicon.svg',
-    siteTitle: 'Avalonia Kit',
+    siteTitle: 'Millwork',
     search: {
       // Local index rather than a hosted service: the whole point of the static pages is that they
       // work without anything else running.
@@ -238,7 +238,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Build on the Kit',
+        text: 'Build on Millwork',
         items: [
           { text: 'Derive from a control', link: '/csharp/derive' },
           { text: 'Draw your own chart', link: '/csharp/own-chart' },
@@ -349,11 +349,11 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/cbfwilliams/AvaloniaControls' },
+      { icon: 'github', link: 'https://github.com/chrizpro/Millwork' },
     ],
 
     footer: {
-      message: 'Released under the MIT License.',
+      message: 'Released under the MIT License. Avalonia is a registered trademark of AvaloniaUI OÜ. Millwork is an independent project.',
       copyright: 'Copyright © Christopher Williams',
     },
   },
@@ -361,8 +361,8 @@ export default defineConfig({
   // Class pages and component pages hold long member tables, which custom.css lays out for reading on any width.
   transformPageData(pageData) {
     const kind = /^\*\*Namespace:\*\* /m.test(fs.existsSync(path.resolve(__dirname, '..', pageData.relativePath))
-      ? fs.readFileSync(path.resolve(__dirname, '..', pageData.relativePath), 'utf-8') : '') ? 'kit-class-page'
-      : pageData.relativePath.startsWith('components/') ? 'kit-component-page' : undefined
+      ? fs.readFileSync(path.resolve(__dirname, '..', pageData.relativePath), 'utf-8') : '') ? 'millwork-class-page'
+      : pageData.relativePath.startsWith('components/') ? 'millwork-component-page' : undefined
     if (kind) pageData.frontmatter.pageClass = kind
   },
 

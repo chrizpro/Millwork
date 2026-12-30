@@ -2,8 +2,8 @@
 
 A themed single-select dropdown with an optional label, helper text and error text, a size ramp, two field treatments, a leading icon, a clear button and a loading state.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Dropdown : ComboBox
@@ -17,7 +17,7 @@ public class Dropdown : ComboBox
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var country = new Dropdown
 {
@@ -81,12 +81,12 @@ Item binding, selection, the popup and keyboard navigation come from Avalonia's 
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `CanCommitSelection(object)` <span class="kit-access">protected</span> | `bool` | Decides whether an item can be committed. Override for a reusable specialized dropdown. |
+| `CanCommitSelection(object)` <span class="millwork-access">protected</span> | `bool` | Decides whether an item can be committed. Override for a reusable specialized dropdown. |
 | `ClearSelection()` | `void` | Clears the current selection without replacing its bindings. |
 | `Close()` | `bool` | Closes the popup or compact sheet. Returns whether a presentation was open. |
-| `OnClosed()` <span class="kit-access">protected</span> | `void` | Raises `Closed`. |
-| `OnOpened()` <span class="kit-access">protected</span> | `void` | Raises `Opened`. |
-| `OnSelectionCommitted(DropdownSelectionEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `SelectionCommitted`. |
+| `OnClosed()` <span class="millwork-access">protected</span> | `void` | Raises `Closed`. |
+| `OnOpened()` <span class="millwork-access">protected</span> | `void` | Raises `Opened`. |
+| `OnSelectionCommitted(DropdownSelectionEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `SelectionCommitted`. |
 | `Open()` | `bool` | Opens the popup or compact sheet. Returns false while loading or when no presenter can open. |
 
 ::: details Declarations
@@ -123,4 +123,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Dropdown component](/components/dropdown)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

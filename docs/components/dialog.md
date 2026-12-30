@@ -13,19 +13,19 @@ reach.
 ### Basic use
 
 ```xml
-<kit:Dialog x:Name="EditorDialog"
-            Title="Edit profile"
-            IsOpen="{Binding IsEditorOpen, Mode=TwoWay}"
-            Closing="OnEditorClosing">
+<mw:Dialog x:Name="EditorDialog"
+           Title="Edit profile"
+           IsOpen="{Binding IsEditorOpen, Mode=TwoWay}"
+           Closing="OnEditorClosing">
     <views:ProfileEditor />
 
-    <kit:Dialog.Footer>
+    <mw:Dialog.Footer>
         <StackPanel Orientation="Horizontal" Spacing="8">
-            <kit:Button Content="Cancel" Command="{Binding CancelCommand}" />
-            <kit:Button Content="Save" Command="{Binding SaveCommand}" />
+            <mw:Button Content="Cancel" Command="{Binding CancelCommand}" />
+            <mw:Button Content="Save" Command="{Binding SaveCommand}" />
         </StackPanel>
-    </kit:Dialog.Footer>
-</kit:Dialog>
+    </mw:Dialog.Footer>
+</mw:Dialog>
 ```
 
 <Figure src="/snapshots/fig-dialog-light.png" dark="/snapshots/fig-dialog-dark.png" alt="A rename dialog and a destructive AlertDialog, each over a page behind a scrim" />
@@ -65,11 +65,11 @@ Your own code can always close it.
 <Example example="dialog" poster="/snapshots/fig-dialog-layouts-light.png" posterDark="/snapshots/fig-dialog-layouts-dark.png" :height="720" />
 
 ```xml
-<kit:Dialog Title="Edit profile" IsOpen="{Binding IsEditorOpen}"
-            IsFullWidth="True" SurfaceMaxWidth="720" SurfaceMaxHeight="560"
-            CloseOnScrim="False">
+<mw:Dialog Title="Edit profile" IsOpen="{Binding IsEditorOpen}"
+           IsFullWidth="True" SurfaceMaxWidth="720" SurfaceMaxHeight="560"
+           CloseOnScrim="False">
     <views:ProfileEditor />
-</kit:Dialog>
+</mw:Dialog>
 ```
 
 The body scrolls when it is taller than `SurfaceMaxHeight`, and the title and buttons stay in view. `IsFullWidth` makes the dialog as wide
@@ -78,7 +78,7 @@ as `SurfaceMaxWidth` allows, and `IsFullScreen` fills the window.
 For common widths, set `Size`:
 
 ```xml
-<kit:Dialog IsOpen="{Binding ShowTerms}" Size="Large" Placement="Top" Title="Terms">...</kit:Dialog>
+<mw:Dialog IsOpen="{Binding ShowTerms}" Size="Large" Placement="Top" Title="Terms">...</mw:Dialog>
 ```
 
 | `Size` | Meaning |
@@ -119,14 +119,14 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `AlertDialog.FinalFocusControl` | `Control?` | `null` | Focus target after closing. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
-| `AlertDialog.InitialFocusControl` | `Control?` | `null` | First focus target inside the open surface. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
-| `AlertDialog.RestoreFocus` | `bool` | `true` | Restores focus after closing. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
-| `AlertDialog.TrapFocus` | `bool` | `true` | Cycles keyboard focus within the open surface. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `AlertDialog.FinalFocusControl` | `Control?` | `null` | Focus target after closing. <span class="millwork-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `AlertDialog.InitialFocusControl` | `Control?` | `null` | First focus target inside the open surface. <span class="millwork-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `AlertDialog.RestoreFocus` | `bool` | `true` | Restores focus after closing. <span class="millwork-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `AlertDialog.TrapFocus` | `bool` | `true` | Cycles keyboard focus within the open surface. <span class="millwork-from">(Inherited from [Dialog](/csharp/dialog))</span> |
 | `CloseCommand` | `ICommand` | `—` | Closes the dialog. Bind a close button of your own to it. |
 | `CloseOnEscape` | `bool` | `true` | Whether Escape closes the dialog. `IsDismissible` has to be true as well. |
 | `CloseOnScrim` | `bool` | `true` | Whether pressing beside the dialog closes it. `IsDismissible` has to be true as well. |
-| `Content` | `object?` | `null` | The body of the dialog. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | The body of the dialog. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `EffectiveSurfaceMaxWidth` | `double` | `480` | The widest the surface can be, from `SurfaceMaxWidth` when it is set and from `Size` when it is not. Read-only. |
 | `FinalFocusControl` | `Control?` | `null` | Optional focus target when the surface closes. |
 | `Footer` | `object?` | `null` | Content rendered below the dialog body. |
@@ -138,7 +138,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsFullScreen` | `bool` | `false` | Fills the host, ignoring surface size limits and outside margins. |
 | `IsFullWidth` | `bool` | `false` | Stretches the surface to the available width, capped by SurfaceMaxWidth. |
 | `IsOpen` | `bool` | `false` | Whether the dialog is visible. Binds two-way. |
-| `Padding` | `Thickness` | `24` (theme) | Space between the surface edge and its content. <span class="kit-from kit-from--avalonia">(Inherited from [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl))</span> |
+| `Padding` | `Thickness` | `24` (theme) | Space between the surface edge and its content. <span class="millwork-from millwork-from--avalonia">(Inherited from [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl))</span> |
 | `Placement` | [`DialogPlacement`](/csharp/dialog-placement) | `Center` | Where the surface sits in the window. |
 | `RestoreFocus` | `bool` | `true` | Returns focus to the trigger or FinalFocusControl when closed. |
 | `ScrimBrush` | `IBrush?` | `null` | Overlay background brush. |
@@ -170,7 +170,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Dialog`. A name with a colon is a state: add it to the type, as in `kit|Dialog:bottom`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Dialog`. A name with a colon is a state: add it to the type, as in `mw|Dialog:bottom`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Override `CanClose(reason)` for a reusable dismissal policy, alongside the lifecycle hooks above.
 
@@ -198,7 +198,7 @@ Custom control templates may provide `PART_Scrim` and `PART_CloseButton`. The de
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushScrim` | Scrim brush of `Dialog`; scrim brush of `AlertDialog`. |
-| `KitBrushSurface` | Background of `Dialog`; background of `AlertDialog`. |
-| `KitFontSizeLg` | Text size of the title in `Dialog`; text size of the title in `AlertDialog`. |
-| `KitRadiusLg` | Corners of `Dialog`; corners of `AlertDialog`. |
+| `MillworkBrushScrim` | Scrim brush of `Dialog`; scrim brush of `AlertDialog`. |
+| `MillworkBrushSurface` | Background of `Dialog`; background of `AlertDialog`. |
+| `MillworkFontSizeLg` | Text size of the title in `Dialog`; text size of the title in `AlertDialog`. |
+| `MillworkRadiusLg` | Corners of `Dialog`; corners of `AlertDialog`. |

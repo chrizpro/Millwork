@@ -2,8 +2,8 @@
 
 Turns a subset of markdown into Avalonia controls for the editor's preview.
 
-**Namespace:** `AvaloniaControls.Kit.Text`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Text`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public static class MarkdownRenderer
@@ -19,7 +19,7 @@ Supports headings, bold, italic, code, strikethrough, links, quotes, bullet and 
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `Render(string?, StyledElement)` <span class="kit-access">static</span> | `Control` | Builds the preview for `markdown`, themed from `host`. |
+| `Render(string?, StyledElement)` <span class="millwork-access">static</span> | `Control` | Builds the preview for `markdown`, themed from `host`. |
 
 ::: details Declarations
 ```csharp
@@ -29,4 +29,4 @@ public static Control Render(string? markdown, StyledElement host);
 
 ## See also
 
-- [AvaloniaControls.Kit.Text namespace](/csharp/namespaces/text)
+- [Millwork.Text namespace](/csharp/namespaces/text)

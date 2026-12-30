@@ -3,8 +3,8 @@
 Represents a themed, in-tree dialog with cancelable opening and closing and explicit close reasons.
 It is not a native window and does not return a task containing a result.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Dialog : ContentControl
@@ -19,11 +19,11 @@ public class Dialog : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using Millwork.Controls;
+using MillworkButton = Millwork.Controls.Button;
 
-var opener = new KitButton { Content = "Open editor" };
-var cancel = new KitButton { Content = "Cancel", Variant = ButtonVariant.Outlined };
+var opener = new MillworkButton { Content = "Open editor" };
+var cancel = new MillworkButton { Content = "Cancel", Variant = ButtonVariant.Outlined };
 var dialog = new Dialog
 {
     Title = "Edit profile",
@@ -130,12 +130,12 @@ from closing the dialog.
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `CanClose(DialogCloseReason)` <span class="kit-access">protected</span> | `bool` | Evaluates per-reason dismissal settings. Override for a reusable dismissal policy. |
+| `CanClose(DialogCloseReason)` <span class="millwork-access">protected</span> | `bool` | Evaluates per-reason dismissal settings. Override for a reusable dismissal policy. |
 | `Close(DialogCloseReason)` | `bool` | Requests that the dialog close. Returns false when it is closed or closing is canceled. |
-| `OnClosed(DialogClosedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Closed`. |
-| `OnClosing(DialogClosingEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Closing`. Override to specialize the closing decision. |
-| `OnOpened()` <span class="kit-access">protected</span> | `void` | Raises `Opened`. |
-| `OnOpening(DialogOpeningEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Opening`. Override to specialize the opening decision. |
+| `OnClosed(DialogClosedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Closed`. |
+| `OnClosing(DialogClosingEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Closing`. Override to specialize the closing decision. |
+| `OnOpened()` <span class="millwork-access">protected</span> | `void` | Raises `Opened`. |
+| `OnOpening(DialogOpeningEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Opening`. Override to specialize the opening decision. |
 | `Open()` | `bool` | Opens the dialog. Returns false when opening is canceled. |
 
 ::: details Declarations
@@ -185,4 +185,4 @@ Override these to change what the control does. Call the base method unless you 
 - [Behavior overrides](/recipes/behavior-overrides)
 - [MVVM dialog](/recipes/mvvm-dialog)
 - [Class index](/csharp/classes)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

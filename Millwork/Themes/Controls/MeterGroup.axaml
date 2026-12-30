@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
+  <ControlTheme x:Key="{x:Type mw:MeterGroup}" TargetType="mw:MeterGroup">
+    <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+    <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <!-- The legend is first so the bar, the last child, takes the rest of the space beside or under it. -->
+          <DockPanel LastChildFill="True">
+            <Panel Name="PART_Legend" />
+            <mw:MeterBar Name="PART_Bar" VerticalAlignment="Top" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:vertical /template/ mw|MeterBar#PART_Bar">
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="MinHeight" Value="120" />
+    </Style>
+    <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.55" /></Style>
+  </ControlTheme>
+</ResourceDictionary>

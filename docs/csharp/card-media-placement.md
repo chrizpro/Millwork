@@ -2,8 +2,8 @@
 
 Where a `Card`'s media sits relative to its body.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum CardMediaPlacement
@@ -14,7 +14,7 @@ public enum CardMediaPlacement
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Card { MediaPlacement = CardMediaPlacement.Top };
 ```
@@ -34,4 +34,4 @@ var control = new Card { MediaPlacement = CardMediaPlacement.Top };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

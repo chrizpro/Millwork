@@ -1,4 +1,4 @@
-"""Builds AvaloniaControls.Kit/Assets/KitSymbols.ttf, the arrows and marks the Kit's own templates use.
+"""Builds Millwork/Assets/MillworkSymbols.ttf, the arrows and marks Millwork's own templates use.
 
 Most text fonts have no chevron, arrow or check mark. Desktop systems borrow them from another font, a browser
 cannot and shows a box. Run this after changing a shape:  python scripts/build-symbol-font.py   (needs fonttools)
@@ -81,12 +81,12 @@ font.setupCharacterMap(cmap)
 font.setupGlyf(glyphs)
 font.setupHorizontalMetrics({name: (advance, font.font["glyf"][name].xMin if hasattr(font.font["glyf"][name], "xMin") else 0) for name, (advance, _) in metrics.items()})
 font.setupHorizontalHeader(ascent=800, descent=-200)
-font.setupNameTable({"familyName": "Kit Symbols", "styleName": "Regular"})
+font.setupNameTable({"familyName": "Millwork Symbols", "styleName": "Regular"})
 font.setupOS2(sTypoAscender=800, sTypoDescender=-200, sTypoLineGap=0, usWinAscent=800, usWinDescent=200)
 font.setupPost()
 font.font["head"].created = font.font["head"].modified = 3_849_984_000  # The same file every time.
 font.font.recalcTimestamp = False
-target = pathlib.Path(__file__).parent.parent / "AvaloniaControls.Kit" / "Assets" / "KitSymbols.ttf"
+target = pathlib.Path(__file__).parent.parent / "Millwork" / "Assets" / "MillworkSymbols.ttf"
 target.parent.mkdir(exist_ok=True)
 font.save(target)
 print(target, target.stat().st_size, "bytes")

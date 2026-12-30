@@ -31,14 +31,14 @@ about. Nothing in this library asks which OS it is running on.
 | `Medium` | 601–1024px | Tablets in portrait, half-screen windows |
 | `Expanded` | > 1024px | Desktop windows. The default when there is nothing to measure |
 
-The breakpoints are `KitAdaptive.CompactMaxWidth` and `KitAdaptive.MediumMaxWidth`. Set them before
+The breakpoints are `MillworkAdaptive.CompactMaxWidth` and `MillworkAdaptive.MediumMaxWidth`. Set them before
 the first control is created; changing them later does not re-notify.
 
 Each control carries the current value as a pseudo-class — `:width-compact`, `:width-medium`,
 `:width-expanded` — so your own styles can select on it:
 
 ```xml
-<Style Selector="kit|Card:width-compact">
+<Style Selector="mw|Card:width-compact">
     <Setter Property="Margin" Value="0,8" />
 </Style>
 ```
@@ -57,31 +57,31 @@ touch it simply does not apply. This is not cosmetic: a hover state that never f
 it was meant for is an affordance you think you have and do not.
 
 **Targets clear the touch floor.** `:touch` raises every interactive control to
-`KitTouchTargetMin` (44px), overriding the size ramp. A `Size="Small"` button in a dense toolbar is
+`MillworkTouchTargetMin` (44px), overriding the size ramp. A `Size="Small"` button in a dense toolbar is
 correct with a mouse and unusable with a thumb; when the input is a thumb, the floor wins.
 
 ```xml
 <!-- Your own control, following the same rule -->
 <Style Selector="Button:pointer:pointerover">
-    <Setter Property="Background" Value="{DynamicResource KitBrushHover}" />
+    <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
 </Style>
 ```
 
 ## Forcing either value
 
-`KitAdaptive.FormFactor` and `KitAdaptive.InputMode` are **inherited attached properties**. Set
-either on a window, a page or a panel and every Kit control beneath it follows.
+`MillworkAdaptive.FormFactor` and `MillworkAdaptive.InputMode` are **inherited attached properties**. Set
+either on a window, a page or a panel and every Millwork control beneath it follows.
 
 ```xml
-<Border kit:KitAdaptive.FormFactor="Compact"
-        kit:KitAdaptive.InputMode="Touch">
+<Border mw:MillworkAdaptive.FormFactor="Compact"
+        mw:MillworkAdaptive.InputMode="Touch">
     <!-- everything in here lays out as if it were on a phone -->
 </Border>
 ```
 
 ```csharp
-KitAdaptive.SetFormFactor(root, FormFactor.Compact);
-KitAdaptive.SetInputMode(root, InputMode.Touch);
+MillworkAdaptive.SetFormFactor(root, FormFactor.Compact);
+MillworkAdaptive.SetInputMode(root, InputMode.Touch);
 ```
 
 This is not a testing hook bolted on the side — it is how the device frame on this site works, and
@@ -110,7 +110,7 @@ If you add controls to an application that uses this library, hold to the same t
 
 1. **Never make hover the only signal.** Pair it with a border, a fill, a focus ring — something a
    finger can see.
-2. **Gate hover styles on `:pointer`.** The pseudo-class is on every Kit control; put the same rule
-   on yours by reading `KitAdaptive.ResolveInputMode(this)`.
+2. **Gate hover styles on `:pointer`.** The pseudo-class is on every Millwork control; put the same rule
+   on yours by reading `MillworkAdaptive.ResolveInputMode(this)`.
 3. **Switch on width, not on OS.** If you find yourself writing `#if ANDROID` in a view, the thing
    you actually mean is almost always `Compact`.

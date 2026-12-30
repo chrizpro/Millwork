@@ -2,8 +2,8 @@
 
 A wrapping grid of color swatches, one of which can be selected.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ColorPalette : ListBox
@@ -33,10 +33,10 @@ The items are Color values.
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `DefaultColors` <span class="kit-access">static</span> | `IReadOnlyList<Color>` | Sixteen colors that cover the wheel, plus black, gray and white. |
+| `DefaultColors` <span class="millwork-access">static</span> | `IReadOnlyList<Color>` | Sixteen colors that cover the wheel, plus black, gray and white. |
 | `SelectedColor` | `Color?` | The selected swatch, or null when the current color is not one of them. Binds two-way. |
 
 ## See also
 
 - [ColorPicker component](/components/color-picker)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

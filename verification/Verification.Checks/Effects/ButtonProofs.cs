@@ -3,13 +3,13 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
-using AvaloniaControls.Kit.Primitives;
-using Button = AvaloniaControls.Kit.Controls.Button;
-using CheckBox = AvaloniaControls.Kit.Controls.CheckBox;
-using RadioButton = AvaloniaControls.Kit.Controls.RadioButton;
+using Millwork.Controls;
+using Millwork.Primitives;
+using Button = Millwork.Controls.Button;
+using CheckBox = Millwork.Controls.CheckBox;
+using RadioButton = Millwork.Controls.RadioButton;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {

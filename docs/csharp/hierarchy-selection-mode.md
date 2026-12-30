@@ -2,8 +2,8 @@
 
 What choosing a node of a `HierarchyModel` selects.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum HierarchySelectionMode
@@ -28,4 +28,4 @@ public enum HierarchySelectionMode
 ## See also
 
 - [TreeSelect component](/components/tree-select)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

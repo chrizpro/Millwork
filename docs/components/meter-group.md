@@ -11,12 +11,12 @@ where [Progress](/components/progress) answers "how far along is it?".
 <Example example="meter-group" poster="/snapshots/fig-meter-group-light.png" posterDark="/snapshots/fig-meter-group-dark.png" :height="560" caption="Change the values, the whole, the legend and the thickness." />
 
 ```xml
-<kit:MeterGroup Maximum="128" ValueSuffix=" GB">
-  <kit:MeterItem Label="Apps" Value="34" />
-  <kit:MeterItem Label="Photos" Value="28" />
-  <kit:MeterItem Label="Music" Value="12" />
-  <kit:MeterItem Label="System" Value="18" />
-</kit:MeterGroup>
+<mw:MeterGroup Maximum="128" ValueSuffix=" GB">
+  <mw:MeterItem Label="Apps" Value="34" />
+  <mw:MeterItem Label="Photos" Value="28" />
+  <mw:MeterItem Label="Music" Value="12" />
+  <mw:MeterItem Label="System" Value="18" />
+</mw:MeterGroup>
 ```
 
 Each `MeterItem` has a `Label`, a `Value` and an optional `Brush`. Segments run along the bar in the order they are
@@ -37,10 +37,10 @@ own total.
 label, formatted with `ValueFormat` and followed by `ValueSuffix`.
 
 ```xml
-<kit:MeterGroup Orientation="Vertical" LegendPlacement="End" Thickness="14" ShowValues="False" Height="160">
-  <kit:MeterItem Label="Rent" Value="40" />
-  <kit:MeterItem Label="Food" Value="25" />
-</kit:MeterGroup>
+<mw:MeterGroup Orientation="Vertical" LegendPlacement="End" Thickness="14" ShowValues="False" Height="160">
+  <mw:MeterItem Label="Rent" Value="40" />
+  <mw:MeterItem Label="Food" Value="25" />
+</mw:MeterGroup>
 ```
 
 ### Thickness and gaps
@@ -93,13 +93,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|MeterGroup`. A name with a colon is a state: add it to the type, as in `kit|MeterGroup:vertical`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|MeterGroup`. A name with a colon is a state: add it to the type, as in `mw|MeterGroup:vertical`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushSurfaceVariant` | The empty part of the bar. |
-| `KitBrushPrimary`, `KitBrushSuccess`, `KitBrushWarning`, `KitBrushDanger`, `KitBrushInfo` | The default segment colors, in that order. |
-| `KitBrushForegroundMuted` | The values in the legend. |
+| `MillworkBrushSurfaceVariant` | The empty part of the bar. |
+| `MillworkBrushPrimary`, `MillworkBrushSuccess`, `MillworkBrushWarning`, `MillworkBrushDanger`, `MillworkBrushInfo` | The default segment colors, in that order. |
+| `MillworkBrushForegroundMuted` | The values in the legend. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -113,12 +113,12 @@ Style the control through its type, `kit|MeterGroup`. A name with a colon is a s
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | The fourth item. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | The values in the legend. |
-| `KitBrushInfo` | The fifth item. |
-| `KitBrushPrimary` | The first item, unless it has a `Brush`. |
-| `KitBrushSuccess` | The second item. |
-| `KitBrushSurfaceVariant` | The empty part of the bar. |
-| `KitBrushWarning` | The third item. |
-| `KitFontSizeMd` | Text size. |
+| `MillworkBrushDanger` | The fourth item. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | The values in the legend. |
+| `MillworkBrushInfo` | The fifth item. |
+| `MillworkBrushPrimary` | The first item, unless it has a `Brush`. |
+| `MillworkBrushSuccess` | The second item. |
+| `MillworkBrushSurfaceVariant` | The empty part of the bar. |
+| `MillworkBrushWarning` | The third item. |
+| `MillworkFontSizeMd` | Text size. |

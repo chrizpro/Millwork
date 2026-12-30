@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls">
+  <ControlTheme x:Key="{x:Type mw:Sparkline}" TargetType="mw:Sparkline">
+    <Setter Property="Stroke" Value="{DynamicResource MillworkBrushPrimary}" />
+    <Setter Property="Fill" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+    <Setter Property="Width" Value="128" />
+    <Setter Property="Height" Value="40" />
+  </ControlTheme>
+</ResourceDictionary>

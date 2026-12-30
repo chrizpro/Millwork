@@ -1,16 +1,16 @@
-// Editable consumer examples for AvaloniaControls.Kit.Controls.PieChart.
+// Editable consumer examples for Millwork.Controls.PieChart.
 // Generated once from the installed NuGet API. Regeneration overwrites this file.
 #nullable enable
 #pragma warning disable CS0618, CS8625, CS8600, CS8601, CS8602, CS8603, CS8604
 using Avalonia;
 using Avalonia.Controls;
-using AvaloniaControls.Verification;
-namespace AvaloniaControls.Verification.Pages;
+using Millwork.Verification;
+namespace Millwork.Verification.Pages;
 public static class PieChartCases
 {
     public static object Create()
     {
-        var control = new global::AvaloniaControls.Kit.Controls.PieChart();
+        var control = new global::Millwork.Controls.PieChart();
         SampleSetup.Initialize(control);
         return control;
     }
@@ -20,163 +20,163 @@ public static class PieChartCases
 
         // ChartBase.Accent
         yield return new(
-            "Accent/0", "Accent", "Kit Assignment",
+            "Accent/0", "Accent", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Accent = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Accent = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Accent);
+            o => { ((global::Millwork.Controls.PieChart)o).Accent = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.PieChart)o).Accent);
 
         // ChartBase.Accent
         yield return new(
-            "Accent/1", "Accent", "Kit Assignment",
+            "Accent/1", "Accent", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Accent = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Accent = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Accent);
+            o => { ((global::Millwork.Controls.PieChart)o).Accent = null; },
+            o => ((global::Millwork.Controls.PieChart)o).Accent);
 
         // ChartBase.CategoryLabels
         yield return new(
-            "CategoryLabels/0", "CategoryLabels", "Kit Assignment",
+            "CategoryLabels/0", "CategoryLabels", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.CategoryLabels = new global::System.Collections.Generic.List\u003Cglobal::System.String\u003E { \u0022Alpha\u0022, \u0022Beta\u0022, \u0022Gamma\u0022 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).CategoryLabels = new global::System.Collections.Generic.List<global::System.String> { "Alpha", "Beta", "Gamma" }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).CategoryLabels);
+            o => { ((global::Millwork.Controls.PieChart)o).CategoryLabels = new global::System.Collections.Generic.List<global::System.String> { "Alpha", "Beta", "Gamma" }; },
+            o => ((global::Millwork.Controls.PieChart)o).CategoryLabels);
 
         // ChartBase.DataItemsProvider
         yield return new(
-            "DataItemsProvider/0", "DataItemsProvider", "Kit Assignment",
+            "DataItemsProvider/0", "DataItemsProvider", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.DataItemsProvider = () =\u003E new global::System.Collections.Generic.List\u003Cglobal::AvaloniaControls.Kit.Controls.ChartDataItem\u003E { new global::AvaloniaControls.Kit.Controls.ChartDataItem(\u0022series\u0022, 0, \u0022Alpha\u0022, 5, new Avalonia.Point(20, 20)) };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataItemsProvider = () => new global::System.Collections.Generic.List<global::AvaloniaControls.Kit.Controls.ChartDataItem> { new global::AvaloniaControls.Kit.Controls.ChartDataItem("series", 0, "Alpha", 5, new Avalonia.Point(20, 20)) }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataItemsProvider);
+            "control.DataItemsProvider = () =\u003E new global::System.Collections.Generic.List\u003Cglobal::Millwork.Controls.ChartDataItem\u003E { new global::Millwork.Controls.ChartDataItem(\u0022series\u0022, 0, \u0022Alpha\u0022, 5, new Avalonia.Point(20, 20)) };",
+            o => { ((global::Millwork.Controls.PieChart)o).DataItemsProvider = () => new global::System.Collections.Generic.List<global::Millwork.Controls.ChartDataItem> { new global::Millwork.Controls.ChartDataItem("series", 0, "Alpha", 5, new Avalonia.Point(20, 20)) }; },
+            o => ((global::Millwork.Controls.PieChart)o).DataItemsProvider);
 
         // ChartBase.DataItemsProvider
         yield return new(
-            "DataItemsProvider/1", "DataItemsProvider", "Kit Assignment",
+            "DataItemsProvider/1", "DataItemsProvider", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataItemsProvider = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataItemsProvider = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataItemsProvider);
+            o => { ((global::Millwork.Controls.PieChart)o).DataItemsProvider = null; },
+            o => ((global::Millwork.Controls.PieChart)o).DataItemsProvider);
 
         // ChartBase.HighlightedItem
         yield return new(
-            "HighlightedItem/0", "HighlightedItem", "Kit Observe",
+            "HighlightedItem/0", "HighlightedItem", "Millwork Observe",
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HighlightedItem;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).HighlightedItem);
+            o => ((global::Millwork.Controls.PieChart)o).HighlightedItem);
 
         // PieChart.InnerRadiusRatio
         yield return new(
-            "InnerRadiusRatio/0", "InnerRadiusRatio", "Kit Assignment",
+            "InnerRadiusRatio/0", "InnerRadiusRatio", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.InnerRadiusRatio = 0.45d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).InnerRadiusRatio = 0.45d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).InnerRadiusRatio);
+            o => { ((global::Millwork.Controls.PieChart)o).InnerRadiusRatio = 0.45d; },
+            o => ((global::Millwork.Controls.PieChart)o).InnerRadiusRatio);
 
         // ChartBase.IsInteractive
         yield return new(
-            "IsInteractive/0", "IsInteractive", "Kit Assignment",
+            "IsInteractive/0", "IsInteractive", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsInteractive = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsInteractive = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsInteractive);
+            o => { ((global::Millwork.Controls.PieChart)o).IsInteractive = true; },
+            o => ((global::Millwork.Controls.PieChart)o).IsInteractive);
 
         // ChartBase.IsInteractive
         yield return new(
-            "IsInteractive/1", "IsInteractive", "Kit Assignment",
+            "IsInteractive/1", "IsInteractive", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsInteractive = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsInteractive = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsInteractive);
+            o => { ((global::Millwork.Controls.PieChart)o).IsInteractive = false; },
+            o => ((global::Millwork.Controls.PieChart)o).IsInteractive);
 
         // PieChart.Palette
         yield return new(
-            "Palette/0", "Palette", "Kit Assignment",
+            "Palette/0", "Palette", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Palette = new global::System.Collections.Generic.List\u003Cglobal::Avalonia.Media.IBrush\u003E { Avalonia.Media.Brushes.Coral };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Palette = new global::System.Collections.Generic.List<global::Avalonia.Media.IBrush> { Avalonia.Media.Brushes.Coral }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Palette);
+            o => { ((global::Millwork.Controls.PieChart)o).Palette = new global::System.Collections.Generic.List<global::Avalonia.Media.IBrush> { Avalonia.Media.Brushes.Coral }; },
+            o => ((global::Millwork.Controls.PieChart)o).Palette);
 
         // ChartBase.PlotPadding
         yield return new(
-            "PlotPadding/0", "PlotPadding", "Kit Assignment",
+            "PlotPadding/0", "PlotPadding", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.PlotPadding = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).PlotPadding = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).PlotPadding);
+            o => { ((global::Millwork.Controls.PieChart)o).PlotPadding = new Thickness(12); },
+            o => ((global::Millwork.Controls.PieChart)o).PlotPadding);
 
         // PieChart.SliceOutline
         yield return new(
-            "SliceOutline/0", "SliceOutline", "Kit Assignment",
+            "SliceOutline/0", "SliceOutline", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.SliceOutline = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).SliceOutline = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).SliceOutline);
+            o => { ((global::Millwork.Controls.PieChart)o).SliceOutline = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.PieChart)o).SliceOutline);
 
         // PieChart.SliceOutline
         yield return new(
-            "SliceOutline/1", "SliceOutline", "Kit Assignment",
+            "SliceOutline/1", "SliceOutline", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.SliceOutline = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).SliceOutline = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).SliceOutline);
+            o => { ((global::Millwork.Controls.PieChart)o).SliceOutline = null; },
+            o => ((global::Millwork.Controls.PieChart)o).SliceOutline);
 
         // PieChart.SliceOutlineThickness
         yield return new(
-            "SliceOutlineThickness/0", "SliceOutlineThickness", "Kit Assignment",
+            "SliceOutlineThickness/0", "SliceOutlineThickness", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.SliceOutlineThickness = 4d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).SliceOutlineThickness = 4d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).SliceOutlineThickness);
+            o => { ((global::Millwork.Controls.PieChart)o).SliceOutlineThickness = 4d; },
+            o => ((global::Millwork.Controls.PieChart)o).SliceOutlineThickness);
 
         // PieChart.StartAngle
         yield return new(
-            "StartAngle/0", "StartAngle", "Kit Assignment",
+            "StartAngle/0", "StartAngle", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.StartAngle = 35d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).StartAngle = 35d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).StartAngle);
+            o => { ((global::Millwork.Controls.PieChart)o).StartAngle = 35d; },
+            o => ((global::Millwork.Controls.PieChart)o).StartAngle);
 
         // ChartBase.TooltipFormatter
         yield return new(
-            "TooltipFormatter/0", "TooltipFormatter", "Kit Assignment",
+            "TooltipFormatter/0", "TooltipFormatter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TooltipFormatter = (arg0) =\u003E \u0022Sample callback result\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipFormatter = (arg0) => "Sample callback result"; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipFormatter);
+            o => { ((global::Millwork.Controls.PieChart)o).TooltipFormatter = (arg0) => "Sample callback result"; },
+            o => ((global::Millwork.Controls.PieChart)o).TooltipFormatter);
 
         // ChartBase.TooltipFormatter
         yield return new(
-            "TooltipFormatter/1", "TooltipFormatter", "Kit Assignment",
+            "TooltipFormatter/1", "TooltipFormatter", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TooltipFormatter = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipFormatter = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipFormatter);
+            o => { ((global::Millwork.Controls.PieChart)o).TooltipFormatter = null; },
+            o => ((global::Millwork.Controls.PieChart)o).TooltipFormatter);
 
         // ChartBase.TooltipMode
         yield return new(
-            "TooltipMode/0", "TooltipMode", "Kit Assignment",
+            "TooltipMode/0", "TooltipMode", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Item;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Item; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipMode);
+            "control.TooltipMode = global::Millwork.Controls.ChartTooltipMode.Item;",
+            o => { ((global::Millwork.Controls.PieChart)o).TooltipMode = global::Millwork.Controls.ChartTooltipMode.Item; },
+            o => ((global::Millwork.Controls.PieChart)o).TooltipMode);
 
         // ChartBase.TooltipMode
         yield return new(
-            "TooltipMode/1", "TooltipMode", "Kit Assignment",
+            "TooltipMode/1", "TooltipMode", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
-            "control.TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipMode = global::AvaloniaControls.Kit.Controls.ChartTooltipMode.Axis; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).TooltipMode);
+            "control.TooltipMode = global::Millwork.Controls.ChartTooltipMode.Axis;",
+            o => { ((global::Millwork.Controls.PieChart)o).TooltipMode = global::Millwork.Controls.ChartTooltipMode.Axis; },
+            o => ((global::Millwork.Controls.PieChart)o).TooltipMode);
 
         // ChartBase.Values
         yield return new(
-            "Values/0", "Values", "Kit Assignment",
+            "Values/0", "Values", "Millwork Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Values = new global::System.Collections.Generic.List\u003Cglobal::System.Double\u003E { 2d, 8d, 5d, 11d, 7d };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Values = new global::System.Collections.Generic.List<global::System.Double> { 2d, 8d, 5d, 11d, 7d }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Values);
+            o => { ((global::Millwork.Controls.PieChart)o).Values = new global::System.Collections.Generic.List<global::System.Double> { 2d, 8d, 5d, 11d, 7d }; },
+            o => ((global::Millwork.Controls.PieChart)o).Values);
 
         // StyledElement.ActualThemeVariant
         yield return new(
@@ -184,7 +184,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.ActualThemeVariant;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ActualThemeVariant);
+            o => ((global::Millwork.Controls.PieChart)o).ActualThemeVariant);
 
         // Visual.Bounds
         yield return new(
@@ -192,7 +192,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Bounds;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Bounds);
+            o => ((global::Millwork.Controls.PieChart)o).Bounds);
 
         // StyledElement.Classes
         yield return new(
@@ -200,103 +200,103 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Classes;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Classes);
+            o => ((global::Millwork.Controls.PieChart)o).Classes);
 
         // Visual.Clip
         yield return new(
             "Clip/0", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = Avalonia.Media.Geometry.Parse(\u0022M 0,0 L 24,0 L 12,24 Z\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Clip);
+            o => { ((global::Millwork.Controls.PieChart)o).Clip = Avalonia.Media.Geometry.Parse("M 0,0 L 24,0 L 12,24 Z"); },
+            o => ((global::Millwork.Controls.PieChart)o).Clip);
 
         // Visual.Clip
         yield return new(
             "Clip/1", "Clip", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Clip = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Clip = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Clip);
+            o => { ((global::Millwork.Controls.PieChart)o).Clip = null; },
+            o => ((global::Millwork.Controls.PieChart)o).Clip);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/0", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ClipToBounds = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.PieChart)o).ClipToBounds = true; },
+            o => ((global::Millwork.Controls.PieChart)o).ClipToBounds);
 
         // Visual.ClipToBounds
         yield return new(
             "ClipToBounds/1", "ClipToBounds", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ClipToBounds = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ClipToBounds = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ClipToBounds);
+            o => { ((global::Millwork.Controls.PieChart)o).ClipToBounds = false; },
+            o => ((global::Millwork.Controls.PieChart)o).ClipToBounds);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/0", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = \u0022Flyout content\u0022 } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.PieChart)o).ContextFlyout = new Avalonia.Controls.Flyout { Content = new Avalonia.Controls.TextBlock { Text = "Flyout content" } }; },
+            o => ((global::Millwork.Controls.PieChart)o).ContextFlyout);
 
         // Control.ContextFlyout
         yield return new(
             "ContextFlyout/1", "ContextFlyout", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextFlyout = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextFlyout = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextFlyout);
+            o => { ((global::Millwork.Controls.PieChart)o).ContextFlyout = null; },
+            o => ((global::Millwork.Controls.PieChart)o).ContextFlyout);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/0", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = \u0022Context action\u0022 } } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextMenu);
+            o => { ((global::Millwork.Controls.PieChart)o).ContextMenu = new Avalonia.Controls.ContextMenu { Items = { new Avalonia.Controls.MenuItem { Header = "Context action" } } }; },
+            o => ((global::Millwork.Controls.PieChart)o).ContextMenu);
 
         // Control.ContextMenu
         yield return new(
             "ContextMenu/1", "ContextMenu", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ContextMenu = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextMenu = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ContextMenu);
+            o => { ((global::Millwork.Controls.PieChart)o).ContextMenu = null; },
+            o => ((global::Millwork.Controls.PieChart)o).ContextMenu);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/0", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Cursor);
+            o => { ((global::Millwork.Controls.PieChart)o).Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand); },
+            o => ((global::Millwork.Controls.PieChart)o).Cursor);
 
         // InputElement.Cursor
         yield return new(
             "Cursor/1", "Cursor", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Cursor = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Cursor = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Cursor);
+            o => { ((global::Millwork.Controls.PieChart)o).Cursor = null; },
+            o => ((global::Millwork.Controls.PieChart)o).Cursor);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/0", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = new SampleRow(\u0022Beta\u0022, 42, \u0022Group B\u0022);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataContext);
+            o => { ((global::Millwork.Controls.PieChart)o).DataContext = new SampleRow("Beta", 42, "Group B"); },
+            o => ((global::Millwork.Controls.PieChart)o).DataContext);
 
         // StyledElement.DataContext
         yield return new(
             "DataContext/1", "DataContext", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.DataContext = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataContext = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataContext);
+            o => { ((global::Millwork.Controls.PieChart)o).DataContext = null; },
+            o => ((global::Millwork.Controls.PieChart)o).DataContext);
 
         // Control.DataTemplates
         yield return new(
@@ -304,7 +304,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DataTemplates;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).DataTemplates);
+            o => ((global::Millwork.Controls.PieChart)o).DataTemplates);
 
         // Layoutable.DesiredSize
         yield return new(
@@ -312,71 +312,71 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.DesiredSize;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).DesiredSize);
+            o => ((global::Millwork.Controls.PieChart)o).DesiredSize);
 
         // Visual.Effect
         yield return new(
             "Effect/0", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = new Avalonia.Media.BlurEffect { Radius = 2 };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Effect);
+            o => { ((global::Millwork.Controls.PieChart)o).Effect = new Avalonia.Media.BlurEffect { Radius = 2 }; },
+            o => ((global::Millwork.Controls.PieChart)o).Effect);
 
         // Visual.Effect
         yield return new(
             "Effect/1", "Effect", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Effect = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Effect = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Effect);
+            o => { ((global::Millwork.Controls.PieChart)o).Effect = null; },
+            o => ((global::Millwork.Controls.PieChart)o).Effect);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/0", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).FlowDirection);
+            o => { ((global::Millwork.Controls.PieChart)o).FlowDirection = global::Avalonia.Media.FlowDirection.LeftToRight; },
+            o => ((global::Millwork.Controls.PieChart)o).FlowDirection);
 
         // Visual.FlowDirection
         yield return new(
             "FlowDirection/1", "FlowDirection", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).FlowDirection);
+            o => { ((global::Millwork.Controls.PieChart)o).FlowDirection = global::Avalonia.Media.FlowDirection.RightToLeft; },
+            o => ((global::Millwork.Controls.PieChart)o).FlowDirection);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/0", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Focusable = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Focusable);
+            o => { ((global::Millwork.Controls.PieChart)o).Focusable = true; },
+            o => ((global::Millwork.Controls.PieChart)o).Focusable);
 
         // InputElement.Focusable
         yield return new(
             "Focusable/1", "Focusable", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Focusable = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Focusable = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Focusable);
+            o => { ((global::Millwork.Controls.PieChart)o).Focusable = false; },
+            o => ((global::Millwork.Controls.PieChart)o).Focusable);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/0", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate\u003CAvalonia.Controls.Control\u003E(() =\u003E new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) });",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.PieChart)o).FocusAdorner = new Avalonia.Controls.Templates.FuncTemplate<Avalonia.Controls.Control>(() => new Avalonia.Controls.Border { BorderBrush = Avalonia.Media.Brushes.Coral, BorderThickness = new Thickness(2) }); },
+            o => ((global::Millwork.Controls.PieChart)o).FocusAdorner);
 
         // Control.FocusAdorner
         yield return new(
             "FocusAdorner/1", "FocusAdorner", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.FocusAdorner = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).FocusAdorner = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).FocusAdorner);
+            o => { ((global::Millwork.Controls.PieChart)o).FocusAdorner = null; },
+            o => ((global::Millwork.Controls.PieChart)o).FocusAdorner);
 
         // InputElement.GestureRecognizers
         yield return new(
@@ -384,7 +384,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.GestureRecognizers;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).GestureRecognizers);
+            o => ((global::Millwork.Controls.PieChart)o).GestureRecognizers);
 
         // Visual.HasMirrorTransform
         yield return new(
@@ -392,47 +392,47 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.HasMirrorTransform;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).HasMirrorTransform);
+            o => ((global::Millwork.Controls.PieChart)o).HasMirrorTransform);
 
         // Layoutable.Height
         yield return new(
             "Height/0", "Height", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Height = 160d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Height = 160d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Height);
+            o => { ((global::Millwork.Controls.PieChart)o).Height = 160d; },
+            o => ((global::Millwork.Controls.PieChart)o).Height);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/0", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.PieChart)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/1", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left; },
+            o => ((global::Millwork.Controls.PieChart)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/2", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Center; },
+            o => ((global::Millwork.Controls.PieChart)o).HorizontalAlignment);
 
         // Layoutable.HorizontalAlignment
         yield return new(
             "HorizontalAlignment/3", "HorizontalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).HorizontalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Right; },
+            o => ((global::Millwork.Controls.PieChart)o).HorizontalAlignment);
 
         // Layoutable.IsArrangeValid
         yield return new(
@@ -440,7 +440,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsArrangeValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsArrangeValid);
+            o => ((global::Millwork.Controls.PieChart)o).IsArrangeValid);
 
         // InputElement.IsEffectivelyEnabled
         yield return new(
@@ -448,7 +448,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyEnabled;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsEffectivelyEnabled);
+            o => ((global::Millwork.Controls.PieChart)o).IsEffectivelyEnabled);
 
         // Visual.IsEffectivelyVisible
         yield return new(
@@ -456,23 +456,23 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsEffectivelyVisible;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsEffectivelyVisible);
+            o => ((global::Millwork.Controls.PieChart)o).IsEffectivelyVisible);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/0", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsEnabled = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsEnabled);
+            o => { ((global::Millwork.Controls.PieChart)o).IsEnabled = true; },
+            o => ((global::Millwork.Controls.PieChart)o).IsEnabled);
 
         // InputElement.IsEnabled
         yield return new(
             "IsEnabled/1", "IsEnabled", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsEnabled = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsEnabled = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsEnabled);
+            o => { ((global::Millwork.Controls.PieChart)o).IsEnabled = false; },
+            o => ((global::Millwork.Controls.PieChart)o).IsEnabled);
 
         // InputElement.IsFocused
         yield return new(
@@ -480,23 +480,23 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsFocused;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsFocused);
+            o => ((global::Millwork.Controls.PieChart)o).IsFocused);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/0", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsHitTestVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.PieChart)o).IsHitTestVisible = true; },
+            o => ((global::Millwork.Controls.PieChart)o).IsHitTestVisible);
 
         // InputElement.IsHitTestVisible
         yield return new(
             "IsHitTestVisible/1", "IsHitTestVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsHitTestVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsHitTestVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsHitTestVisible);
+            o => { ((global::Millwork.Controls.PieChart)o).IsHitTestVisible = false; },
+            o => ((global::Millwork.Controls.PieChart)o).IsHitTestVisible);
 
         // StyledElement.IsInitialized
         yield return new(
@@ -504,7 +504,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsInitialized;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsInitialized);
+            o => ((global::Millwork.Controls.PieChart)o).IsInitialized);
 
         // InputElement.IsKeyboardFocusWithin
         yield return new(
@@ -512,7 +512,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsKeyboardFocusWithin;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsKeyboardFocusWithin);
+            o => ((global::Millwork.Controls.PieChart)o).IsKeyboardFocusWithin);
 
         // Control.IsLoaded
         yield return new(
@@ -520,7 +520,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsLoaded;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsLoaded);
+            o => ((global::Millwork.Controls.PieChart)o).IsLoaded);
 
         // Layoutable.IsMeasureValid
         yield return new(
@@ -528,7 +528,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsMeasureValid;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsMeasureValid);
+            o => ((global::Millwork.Controls.PieChart)o).IsMeasureValid);
 
         // InputElement.IsPointerOver
         yield return new(
@@ -536,39 +536,39 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.IsPointerOver;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsPointerOver);
+            o => ((global::Millwork.Controls.PieChart)o).IsPointerOver);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/0", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsTabStop = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsTabStop);
+            o => { ((global::Millwork.Controls.PieChart)o).IsTabStop = true; },
+            o => ((global::Millwork.Controls.PieChart)o).IsTabStop);
 
         // InputElement.IsTabStop
         yield return new(
             "IsTabStop/1", "IsTabStop", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsTabStop = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsTabStop = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsTabStop);
+            o => { ((global::Millwork.Controls.PieChart)o).IsTabStop = false; },
+            o => ((global::Millwork.Controls.PieChart)o).IsTabStop);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/0", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsVisible = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsVisible);
+            o => { ((global::Millwork.Controls.PieChart)o).IsVisible = true; },
+            o => ((global::Millwork.Controls.PieChart)o).IsVisible);
 
         // Visual.IsVisible
         yield return new(
             "IsVisible/1", "IsVisible", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.IsVisible = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsVisible = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).IsVisible);
+            o => { ((global::Millwork.Controls.PieChart)o).IsVisible = false; },
+            o => ((global::Millwork.Controls.PieChart)o).IsVisible);
 
         // InputElement.KeyBindings
         yield return new(
@@ -576,47 +576,47 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.KeyBindings;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).KeyBindings);
+            o => ((global::Millwork.Controls.PieChart)o).KeyBindings);
 
         // Layoutable.Margin
         yield return new(
             "Margin/0", "Margin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Margin = new Thickness(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Margin = new Thickness(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Margin);
+            o => { ((global::Millwork.Controls.PieChart)o).Margin = new Thickness(12); },
+            o => ((global::Millwork.Controls.PieChart)o).Margin);
 
         // Layoutable.MaxHeight
         yield return new(
             "MaxHeight/0", "MaxHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxHeight = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).MaxHeight = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).MaxHeight);
+            o => { ((global::Millwork.Controls.PieChart)o).MaxHeight = 800d; },
+            o => ((global::Millwork.Controls.PieChart)o).MaxHeight);
 
         // Layoutable.MaxWidth
         yield return new(
             "MaxWidth/0", "MaxWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MaxWidth = 800d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).MaxWidth = 800d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).MaxWidth);
+            o => { ((global::Millwork.Controls.PieChart)o).MaxWidth = 800d; },
+            o => ((global::Millwork.Controls.PieChart)o).MaxWidth);
 
         // Layoutable.MinHeight
         yield return new(
             "MinHeight/0", "MinHeight", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinHeight = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).MinHeight = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).MinHeight);
+            o => { ((global::Millwork.Controls.PieChart)o).MinHeight = 0d; },
+            o => ((global::Millwork.Controls.PieChart)o).MinHeight);
 
         // Layoutable.MinWidth
         yield return new(
             "MinWidth/0", "MinWidth", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.MinWidth = 0d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).MinWidth = 0d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).MinWidth);
+            o => { ((global::Millwork.Controls.PieChart)o).MinWidth = 0d; },
+            o => ((global::Millwork.Controls.PieChart)o).MinWidth);
 
         // StyledElement.Name
         yield return new(
@@ -624,7 +624,7 @@ public static class PieChartCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new PieChart { Name = \u0022Name sample\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.PieChart { Name = "Name sample" }));
+            o => ((global::Millwork.Controls.PieChart)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.PieChart { Name = "Name sample" }));
 
         // StyledElement.Name
         yield return new(
@@ -632,7 +632,7 @@ public static class PieChartCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new PieChart { Name = \u0022\u0022 };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.PieChart { Name = "" }));
+            o => ((global::Millwork.Controls.PieChart)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.PieChart { Name = "" }));
 
         // StyledElement.Name
         yield return new(
@@ -640,31 +640,31 @@ public static class PieChartCases
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "new PieChart { Name = null };",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Name, () => SampleSetup.Prepared(new global::AvaloniaControls.Kit.Controls.PieChart { Name = null }));
+            o => ((global::Millwork.Controls.PieChart)o).Name, () => SampleSetup.Prepared(new global::Millwork.Controls.PieChart { Name = null }));
 
         // Visual.Opacity
         yield return new(
             "Opacity/0", "Opacity", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Opacity = 0.45d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Opacity = 0.45d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Opacity);
+            o => { ((global::Millwork.Controls.PieChart)o).Opacity = 0.45d; },
+            o => ((global::Millwork.Controls.PieChart)o).Opacity);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/0", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = Avalonia.Media.Brushes.Coral;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).OpacityMask);
+            o => { ((global::Millwork.Controls.PieChart)o).OpacityMask = Avalonia.Media.Brushes.Coral; },
+            o => ((global::Millwork.Controls.PieChart)o).OpacityMask);
 
         // Visual.OpacityMask
         yield return new(
             "OpacityMask/1", "OpacityMask", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.OpacityMask = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).OpacityMask = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).OpacityMask);
+            o => { ((global::Millwork.Controls.PieChart)o).OpacityMask = null; },
+            o => ((global::Millwork.Controls.PieChart)o).OpacityMask);
 
         // StyledElement.Parent
         yield return new(
@@ -672,39 +672,39 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Parent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Parent);
+            o => ((global::Millwork.Controls.PieChart)o).Parent);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/0", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = new Avalonia.Media.RotateTransform(12);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).RenderTransform);
+            o => { ((global::Millwork.Controls.PieChart)o).RenderTransform = new Avalonia.Media.RotateTransform(12); },
+            o => ((global::Millwork.Controls.PieChart)o).RenderTransform);
 
         // Visual.RenderTransform
         yield return new(
             "RenderTransform/1", "RenderTransform", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransform = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).RenderTransform = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).RenderTransform);
+            o => { ((global::Millwork.Controls.PieChart)o).RenderTransform = null; },
+            o => ((global::Millwork.Controls.PieChart)o).RenderTransform);
 
         // Visual.RenderTransformOrigin
         yield return new(
             "RenderTransformOrigin/0", "RenderTransformOrigin", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).RenderTransformOrigin);
+            o => { ((global::Millwork.Controls.PieChart)o).RenderTransformOrigin = new Avalonia.RelativePoint(0.25, 0.75, Avalonia.RelativeUnit.Relative); },
+            o => ((global::Millwork.Controls.PieChart)o).RenderTransformOrigin);
 
         // StyledElement.Resources
         yield return new(
             "Resources/0", "Resources", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Resources = new Avalonia.Controls.ResourceDictionary { [\u0022VerificationAccent\u0022] = Avalonia.Media.Brushes.Coral };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Resources);
+            o => { ((global::Millwork.Controls.PieChart)o).Resources = new Avalonia.Controls.ResourceDictionary { ["VerificationAccent"] = Avalonia.Media.Brushes.Coral }; },
+            o => ((global::Millwork.Controls.PieChart)o).Resources);
 
         // StyledElement.StyleKey
         yield return new(
@@ -712,7 +712,7 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.StyleKey;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).StyleKey);
+            o => ((global::Millwork.Controls.PieChart)o).StyleKey);
 
         // StyledElement.Styles
         yield return new(
@@ -720,31 +720,31 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.Styles;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Styles);
+            o => ((global::Millwork.Controls.PieChart)o).Styles);
 
         // InputElement.TabIndex
         yield return new(
             "TabIndex/0", "TabIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.TabIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).TabIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).TabIndex);
+            o => { ((global::Millwork.Controls.PieChart)o).TabIndex = 0; },
+            o => ((global::Millwork.Controls.PieChart)o).TabIndex);
 
         // Control.Tag
         yield return new(
             "Tag/0", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = \u0022Beta\u0022;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Tag = "Beta"; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Tag);
+            o => { ((global::Millwork.Controls.PieChart)o).Tag = "Beta"; },
+            o => ((global::Millwork.Controls.PieChart)o).Tag);
 
         // Control.Tag
         yield return new(
             "Tag/1", "Tag", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Tag = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Tag = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Tag);
+            o => { ((global::Millwork.Controls.PieChart)o).Tag = null; },
+            o => ((global::Millwork.Controls.PieChart)o).Tag);
 
         // StyledElement.TemplatedParent
         yield return new(
@@ -752,107 +752,107 @@ public static class PieChartCases
             "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable.",
             "var observed = control.TemplatedParent;",
             o => {  },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).TemplatedParent);
+            o => ((global::Millwork.Controls.PieChart)o).TemplatedParent);
 
         // StyledElement.Theme
         yield return new(
             "Theme/0", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = SampleData.Theme((Avalonia.StyledElement)control);",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Theme);
+            o => { ((global::Millwork.Controls.PieChart)o).Theme = SampleData.Theme((Avalonia.StyledElement)o); },
+            o => ((global::Millwork.Controls.PieChart)o).Theme);
 
         // StyledElement.Theme
         yield return new(
             "Theme/1", "Theme", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Theme = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Theme = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Theme);
+            o => { ((global::Millwork.Controls.PieChart)o).Theme = null; },
+            o => ((global::Millwork.Controls.PieChart)o).Theme);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/0", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } };",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Transitions);
+            o => { ((global::Millwork.Controls.PieChart)o).Transitions = new Avalonia.Animation.Transitions { new Avalonia.Animation.DoubleTransition { Property = Avalonia.Visual.OpacityProperty, Duration = TimeSpan.FromMilliseconds(400) } }; },
+            o => ((global::Millwork.Controls.PieChart)o).Transitions);
 
         // Animatable.Transitions
         yield return new(
             "Transitions/1", "Transitions", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Transitions = null;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Transitions = null; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Transitions);
+            o => { ((global::Millwork.Controls.PieChart)o).Transitions = null; },
+            o => ((global::Millwork.Controls.PieChart)o).Transitions);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/0", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = true;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).UseLayoutRounding = true; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.PieChart)o).UseLayoutRounding = true; },
+            o => ((global::Millwork.Controls.PieChart)o).UseLayoutRounding);
 
         // Layoutable.UseLayoutRounding
         yield return new(
             "UseLayoutRounding/1", "UseLayoutRounding", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.UseLayoutRounding = false;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).UseLayoutRounding = false; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).UseLayoutRounding);
+            o => { ((global::Millwork.Controls.PieChart)o).UseLayoutRounding = false; },
+            o => ((global::Millwork.Controls.PieChart)o).UseLayoutRounding);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/0", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch; },
+            o => ((global::Millwork.Controls.PieChart)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/1", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Top; },
+            o => ((global::Millwork.Controls.PieChart)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/2", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Center; },
+            o => ((global::Millwork.Controls.PieChart)o).VerticalAlignment);
 
         // Layoutable.VerticalAlignment
         yield return new(
             "VerticalAlignment/3", "VerticalAlignment", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).VerticalAlignment);
+            o => { ((global::Millwork.Controls.PieChart)o).VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Bottom; },
+            o => ((global::Millwork.Controls.PieChart)o).VerticalAlignment);
 
         // Layoutable.Width
         yield return new(
             "Width/0", "Width", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.Width = 280d;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).Width = 280d; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).Width);
+            o => { ((global::Millwork.Controls.PieChart)o).Width = 280d; },
+            o => ((global::Millwork.Controls.PieChart)o).Width);
 
         // Visual.ZIndex
         yield return new(
             "ZIndex/0", "ZIndex", "Inherited Assignment",
             "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.",
             "control.ZIndex = 0;",
-            o => { ((global::AvaloniaControls.Kit.Controls.PieChart)o).ZIndex = 0; },
-            o => ((global::AvaloniaControls.Kit.Controls.PieChart)o).ZIndex);
+            o => { ((global::Millwork.Controls.PieChart)o).ZIndex = 0; },
+            o => ((global::Millwork.Controls.PieChart)o).ZIndex);
     }
     public static void WireEvents(object instance, Action<string> log)
     {
-        var control = (global::AvaloniaControls.Kit.Controls.PieChart)instance;
+        var control = (global::Millwork.Controls.PieChart)instance;
         control.HighlightChanged += (arg0, arg1) => log("HighlightChanged");
         control.ItemActivated += (arg0, arg1) => log("ItemActivated");
         control.DataChanged += (arg0, arg1) => log("DataChanged");

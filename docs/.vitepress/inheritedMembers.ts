@@ -3,7 +3,7 @@ import data from './inheritedMembers.json' with { type: 'json' }
 /**
  * Completes the tables of a class page with the members it inherits from Avalonia.
  *
- * As in the .NET reference, a class page lists everything the class has. A hundred Kit classes inherit the same couple of
+ * As in the .NET reference, a class page lists everything the class has. A hundred Millwork classes inherit the same couple of
  * hundred members from Avalonia, so those are kept once, in inheritedMembers.json, and merged in while the site is built.
  * The documentation tests write that file. The search index reads the page as it is on disk, without the merged rows, so
  * searching for "Background" does not return a hundred class pages.
@@ -56,7 +56,7 @@ export function mergeInherited(page: string): string {
 
 /** Puts the choice of which members to show above the first table, on a page that inherits any. */
 function addFilter(page: string): string {
-  if (!page.includes('class="kit-from')) return page
+  if (!page.includes('class="millwork-from')) return page
   const text = page.replaceAll('\r\n', '\n')
   const first = order.map(name => text.indexOf(`\n## ${name}\n`)).filter(index => index >= 0).sort((a, b) => a - b)[0]
   return `${text.slice(0, first)}\n<MemberFilter />\n${text.slice(first)}`
@@ -64,7 +64,7 @@ function addFilter(page: string): string {
 
 export function inheritedMembers() {
   return {
-    name: 'kit-inherited-members',
+    name: 'millwork-inherited-members',
     enforce: 'pre' as const,
     transform(code: string, id: string) {
       return /\/csharp\/[^/]+\.md$/.test(id) ? mergeInherited(code) : undefined

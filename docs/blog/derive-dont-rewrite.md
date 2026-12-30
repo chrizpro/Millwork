@@ -23,7 +23,7 @@ only what is genuinely new — the template, and the one behavior the base class
 | --- | --- | --- |
 | `Button`, `CheckBox`, `RadioButton`, `Slider` | the framework's own | Variants, sizes, loading state, a template |
 | `Dropdown` | `ComboBox` | Field furniture, a sheet instead of a popup on a phone |
-| `SplitButton`, `ContextMenu`, `MenuItem` | the framework's | A kit template and a destructive entry |
+| `SplitButton`, `ContextMenu`, `MenuItem` | the framework's | A Millwork template and a destructive entry |
 | `Tabs` | `TabControl` | A swipe between pages |
 | `Steps` | `TabControl` | An order: a step cannot be reached before the one in front of it |
 | `Carousel` | Avalonia's `Carousel` | A swipe, page dots, arrows and autoplay |
@@ -87,7 +87,7 @@ Deriving is not free.
   from `TabControl` is called `Steps`.
 - **Containers need care.** A control that derives from `ItemsControl` has to say what an item's
   container is (`CreateContainerForItemOverride` and `NeedsContainerOverride`), or it quietly builds
-  the framework's — and the kit's template never applies to the items.
+  the framework's — and Millwork's template never applies to the items.
 - **Your template must provide the parts the base class expects**, by name, or parts of it stop
   working. The list is on each page.
 
@@ -102,7 +102,7 @@ Assert.True(control is TemplatedControl { Template: not null }, $"{control.GetTy
 ```
 
 A control with no resolved theme keeps a null template and renders nothing — silently. The one theme
-file that did get left out of `KitTheme` hid for a while precisely because the controls it styled were
+file that did get left out of `MillworkTheme` hid for a while precisely because the controls it styled were
 not in that list yet; every control is added to it the moment it exists.
 
 *See also: [API design](/guide/api-design), and [Extending controls](/guide/extending-controls) for

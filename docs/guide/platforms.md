@@ -48,7 +48,7 @@ are.
 
 ::: tip The playground is the desktop app
 The playground embedded on each component page is the same project you run with
-`dotnet run --project AvaloniaControls.Desktop` — same AXAML, same controls, same renderer, compiled
+`dotnet run --project Millwork.Playground.Desktop` — same AXAML, same controls, same renderer, compiled
 to WebAssembly. It is not a web reimplementation, so what you click here is what you get on the
 desktop.
 :::
@@ -78,8 +78,8 @@ dotnet test
 Figures land in `docs/public/snapshots`, review images in `artifacts/snapshots`. Beyond that:
 
 ```sh
-dotnet run --project AvaloniaControls.Desktop   # desktop
-dotnet run --project AvaloniaControls.Browser   # WebAssembly, served locally
+dotnet run --project Millwork.Playground.Desktop   # desktop
+dotnet run --project Millwork.Playground.Browser   # WebAssembly, served locally
 ```
 
 The Android and iOS heads build the same shared project and are worth a run before a release,

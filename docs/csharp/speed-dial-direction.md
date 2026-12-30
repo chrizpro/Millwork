@@ -2,8 +2,8 @@
 
 Which way a `SpeedDial` opens its actions.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SpeedDialDirection
@@ -14,7 +14,7 @@ public enum SpeedDialDirection
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new SpeedDial { Direction = SpeedDialDirection.Up };
 ```
@@ -34,4 +34,4 @@ var control = new SpeedDial { Direction = SpeedDialDirection.Up };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

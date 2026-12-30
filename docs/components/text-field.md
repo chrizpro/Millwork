@@ -14,7 +14,7 @@ For several lines, use a [Text Area](/components/text-area). There are also fiel
 ### Basic use
 
 ```xml
-<kit:TextField Label="Name" Text="{Binding Name}" HelperText="Shown to your team" IsClearable="True" />
+<mw:TextField Label="Name" Text="{Binding Name}" HelperText="Shown to your team" IsClearable="True" />
 ```
 
 <Example example="text-field" poster="/snapshots/fig-text-field-variants-light.png" posterDark="/snapshots/fig-text-field-variants-dark.png" :height="360" caption="The same native editing, selection, IME and keyboard behavior is retained from Avalonia TextBox." />
@@ -27,16 +27,16 @@ For several lines, use a [Text Area](/components/text-area). There are also fiel
 <Figure src="/snapshots/fig-text-field-validation-light.png" dark="/snapshots/fig-text-field-validation-dark.png" alt="A field in its error state beside a disabled field" />
 
 ```xml
-<kit:TextField Label="Email"
-               Text="{Binding Email}"
-               HelperText="We never share it"
-               ErrorText="{Binding EmailError}" />
+<mw:TextField Label="Email"
+              Text="{Binding Email}"
+              HelperText="We never share it"
+              ErrorText="{Binding EmailError}" />
 ```
 
 When `ErrorText` has a value, the field turns red and shows it in place of the helper text. You can also leave this to a rule:
 
 ```xml
-<kit:TextField Label="Email" kit:Validation.Rule="required|email" />
+<mw:TextField Label="Email" mw:Validation.Rule="required|email" />
 ```
 
 See [Validation](/validation/) for the rules, and for forms.
@@ -46,7 +46,7 @@ See [Validation](/validation/) for the rules, and for forms.
 <Figure src="/snapshots/fig-text-field-flushed-light.png" dark="/snapshots/fig-text-field-flushed-dark.png" alt="Flushed text fields: empty, with a value, with helper text, with an error, a password field and a dropdown, each with only a line under the text" />
 
 ```xml
-<kit:TextField Label="Name" Variant="Flushed" Text="{Binding Name}" />
+<mw:TextField Label="Name" Variant="Flushed" Text="{Binding Name}" />
 ```
 
 `Variant` is `Outlined`, `Filled` or `Flushed`. A flushed field has only a line under the text. Use it inside a card or a
@@ -63,27 +63,27 @@ table, where a box would be too much. The other fields and the [Dropdown](/compo
 <Example example="password-field" poster="/snapshots/fig-password-field-light.png" posterDark="/snapshots/fig-password-field-dark.png" :height="360" caption="Hidden, revealed, rejected and the filled treatment. Press Show to reveal the text." />
 
 ```xml
-<kit:TextField Label="Password" IsPassword="True" Text="{Binding Password}" />
+<mw:TextField Label="Password" IsPassword="True" Text="{Binding Password}" />
 ```
 
 `IsPassword` hides the text and keeps it from being copied. A button at the end shows it again, so that people can check what they
 typed. To use a checkbox of your own, turn the button off:
 
 ```xml
-<kit:TextField Label="Password" IsPassword="True" ShowRevealButton="False"
-               Text="{Binding Password}" IsPasswordRevealed="{Binding ShowPassword}" />
-<kit:CheckBox Content="Show password" IsChecked="{Binding ShowPassword}" />
+<mw:TextField Label="Password" IsPassword="True" ShowRevealButton="False"
+              Text="{Binding Password}" IsPasswordRevealed="{Binding ShowPassword}" />
+<mw:CheckBox Content="Show password" IsChecked="{Binding ShowPassword}" />
 ```
 
 To ask for the same password twice, use the `matches` rule on the second field:
-`kit:Validation.Rule="required|matches:Password"`.
+`mw:Validation.Rule="required|matches:Password"`.
 
 ### Character count
 
 <Figure src="/snapshots/fig-text-field-extras-light.png" dark="/snapshots/fig-text-field-extras-dark.png" alt="Text fields with a character counter, one over its limit in red, and masked phone and card number fields" />
 
 ```xml
-<kit:TextField Label="Bio" MaxLength="80" ShowCharacterCount="True" />
+<mw:TextField Label="Bio" MaxLength="80" ShowCharacterCount="True" />
 ```
 
 `ShowCharacterCount` shows "17 / 80" when `MaxLength` is set.
@@ -91,7 +91,7 @@ To ask for the same password twice, use the `matches` rule on the second field:
 ### Mask
 
 ```xml
-<kit:TextField Label="Phone" Mask="(000) 000-0000" />
+<mw:TextField Label="Phone" Mask="(000) 000-0000" />
 ```
 
 `Mask` formats the text while people type. `0` is a digit, `A` is a letter and `*` is either. Other characters are filled
@@ -130,7 +130,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `ShowRevealButton` | `bool` | `true` | Shows the Show and Hide button in a password field. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. |
 | `SubmitOnEnter` | `bool` | `false` | Whether Enter invokes Submit instead of being ignored. |
-| `Text` | `string?` | `null` | The text in the field. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `Text` | `string?` | `null` | The text in the field. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 | `TrailingContent` | `object?` | `null` | Content after the editor. Action controls retain their own keyboard focus. |
 | `TrailingContentTemplate` | `IDataTemplate?` | `null` | How the content at the end is drawn. |
 | `UnmaskedText` | `string` | — | The text without the mask's literal characters. |
@@ -153,19 +153,19 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- |
 | `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. |
 | `Submitted` | `EventArgs` | Raised when Submit is invoked. |
-| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 | `RevealChanged` | `EventArgs` | Raised after a password field's reveal state changes. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|TextField`. A name with a colon is a state: add it to the type, as in `kit|TextField:clearable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|TextField`. A name with a colon is a state: add it to the type, as in `mw|TextField:clearable`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:show-count`, `:over-limit` | Pseudo-classes for the character counter. |
-| `KitBrushPrimaryText` | The Show and Hide button of a password field. |
+| `MillworkBrushPrimaryText` | The Show and Hide button of a password field. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -190,22 +190,22 @@ Style the control through its type, `kit|TextField`. A name with a colon is a st
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
-| `KitBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
-| `KitBrushDisabledForeground` | Text in `:disabled`. |
-| `KitBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the label. |
-| `KitBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
-| `KitBrushOutline` | Border. |
-| `KitBrushOutlineStrong` | Border in `:field-flushed`. |
-| `KitBrushPrimaryText` | Text of the reveal button. |
-| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
-| `KitBorderThin` | Border thickness. |
-| `KitControlHeightLg` | Minimum height in `:large`. |
-| `KitControlHeightMd` | Minimum height. |
-| `KitControlHeightSm` | Minimum height in `:small`. |
-| `KitFontSizeLg` | Text size in `:large`. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
-| `KitRadiusMd` | Corners. |
+| `MillworkBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
+| `MillworkBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
+| `MillworkBrushDisabledForeground` | Text in `:disabled`. |
+| `MillworkBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the label. |
+| `MillworkBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
+| `MillworkBrushOutline` | Border. |
+| `MillworkBrushOutlineStrong` | Border in `:field-flushed`. |
+| `MillworkBrushPrimaryText` | Text of the reveal button. |
+| `MillworkBrushSurfaceVariant` | Background in `:field-filled`. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkControlHeightLg` | Minimum height in `:large`. |
+| `MillworkControlHeightMd` | Minimum height. |
+| `MillworkControlHeightSm` | Minimum height in `:small`. |
+| `MillworkFontSizeLg` | Text size in `:large`. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
+| `MillworkRadiusMd` | Corners. |

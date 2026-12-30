@@ -1,15 +1,15 @@
 <fw:SkyPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-            xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:themes="using:Fairweather.Themes" xmlns:sky="using:Fairweather.Sky"
+            xmlns:mw="urn:millwork" xmlns:fw="using:Fairweather.Controls" xmlns:themes="using:Fairweather.Themes" xmlns:sky="using:Fairweather.Sky"
             x:Class="Fairweather.Pages.WardrobePage" x:DataType="themes:Wardrobe" Lead="Everything in this building wears the same clothes. Here is where they get changed, on everyone at once.">
   <fw:SkyPage.Actions>
-    <kit:Button Name="Undress" Classes="sky" Content="As it was" Icon="{fw:Icon rotate-ccw}" />
+    <mw:Button Name="Undress" Classes="sky" Content="As it was" Icon="{fw:Icon rotate-ccw}" />
   </fw:SkyPage.Actions>
   <fw:SkyPage.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceInclude Source="/Themes/Costumes.axaml" /></ResourceDictionary.MergedDictionaries></ResourceDictionary></fw:SkyPage.Resources>
   <fw:SkyPage.Styles>
-    <Style Selector="Border.swatch"><Setter Property="CornerRadius" Value="{DynamicResource KitRadiusMd}" /><Setter Property="Height" Value="62" /><Setter Property="Padding" Value="12,8" /><Setter Property="BorderThickness" Value="1" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" /></Style>
-    <Style Selector="kit|Button.sample"><Setter Property="Margin" Value="0,0,10,10" /></Style>
+    <Style Selector="Border.swatch"><Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" /><Setter Property="Height" Value="62" /><Setter Property="Padding" Value="12,8" /><Setter Property="BorderThickness" Value="1" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" /></Style>
+    <Style Selector="mw|Button.sample"><Setter Property="Margin" Value="0,0,10,10" /></Style>
     <!-- A text field dressed as letter paper, by class alone. -->
-    <Style Selector="kit|TextField.paper"><Setter Property="Variant" Value="Flushed" /><Setter Property="FontFamily" Value="{StaticResource Display}" /><Setter Property="FontSize" Value="24" /><Setter Property="MinHeight" Value="52" /></Style>
+    <Style Selector="mw|TextField.paper"><Setter Property="Variant" Value="Flushed" /><Setter Property="FontFamily" Value="{StaticResource Display}" /><Setter Property="FontSize" Value="24" /><Setter Property="MinHeight" Value="52" /></Style>
     <Style Selector="fw|ShyButton"><Setter Property="Transitions"><Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.28" Easing="BackEaseOut" /></Transitions></Setter></Style>
   </fw:SkyPage.Styles>
   <StackPanel Spacing="48">
@@ -17,57 +17,57 @@
       <Border Classes="tray">
         <StackPanel Spacing="22">
           <TextBlock Classes="h2" Text="Dye the whole place" />
-          <kit:Switch Content="Dress to match the sky" IsChecked="{Binding FollowsSky, Mode=TwoWay}" HorizontalAlignment="Stretch" />
-          <kit:ColorPicker Name="Dye" IsAlphaEnabled="False" ShowPalette="True" />
+          <mw:Switch Content="Dress to match the sky" IsChecked="{Binding FollowsSky, Mode=TwoWay}" HorizontalAlignment="Stretch" />
+          <mw:ColorPicker Name="Dye" IsAlphaEnabled="False" ShowPalette="True" />
           <TextBlock Name="Verdict" Classes="muted" />
-          <kit:Slider Label="Roundness" Minimum="0" Maximum="2.4" SmallChange="0.1" Value="{Binding Roundness, Mode=TwoWay}" ShowValue="True" HelperText="From filing cabinet to pebble." />
+          <mw:Slider Label="Roundness" Minimum="0" Maximum="2.4" SmallChange="0.1" Value="{Binding Roundness, Mode=TwoWay}" ShowValue="True" HelperText="From filing cabinet to pebble." />
         </StackPanel>
       </Border>
       <StackPanel Spacing="22">
-        <StackPanel Spacing="8"><TextBlock Classes="h2" Text="What came out of the wash" /><TextBlock Classes="muted" Text="These are the Kit's own tokens. Changing one restyles every control that uses it, on every page." /></StackPanel>
+        <StackPanel Spacing="8"><TextBlock Classes="h2" Text="What came out of the wash" /><TextBlock Classes="muted" Text="These are Millwork's own tokens. Changing one restyles every control that uses it, on every page." /></StackPanel>
         <UniformGrid Name="Swatches" Columns="4" ColumnSpacing="10" RowSpacing="10" />
         <WrapPanel Name="Buttons" />
         <fw:Row Weights="1,1" Gap="18" StackBelow="520">
-          <kit:TextField Label="A field" Watermark="Type in the new trousers" IsClearable="True" HelperText="Same field, whatever the color." />
-          <kit:Dropdown Name="Pick" Label="A dropdown" SelectedIndex="0" HorizontalAlignment="Stretch" VerticalAlignment="Top" />
+          <mw:TextField Label="A field" Watermark="Type in the new trousers" IsClearable="True" HelperText="Same field, whatever the color." />
+          <mw:Dropdown Name="Pick" Label="A dropdown" SelectedIndex="0" HorizontalAlignment="Stretch" VerticalAlignment="Top" />
         </fw:Row>
-        <kit:Slider Value="40" ValueLabelMode="Always" AutomationProperties.Name="A slider" />
+        <mw:Slider Value="40" ValueLabelMode="Always" AutomationProperties.Name="A slider" />
       </StackPanel>
     </fw:Row>
 
     <StackPanel Spacing="20">
-      <StackPanel Spacing="8"><TextBlock Classes="h2" Text="Same person, other coat" /><TextBlock Classes="muted" MaxWidth="640" HorizontalAlignment="Left" Text="On the left, the Kit's control. On the right, the same control with its template replaced. They share a value, so whichever one you touch, both move." /></StackPanel>
+      <StackPanel Spacing="8"><TextBlock Classes="h2" Text="Same person, other coat" /><TextBlock Classes="muted" MaxWidth="640" HorizontalAlignment="Left" Text="On the left, Millwork's control. On the right, the same control with its template replaced. They share a value, so whichever one you touch, both move." /></StackPanel>
       <StackPanel Name="Pairs">
         <StackPanel.Styles>
-          <Style Selector="StackPanel#Pairs > Border"><Setter Property="Padding" Value="0,20" /><Setter Property="BorderThickness" Value="0,1,0,0" /><Setter Property="BorderBrush" Value="{DynamicResource KitBrushOutline}" /></Style>
+          <Style Selector="StackPanel#Pairs > Border"><Setter Property="Padding" Value="0,20" /><Setter Property="BorderThickness" Value="0,1,0,0" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" /></Style>
         </StackPanel.Styles>
-        <Border><UniformGrid Columns="2" ColumnSpacing="24"><kit:Switch Name="PlainSwitch" Content="Daytime" IsChecked="True" HorizontalAlignment="Left" VerticalAlignment="Center" /><kit:Switch Grid.Column="1" Theme="{StaticResource SkySwitch}" IsChecked="{Binding #PlainSwitch.IsChecked, Mode=TwoWay}" AutomationProperties.Name="Daytime, as a sky" /></UniformGrid></Border>
-        <Border><UniformGrid Columns="2" ColumnSpacing="24"><kit:CheckBox Name="PlainCheck" Content="Umbrella" IsChecked="True" VerticalAlignment="Center" /><kit:CheckBox Grid.Column="1" Theme="{StaticResource UmbrellaCheckBox}" Content="{Binding #PlainCheck.IsChecked, Converter={x:Static fw:Convert.Umbrella}}" IsChecked="{Binding #PlainCheck.IsChecked, Mode=TwoWay}" /></UniformGrid></Border>
-        <Border><UniformGrid Columns="2" ColumnSpacing="24"><kit:Rating Name="PlainRating" Value="3" HorizontalAlignment="Left" VerticalAlignment="Center" AutomationProperties.Name="Stars" /><kit:Rating Name="Drops" Grid.Column="1" Value="{Binding #PlainRating.Value, Mode=TwoWay}" Size="Large" ActiveBrush="{DynamicResource SkyBlue}" HorizontalAlignment="Left" AutomationProperties.Name="Raindrops" /></UniformGrid></Border>
-        <Border><UniformGrid Columns="2" ColumnSpacing="24"><kit:Dial Name="PlainDial" Maximum="360" Value="38" SmallChange="5" StartAngle="0" SweepAngle="360" FormatString="0" VerticalAlignment="Center" AutomationProperties.Name="Bearing" /><kit:Dial Grid.Column="1" Theme="{StaticResource CompassDial}" Maximum="360" SmallChange="5" StartAngle="0" SweepAngle="360" FormatString="0" Value="{Binding #PlainDial.Value, Mode=TwoWay}" AutomationProperties.Name="Bearing, as a compass" /></UniformGrid></Border>
-        <Border><UniformGrid Columns="2" ColumnSpacing="24"><kit:Button Name="PlainPress" Content="Make it rain" HorizontalAlignment="Left" VerticalAlignment="Center" /><kit:Button Name="CloudPress" Grid.Column="1" Theme="{StaticResource CloudButton}" Content="Make it rain" HorizontalAlignment="Left" /></UniformGrid></Border>
-        <Border><UniformGrid Columns="2" ColumnSpacing="24"><kit:TextField Name="PlainField" Text="Dear Tuesday" VerticalAlignment="Center" AutomationProperties.Name="Greeting" /><kit:TextField Grid.Column="1" Classes="paper" Text="{Binding #PlainField.Text, Mode=TwoWay}" AutomationProperties.Name="Greeting, on letter paper" /></UniformGrid></Border>
+        <Border><UniformGrid Columns="2" ColumnSpacing="24"><mw:Switch Name="PlainSwitch" Content="Daytime" IsChecked="True" HorizontalAlignment="Left" VerticalAlignment="Center" /><mw:Switch Grid.Column="1" Theme="{StaticResource SkySwitch}" IsChecked="{Binding #PlainSwitch.IsChecked, Mode=TwoWay}" AutomationProperties.Name="Daytime, as a sky" /></UniformGrid></Border>
+        <Border><UniformGrid Columns="2" ColumnSpacing="24"><mw:CheckBox Name="PlainCheck" Content="Umbrella" IsChecked="True" VerticalAlignment="Center" /><mw:CheckBox Grid.Column="1" Theme="{StaticResource UmbrellaCheckBox}" Content="{Binding #PlainCheck.IsChecked, Converter={x:Static fw:Convert.Umbrella}}" IsChecked="{Binding #PlainCheck.IsChecked, Mode=TwoWay}" /></UniformGrid></Border>
+        <Border><UniformGrid Columns="2" ColumnSpacing="24"><mw:Rating Name="PlainRating" Value="3" HorizontalAlignment="Left" VerticalAlignment="Center" AutomationProperties.Name="Stars" /><mw:Rating Name="Drops" Grid.Column="1" Value="{Binding #PlainRating.Value, Mode=TwoWay}" Size="Large" ActiveBrush="{DynamicResource SkyBlue}" HorizontalAlignment="Left" AutomationProperties.Name="Raindrops" /></UniformGrid></Border>
+        <Border><UniformGrid Columns="2" ColumnSpacing="24"><mw:Dial Name="PlainDial" Maximum="360" Value="38" SmallChange="5" StartAngle="0" SweepAngle="360" FormatString="0" VerticalAlignment="Center" AutomationProperties.Name="Bearing" /><mw:Dial Grid.Column="1" Theme="{StaticResource CompassDial}" Maximum="360" SmallChange="5" StartAngle="0" SweepAngle="360" FormatString="0" Value="{Binding #PlainDial.Value, Mode=TwoWay}" AutomationProperties.Name="Bearing, as a compass" /></UniformGrid></Border>
+        <Border><UniformGrid Columns="2" ColumnSpacing="24"><mw:Button Name="PlainPress" Content="Make it rain" HorizontalAlignment="Left" VerticalAlignment="Center" /><mw:Button Name="CloudPress" Grid.Column="1" Theme="{StaticResource CloudButton}" Content="Make it rain" HorizontalAlignment="Left" /></UniformGrid></Border>
+        <Border><UniformGrid Columns="2" ColumnSpacing="24"><mw:TextField Name="PlainField" Text="Dear Tuesday" VerticalAlignment="Center" AutomationProperties.Name="Greeting" /><mw:TextField Grid.Column="1" Classes="paper" Text="{Binding #PlainField.Text, Mode=TwoWay}" AutomationProperties.Name="Greeting, on letter paper" /></UniformGrid></Border>
       </StackPanel>
     </StackPanel>
 
     <fw:Row Weights="1,1">
       <Border Classes="tray">
         <StackPanel Spacing="20">
-          <StackPanel Spacing="8"><TextBlock Classes="h2" Text="Taught new habits" /><TextBlock Classes="muted" Text="These are subclasses. The Kit does the work, and each one changes a single thing." /></StackPanel>
-          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="A slider that dislikes the middle" /><kit:Slider Name="Drama" Maximum="10" Value="8" SmallChange="0.5" ShowValue="True" Label="Drama" /></StackPanel>
-          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="A dialog with separation anxiety" /><kit:Button Name="OpenStubborn" Variant="Outlined" Content="Open it" /></StackPanel>
+          <StackPanel Spacing="8"><TextBlock Classes="h2" Text="Taught new habits" /><TextBlock Classes="muted" Text="These are subclasses. Millwork does the work, and each one changes a single thing." /></StackPanel>
+          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="A slider that dislikes the middle" /><mw:Slider Name="Drama" Maximum="10" Value="8" SmallChange="0.5" ShowValue="True" Label="Drama" /></StackPanel>
+          <StackPanel Spacing="8"><TextBlock Classes="h3" Text="A dialog with separation anxiety" /><mw:Button Name="OpenStubborn" Variant="Outlined" Content="Open it" /></StackPanel>
           <StackPanel Spacing="8"><TextBlock Classes="h3" Text="A shy button" /><fw:ShyButton x:Name="Shy" Content="Press me" HorizontalAlignment="Left" /></StackPanel>
         </StackPanel>
       </Border>
       <Border Classes="tray">
         <StackPanel Spacing="20">
           <StackPanel Spacing="8"><TextBlock Classes="h2" Text="House language" /><TextBlock Classes="muted" Text="The words inside the controls belong to you as well. Open the date, or search for nobody." /></StackPanel>
-          <kit:SegmentedControl Name="Tongue" SelectedIndex="0"><kit:SegmentedControlItem Content="Plain" /><kit:SegmentedControlItem Content="At sea" /><kit:SegmentedControlItem Content="Very polite" /></kit:SegmentedControl>
-          <kit:ColorField Name="Flag" Label="Flag" RequireConfirmation="True" IsAlphaEnabled="False" />
-          <kit:DateTimeField Name="Sail" Label="Date of departure" UseCalendar="True" RequireConfirmation="True" />
-          <StackPanel Spacing="6"><TextBlock Classes="muted" FontSize="12" FontWeight="SemiBold" Text="Crew" /><kit:Autocomplete Name="Crew" Placeholder="Try zzz" AutomationProperties.Name="Crew" /></StackPanel>
-          <kit:Divider />
-          <kit:Switch Name="Still" Content="Less movement, please" HorizontalAlignment="Stretch" />
+          <mw:SegmentedControl Name="Tongue" SelectedIndex="0"><mw:SegmentedControlItem Content="Plain" /><mw:SegmentedControlItem Content="At sea" /><mw:SegmentedControlItem Content="Very polite" /></mw:SegmentedControl>
+          <mw:ColorField Name="Flag" Label="Flag" RequireConfirmation="True" IsAlphaEnabled="False" />
+          <mw:DateTimeField Name="Sail" Label="Date of departure" UseCalendar="True" RequireConfirmation="True" />
+          <StackPanel Spacing="6"><TextBlock Classes="muted" FontSize="12" FontWeight="SemiBold" Text="Crew" /><mw:Autocomplete Name="Crew" Placeholder="Try zzz" AutomationProperties.Name="Crew" /></StackPanel>
+          <mw:Divider />
+          <mw:Switch Name="Still" Content="Less movement, please" HorizontalAlignment="Stretch" />
         </StackPanel>
       </Border>
     </fw:Row>

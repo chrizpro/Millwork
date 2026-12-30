@@ -2,8 +2,8 @@
 
 Which item a chart event is about.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ChartItemEventArgs : EventArgs
@@ -34,4 +34,4 @@ public ChartItemEventArgs(ChartDataItem? item);
 ## See also
 
 - [LineChart component](/components/line-chart)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -41,14 +41,14 @@ changes:
 
 ## Any other control
 
-Point `kit:Validation.ValueProperty` at the property to judge:
+Point `mw:Validation.ValueProperty` at the property to judge:
 
 ```xml
-<kit:DataGrid ItemsSource="{Binding Orders}"
-              SelectionMode="Multiple"
-              kit:Validation.ValueProperty="{x:Static kit:DataGrid.SelectedItemProperty}"
-              kit:Validation.Rule="required"
-              kit:Validation.Name="An order" />
+<mw:DataGrid ItemsSource="{Binding Orders}"
+             SelectionMode="Multiple"
+             mw:Validation.ValueProperty="{x:Static mw:DataGrid.SelectedItemProperty}"
+             mw:Validation.Rule="required"
+             mw:Validation.Name="An order" />
 ```
 
 Any Avalonia property works, on any control. The value is read when a rule runs, and a change to
@@ -58,7 +58,7 @@ A control with no `ErrorText` shows its problem through the `invalid` class and 
 — [Messages and styling](/validation/messages#styling-an-invalid-control) shows how to put it on
 screen.
 
-A field of your own can show the message itself. Give it an `ErrorText` that adopts the Kit's shared
+A field of your own can show the message itself. Give it an `ErrorText` that adopts Millwork's shared
 definition, `FieldProperties.ErrorTextProperty.AddOwner<YourField>()`; a separate property that only
 has the same name is not used. See [FieldProperties](/csharp/field-properties).
 

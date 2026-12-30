@@ -1,0 +1,253 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls">
+
+    <!-- Toolbar buttons are small square icon buttons. Plain Buttons rather than mw:Button: they
+         are chrome inside another control, and should not inherit an emphasis ramp meant for the
+         actions on a page. -->
+    <ControlTheme x:Key="MillworkEditorToolTheme" TargetType="Button">
+        <Setter Property="Width" Value="30" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <!-- Not focusable, and this is load-bearing rather than a nicety. A formatting button
+             acts on the selection in the editor; taking focus makes the text box drop that
+             selection before the handler ever reads it, so every command silently falls back
+             to the word under the caret. -->
+        <Setter Property="Focusable" Value="False" />
+        <!-- The whole point of a formatting button is to act on the selection in the editor. Taking
+             focus would move the caret out of it first. -->
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="ToolRoot"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#ToolRoot">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#ToolRoot">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPressed}" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type mw:RichTextEditor}" TargetType="mw:RichTextEditor">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="MinWidth" Value="240" />
+
+        <Setter Property="Padding" Value="14,12" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Spacing="6">
+                    <TextBlock Name="PART_Label"
+                               IsVisible="False"
+                               Text="{TemplateBinding Label}"
+                               FontSize="{DynamicResource MillworkFontSizeSm}"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
+
+                    <Border Name="PART_Frame"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            ClipToBounds="True">
+                        <DockPanel LastChildFill="True">
+                            <Border Name="PART_Toolbar"
+                                    DockPanel.Dock="Top"
+                                    IsVisible="False"
+                                    Padding="6,5"
+                                    BorderBrush="{DynamicResource MillworkBrushOutline}"
+                                    BorderThickness="0,0,0,1"
+                                    Background="{DynamicResource MillworkBrushSurfaceSunken}">
+                                <WrapPanel ItemSpacing="2" LineSpacing="2">
+                                    <Button Name="PART_Bold" Content="B" FontWeight="Bold"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_Italic" Content="I" FontStyle="Italic"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_Strikethrough" Content="S"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_Code" Content="&#60;&#62;" FontSize="11"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_Heading" Content="H"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_Quote" Content="&#8221;"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_BulletList" Content="&#8226;&#8212;"  FontSize="11"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_NumberedList" Content="1." FontSize="11"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                    <Button Name="PART_Link" Content="&#128279;" FontSize="13"
+                                            Theme="{StaticResource MillworkEditorToolTheme}" />
+                                </WrapPanel>
+                            </Border>
+
+                            <Grid Name="PART_Split" ColumnDefinitions="*,Auto,*" RowDefinitions="*">
+                                <TextBox Name="PART_Editor"
+                                         Grid.Row="0" Grid.Column="0"
+                                         Text="{TemplateBinding Text, Mode=TwoWay}"
+                                         Watermark="{TemplateBinding Placeholder}"
+                                         IsReadOnly="{TemplateBinding IsReadOnly}"
+                                         AcceptsReturn="True"
+                                         AcceptsTab="True"
+                                         TextWrapping="Wrap"
+                                         MinLines="{TemplateBinding MinLines}"
+                                         VerticalAlignment="Stretch"
+                                         VerticalContentAlignment="Top"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Padding="{TemplateBinding Padding}"
+                                         FontFamily="Consolas, Menlo, monospace"
+                                         FontSize="{DynamicResource MillworkFontSizeSm}"
+                                         Foreground="{TemplateBinding Foreground}" />
+
+                                <Border Name="PART_Divider"
+                                        Grid.Row="0" Grid.Column="1"
+                                        IsVisible="False"
+                                        Width="1"
+                                        Background="{DynamicResource MillworkBrushOutline}" />
+
+                                <ScrollViewer Name="PART_PreviewHost"
+                                              Grid.Row="0" Grid.Column="2"
+                                              IsVisible="False"
+                                              ClipToBounds="True"
+                                              HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Auto">
+                                    <!-- The inset is a margin on the content, not padding on the
+                                         scroll viewer. Padding here does not reach the measure, so
+                                         a wrapped paragraph works out its line breaks against the
+                                         full width and then overflows the pane it is drawn in. -->
+                                    <!-- The outer padding is room for the scroll bar. -->
+                                    <Border Padding="0,0,6,0">
+                                        <ContentControl Name="PART_Preview"
+                                                        Margin="{TemplateBinding Padding}"
+                                                        Content="{TemplateBinding Preview}" />
+                                    </Border>
+                                </ScrollViewer>
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+
+                    <TextBlock Name="PART_Helper"
+                               IsVisible="False"
+                               FontSize="{DynamicResource MillworkFontSizeSm}"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource MillworkBrushForegroundSubtle}"
+                               Text="{TemplateBinding HelperText}" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- ======================= slots ======================= -->
+        <Style Selector="^:has-label /template/ TextBlock#PART_Label">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-helper /template/ TextBlock#PART_Helper">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:toolbar /template/ Border#PART_Toolbar">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <!-- Each button follows its own flag, so Tools="Bold,Italic" leaves a two-button toolbar
+             rather than a full one with seven dead controls on it. -->
+        <Style Selector="^ /template/ Button#PART_Bold">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.Bold}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_Italic">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.Italic}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_Strikethrough">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.Strikethrough}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_Code">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.Code}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_Heading">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.Heading}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_Quote">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.Quote}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_BulletList">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.BulletList}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_NumberedList">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.NumberedList}}" />
+        </Style>
+        <Style Selector="^ /template/ Button#PART_Link">
+            <Setter Property="IsVisible" Value="{Binding $parent[mw:RichTextEditor].Tools, Converter={x:Static mw:RichTextConverters.Link}}" />
+        </Style>
+
+        <!-- ======================= modes ======================= -->
+        <!-- Visibility only. Which cell each pane sits in, and whether the split is two columns or
+             two rows, is decided in code: Grid.ColumnDefinitions is a plain CLR property that no
+             setter can reach, and splitting the decision across a style and a method would be worse
+             than keeping all of it in one place. -->
+        <Style Selector="^:mode-preview /template/ TextBox#PART_Editor">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:mode-preview /template/ ScrollViewer#PART_PreviewHost">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:mode-split /template/ ScrollViewer#PART_PreviewHost">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:mode-split:stacked /template/ Border#PART_Divider">
+            <Setter Property="Width" Value="NaN" />
+            <Setter Property="Height" Value="1" />
+        </Style>
+        <Style Selector="^:mode-split /template/ Border#PART_Divider">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <!-- ======================= error ======================= -->
+        <Style Selector="^:error /template/ Border#PART_Frame">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" />
+        </Style>
+        <Style Selector="^:error /template/ TextBlock#PART_Helper">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
+            <Setter Property="Text" Value="{Binding $parent[mw:RichTextEditor].ErrorText}" />
+        </Style>
+        <Style Selector="^:error /template/ TextBlock#PART_Label">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
+        </Style>
+
+        <!-- ======================= adaptive ======================= -->
+        <!-- Two panes do not fit on a phone whatever the reader asked for, and the toolbar buttons
+             have to clear the touch floor. -->
+        <Style Selector="^:touch /template/ Button#PART_Bold,
+                         ^:touch /template/ Button#PART_Italic,
+                         ^:touch /template/ Button#PART_Strikethrough,
+                         ^:touch /template/ Button#PART_Code,
+                         ^:touch /template/ Button#PART_Heading,
+                         ^:touch /template/ Button#PART_Quote,
+                         ^:touch /template/ Button#PART_BulletList,
+                         ^:touch /template/ Button#PART_NumberedList,
+                         ^:touch /template/ Button#PART_Link">
+            <Setter Property="Width" Value="{DynamicResource MillworkTouchTargetMin}" />
+            <Setter Property="Height" Value="{DynamicResource MillworkTouchTargetMin}" />
+        </Style>
+
+    </ControlTheme>
+</ResourceDictionary>

@@ -3,8 +3,8 @@
 Represents a button with a primary action and a menu of related actions behind a chevron, such as
 Save with Save as and Save a copy beside it.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SplitButton : Avalonia.Controls.SplitButton
@@ -18,10 +18,10 @@ public class SplitButton : Avalonia.Controls.SplitButton
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
-using MenuFlyout = AvaloniaControls.Kit.Controls.MenuFlyout;
-using MenuItem = AvaloniaControls.Kit.Controls.MenuItem;
-using SplitButton = AvaloniaControls.Kit.Controls.SplitButton;
+using Millwork.Controls;
+using MenuFlyout = Millwork.Controls.MenuFlyout;
+using MenuItem = Millwork.Controls.MenuItem;
+using SplitButton = Millwork.Controls.SplitButton;
 
 var save = new SplitButton
 {
@@ -40,8 +40,8 @@ var save = new SplitButton
 
 ## Remarks
 
-`Command`, `Click`, `Flyout` and keyboard handling are Avalonia's. Give the `Flyout` a Kit `MenuFlyout`
-for a menu drawn in this library's style. Kit and Avalonia both define `SplitButton`; alias one when
+`Command`, `Click`, `Flyout` and keyboard handling are Avalonia's. Give the `Flyout` a Millwork `MenuFlyout`
+for a menu drawn in this library's style. Millwork and Avalonia both define `SplitButton`; alias one when
 both namespaces are imported.
 
 ## Constructors
@@ -71,4 +71,4 @@ both namespaces are imported.
 - [SplitButton component](/components/split-button)
 - [Button](/csharp/button)
 - [Class index](/csharp/classes)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

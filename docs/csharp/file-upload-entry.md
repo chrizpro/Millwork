@@ -2,8 +2,8 @@
 
 One file in a `FileUpload`: its name and size, and how its upload is going.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class FileUploadEntry : AvaloniaObject
@@ -16,7 +16,7 @@ public sealed class FileUploadEntry : AvaloniaObject
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new FileUpload();
 control.FilesAdded += (sender, e) =>
@@ -74,4 +74,4 @@ public FileUploadEntry(string name, long? size, IStorageFile? file = null);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

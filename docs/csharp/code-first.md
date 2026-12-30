@@ -5,27 +5,27 @@ you do not need application XAML to instantiate the controls or register those t
 
 ## Register the theme in C#
 
-`KitTheme` is a public `Styles` class in `AvaloniaControls.Kit.Themes`. Its constructor loads the
+`MillworkTheme` is a public `Styles` class in `Millwork.Themes`. Its constructor loads the
 design-token resources and control themes.
 
 ```csharp
 using Avalonia;
 using Avalonia.Themes.Fluent;
-using AvaloniaControls.Kit.Themes;
+using Millwork.Themes;
 
 public sealed class App : Application
 {
     public override void Initialize()
     {
         Styles.Add(new FluentTheme());
-        Styles.Add(new KitTheme());
+        Styles.Add(new MillworkTheme());
     }
 }
 ```
 
 Keep your existing Avalonia application builder and platform/lifetime setup. This excerpt replaces
 theme registration, not the entire startup process. Use your existing base theme instead of adding
-a second `FluentTheme` if the application already has one. Kit themes its own controls; built-in
+a second `FluentTheme` if the application already has one. Millwork themes its own controls; built-in
 Avalonia controls still need their base theme.
 
 ## Construct a view
@@ -33,15 +33,15 @@ Avalonia controls still need their base theme.
 ```csharp
 using Avalonia;
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using Millwork.Controls;
+using MillworkButton = Millwork.Controls.Button;
 
 public sealed class WelcomeView : UserControl
 {
     public WelcomeView()
     {
         var status = new TextBlock { Text = "Ready" };
-        var button = new KitButton
+        var button = new MillworkButton
         {
             Content = "Continue",
             Variant = ButtonVariant.Filled,
@@ -60,7 +60,7 @@ public sealed class WelcomeView : UserControl
 }
 ```
 
-Place `new WelcomeView()` in your application's window or other root host. The Kit button inherits
+Place `new WelcomeView()` in your application's window or other root host. The Millwork button inherits
 native Avalonia button interaction; constructing it in code does not remove keyboard handling,
 commands, adaptive sizing, or its theme.
 
@@ -70,12 +70,12 @@ An object initializer assigns the current value. A binding follows future notifi
 
 ```csharp
 using Avalonia.Data;
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using MillworkButton = Millwork.Controls.Button;
 
 // viewModel exposes a notifying IsSaving property and an ICommand SaveCommand.
-var saveButton = new KitButton { Content = "Save", Command = viewModel.SaveCommand };
+var saveButton = new MillworkButton { Content = "Save", Command = viewModel.SaveCommand };
 var loadingBinding = saveButton.Bind(
-    KitButton.IsLoadingProperty,
+    MillworkButton.IsLoadingProperty,
     new Binding("IsSaving") { Source = viewModel, Mode = BindingMode.OneWay });
 ```
 
@@ -94,9 +94,9 @@ For an arbitrary property update, `SetCurrentValue` changes the current value wi
 binding, whereas an ordinary property assignment is a local value assignment:
 
 ```csharp
-using KitButton = AvaloniaControls.Kit.Controls.Button;
+using MillworkButton = Millwork.Controls.Button;
 
-saveButton.SetCurrentValue(KitButton.IsLoadingProperty, false);
+saveButton.SetCurrentValue(MillworkButton.IsLoadingProperty, false);
 ```
 
 That is not a substitute for updating the source of a one-way binding: the source can overwrite the

@@ -1,11 +1,11 @@
 <Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls">
+        xmlns:mw="urn:millwork" xmlns:fw="using:Fairweather.Controls">
   <Styles.Resources>
     <FontFamily x:Key="Display">avares://Fairweather/Assets/Fonts#Bagel Fat One</FontFamily>
 
     <ControlTheme x:Key="{x:Type fw:SkyPage}" TargetType="fw:SkyPage">
-      <Setter Property="Background" Value="{DynamicResource KitBrushSurface}" />
-      <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
+      <Setter Property="Background" Value="{DynamicResource MillworkBrushSurface}" />
+      <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
       <Setter Property="Padding" Value="36,26,36,120" />
       <Setter Property="Template">
         <ControlTemplate>
@@ -32,29 +32,29 @@
 
   <Style Selector="TextBlock.lead">
     <Setter Property="FontSize" Value="18" /><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="MaxWidth" Value="640" />
-    <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="LineHeight" Value="26" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundMuted}" />
+    <Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="LineHeight" Value="26" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
   </Style>
   <Style Selector="TextBlock.h2">
     <Setter Property="FontFamily" Value="{StaticResource Display}" /><Setter Property="FontSize" Value="26" /><Setter Property="TextWrapping" Value="Wrap" />
   </Style>
   <Style Selector="TextBlock.h3"><Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="16" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
   <Style Selector="TextBlock.figure"><Setter Property="FontFamily" Value="{StaticResource Display}" /><Setter Property="FontSize" Value="40" /></Style>
-  <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundMuted}" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.muted"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
   <Style Selector="TextBlock.small"><Setter Property="FontSize" Value="12.5" /></Style>
 
-  <!-- Buttons that sit directly on the sky: the Kit's button, dressed by a class. -->
+  <!-- Buttons that sit directly on the sky: Millwork's button, dressed by a class. -->
   <!-- Every field is as tall as the date and time fields, so a row of them lines up. -->
-  <Style Selector="kit|TextField, kit|NumericField, kit|Autocomplete, kit|Dropdown"><Setter Property="MinHeight" Value="44" /></Style>
-  <Style Selector="kit|NumericField"><Setter Property="Padding" Value="12,6" /></Style>
-  <Style Selector="kit|Button.sky">
-    <Setter Property="Background" Value="{DynamicResource SkyRail}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" />
+  <Style Selector="mw|TextField, mw|NumericField, mw|Autocomplete, mw|Dropdown"><Setter Property="MinHeight" Value="44" /></Style>
+  <Style Selector="mw|NumericField"><Setter Property="Padding" Value="12,6" /></Style>
+  <Style Selector="mw|Button.sky">
+    <Setter Property="Background" Value="{DynamicResource SkyRail}" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
     <Setter Property="BorderThickness" Value="0" /><Setter Property="CornerRadius" Value="999" /><Setter Property="MinWidth" Value="44" /><Setter Property="MinHeight" Value="44" />
   </Style>
   <Style Selector="Border.console">
-    <Setter Property="Background" Value="{DynamicResource SkyPanel}" /><Setter Property="CornerRadius" Value="32" /><Setter Property="BoxShadow" Value="{DynamicResource KitShadow4}" />
+    <Setter Property="Background" Value="{DynamicResource SkyPanel}" /><Setter Property="CornerRadius" Value="32" /><Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow4}" />
   </Style>
   <!-- A raised tray for instruments. Most content sits straight on the sheet; trays are for things you operate. -->
   <Style Selector="Border.tray">
-    <Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" /><Setter Property="CornerRadius" Value="26" /><Setter Property="Padding" Value="26,24" />
+    <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" /><Setter Property="CornerRadius" Value="26" /><Setter Property="Padding" Value="26,24" />
   </Style>
 </Styles>

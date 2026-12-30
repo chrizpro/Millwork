@@ -2,8 +2,8 @@
 
 Two panes with a divider the person drags to give more room to one.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Splitter : TemplatedControl
@@ -16,7 +16,7 @@ public class Splitter : TemplatedControl
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var splitter = new Splitter
 {
@@ -78,4 +78,4 @@ splitter.ResizeCompleted += (_, e) => settings.SidebarWidth = e.FirstSize;
 ## See also
 
 - [Splitter component](/components/splitter)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

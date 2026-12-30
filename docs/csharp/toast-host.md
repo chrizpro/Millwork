@@ -2,8 +2,8 @@
 
 Where toasts appear. Put one last in the root panel of a screen and call Show; it queues what does not fit and dismisses each after its time.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ToastHost : ItemsControl
@@ -47,11 +47,11 @@ For many messages, from anywhere in the app. For one message with a bound open s
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Clear()` | `void` | Removes every toast, showing and queued. |
-| `CreateToast(object, AlertSeverity, TimeSpan, string?)` <span class="kit-access">protected</span> | [`ToastItem`](/csharp/toast-item) | Creates the item used by `Show()`. Override for a custom toast subtype. |
+| `CreateToast(object, AlertSeverity, TimeSpan, string?)` <span class="millwork-access">protected</span> | [`ToastItem`](/csharp/toast-item) | Creates the item used by `Show()`. Override for a custom toast subtype. |
 | `Dismiss(ToastItem, ToastDismissReason)` | `bool` | Removes a toast now, whether it is showing or still queued. |
-| `OnToastDismissed(ToastDismissedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `ToastDismissed`. |
-| `OnToastPresented(ToastEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `ToastPresented`. |
-| `OnToastQueued(ToastEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `ToastQueued`. |
+| `OnToastDismissed(ToastDismissedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `ToastDismissed`. |
+| `OnToastPresented(ToastEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `ToastPresented`. |
+| `OnToastQueued(ToastEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `ToastQueued`. |
 | `Pause(ToastItem)` | `bool` | Pauses a visible toast while retaining its remaining lifetime. |
 | `Resume(ToastItem)` | `bool` | Resumes a paused toast with its remaining lifetime. |
 | `Show(object, AlertSeverity, TimeSpan?, string?, Action?)` | [`ToastItem`](/csharp/toast-item) | Shows a message, or queues it if `MaxVisible` are already up. |
@@ -94,4 +94,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [ToastHost component](/components/toast-host)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

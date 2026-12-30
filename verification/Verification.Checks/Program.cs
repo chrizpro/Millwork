@@ -4,13 +4,13 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
 using Avalonia.Threading;
-using AvaloniaControls.Verification;
+using Millwork.Verification;
 
 AppBuilder.Configure<App>().WithInterFont().UseSkia()
     .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
-if (args.Contains("--effects")) return AvaloniaControls.Verification.Effects.EffectChecks.Run(args);
-if (args.Contains("--reach")) return AvaloniaControls.Verification.Effects.ReachChecks.Run(all: args.Contains("--all"));
-if (args.Contains("--text")) return AvaloniaControls.Verification.Effects.TextChecks.Run();
+if (args.Contains("--effects")) return Millwork.Verification.Effects.EffectChecks.Run(args);
+if (args.Contains("--reach")) return Millwork.Verification.Effects.ReachChecks.Run(all: args.Contains("--all"));
+if (args.Contains("--text")) return Millwork.Verification.Effects.TextChecks.Run();
 var failures = new List<string>();
 var tested = 0;
 var window = new Window { Width = 1000, Height = 700 };
@@ -18,7 +18,7 @@ window.Show();
 var all = args.Contains("--all");
 var selectedComponent = args.FirstOrDefault(a => a.StartsWith("--component="))?.Split('=')[1];
 var selectedProperty = args.FirstOrDefault(a => a.StartsWith("--property="))?.Split('=')[1];
-var packagedComponents = typeof(global::AvaloniaControls.Kit.Controls.Button).Assembly.GetExportedTypes()
+var packagedComponents = typeof(global::Millwork.Controls.Button).Assembly.GetExportedTypes()
     .Where(t => !t.IsAbstract && !t.ContainsGenericParameters && (typeof(Control).IsAssignableFrom(t) || typeof(FlyoutBase).IsAssignableFrom(t)));
 foreach (var type in packagedComponents)
     if (!ComponentCatalog.All.Any(c => c.Type == type)) failures.Add($"COVERAGE {type.Name} has no component page.");
@@ -47,8 +47,8 @@ foreach (var component in ComponentCatalog.All.Where(c => selectedComponent is n
         finally
         {
             if (instance is FlyoutBase flyout) flyout.Hide();
-            if (instance is global::AvaloniaControls.Kit.Controls.Sheet sheet) sheet.IsOpen = false;
-            if (instance is global::AvaloniaControls.Kit.Controls.Dialog dialog) dialog.IsOpen = false;
+            if (instance is global::Millwork.Controls.Sheet sheet) sheet.IsOpen = false;
+            if (instance is global::Millwork.Controls.Dialog dialog) dialog.IsOpen = false;
             window.Content = null;
             Dispatcher.UIThread.RunJobs();
         }

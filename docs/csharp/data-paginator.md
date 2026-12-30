@@ -2,8 +2,8 @@
 
 A data-page footer with row counts, page sizes, and support for an unknown total.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DataPaginator : UserControl
@@ -59,4 +59,4 @@ public bool RequestPage(int page);
 ## See also
 
 - [DataPaginator component](/components/data-paginator)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

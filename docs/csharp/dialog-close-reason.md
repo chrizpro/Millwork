@@ -2,8 +2,8 @@
 
 Why a `Dialog` was asked to close.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DialogCloseReason
@@ -28,4 +28,4 @@ public enum DialogCloseReason
 ## See also
 
 - [Dialog component](/components/dialog)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

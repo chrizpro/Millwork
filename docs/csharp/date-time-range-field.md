@@ -2,8 +2,8 @@
 
 An interval of instants. Each endpoint is a date field that includes the time of day.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DateTimeRangeField : UserControl
@@ -60,4 +60,4 @@ public class DateTimeRangeField : UserControl
 ## See also
 
 - [TemporalRanges component](/components/temporal-ranges)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

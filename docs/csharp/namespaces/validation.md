@@ -1,4 +1,4 @@
-# AvaloniaControls.Kit.Validation Namespace
+# Millwork.Validation Namespace
 
 Contains the validation rules, the interaction modes, and the attached properties that apply them to controls.
 

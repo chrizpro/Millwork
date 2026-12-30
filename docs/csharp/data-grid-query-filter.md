@@ -2,8 +2,8 @@
 
 The filter on one column of a query.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record DataGridQueryFilter
@@ -39,4 +39,4 @@ public DataGridQueryFilter(string ColumnKey, string? Text, ColumnFilter? Criteri
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

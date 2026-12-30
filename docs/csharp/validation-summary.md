@@ -2,8 +2,8 @@
 
 The list of a form's problems, each one a link to the field it is about.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ValidationSummary : TemplatedControl
@@ -17,7 +17,7 @@ public class ValidationSummary : TemplatedControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var summary = new ValidationSummary
 {
@@ -57,4 +57,4 @@ Shown once the form has been submitted, so it does not appear while the first fi
 ## See also
 
 - [Validation](/validation/)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

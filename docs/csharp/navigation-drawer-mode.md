@@ -2,8 +2,8 @@
 
 How a `NavigationDrawer` shares the window with the page.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum NavigationDrawerMode
@@ -27,4 +27,4 @@ public enum NavigationDrawerMode
 ## See also
 
 - [NavigationDrawer component](/components/navigation-drawer)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

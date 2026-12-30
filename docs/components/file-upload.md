@@ -12,11 +12,11 @@ It does not send anything. Your code does the upload and tells the control how f
 ### Basic use
 
 ```xml
-<kit:FileUpload x:Name="Attachments"
-                Accept=".png, .jpg, .pdf"
-                MaxFileSize="10485760"
-                MaxFiles="5"
-                FilesAdded="OnFilesAdded" />
+<mw:FileUpload x:Name="Attachments"
+               Accept=".png, .jpg, .pdf"
+               MaxFileSize="10485760"
+               MaxFiles="5"
+               FilesAdded="OnFilesAdded" />
 ```
 
 <Example example="file-upload" poster="/snapshots/fig-file-upload-light.png" posterDark="/snapshots/fig-file-upload-dark.png" :height="560" caption="Drag files in or use the native picker; type, size and count limits are checked first." />
@@ -107,7 +107,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|FileUpload`. A name with a colon is a state: add it to the type, as in `kit|FileUpload:compact`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|FileUpload`. A name with a colon is a state: add it to the type, as in `mw|FileUpload:compact`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -127,17 +127,17 @@ Style the control through its type, `kit|FileUpload`. A name with a colon is a s
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Line of the dash. |
-| `KitBrushDangerText` | Text of the text. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the hint; line of the icon; text of the text. |
-| `KitBrushOutline` | Border of the frame. |
-| `KitBrushOutlineStrong` | Border. |
-| `KitBrushPrimary` | Line of the dash in `:drag-over`. |
-| `KitBrushPrimarySubtle` | Background of the icon; background of the fill in `:drag-over`. |
-| `KitBrushPrimaryText` | Line of the icon. |
-| `KitBrushSurfaceRaised` | Background of the frame. |
-| `KitBrushSurfaceVariant` | Background of the frame. |
-| `KitFontSizeSm` | Text size of the hint; text size of the text. |
-| `KitRadiusMd` | Corners of the frame. |
-| `KitRadiusSm` | Corners of the frame. |
+| `MillworkBrushDanger` | Line of the dash. |
+| `MillworkBrushDangerText` | Text of the text. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the hint; line of the icon; text of the text. |
+| `MillworkBrushOutline` | Border of the frame. |
+| `MillworkBrushOutlineStrong` | Border. |
+| `MillworkBrushPrimary` | Line of the dash in `:drag-over`. |
+| `MillworkBrushPrimarySubtle` | Background of the icon; background of the fill in `:drag-over`. |
+| `MillworkBrushPrimaryText` | Line of the icon. |
+| `MillworkBrushSurfaceRaised` | Background of the frame. |
+| `MillworkBrushSurfaceVariant` | Background of the frame. |
+| `MillworkFontSizeSm` | Text size of the hint; text size of the text. |
+| `MillworkRadiusMd` | Corners of the frame. |
+| `MillworkRadiusSm` | Corners of the frame. |

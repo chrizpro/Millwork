@@ -4,12 +4,12 @@ using Avalonia.Controls.Templates;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
-using AvaloniaControls.Kit.Controls;
-using AvaloniaControls.Kit.Primitives;
+using Millwork.Controls;
+using Millwork.Primitives;
 using Fairweather.Controls;
 using Fairweather.Data;
 using Fairweather.Sky;
-using Button = AvaloniaControls.Kit.Controls.Button;
+using Button = Millwork.Controls.Button;
 
 namespace Fairweather.Pages;
 

@@ -2,8 +2,8 @@
 
 What a screen shows in place of content it does not have: an icon, a title, a line of explanation and a way forward.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class EmptyState : ContentControl
@@ -17,7 +17,7 @@ public class EmptyState : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var empty = new EmptyState
 {
@@ -57,4 +57,4 @@ var empty = new EmptyState
 ## See also
 
 - [EmptyState component](/components/empty-state)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

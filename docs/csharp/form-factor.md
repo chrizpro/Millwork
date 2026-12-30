@@ -2,8 +2,8 @@
 
 How much horizontal room a control has to work with, from the width of the window it is in.
 
-**Namespace:** `AvaloniaControls.Kit.Adaptive`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Adaptive`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum FormFactor
@@ -25,4 +25,4 @@ This is about the width of the window, not about the device. A phone, a narrow d
 
 ## See also
 
-- [AvaloniaControls.Kit.Adaptive namespace](/csharp/namespaces/adaptive)
+- [Millwork.Adaptive namespace](/csharp/namespaces/adaptive)

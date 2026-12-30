@@ -2,8 +2,8 @@
 
 Two date editors whose interval is validated and committed atomically.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DateRangeField : UserControl
@@ -64,4 +64,4 @@ public class DateRangeField : UserControl
 ## See also
 
 - [TemporalRanges component](/components/temporal-ranges)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

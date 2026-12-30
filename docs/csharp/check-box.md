@@ -2,8 +2,8 @@
 
 A themed check box with the built-in nullable IsChecked state.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class CheckBox : Avalonia.Controls.CheckBox
@@ -17,8 +17,8 @@ public class CheckBox : Avalonia.Controls.CheckBox
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
-using CheckBox = AvaloniaControls.Kit.Controls.CheckBox; // Avalonia has one too.
+using Millwork.Controls;
+using CheckBox = Millwork.Controls.CheckBox; // Avalonia has one too.
 
 var agree = new CheckBox
 {
@@ -56,4 +56,4 @@ This preserves Avalonia's standard IsThreeState, command, keyboard and automatio
 ## See also
 
 - [CheckBox component](/components/checkbox)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

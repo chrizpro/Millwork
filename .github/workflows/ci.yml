@@ -20,12 +20,12 @@ jobs:
 
       # Only the library and its tests: the mobile heads need workloads that add several minutes to
       # every run and prove nothing the library build does not already cover.
-      - run: dotnet restore AvaloniaControls.Kit/AvaloniaControls.Kit.csproj
-      - run: dotnet build AvaloniaControls.Kit/AvaloniaControls.Kit.csproj -c Release --no-restore
-      - run: dotnet test AvaloniaControls.Kit.Tests/AvaloniaControls.Kit.Tests.csproj -c Release
+      - run: dotnet restore Millwork/Millwork.csproj
+      - run: dotnet build Millwork/Millwork.csproj -c Release --no-restore
+      - run: dotnet test Millwork.Tests/Millwork.Tests.csproj -c Release
 
       - name: Pack
-        run: dotnet pack AvaloniaControls.Kit/AvaloniaControls.Kit.csproj -c Release -o artifacts/packages
+        run: dotnet pack Millwork/Millwork.csproj -c Release -o artifacts/packages
 
       - uses: actions/upload-artifact@v4
         with:

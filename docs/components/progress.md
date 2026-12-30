@@ -12,9 +12,9 @@ will come. For several parts of one total, use a [Meter Group](/components/meter
 ### Basic use
 
 ```xml
-<kit:Progress Value="{Binding UploadedBytes}" Maximum="{Binding TotalBytes}" />
-<kit:Progress Label="Uploading photos" ShowValue="True" Value="{Binding Percent}" />
-<kit:Progress IsIndeterminate="True" />
+<mw:Progress Value="{Binding UploadedBytes}" Maximum="{Binding TotalBytes}" />
+<mw:Progress Label="Uploading photos" ShowValue="True" Value="{Binding Percent}" />
+<mw:Progress IsIndeterminate="True" />
 ```
 
 <Figure src="/snapshots/fig-progress-light.png" dark="/snapshots/fig-progress-dark.png" alt="Bars at several values, bars with a label and percentage, a success-colored bar and a thicker bar" />
@@ -32,9 +32,9 @@ bytes in total. `Foreground` changes the color.
   caption="Switch Variant to see the same value drawn four ways." />
 
 ```xml
-<kit:Progress Variant="Circular" Value="65" ShowValue="True" Diameter="48" />
-<kit:Progress Variant="Gauge" Value="72" ShowValue="True" Diameter="96" />
-<kit:Progress Variant="Segmented" Value="60" SegmentCount="5" />
+<mw:Progress Variant="Circular" Value="65" ShowValue="True" Diameter="48" />
+<mw:Progress Variant="Gauge" Value="72" ShowValue="True" Diameter="96" />
+<mw:Progress Variant="Segmented" Value="60" SegmentCount="5" />
 ```
 
 | Variant | Use it for |
@@ -50,12 +50,12 @@ bytes in total. `Foreground` changes the color.
 ### When you do not know how long it takes
 
 ```xml
-<kit:Progress IsIndeterminate="True" />
-<kit:Progress Variant="Circular" IsIndeterminate="True" Diameter="20" />
+<mw:Progress IsIndeterminate="True" />
+<mw:Progress Variant="Circular" IsIndeterminate="True" Diameter="20" />
 ```
 
 Do not make up a percentage. Set `IsIndeterminate`, and the control moves without showing a value. It keeps still when people have asked for less
-motion (`KitPreferences.ReduceMotion`).
+motion (`MillworkPreferences.ReduceMotion`).
 
 ### In a button
 
@@ -65,24 +65,24 @@ motion (`KitPreferences.ReduceMotion`).
 `LoadingContent`:
 
 ```xml
-<kit:Button Content="Uploading" IsLoading="True" LoadingProgress="{Binding Percent}" />
+<mw:Button Content="Uploading" IsLoading="True" LoadingProgress="{Binding Percent}" />
 
-<kit:Button Content="Importing" IsLoading="True">
-    <kit:Button.LoadingContent>
-        <kit:Progress Variant="Segmented" Value="{Binding Step}" Maximum="4" SegmentCount="4" Width="60" MinHeight="6" />
-    </kit:Button.LoadingContent>
-</kit:Button>
+<mw:Button Content="Importing" IsLoading="True">
+    <mw:Button.LoadingContent>
+        <mw:Progress Variant="Segmented" Value="{Binding Step}" Maximum="4" SegmentCount="4" Width="60" MinHeight="6" />
+    </mw:Button.LoadingContent>
+</mw:Button>
 ```
 
 ### In a table
 
 ```xml
-<kit:DataGrid ItemsSource="{Binding Tasks}">
-    <kit:DataGridColumn Header="Task" Binding="{Binding Name}" Flex="2" />
-    <kit:DataGridProgressColumn Header="Done" Binding="{Binding Percent}" Flex="2" />
-    <kit:DataGridProgressColumn Header="Level" Binding="{Binding Level}" Variant="Segmented"
-                                Maximum="4" SegmentCount="4" ShowValue="False" Width="120" />
-</kit:DataGrid>
+<mw:DataGrid ItemsSource="{Binding Tasks}">
+    <mw:DataGridColumn Header="Task" Binding="{Binding Name}" Flex="2" />
+    <mw:DataGridProgressColumn Header="Done" Binding="{Binding Percent}" Flex="2" />
+    <mw:DataGridProgressColumn Header="Level" Binding="{Binding Level}" Variant="Segmented"
+                               Maximum="4" SegmentCount="4" ShowValue="False" Width="120" />
+</mw:DataGrid>
 ```
 
 `DataGridProgressColumn` draws the number of each row. People can sort and search it like any other column. For more than that, put a
@@ -93,7 +93,7 @@ motion (`KitPreferences.ReduceMotion`).
 <Figure src="/snapshots/fig-progress-shapes-light.png" dark="/snapshots/fig-progress-shapes-dark.png" alt="Progress bars with rounded, slightly rounded and square ends, and striped bars" />
 
 ```xml
-<kit:Progress Value="65" IsStriped="True" Shape="Square" />
+<mw:Progress Value="65" IsStriped="True" Shape="Square" />
 ```
 
 `Shape` is `Full` with round ends, `Rounded` or `Square`.
@@ -168,14 +168,14 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Progress`. A name with a colon is a state: add it to the type, as in `kit|Progress:animated`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Progress`. A name with a colon is a state: add it to the type, as in `mw|Progress:animated`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:striped` | Pseudo-class set from `IsStriped`. |
-| `KitBrushPrimary` | The fill. |
-| `KitBrushSurfaceVariant` | The unfilled bar and segments. |
-| `KitBrushForegroundMuted` | The label and the percentage above a bar. |
+| `MillworkBrushPrimary` | The fill. |
+| `MillworkBrushSurfaceVariant` | The unfilled bar and segments. |
+| `MillworkBrushForegroundMuted` | The label and the percentage above a bar. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -197,9 +197,9 @@ Style the control through its type, `kit|Progress`. A name with a colon is a sta
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForeground` | Text of the center. |
-| `KitBrushForegroundMuted` | Text of the label; text of the value text. |
-| `KitBrushPrimary` | Text. |
-| `KitBrushSurfaceVariant` | Background of the track; background of the segments. |
-| `KitFontSizeSm` | Text size of the label; text size of the value text. |
-| `KitProgressStripes` | Background of the stripes. |
+| `MillworkBrushForeground` | Text of the center. |
+| `MillworkBrushForegroundMuted` | Text of the label; text of the value text. |
+| `MillworkBrushPrimary` | Text. |
+| `MillworkBrushSurfaceVariant` | Background of the track; background of the segments. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the value text. |
+| `MillworkProgressStripes` | Background of the stripes. |

@@ -2,8 +2,8 @@
 
 Origin of an accepted edit.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum InputChangeSource
@@ -31,4 +31,4 @@ public enum InputChangeSource
 ## See also
 
 - [DateTimeField component](/components/date-time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

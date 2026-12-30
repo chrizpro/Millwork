@@ -131,9 +131,9 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|CommandPalette`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|CommandPalette`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| Native list, button, field and grid themes | Reuse the host theme and existing Kit tokens. |
+| Native list, button, field and grid themes | Reuse the host theme and existing Millwork tokens. |
 | Control classes / external templates | Customize composition through templates and native control styles. |

@@ -2,8 +2,8 @@
 
 How a compact trend is drawn.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SparklineKind
@@ -14,7 +14,7 @@ public enum SparklineKind
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Sparkline { Kind = SparklineKind.Line };
 ```
@@ -33,4 +33,4 @@ var control = new Sparkline { Kind = SparklineKind.Line };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

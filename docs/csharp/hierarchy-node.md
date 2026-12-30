@@ -2,8 +2,8 @@
 
 A stable-key hierarchy node. Children and label changes are observed by HierarchyModel.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class HierarchyNode : AvaloniaObject
@@ -60,4 +60,4 @@ public HierarchyNode(object key, string label, object? data = null);
 ## See also
 
 - [TreeSelect component](/components/tree-select)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

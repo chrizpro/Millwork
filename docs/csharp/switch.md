@@ -2,8 +2,8 @@
 
 A themed switch for immediately applied binary settings.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Switch : ToggleSwitch
@@ -17,7 +17,7 @@ public class Switch : ToggleSwitch
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var notifications = new Switch
 {
@@ -52,4 +52,4 @@ var notifications = new Switch
 ## See also
 
 - [Switch component](/components/switch)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -1,13 +1,13 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using AvaloniaControls.Kit;
-using AvaloniaControls.Kit.Controls;
+using Millwork;
+using Millwork.Controls;
 using Fairweather.Controls;
 using Fairweather.Data;
 using Fairweather.Sky;
 using Fairweather.Themes;
-using Button = AvaloniaControls.Kit.Controls.Button;
+using Button = Millwork.Controls.Button;
 
 namespace Fairweather.Pages;
 
@@ -28,8 +28,8 @@ public partial class WardrobePage : SkyPage
 
         foreach (var (name, key, ink) in new[]
                  {
-                     ("Surface", "KitBrushSurface", "KitBrushForeground"), ("Raised", "KitBrushSurfaceRaised", "KitBrushForeground"), ("Variant", "KitBrushSurfaceVariant", "KitBrushForeground"), ("Ink", "KitBrushForeground", "KitBrushSurface"),
-                     ("Primary", "KitBrushPrimary", "KitBrushForegroundOnAccent"), ("Hover", "KitBrushPrimaryHover", "KitBrushForegroundOnAccent"), ("Subtle", "KitBrushPrimarySubtle", "KitBrushPrimaryText"), ("Outline", "KitBrushOutline", "KitBrushForeground"),
+                     ("Surface", "MillworkBrushSurface", "MillworkBrushForeground"), ("Raised", "MillworkBrushSurfaceRaised", "MillworkBrushForeground"), ("Variant", "MillworkBrushSurfaceVariant", "MillworkBrushForeground"), ("Ink", "MillworkBrushForeground", "MillworkBrushSurface"),
+                     ("Primary", "MillworkBrushPrimary", "MillworkBrushForegroundOnAccent"), ("Hover", "MillworkBrushPrimaryHover", "MillworkBrushForegroundOnAccent"), ("Subtle", "MillworkBrushPrimarySubtle", "MillworkBrushPrimaryText"), ("Outline", "MillworkBrushOutline", "MillworkBrushForeground"),
                  })
             Swatches.Children.Add(new Border { Classes = { "swatch" }, Background = _wardrobe.Brush(key), Child = new TextBlock { Text = name, Foreground = _wardrobe.Brush(ink), FontWeight = FontWeight.SemiBold, FontSize = 13 } });
 
@@ -78,13 +78,13 @@ public partial class WardrobePage : SkyPage
         Tongue.SelectionChanged += (_, _) =>
         {
             if (Shell.Current is not { } shell) return;
-            KitPreferences.SetStrings(shell, Tongue.SelectedIndex switch
+            MillworkPreferences.SetStrings(shell, Tongue.SelectedIndex switch
             {
-                1 => new KitStrings(Apply: "Aye", Cancel: "Belay that", Retry: "Have at it again", Loading: "Hauling anchor", NoResults: "No such soul aboard", Remove: "Overboard"),
-                2 => new KitStrings(Apply: "If you would be so kind", Cancel: "On reflection, no", Retry: "Might we try once more", Loading: "One moment, with apologies", NoResults: "Nobody is in at present, so sorry", Remove: "Excuse from the table"),
-                _ => new KitStrings(),
+                1 => new MillworkStrings(Apply: "Aye", Cancel: "Belay that", Retry: "Have at it again", Loading: "Hauling anchor", NoResults: "No such soul aboard", Remove: "Overboard"),
+                2 => new MillworkStrings(Apply: "If you would be so kind", Cancel: "On reflection, no", Retry: "Might we try once more", Loading: "One moment, with apologies", NoResults: "Nobody is in at present, so sorry", Remove: "Excuse from the table"),
+                _ => new MillworkStrings(),
             });
         };
-        Still.IsCheckedChanged += (_, _) => { if (Shell.Current is { } shell) KitPreferences.SetReduceMotion(shell, Still.IsChecked == true); Weather.Current.IsPaused = Still.IsChecked == true; };
+        Still.IsCheckedChanged += (_, _) => { if (Shell.Current is { } shell) MillworkPreferences.SetReduceMotion(shell, Still.IsChecked == true); Weather.Current.IsPaused = Still.IsChecked == true; };
     }
 }

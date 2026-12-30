@@ -2,8 +2,8 @@
 
 A badge anchored to any child; empty badges can be rendered as dots.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class BadgeDecorator : UserControl
@@ -42,4 +42,4 @@ public class BadgeDecorator : UserControl
 ## See also
 
 - [CompositionHelpers component](/components/composition-helpers)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

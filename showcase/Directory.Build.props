@@ -8,6 +8,6 @@
     <IsPackable>false</IsPackable>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <KitPackageVersion Condition="'$(KitPackageVersion)' == ''">0.1.0-local</KitPackageVersion>
+    <MillworkPackageVersion Condition="'$(MillworkPackageVersion)' == ''">0.1.0-local</MillworkPackageVersion>
   </PropertyGroup>
 </Project>

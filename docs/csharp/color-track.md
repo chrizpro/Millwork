@@ -2,8 +2,8 @@
 
 A strip with a thumb: the hue and opacity sliders of a ColorPicker.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ColorTrack : Control
@@ -40,4 +40,4 @@ public class ColorTrack : Control
 ## See also
 
 - [ColorPicker component](/components/color-picker)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

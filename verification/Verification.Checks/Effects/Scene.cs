@@ -8,9 +8,9 @@ using Avalonia.Input.Raw;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using K = global::AvaloniaControls.Kit.Controls;
+using K = global::Millwork.Controls;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 /// <summary>One picture of the window, compared with a small tolerance for smoothing.</summary>
 public sealed class Picture(byte[] pixels, int width)

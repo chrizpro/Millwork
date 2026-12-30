@@ -2,8 +2,8 @@
 
 How a `SegmentedControl` is drawn.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum SegmentedControlVariant
@@ -14,7 +14,7 @@ public enum SegmentedControlVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new SegmentedControl { Variant = SegmentedControlVariant.Track };
 ```
@@ -32,4 +32,4 @@ var control = new SegmentedControl { Variant = SegmentedControlVariant.Track };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

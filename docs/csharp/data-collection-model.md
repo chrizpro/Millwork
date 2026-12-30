@@ -2,8 +2,8 @@
 
 Shared local/remote queries and incremental loading for cards, lists and grids. UI-thread use.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataCollectionModel : IDisposable
@@ -65,4 +65,4 @@ public sealed class DataCollectionModel : IDisposable
 ## See also
 
 - [DataView component](/components/data-view)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

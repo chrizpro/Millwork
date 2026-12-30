@@ -14,11 +14,11 @@ Picks one item from a list that opens under the field. On a phone the list opens
 ### Basic use
 
 ```xml
-<kit:Dropdown Label="Environment"
-              PlaceholderText="Choose one"
-              ItemsSource="{Binding Environments}"
-              SelectedItem="{Binding Environment}"
-              IsClearable="True" />
+<mw:Dropdown Label="Environment"
+             PlaceholderText="Choose one"
+             ItemsSource="{Binding Environments}"
+             SelectedItem="{Binding Environment}"
+             IsClearable="True" />
 ```
 
 It is an Avalonia `ComboBox`, so `ItemsSource`, `ItemTemplate`, `SelectedItem` and `DisplayMemberBinding` work as they do
@@ -44,11 +44,11 @@ there. Typing jumps to an item that starts with those letters.
   caption="Clear the ErrorText field and the helper text comes back on its own." />
 
 ```xml
-<kit:Dropdown Label="Environment"
-              HelperText="Applies to the next deployment."
-              ErrorText="{Binding EnvironmentError}"
-              ItemsSource="{Binding Environments}"
-              SelectedItem="{Binding Environment}" />
+<mw:Dropdown Label="Environment"
+             HelperText="Applies to the next deployment."
+             ErrorText="{Binding EnvironmentError}"
+             ItemsSource="{Binding Environments}"
+             SelectedItem="{Binding Environment}" />
 ```
 
 `ErrorText` takes the place of `HelperText` and gives the field its error look. Clear it and the helper text returns.
@@ -117,16 +117,16 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsClearable` | `bool` | `false` | Shows a clear button while something is selected. |
 | `IsLoading` | `bool` | `false` | Progress ring in place of the chevron; stops taking input without touching IsEnabled. |
 | `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `Label` | `string?` | `null` | Caption above the field. |
-| `PlaceholderText` | `string?` | `null` | Shown in the field while nothing is selected. <span class="kit-from kit-from--avalonia">(Inherited from [ComboBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ComboBox))</span> |
+| `PlaceholderText` | `string?` | `null` | Shown in the field while nothing is selected. <span class="millwork-from millwork-from--avalonia">(Inherited from [ComboBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ComboBox))</span> |
 | `Presentation` | [`DropdownPresentation`](/csharp/dropdown-presentation) | `Auto` | Auto, Popup or Sheet. Auto uses a sheet in a compact window and a popup everywhere else. |
-| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `SheetTitle` | `string?` | `null` | Caption at the top of the sheet. Falls back to Label, then PlaceholderText. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium or Large. Raised to the 44px floor on touch. |
-| `Text` | `string?` | `empty` | The text of the selected item. <span class="kit-from kit-from--avalonia">(Inherited from [ComboBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ComboBox))</span> |
+| `Text` | `string?` | `empty` | The text of the selected item. <span class="millwork-from millwork-from--avalonia">(Inherited from [ComboBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ComboBox))</span> |
 | `UsesSheet` | `bool` | `—` | Whether this dropdown would open a sheet rather than a popup right now. |
 | `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined, filled, or flushed: a line under the text and nothing else. |
 
@@ -145,18 +145,18 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `Opened` | `EventArgs` | Raised when either popup or sheet presentation opens. |
 | `Closed` | `EventArgs` | Raised when either popup or sheet presentation closes. |
 | `SelectionCommitted` | [`DropdownSelectionEventArgs`](/csharp/dropdown-selection-event-args) | An allowed selection was committed; exposes the previous and current items. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Dropdown`. A name with a colon is a state: add it to the type, as in `kit|Dropdown:clearable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Dropdown`. A name with a colon is a state: add it to the type, as in `mw|Dropdown:clearable`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitDropdownClearTheme` | The clear button. |
-| `KitDropdownItemTheme` | A row in the list. |
+| `MillworkDropdownClearTheme` | The clear button. |
+| `MillworkDropdownItemTheme` | A row in the list. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -184,32 +184,32 @@ Style the control through its type, `kit|Dropdown`. A name with a colon is a sta
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the field in `:error`. |
-| `KitBrushDangerText` | Text of the helper in `:error`; text of the label in `:error`. |
-| `KitBrushDisabledBackground` | Background of the field in `:disabled`. |
-| `KitBrushDisabledForeground` | Text of the selection box in `:disabled`; text of the placeholder in `:disabled`. |
-| `KitBrushDisabledOutline` | Border of the field in `:disabled`. |
-| `KitBrushFocusRing` | Border of the focus ring in `:focus-visible`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the label; line of the chevron. |
-| `KitBrushForegroundSubtle` | Text of the placeholder; text of the helper; border of the field in `:pointer:field-flushed:pointerover`. |
-| `KitBrushOutline` | Border. |
-| `KitBrushOutlineStrong` | Border of the field in `:pointer:field-outlined:pointerover`; border in `:field-flushed`. |
-| `KitBrushPopupBackground` | Background of the frame. |
-| `KitBrushPopupBorder` | Border of the frame. |
-| `KitBrushPrimary` | Border of the field in `:dropdownopen`. |
-| `KitBrushSurfaceRaised` | Background. |
-| `KitBrushSurfaceSunken` | Background of the field in `:pointer:field-filled:pointerover`. |
-| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
-| `KitBorderThin` | Border thickness. |
-| `KitControlHeightLg` | Minimum height in `:large`. |
-| `KitControlHeightMd` | Minimum height. |
-| `KitControlHeightSm` | Minimum height in `:small`. |
-| `KitFontSizeLg` | Text size in `:large`. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size of the label; text size of the helper; text size in `:small`. |
-| `KitRadiusLg` | Corners in `:large`. |
-| `KitRadiusMd` | Corners; corners of the frame. |
-| `KitRadiusSm` | Corners in `:small`. |
-| `KitShadow3` | Shadow of the frame. |
-| `KitTouchTargetMin` | Minimum height in `:touch`. |
+| `MillworkBrushDanger` | Border of the field in `:error`. |
+| `MillworkBrushDangerText` | Text of the helper in `:error`; text of the label in `:error`. |
+| `MillworkBrushDisabledBackground` | Background of the field in `:disabled`. |
+| `MillworkBrushDisabledForeground` | Text of the selection box in `:disabled`; text of the placeholder in `:disabled`. |
+| `MillworkBrushDisabledOutline` | Border of the field in `:disabled`. |
+| `MillworkBrushFocusRing` | Border of the focus ring in `:focus-visible`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the label; line of the chevron. |
+| `MillworkBrushForegroundSubtle` | Text of the placeholder; text of the helper; border of the field in `:pointer:field-flushed:pointerover`. |
+| `MillworkBrushOutline` | Border. |
+| `MillworkBrushOutlineStrong` | Border of the field in `:pointer:field-outlined:pointerover`; border in `:field-flushed`. |
+| `MillworkBrushPopupBackground` | Background of the frame. |
+| `MillworkBrushPopupBorder` | Border of the frame. |
+| `MillworkBrushPrimary` | Border of the field in `:dropdownopen`. |
+| `MillworkBrushSurfaceRaised` | Background. |
+| `MillworkBrushSurfaceSunken` | Background of the field in `:pointer:field-filled:pointerover`. |
+| `MillworkBrushSurfaceVariant` | Background in `:field-filled`. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkControlHeightLg` | Minimum height in `:large`. |
+| `MillworkControlHeightMd` | Minimum height. |
+| `MillworkControlHeightSm` | Minimum height in `:small`. |
+| `MillworkFontSizeLg` | Text size in `:large`. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the helper; text size in `:small`. |
+| `MillworkRadiusLg` | Corners in `:large`. |
+| `MillworkRadiusMd` | Corners; corners of the frame. |
+| `MillworkRadiusSm` | Corners in `:small`. |
+| `MillworkShadow3` | Shadow of the frame. |
+| `MillworkTouchTargetMin` | Minimum height in `:touch`. |

@@ -3,11 +3,11 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
-using AvaloniaControls.Kit.Primitives;
-using Button = AvaloniaControls.Kit.Controls.Button;
+using Millwork.Controls;
+using Millwork.Primitives;
+using Button = Millwork.Controls.Button;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {

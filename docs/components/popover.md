@@ -4,7 +4,7 @@
 
 A popover is a small surface that opens beside a control and closes when someone presses outside it. Use it for a
 few related options, or an explanation too long for a [Tooltip](/components/tooltip). `Popover` is Avalonia's
-`Flyout` with the Kit's surface and two extra events, so it attaches to a button the same way, stays on screen
+`Flyout` with Millwork's surface and two extra events, so it attaches to a button the same way, stays on screen
 the same way, and closes on Escape or a press outside.
 
 ## Examples
@@ -14,17 +14,17 @@ the same way, and closes on Escape or a press outside.
 Set it as a button's `Flyout`. Pressing the button opens it.
 
 ```xml
-<kit:Button Content="Share" Variant="Outlined">
-    <kit:Button.Flyout>
-        <kit:Popover Placement="BottomEdgeAlignedLeft">
+<mw:Button Content="Share" Variant="Outlined">
+    <mw:Button.Flyout>
+        <mw:Popover Placement="BottomEdgeAlignedLeft">
             <StackPanel Spacing="12" Width="260">
-                <kit:TextField Label="Invite by email" Watermark="name@example.com" Text="{Binding Invitee}" />
-                <kit:Switch Content="Can edit" IsChecked="{Binding CanEdit}" />
-                <kit:Button Content="Send invite" Command="{Binding InviteCommand}" />
+                <mw:TextField Label="Invite by email" Watermark="name@example.com" Text="{Binding Invitee}" />
+                <mw:Switch Content="Can edit" IsChecked="{Binding CanEdit}" />
+                <mw:Button Content="Send invite" Command="{Binding InviteCommand}" />
             </StackPanel>
-        </kit:Popover>
-    </kit:Button.Flyout>
-</kit:Button>
+        </mw:Popover>
+    </mw:Button.Flyout>
+</mw:Button>
 ```
 
 The content inherits the button's `DataContext`, so bindings work as they do on the page.
@@ -59,7 +59,7 @@ popover.CloseRequested += (_, e) => e.Cancel = viewModel.IsSending;
 The surface is a `PopoverPresenter`. Style it to change every popover in the scope of the style.
 
 ```xml
-<Style Selector="kit|PopoverPresenter">
+<Style Selector="mw|PopoverPresenter">
     <Setter Property="Padding" Value="20" />
     <Setter Property="CornerRadius" Value="16" />
 </Style>
@@ -106,12 +106,12 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|PopoverPresenter`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|PopoverPresenter`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `PopoverPresenter` | The surface around the content. Set its `Padding`, `CornerRadius`, `Background` or `Width`. |
-| Kit surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |
+| Millwork surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -119,10 +119,10 @@ Style the control through its type, `kit|PopoverPresenter`. A name that starts w
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForeground` | Text. |
-| `KitBrushPopupBackground` | Background. |
-| `KitBrushPopupBorder` | Border. |
-| `KitBorderThin` | Border thickness. |
-| `KitFontSizeMd` | Text size. |
-| `KitRadiusLg` | Corners. |
-| `KitShadow3` | Shadow of the frame. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushPopupBackground` | Background. |
+| `MillworkBrushPopupBorder` | Border. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkRadiusLg` | Corners. |
+| `MillworkShadow3` | Shadow of the frame. |

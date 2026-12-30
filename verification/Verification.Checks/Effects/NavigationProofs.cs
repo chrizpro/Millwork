@@ -2,10 +2,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
-using MenuItem = AvaloniaControls.Kit.Controls.MenuItem;
+using Millwork.Controls;
+using MenuItem = Millwork.Controls.MenuItem;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {

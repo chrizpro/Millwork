@@ -1,6 +1,6 @@
 ---
 layout: home
-title: Controls for every screen
+title: Components for every screen
 ---
 
 ## One control, several ways in
@@ -16,15 +16,14 @@ Turn those controls into application features with [Recipes](/recipes/): validat
 MVVM dialogs, loading and recovery states, custom item templates, behavior overrides, reusable
 control themes, and touch-friendly layouts.
 
-Each component page lists the members of that control. To write your UI in code, or to build controls of your own from the
-Kit's classes, use the [C# API](/csharp/).
+Each component page lists the members of that control. To write your UI in code, or to build controls of your own from Millwork's classes, use the [C# API](/csharp/).
 
-<div class="kit-api-path" role="list" aria-label="The five parts of a Kit control API">
-  <div class="kit-api-path__item" role="listitem"><strong>Properties</strong><span>describe state</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Methods</strong><span>perform actions</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Events</strong><span>report lifecycle</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Templates</strong><span>compose appearance</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Hooks</strong><span>specialize behavior</span></div>
+<div class="millwork-api-path" role="list" aria-label="The five parts of a Millwork control API">
+  <div class="millwork-api-path__item" role="listitem"><strong>Properties</strong><span>describe state</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Methods</strong><span>perform actions</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Events</strong><span>report lifecycle</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Templates</strong><span>compose appearance</span></div>
+  <div class="millwork-api-path__item" role="listitem"><strong>Hooks</strong><span>specialize behavior</span></div>
 </div>
 
 See [How the API is organized](/guide/api-design), and [Extending controls](/guide/extending-controls).
@@ -40,23 +39,23 @@ embedded in the page. What you click is the library — and switching the device
 reloads the same build with the mobile code path forced, rather than showing you a picture of it.
 
 ```xml
-<kit:Card Title="Quarterly report" Subtitle="Updated 2 minutes ago" IsExpandable="True">
+<mw:Card Title="Quarterly report" Subtitle="Updated 2 minutes ago" IsExpandable="True">
     <TextBlock Text="Revenue is up 12% on the previous quarter." TextWrapping="Wrap" />
 
-    <kit:Card.Actions>
+    <mw:Card.Actions>
         <StackPanel Orientation="Horizontal" Spacing="8">
-            <kit:Button Content="Dismiss" Variant="Text" Size="Small" />
-            <kit:Button Content="Open" Size="Small" />
+            <mw:Button Content="Dismiss" Variant="Text" Size="Small" />
+            <mw:Button Content="Open" Size="Small" />
         </StackPanel>
-    </kit:Card.Actions>
-</kit:Card>
+    </mw:Card.Actions>
+</mw:Card>
 ```
 
 ## See inside your running app
 
 When a style is ignored or a button stays gray, you should not have to guess. The [Inspector](/inspector/) opens beside
 your desktop app and shows every control, what set each value, the view model behind it, and what happened when you
-clicked. It works with any Avalonia app, with or without the Kit.
+clicked. It works with any Avalonia app, with or without Millwork.
 
 <Figure src="/snapshots/inspector-timeline-light.png" dark="/snapshots/inspector-timeline-dark.png"
         alt="The Inspector after ticking a check box: the timeline shows the press, the view model changing and the button becoming enabled" />

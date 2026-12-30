@@ -2,8 +2,8 @@
 
 Color of a `TimelineItem`'s marker.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum TimelineVariant
@@ -14,7 +14,7 @@ public enum TimelineVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new TimelineItem { Variant = TimelineVariant.Primary };
 ```
@@ -35,4 +35,4 @@ var control = new TimelineItem { Variant = TimelineVariant.Primary };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

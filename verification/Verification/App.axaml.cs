@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 public class App : Application
 {
@@ -12,7 +12,7 @@ public class App : Application
     {
         var view = new VerificationView();
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.MainWindow = new Window { Title = "AvaloniaControls.Kit — NuGet verification", Width = 1100, Height = 850, Content = view };
+            desktop.MainWindow = new Window { Title = "Millwork — NuGet verification", Width = 1100, Height = 850, Content = view };
         else if (ApplicationLifetime is ISingleViewApplicationLifetime single)
             single.MainView = view;
         base.OnFrameworkInitializationCompleted();

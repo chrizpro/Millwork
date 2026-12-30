@@ -1,6 +1,6 @@
 # Findings from the consumer verification app
 
-These are observations to investigate during the manual release pass, not changes to the Kit.
+These are observations to investigate during the manual release pass, not changes to Millwork.
 
 | Component / platform | Observation | Reproduction / status |
 | --- | --- | --- |

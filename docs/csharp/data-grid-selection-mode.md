@@ -2,8 +2,8 @@
 
 How rows in a `DataGrid` respond to selection input.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DataGridSelectionMode
@@ -14,7 +14,7 @@ public enum DataGridSelectionMode
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new DataGrid { SelectionMode = DataGridSelectionMode.None };
 ```
@@ -34,4 +34,4 @@ var control = new DataGrid { SelectionMode = DataGridSelectionMode.None };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

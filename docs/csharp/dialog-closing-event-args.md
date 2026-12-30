@@ -2,8 +2,8 @@
 
 Cancelable arguments for a dialog closing.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DialogClosingEventArgs : CancelEventArgs
@@ -16,7 +16,7 @@ public sealed class DialogClosingEventArgs : CancelEventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Dialog();
 control.Closing += (sender, e) =>
@@ -45,4 +45,4 @@ public DialogClosingEventArgs(DialogCloseReason reason);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

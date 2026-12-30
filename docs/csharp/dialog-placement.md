@@ -2,8 +2,8 @@
 
 Where a `Dialog` sits on its scrim.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum DialogPlacement
@@ -14,7 +14,7 @@ public enum DialogPlacement
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Dialog { Placement = DialogPlacement.Top };
 ```
@@ -33,4 +33,4 @@ var control = new Dialog { Placement = DialogPlacement.Top };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

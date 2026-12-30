@@ -20,7 +20,7 @@ execFileSync(
   'dotnet',
   [
     'publish',
-    join(root, 'AvaloniaControls.Browser', 'AvaloniaControls.Browser.csproj'),
+    join(root, 'Millwork.Playground.Browser', 'Millwork.Playground.Browser.csproj'),
     '-c', 'Release',
     '-o', staging,
   ],

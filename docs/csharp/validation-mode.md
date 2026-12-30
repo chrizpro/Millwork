@@ -2,8 +2,8 @@
 
 When a field checks itself.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Validation`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ValidationMode
@@ -26,4 +26,4 @@ Chooses when a field checks itself: eagerly, on every change, on commit, or only
 
 ## See also
 
-- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [Millwork.Validation namespace](/csharp/namespaces/validation)

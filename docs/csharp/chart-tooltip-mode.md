@@ -2,8 +2,8 @@
 
 What a chart's tooltip describes.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ChartTooltipMode
@@ -25,4 +25,4 @@ public enum ChartTooltipMode
 ## See also
 
 - [LineChart component](/components/line-chart)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

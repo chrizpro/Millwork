@@ -21,9 +21,9 @@ For areas that people switch between, use [Bottom Navigation](/components/bottom
   phoneOnly />
 
 ```xml
-<kit:NavigationStack x:Name="Stack">
+<mw:NavigationStack x:Name="Stack">
     <views:ProjectListView />
-</kit:NavigationStack>
+</mw:NavigationStack>
 ```
 
 ```csharp
@@ -102,7 +102,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|NavigationStack`. A name with a colon is a state: add it to the type, as in `kit|NavigationStack:can-go-back`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|NavigationStack`. A name with a colon is a state: add it to the type, as in `mw|NavigationStack:can-go-back`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -116,4 +116,4 @@ Style the control through its type, `kit|NavigationStack`. A name with a colon i
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushSurface` | Background. |
+| `MillworkBrushSurface` | Background. |

@@ -13,7 +13,7 @@ For a link to another page of the app, a [Breadcrumb](/components/breadcrumb), [
 ### Basic use
 
 ```xml
-<kit:Button Content="Save changes" Command="{Binding SaveCommand}" />
+<mw:Button Content="Save changes" Command="{Binding SaveCommand}" />
 ```
 
 It is an Avalonia `Button`, so `Command`, `CommandParameter`, `Click`, `IsDefault` and `IsCancel` work as they do there.
@@ -63,14 +63,14 @@ pixels tall.
   caption="Clear the Content field with an icon set to get the square icon-only form." />
 
 ```xml
-<kit:Button Content="Continue" Icon="→" IconPlacement="Right" Variant="Outlined" />
+<mw:Button Content="Continue" Icon="→" IconPlacement="Right" Variant="Outlined" />
 ```
 
 `Icon` takes text, a control, or data for `IconTemplate`. A button with an icon and no content becomes square. It then has no
 name for a screen reader, so give it one:
 
 ```xml
-<kit:Button Icon="★" AutomationProperties.Name="Add to favorites" />
+<mw:Button Icon="★" AutomationProperties.Name="Add to favorites" />
 ```
 
 ### Loading
@@ -83,9 +83,9 @@ name for a screen reader, so give it one:
   caption="Run it, press the button, then turn Loading on and press again — the counter stops moving." />
 
 ```xml
-<kit:Button Content="Save changes"
-            Command="{Binding SaveCommand}"
-            IsLoading="{Binding IsSaving}" />
+<mw:Button Content="Save changes"
+           Command="{Binding SaveCommand}"
+           IsLoading="{Binding IsSaving}" />
 ```
 
 While `IsLoading` is on, the button shows a spinner and ignores every press, so an action cannot be started twice. It keeps
@@ -96,14 +96,14 @@ its focus and its look, unlike a disabled button.
 <Figure src="/snapshots/fig-button-loading-light.png" dark="/snapshots/fig-button-loading-dark.png" alt="Buttons that show Saving while loading, with the spinner before the text and after it" />
 
 ```xml
-<kit:Button Content="Save" LoadingText="Saving…" IsLoading="{Binding IsSaving}" />
-<kit:Button Content="Save" LoadingText="Saving…" LoadingPlacement="Right" IsLoading="{Binding IsSaving}" />
+<mw:Button Content="Save" LoadingText="Saving…" IsLoading="{Binding IsSaving}" />
+<mw:Button Content="Save" LoadingText="Saving…" LoadingPlacement="Right" IsLoading="{Binding IsSaving}" />
 ```
 
 `LoadingContent` replaces the spinner itself:
 
 ```xml
-<kit:Button Content="Save" IsLoading="{Binding IsSaving}" LoadingContent="…" />
+<mw:Button Content="Save" IsLoading="{Binding IsSaving}" LoadingContent="…" />
 ```
 
 ### Shadow and ripple
@@ -111,7 +111,7 @@ its focus and its look, unlike a disabled button.
 <Example example="button-feedback" poster="/snapshots/button-feedback-light.png" posterDark="/snapshots/button-feedback-dark.png" :height="560" caption="Try it, change the elevation, and press the button to see the ripple." />
 
 ```xml
-<kit:Button Content="Save" Elevation="2" IsRippleEnabled="True" />
+<mw:Button Content="Save" Elevation="2" IsRippleEnabled="True" />
 ```
 
 `Elevation` is a shadow from 0, which is flat, to 4. `IsRippleEnabled` plays a ripple from the point of the press.
@@ -133,17 +133,17 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `CanInvoke` | `bool` | `—` | Whether Invoke can activate the button right now. |
-| `ClickMode` | `ClickMode` | `Release` | Whether a press counts as the pointer goes down or as it comes up. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `CommandParameter` | `object?` | `null` | Value passed to Command when the action runs. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `Content` | `object?` | `null` | The label: text, or any content. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `ClickMode` | `ClickMode` | `Release` | Whether a press counts as the pointer goes down or as it comes up. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `CommandParameter` | `object?` | `null` | Value passed to Command when the action runs. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Content` | `object?` | `null` | The label: text, or any content. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Elevation` | `int` | `0` | Shadow depth, clamped from 0 (flat) to 4. |
 | `Icon` | `object?` | `null` | Content shown beside the label. A string, a control, or anything your templates handle. |
 | `IconPlacement` | [`IconPlacement`](/csharp/icon-placement) | `Left` | Which side of the label the icon sits on. |
 | `IconTemplate` | `IDataTemplate?` | `null` | Template used to render Icon. |
 | `IsAnimationEnabled` | `bool` | `true` | Enables ripple and surface transitions. Focus feedback remains visible when false. |
-| `IsCancel` | `bool` | `false` | Presses the button when someone presses Escape in the window. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
-| `IsDefault` | `bool` | `false` | Presses the button when someone presses Enter in the window. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `IsCancel` | `bool` | `false` | Presses the button when someone presses Escape in the window. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `IsDefault` | `bool` | `false` | Presses the button when someone presses Enter in the window. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 | `IsFullWidth` | `bool` | `false` | Stretches the button across its parent. |
 | `IsLoading` | `bool` | `false` | Shows a progress ring and suppresses both Click and Command. Does not touch IsEnabled. |
 | `IsRippleEnabled` | `bool` | `false` | Plays activation feedback for pointer, keyboard, and Invoke(). |
@@ -167,13 +167,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Button`. A name with a colon is a state: add it to the type, as in `kit|Button:custom-loading`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Button`. A name with a colon is a state: add it to the type, as in `mw|Button:custom-loading`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Every color the button draws resolves through a token. To restyle every button in your app,
 override the tokens rather than the template — see [Theming](/guide/theming).
@@ -181,14 +181,14 @@ override the tokens rather than the template — see [Theming](/guide/theming).
 | Token or style target | Purpose |
 | --- | --- |
 | `:loading-text`, `:loading-right` | Pseudo-classes set from `LoadingText` and `LoadingPlacement`. |
-| `KitBrushPrimary` / `Hover` / `Pressed` | The filled variant's fill. |
-| `KitBrushPrimarySubtle` / `SubtleHover` | The tonal and text variants. |
-| `KitBrushOutlineStrong` | The outlined variant's border. |
-| `KitBrushDanger` / `DangerText` | Both danger variants. |
-| `KitControlHeightSm` / `Md` / `Lg` | The size ramp. |
-| `KitTouchTargetMin` | The floor applied on touch. |
-| `KitRadiusSm` / `Md` / `Lg` / `Pill` | Corner treatment per size and shape. |
-| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+| `MillworkBrushPrimary` / `Hover` / `Pressed` | The filled variant's fill. |
+| `MillworkBrushPrimarySubtle` / `SubtleHover` | The tonal and text variants. |
+| `MillworkBrushOutlineStrong` | The outlined variant's border. |
+| `MillworkBrushDanger` / `DangerText` | Both danger variants. |
+| `MillworkControlHeightSm` / `Md` / `Lg` | The size ramp. |
+| `MillworkTouchTargetMin` | The floor applied on touch. |
+| `MillworkRadiusSm` / `Md` / `Lg` / `Pill` | Corner treatment per size and shape. |
+| `MillworkBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -218,49 +218,49 @@ override the tokens rather than the template — see [Theming](/guide/theming).
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Background in `:danger`; border in `:danger-outlined`. |
-| `KitBrushDangerHover` | Background in `:pointer:danger:pointerover`. |
-| `KitBrushDangerPressed` | Background in `:danger:pressed`. |
-| `KitBrushDangerSubtle` | Background in `:pointer:danger-outlined:pointerover`. |
-| `KitBrushDangerText` | Text in `:danger-outlined`. |
-| `KitBrushDisabledBackground` | Background in `:disabled`. |
-| `KitBrushDisabledForeground` | Text of the content in `:disabled`. |
-| `KitBrushDisabledOutline` | Border in `:disabled`. |
-| `KitBrushFocusRing` | Border of the focus ring in `:focus-visible`. |
-| `KitBrushForeground` | Text in `:outlined`. |
-| `KitBrushForegroundOnAccent` | Text. |
-| `KitBrushForegroundOnStatus` | Text in `:danger`. |
-| `KitBrushHover` | Background in `:pointer:outlined:pointerover`. |
-| `KitBrushOutlineStrong` | Border in `:outlined`. |
-| `KitBrushPressed` | Background in `:outlined:pressed`. |
-| `KitBrushPrimary` | Background. |
-| `KitBrushPrimaryHover` | Background in `:pointer:filled:pointerover`. |
-| `KitBrushPrimaryPressed` | Background in `:filled:pressed`. |
-| `KitBrushPrimarySubtle` | Background in `:tonal`, `:pointer:text:pointerover`. |
-| `KitBrushPrimarySubtleHover` | Background in `:pointer:tonal:pointerover`, `:text:pressed`. |
-| `KitBrushPrimarySubtlePressed` | Background in `:tonal:pressed`. |
-| `KitBrushPrimaryText` | Text in `:tonal`, `:text`. |
-| `KitBorderThin` | Border thickness. |
-| `KitControlHeightLg` | Minimum height in `:large`. |
-| `KitControlHeightMd` | Minimum height. |
-| `KitControlHeightSm` | Minimum height in `:small`. |
-| `KitFontSizeLg` | Text size in `:large`. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size in `:small`. |
-| `KitIconSizeLg` | Diameter of the progress ring in `:large`. |
-| `KitIconSizeMd` | Diameter of the progress ring; diameter of the progress ring right. |
-| `KitIconSizeSm` | Diameter of the progress ring in `:small`. |
-| `KitPaddingComfortable` | Padding in `:large`, `:width-compact`. |
-| `KitPaddingCompact` | Padding in `:small`. |
-| `KitPaddingDefault` | Padding. |
-| `KitRadiusLg` | Corners in `:large`. |
-| `KitRadiusMd` | Corners. |
-| `KitRadiusNone` | Corners in `:square`. |
-| `KitRadiusPill` | Corners in `:pill`. |
-| `KitRadiusSm` | Corners in `:small`. |
-| `KitShadow0` | Shadow in `:elev-0`, `:disabled`. |
-| `KitShadow1` | Shadow in `:elev-1`. |
-| `KitShadow2` | Shadow in `:elev-2`. |
-| `KitShadow3` | Shadow in `:elev-3`. |
-| `KitShadow4` | Shadow in `:elev-4`. |
-| `KitTouchTargetMin` | Minimum height in `:touch`; minimum width in `:touch:icon-only`. |
+| `MillworkBrushDanger` | Background in `:danger`; border in `:danger-outlined`. |
+| `MillworkBrushDangerHover` | Background in `:pointer:danger:pointerover`. |
+| `MillworkBrushDangerPressed` | Background in `:danger:pressed`. |
+| `MillworkBrushDangerSubtle` | Background in `:pointer:danger-outlined:pointerover`. |
+| `MillworkBrushDangerText` | Text in `:danger-outlined`. |
+| `MillworkBrushDisabledBackground` | Background in `:disabled`. |
+| `MillworkBrushDisabledForeground` | Text of the content in `:disabled`. |
+| `MillworkBrushDisabledOutline` | Border in `:disabled`. |
+| `MillworkBrushFocusRing` | Border of the focus ring in `:focus-visible`. |
+| `MillworkBrushForeground` | Text in `:outlined`. |
+| `MillworkBrushForegroundOnAccent` | Text. |
+| `MillworkBrushForegroundOnStatus` | Text in `:danger`. |
+| `MillworkBrushHover` | Background in `:pointer:outlined:pointerover`. |
+| `MillworkBrushOutlineStrong` | Border in `:outlined`. |
+| `MillworkBrushPressed` | Background in `:outlined:pressed`. |
+| `MillworkBrushPrimary` | Background. |
+| `MillworkBrushPrimaryHover` | Background in `:pointer:filled:pointerover`. |
+| `MillworkBrushPrimaryPressed` | Background in `:filled:pressed`. |
+| `MillworkBrushPrimarySubtle` | Background in `:tonal`, `:pointer:text:pointerover`. |
+| `MillworkBrushPrimarySubtleHover` | Background in `:pointer:tonal:pointerover`, `:text:pressed`. |
+| `MillworkBrushPrimarySubtlePressed` | Background in `:tonal:pressed`. |
+| `MillworkBrushPrimaryText` | Text in `:tonal`, `:text`. |
+| `MillworkBorderThin` | Border thickness. |
+| `MillworkControlHeightLg` | Minimum height in `:large`. |
+| `MillworkControlHeightMd` | Minimum height. |
+| `MillworkControlHeightSm` | Minimum height in `:small`. |
+| `MillworkFontSizeLg` | Text size in `:large`. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size in `:small`. |
+| `MillworkIconSizeLg` | Diameter of the progress ring in `:large`. |
+| `MillworkIconSizeMd` | Diameter of the progress ring; diameter of the progress ring right. |
+| `MillworkIconSizeSm` | Diameter of the progress ring in `:small`. |
+| `MillworkPaddingComfortable` | Padding in `:large`, `:width-compact`. |
+| `MillworkPaddingCompact` | Padding in `:small`. |
+| `MillworkPaddingDefault` | Padding. |
+| `MillworkRadiusLg` | Corners in `:large`. |
+| `MillworkRadiusMd` | Corners. |
+| `MillworkRadiusNone` | Corners in `:square`. |
+| `MillworkRadiusPill` | Corners in `:pill`. |
+| `MillworkRadiusSm` | Corners in `:small`. |
+| `MillworkShadow0` | Shadow in `:elev-0`, `:disabled`. |
+| `MillworkShadow1` | Shadow in `:elev-1`. |
+| `MillworkShadow2` | Shadow in `:elev-2`. |
+| `MillworkShadow3` | Shadow in `:elev-3`. |
+| `MillworkShadow4` | Shadow in `:elev-4`. |
+| `MillworkTouchTargetMin` | Minimum height in `:touch`; minimum width in `:touch:icon-only`. |

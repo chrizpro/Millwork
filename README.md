@@ -1,4 +1,4 @@
-# AvaloniaControls.Kit
+# Millwork
 
 A cross-platform Avalonia control library built on design tokens, with a documentation site whose
 figures and demos are the real controls rather than pictures of them.
@@ -10,7 +10,7 @@ binary load on Windows, macOS, Linux, Android, iOS and WebAssembly with no platf
 ```xml
 <Application.Styles>
     <FluentTheme />
-    <kit:KitTheme />
+    <mw:MillworkTheme />
 </Application.Styles>
 ```
 
@@ -26,9 +26,9 @@ and testing from a separate consumer app.
 
 ## Three solutions in this repository
 
-- **`AvaloniaControls.slnx`** (or its legacy `AvaloniaControls.sln`): develop the library, run the
+- **`Millwork.slnx`** (or its legacy `Millwork.sln`): develop the library, run the
   tests, and use the documentation playground with project references.
-- **`AvaloniaControls.Verification.slnx`**: manually verify the actual NuGet package using a separate
+- **`Millwork.Verification.slnx`**: manually verify the actual NuGet package using a separate
   consumer app with desktop, browser, Android, and iOS hosts. Includes one page per component,
   editable property examples, event logging, and property checklists with results for each platform.
 - **`Fairweather.slnx`**: a showcase app built only from the NuGet package. It uses most of the
@@ -86,15 +86,15 @@ Rules attach to any form control and write their message where that control alre
 A `Form` checks them all before it submits.
 
 ```xml
-<kit:Form Command="{Binding CreateAccountCommand}">
+<mw:Form Command="{Binding CreateAccountCommand}">
     <StackPanel>
-        <kit:ValidationSummary />
-        <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
-        <kit:TextField IsPassword="True" x:Name="Password" Label="Password" kit:Validation.Rule="required|min:12" />
-        <kit:TextField IsPassword="True" Label="Confirm password" kit:Validation.Rule="required|matches:Password" />
-        <kit:Button Content="Create account" Command="{Binding $parent[kit:Form].SubmitCommand}" />
+        <mw:ValidationSummary />
+        <mw:TextField Label="Email" mw:Validation.Rule="required|email" />
+        <mw:TextField IsPassword="True" x:Name="Password" Label="Password" mw:Validation.Rule="required|min:12" />
+        <mw:TextField IsPassword="True" Label="Confirm password" mw:Validation.Rule="required|matches:Password" />
+        <mw:Button Content="Create account" Command="{Binding $parent[mw:Form].SubmitCommand}" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 - **Rules**: required, min/max length, pattern, email, url, range, matches, and custom or
@@ -122,7 +122,7 @@ redefining a handful of resources, not forking a template.
 ```xml
 <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Light">
-        <SolidColorBrush x:Key="KitBrushPrimary" Color="#FF0E7C66" />
+        <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#FF0E7C66" />
     </ResourceDictionary>
 </ResourceDictionary.ThemeDictionaries>
 ```
@@ -225,7 +225,7 @@ npm run docs:playground   # republish the WebAssembly app the site embeds
 ## Repository layout
 
 ```
-AvaloniaControls.Kit/          the library
+Millwork/          the library
   Adaptive/                    FormFactor, InputMode, the attached properties
   Controls/                    Button, Card, Dropdown, Slider, Sheet, RichTextEditor, DataGrid,
                                and the navigation, list and input controls a phone screen is built from
@@ -235,15 +235,15 @@ AvaloniaControls.Kit/          the library
   Themes/Tokens/               colors, metrics, elevation, motion
   Themes/Controls/             one ControlTheme per control
 
-AvaloniaControls/              the playground application, shared by every head
-AvaloniaControls.Desktop/      \
-AvaloniaControls.Browser/       |  the four heads
-AvaloniaControls.Android/       |
-AvaloniaControls.iOS/          /
+Millwork.Playground/              the playground application, shared by every head
+Millwork.Playground.Desktop/      \
+Millwork.Playground.Browser/       |  the four heads
+Millwork.Playground.Android/       |
+Millwork.Playground.iOS/          /
 
-AvaloniaControls.Inspector/    the desktop inspector, a package of its own
+Millwork.Inspector/    the desktop inspector, a package of its own
 
-AvaloniaControls.Kit.Tests/    behavior tests and the figure renderer
+Millwork.Tests/    behavior tests and the figure renderer
 docs/                          the VitePress site
 ```
 
@@ -255,10 +255,10 @@ reference, so editing a control is immediately visible in it.
 ## Building
 
 ```sh
-dotnet build AvaloniaControls.slnx -c Release
+dotnet build Millwork.slnx -c Release
 dotnet test                                        # all tests, and regenerates every figure
-dotnet run --project AvaloniaControls.Desktop      # the playground
-dotnet pack AvaloniaControls.Kit -c Release        # the nupkg
+dotnet run --project Millwork.Playground.Desktop      # the playground
+dotnet pack Millwork -c Release        # the nupkg
 ```
 
 Figures land in `docs/public/snapshots`; review-only images in `artifacts/snapshots`.
@@ -309,11 +309,11 @@ Stated so they read as decisions rather than oversights:
 
 ## Inspector
 
-`AvaloniaControls.Inspector` opens beside a running desktop app and shows the control tree, every live property and
+`Millwork.Inspector` opens beside a running desktop app and shows the control tree, every live property and
 what set it, the view model behind it, and a timeline of what happened. It works with any Avalonia app, with or without
-the Kit. Run the desktop playground in Debug and press **Ctrl+Shift+F12**. The
+Millwork. Run the desktop playground in Debug and press **Ctrl+Shift+F12**. The
 [documentation](docs/inspector/index.md) has installation and walkthroughs, and the
-[project README](AvaloniaControls.Inspector/README.md) the full detail.
+[project README](Millwork.Inspector/README.md) the full detail.
 
 ## License
 

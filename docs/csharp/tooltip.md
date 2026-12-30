@@ -2,8 +2,8 @@
 
 A descriptive tooltip surface, optionally installed through Avalonia's native tooltip service.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Tooltip : ContentControl
@@ -17,7 +17,7 @@ public class Tooltip : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var tip = new Tooltip
 {
@@ -77,4 +77,4 @@ public bool ShowFor(Control target);
 ## See also
 
 - [Tooltip component](/components/tooltip)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

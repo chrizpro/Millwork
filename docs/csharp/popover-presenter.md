@@ -2,8 +2,8 @@
 
 The surface a `Popover` draws its content on.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class PopoverPresenter : FlyoutPresenter
@@ -22,4 +22,4 @@ public class PopoverPresenter : FlyoutPresenter
 ## See also
 
 - [Popover component](/components/popover)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

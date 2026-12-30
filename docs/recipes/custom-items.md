@@ -11,14 +11,14 @@ public sealed record Person(string Name, string Initials, string Team, bool IsAr
 ```
 
 ```xml
-<kit:Dropdown x:Name="OwnerPicker" Label="Project owner"
-              PlaceholderText="Choose a person"
-              ItemsSource="{Binding People}"
-              SelectedItem="{Binding Owner, Mode=TwoWay}">
-  <kit:Dropdown.ItemTemplate>
+<mw:Dropdown x:Name="OwnerPicker" Label="Project owner"
+             PlaceholderText="Choose a person"
+             ItemsSource="{Binding People}"
+             SelectedItem="{Binding Owner, Mode=TwoWay}">
+  <mw:Dropdown.ItemTemplate>
     <DataTemplate DataType="models:Person">
       <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-        <kit:Avatar Initials="{Binding Initials}" />
+        <mw:Avatar Initials="{Binding Initials}" />
         <StackPanel Grid.Column="1" Spacing="2">
           <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
           <TextBlock Text="{Binding Team}" TextWrapping="Wrap" />
@@ -27,8 +27,8 @@ public sealed record Person(string Name, string Initials, string Team, bool IsAr
         </StackPanel>
       </Grid>
     </DataTemplate>
-  </kit:Dropdown.ItemTemplate>
-</kit:Dropdown>
+  </mw:Dropdown.ItemTemplate>
+</mw:Dropdown>
 ```
 
 `People` is your collection and `Owner` is a notifying selected-person property. The template changes

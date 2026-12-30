@@ -2,8 +2,8 @@
 
 Cancelable arguments for a dialog opening.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DialogOpeningEventArgs : CancelEventArgs
@@ -16,7 +16,7 @@ public sealed class DialogOpeningEventArgs : CancelEventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Dialog();
 control.Opening += (sender, e) =>
@@ -33,4 +33,4 @@ control.Opening += (sender, e) =>
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

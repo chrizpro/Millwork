@@ -3,14 +3,14 @@
 **Goal:** use a quieter action style in one settings area without changing every button in the
 application, replacing its template, or creating a new button subclass.
 
-## Base a local theme on the Kit theme
+## Base a local theme on the Millwork theme
 
-Put this resource in your view's `Resources`, after the application has registered `KitTheme`:
+Put this resource in your view's `Resources`, after the application has registered `MillworkTheme`:
 
 ```xml
 <ControlTheme x:Key="QuietAction"
-              TargetType="kit:Button"
-              BasedOn="{StaticResource {x:Type kit:Button}}">
+              TargetType="mw:Button"
+              BasedOn="{StaticResource {x:Type mw:Button}}">
   <Setter Property="Variant" Value="Outlined" />
   <Setter Property="Size" Value="Small" />
   <Setter Property="CornerRadius" Value="12" />
@@ -23,16 +23,16 @@ Apply it only where needed:
 
 ```xml
 <StackPanel Orientation="Horizontal" Spacing="8">
-  <kit:Button Content="Reset preferences" Theme="{StaticResource QuietAction}" />
-  <kit:Button Content="Save changes" />
+  <mw:Button Content="Reset preferences" Theme="{StaticResource QuietAction}" />
+  <mw:Button Content="Save changes" />
 </StackPanel>
 ```
 
-The first button inherits the Kit's visual structure and interaction styles, with these shared
+The first button inherits Millwork's visual structure and interaction styles, with these shared
 defaults. The second remains unchanged. A local property value can still override a theme setter:
 
 ```xml
-<kit:Button Content="Review" Theme="{StaticResource QuietAction}" Size="Large" />
+<mw:Button Content="Review" Theme="{StaticResource QuietAction}" Size="Large" />
 ```
 
 ## Know which scope you are changing
@@ -44,7 +44,7 @@ defaults. The second remains unchanged. A local property value can still overrid
 
 The local theme is intentionally based on the original. It retains loading presentation, focus
 indication, disabled states, keyboard activation, and touch adaptation. The explicit small size does
-not eliminate the Kit's minimum touch target.
+not eliminate Millwork's minimum touch target.
 
 ## If you eventually replace the template
 
@@ -53,7 +53,7 @@ template bindings, accessible names, focus indication, and relevant pseudo-class
 border with a caption may look like a button but omit loading indicators, ripple presentation, or
 adaptive sizing.
 
-Treat template-part names as control-specific, not a universal Kit interface. The recipe does not
+Treat template-part names as control-specific, not a universal Millwork interface. The recipe does not
 need any internal converters or presenters because it keeps the original template.
 
 ## Check more than the default state

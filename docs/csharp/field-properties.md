@@ -1,11 +1,11 @@
 # FieldProperties Class
 
-The one definition of the properties every Kit field has: `Label`, `HelperText`, `ErrorText` and
+The one definition of the properties every Millwork field has: `Label`, `HelperText`, `ErrorText` and
 `IsReadOnly`. `TextField`, `Dropdown`, `Slider` and the other fields adopt them, so
 `TextField.LabelProperty` and `Dropdown.LabelProperty` are the same property.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class FieldProperties : AvaloniaObject
@@ -22,12 +22,12 @@ Fields keep the base classes that give them their behavior, such as `TextBox` an
 ## Use them in your own field
 
 Adopt the shared definition with `AddOwner` instead of registering a new property. Validation then
-writes its message to your field's `ErrorText`, exactly as it does for a Kit field:
+writes its message to your field's `ErrorText`, exactly as it does for a Millwork field:
 
 ```csharp
 using Avalonia;
 using Avalonia.Controls.Primitives;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 public class SignatureField : TemplatedControl
 {
@@ -56,4 +56,4 @@ public class SignatureField : TemplatedControl
 ## See also
 
 - [Validating other controls](/validation/controls)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

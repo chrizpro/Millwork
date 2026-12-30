@@ -20,7 +20,7 @@ fit.
   caption="Drag in the square, move the hue strip, type a hex value or press a swatch." />
 
 ```xml
-<kit:ColorPicker Color="{Binding Accent}" IsAlphaEnabled="True" />
+<mw:ColorPicker Color="{Binding Accent}" IsAlphaEnabled="True" />
 ```
 
 `Color` binds two-way. `IsAlphaEnabled` adds a strip for the opacity. Without it, a color is always opaque.
@@ -29,8 +29,8 @@ fit.
 
 ```xml
 <!-- Swatches only. -->
-<kit:ColorPicker Color="{Binding LabelColor}" ShowSpectrum="False" ShowHex="False"
-                 Palette="{Binding BrandColors}" />
+<mw:ColorPicker Color="{Binding LabelColor}" ShowSpectrum="False" ShowHex="False"
+                Palette="{Binding BrandColors}" />
 ```
 
 `ShowSpectrum`, `ShowHex` and `ShowPalette` turn the parts on and off. `Palette` is the list of swatches.
@@ -45,7 +45,7 @@ fit.
   caption="Press a field to open the picker. On a phone it opens in a sheet." />
 
 ```xml
-<kit:ColorField Label="Accent" Color="{Binding Accent}" HelperText="Used for buttons and links." />
+<mw:ColorField Label="Accent" Color="{Binding Accent}" HelperText="Used for buttons and links." />
 ```
 
 `ColorField` shows the color and its hex value. The picker opens in a popup, or in a [Sheet](/components/sheet) on a narrow
@@ -54,7 +54,7 @@ window. The color changes while people choose, so there is nothing to confirm.
 ### Only swatches
 
 ```xml
-<kit:ColorPalette ItemsSource="{Binding BrandColors}" SelectedColor="{Binding LabelColor}" />
+<mw:ColorPalette ItemsSource="{Binding BrandColors}" SelectedColor="{Binding LabelColor}" />
 ```
 
 ## Usage notes
@@ -70,13 +70,13 @@ Number fields for RGB and HSL, an eyedropper, recent colors, and color names in 
 
 ### Platform notes
 
-<div class="kit-platforms">
-  <div class="kit-platform">
-    <span class="kit-platform__name">Desktop</span>
+<div class="millwork-platforms">
+  <div class="millwork-platform">
+    <span class="millwork-platform__name">Desktop</span>
     <span>The square and the strips take the arrow keys once focused; Shift makes the step larger.</span>
   </div>
-  <div class="kit-platform">
-    <span class="kit-platform__name">Mobile</span>
+  <div class="millwork-platform">
+    <span class="millwork-platform__name">Mobile</span>
     <span><code>ColorField</code> opens its picker in a sheet. Swatches are 36px and touch one another, so there is no dead space between them to miss into.</span>
   </div>
 </div>
@@ -94,24 +94,24 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `CanSelectColor` | `Func<Color, bool>?` | `null` | Decides whether a color can be chosen in the hex field, or set with `SetColor()`. |
 | `Color` | `Color` | `#5B4BD6` | The chosen color. Binds two-way. |
 | `ColorField.Color` | `Color` | `#5B4BD6` | The chosen color. Binds two-way. |
-| `ColorField.ErrorText` | `string?` | `null` | As on every other field. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
-| `ColorField.HelperText` | `string?` | `null` | As on every other field. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ColorField.ErrorText` | `string?` | `null` | As on every other field. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ColorField.HelperText` | `string?` | `null` | As on every other field. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ColorField.HexText` | `string` | `—` | The current color as the field writes it. |
 | `ColorField.IsAlphaEnabled` | `bool` | `false` | Offers opacity in the picker. |
 | `ColorField.IsOpen` | `bool` | `false` | Whether the picker is showing. Binds two-way. |
-| `ColorField.IsReadOnly` | `bool` | `false` | Prevents user editing, opening, and clearing. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
-| `ColorField.Label` | `string?` | `null` | As on every other field. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ColorField.IsReadOnly` | `bool` | `false` | Prevents user editing, opening, and clearing. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ColorField.Label` | `string?` | `null` | As on every other field. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ColorField.Palette` | `IEnumerable<Color>` | `16 colors` | The swatches offered in the picker. |
 | `ColorField.PreviewBrush` | `IBrush` | `—` | A brush of the current color, for the swatch in the field. |
-| `ColorField.SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ColorField.SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ColorField.UsesSheet` | `bool` | `—` | Whether the picker would open in a sheet right now. |
 | `ColorPalette.DefaultColors` | `IReadOnlyList<Color>` | `—` | Static. The default sixteen. |
-| `ColorPalette.ItemsSource` | `IEnumerable?` | `16 items` | The swatches, as Color values. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ColorPalette.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ColorPalette.ItemsSource` | `IEnumerable?` | `16 items` | The swatches, as Color values. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ColorPalette.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ColorPalette.SelectedColor` | `Color?` | `null` | The chosen swatch. Binds two-way. |
-| `ColorPalette.SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `ColorPalette.SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `ColorPalette.SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="kit-from kit-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
+| `ColorPalette.SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `ColorPalette.SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `ColorPalette.SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="millwork-from millwork-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
 | `HexText` | `string?` | `"#5B4BD6"` | The color as hex. Editing it edits the color. |
 | `Hue` | `double` | from `Color` | Hue in degrees, 0–360. Initially derived from the default Color. |
 | `IsAlphaEnabled` | `bool` | `false` | Adds an opacity strip and keeps the alpha channel. |
@@ -144,13 +144,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `ColorCommitted` | `EventArgs` | Raised when `SetColor()` or `CommitHex()` changes the color. `ColorChanged` is raised for every change. |
 | `ColorField.Opened` | `EventArgs` | Raised after the picker opens. |
 | `ColorField.Closed` | `EventArgs` | Raised after the picker closes. |
-| `ColorPalette.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `ColorPalette.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|ColorPicker`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|ColorPicker`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -167,19 +167,19 @@ Style the control through its type, `kit|ColorPicker`. A name that starts with `
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the button in `ColorField:error`. |
-| `KitBrushDangerText` | Text of the helper in `ColorField:error`. |
-| `KitBrushFocusRing` | Line of the ring in `ColorSwatch:focus-visible`. |
-| `KitBrushForeground` | Text of `ColorField`. |
-| `KitBrushForegroundMuted` | Text of the label in `ColorField`; line of the icon in `ColorField`. |
-| `KitBrushForegroundSubtle` | Text of the helper in `ColorField`. |
-| `KitBrushOutline` | Border of `ColorField`. |
-| `KitBrushOutlineStrong` | Border of the frame in `ColorPicker`; line of the ellipse in `ColorField`; line of the ellipse in `ColorSwatch`. |
-| `KitBrushPopupBackground` | Background of the frame in `ColorField`. |
-| `KitBrushPopupBorder` | Border of the frame in `ColorField`. |
-| `KitBrushPrimary` | Line of the ring in `ColorSwatch:selected`. |
-| `KitBorderThin` | Border thickness of `ColorField`; border thickness of the frame in `ColorField`. |
-| `KitFontSizeMd` | Text size of `ColorField`. |
-| `KitFontSizeSm` | Text size of the label in `ColorField`; text size of the helper in `ColorField`. |
-| `KitRadiusLg` | Corners of the frame in `ColorField`. |
-| `KitRadiusMd` | Corners of `ColorField`. |
+| `MillworkBrushDanger` | Border of the button in `ColorField:error`. |
+| `MillworkBrushDangerText` | Text of the helper in `ColorField:error`. |
+| `MillworkBrushFocusRing` | Line of the ring in `ColorSwatch:focus-visible`. |
+| `MillworkBrushForeground` | Text of `ColorField`. |
+| `MillworkBrushForegroundMuted` | Text of the label in `ColorField`; line of the icon in `ColorField`. |
+| `MillworkBrushForegroundSubtle` | Text of the helper in `ColorField`. |
+| `MillworkBrushOutline` | Border of `ColorField`. |
+| `MillworkBrushOutlineStrong` | Border of the frame in `ColorPicker`; line of the ellipse in `ColorField`; line of the ellipse in `ColorSwatch`. |
+| `MillworkBrushPopupBackground` | Background of the frame in `ColorField`. |
+| `MillworkBrushPopupBorder` | Border of the frame in `ColorField`. |
+| `MillworkBrushPrimary` | Line of the ring in `ColorSwatch:selected`. |
+| `MillworkBorderThin` | Border thickness of `ColorField`; border thickness of the frame in `ColorField`. |
+| `MillworkFontSizeMd` | Text size of `ColorField`. |
+| `MillworkFontSizeSm` | Text size of the label in `ColorField`; text size of the helper in `ColorField`. |
+| `MillworkRadiusLg` | Corners of the frame in `ColorField`. |
+| `MillworkRadiusMd` | Corners of `ColorField`. |

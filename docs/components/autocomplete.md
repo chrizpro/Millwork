@@ -12,9 +12,9 @@ list is long, comes from a search, or people may need to type something new.
 ## Examples
 
 ```xml
-<kit:Autocomplete Placeholder="Search people"
-                  ItemsSource="{Binding People}"
-                  SelectedItem="{Binding Owner}" />
+<mw:Autocomplete Placeholder="Search people"
+                 ItemsSource="{Binding People}"
+                 SelectedItem="{Binding Owner}" />
 ```
 
 Type and the list narrows to the items whose label contains the text. Arrow keys move through the matches,
@@ -55,7 +55,7 @@ holds the message and a Retry button appears. `EmptyText` is shown when nothing 
 ### Several values
 
 ```xml
-<kit:Autocomplete IsMultiple="True" MaximumSelections="5" TokenLimit="3" Placeholder="Add people" />
+<mw:Autocomplete IsMultiple="True" MaximumSelections="5" TokenLimit="3" Placeholder="Add people" />
 ```
 
 With `IsMultiple`, each choice becomes a removable token and `SelectedItems` holds them. `MaximumSelections` stops
@@ -65,7 +65,7 @@ changes how many are shown. `HideSelectedItems` keeps chosen items out of the li
 ### Tags and values that are not on the list
 
 ```xml
-<kit:TagsInput Placeholder="Type a tag" MaximumSelections="5" />
+<mw:TagsInput Placeholder="Type a tag" MaximumSelections="5" />
 ```
 
 `AllowCustomText` lets Enter turn what was typed into a value, and `CustomItemFactory` builds the item from the
@@ -85,7 +85,7 @@ as soon as the list opens. `KeepOpenOnSelection` leaves a single-choice list ope
 `Variant` takes the same `Outlined`, `Filled` and `Flushed` values as [`TextField`](/components/text-field) and passes them to the inner text box, so a search box can match the rest of a form.
 
 ```xml
-<kit:Autocomplete Placeholder="City" Variant="Flushed" ItemsSource="{Binding Cities}" />
+<mw:Autocomplete Placeholder="City" Variant="Flushed" ItemsSource="{Binding Cities}" />
 ```
 
 ## Usage notes
@@ -157,7 +157,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Autocomplete`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Autocomplete`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -165,6 +165,6 @@ Style the control through its type, `kit|Autocomplete`. A name that starts with 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDangerText` | The error message under the field. |
-| `KitBrushOutline` | Border of the popup. |
-| `KitBrushSurfaceRaised` | Background of the popup. |
+| `MillworkBrushDangerText` | The error message under the field. |
+| `MillworkBrushOutline` | Border of the popup. |
+| `MillworkBrushSurfaceRaised` | Background of the popup. |

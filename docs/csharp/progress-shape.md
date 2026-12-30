@@ -2,8 +2,8 @@
 
 The corners of the bar of a linear `Progress`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ProgressShape
@@ -14,7 +14,7 @@ public enum ProgressShape
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Progress { Value = 65, Shape = ProgressShape.Square };
 ```
@@ -33,4 +33,4 @@ var control = new Progress { Value = 65, Shape = ProgressShape.Square };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

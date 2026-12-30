@@ -2,8 +2,8 @@
 
 A themed single-line text field with label, supporting text, validation and a clear affordance.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class TextField : TextBox
@@ -18,7 +18,7 @@ public class TextField : TextBox
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var email = new TextField
 {
@@ -95,9 +95,9 @@ email.Submitted += (_, _) => System.Diagnostics.Debug.WriteLine(email.Text);
 | --- | --- | --- |
 | `ClearText()` | `bool` | Clears the current text. |
 | `Conceal()` | `bool` | Masks the password text. False when the field is not a password field or already masks it. |
-| `OnRevealChanged()` <span class="kit-access">protected</span> | `void` | Raises `RevealChanged`. |
-| `OnSubmitted()` <span class="kit-access">protected</span> | `void` | Raises `Submitted`. |
-| `OnTextCleared()` <span class="kit-access">protected</span> | `void` | Raises `TextCleared`. |
+| `OnRevealChanged()` <span class="millwork-access">protected</span> | `void` | Raises `RevealChanged`. |
+| `OnSubmitted()` <span class="millwork-access">protected</span> | `void` | Raises `Submitted`. |
+| `OnTextCleared()` <span class="millwork-access">protected</span> | `void` | Raises `TextCleared`. |
 | `Reveal()` | `bool` | Shows the password text. False when the field is not a password field or already shows it. |
 | `SetText(string?)` | `void` | Replaces the text without replacing an existing binding. |
 | `Submit()` | `bool` | Commits the current text as an intent. Returns false when disabled or read-only. |
@@ -138,4 +138,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [TextField component](/components/text-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 Expanded hierarchy with native grid columns, sibling sorting and ancestor-preserving filters.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class TreeGrid : UserControl
@@ -36,4 +36,4 @@ public class TreeGrid : UserControl
 ## See also
 
 - [TreeGrid component](/components/tree-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

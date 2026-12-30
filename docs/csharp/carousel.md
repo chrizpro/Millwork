@@ -2,8 +2,8 @@
 
 Full-width pages shown one at a time, moved between by swiping, with dots, optional arrows and optional automatic movement.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Carousel : Avalonia.Controls.Carousel
@@ -17,8 +17,8 @@ public class Carousel : Avalonia.Controls.Carousel
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
-using Carousel = AvaloniaControls.Kit.Controls.Carousel; // Avalonia has one too.
+using Millwork.Controls;
+using Carousel = Millwork.Controls.Carousel; // Avalonia has one too.
 
 var carousel = new Carousel
 {
@@ -30,7 +30,7 @@ var carousel = new Carousel
 
 ## Remarks
 
-Items, selection and the transition come from Avalonia's Carousel. The Kit adds dragging, dots, arrows and automatic movement.
+Items, selection and the transition come from Avalonia's Carousel. Millwork adds dragging, dots, arrows and automatic movement.
 
 ## Constructors
 
@@ -56,7 +56,7 @@ Items, selection and the transition come from Avalonia's Carousel. The Kit adds 
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `AutoPlay` | `bool` | Moves to the next page on a timer, wrapping from the last page to the first. It waits while the pointer is over the carousel, focus is inside it, or a finger is down, and it does not run at all when `KitPreferences.ReduceMotion` is set. |
+| `AutoPlay` | `bool` | Moves to the next page on a timer, wrapping from the last page to the first. It waits while the pointer is over the carousel, focus is inside it, or a finger is down, and it does not run at all when `MillworkPreferences.ReduceMotion` is set. |
 | `AutoPlayInterval` | `TimeSpan` | Time each page is shown during `AutoPlay`. At least 200 milliseconds. The default is `5 s`. |
 | `CanSelectIndex` | `Func<int, bool>?` | Decides which pages people can go to. |
 | `IndicatorMode` | [`PageIndicatorMode`](/csharp/page-indicator-mode) | Presentation used by the page indicator. The default is `Dots`. |
@@ -74,7 +74,7 @@ Items, selection and the transition come from Avalonia's Carousel. The Kit adds 
 | `MoveNext()` | `bool` | Moves forward, wrapping when `IsLooping` is true. |
 | `MovePrevious()` | `bool` | Moves backward, wrapping when `IsLooping` is true. |
 | `MoveTo(int)` | `bool` | Moves to a page by index. Returns false for an invalid or rejected index. |
-| `OnPageChanged(IndexSelectionChangedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `PageChanged`. |
+| `OnPageChanged(IndexSelectionChangedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `PageChanged`. |
 
 ::: details Declarations
 ```csharp
@@ -103,4 +103,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Carousel component](/components/carousel)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

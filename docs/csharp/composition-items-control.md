@@ -2,8 +2,8 @@
 
 A composition surface with an observable collection and optional external source.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public abstract class CompositionItemsControl : UserControl
@@ -18,7 +18,7 @@ public abstract class CompositionItemsControl : UserControl
 
 | Name | Description |
 | --- | --- |
-| `CompositionItemsControl()` <span class="kit-access">protected</span> | Creates a `CompositionItemsControl`. |
+| `CompositionItemsControl()` <span class="millwork-access">protected</span> | Creates a `CompositionItemsControl`. |
 
 ## Fields
 
@@ -34,13 +34,13 @@ public abstract class CompositionItemsControl : UserControl
 | `Items` | `ObservableCollection<object>` | The items, when they are listed in XAML or added in code. |
 | `ItemsSource` | `IEnumerable?` | The items to show. When null, `Items` is used. |
 | `ItemTemplate` | `IDataTemplate?` | How each item is drawn. |
-| `SourceItems` <span class="kit-access">protected</span> | `IReadOnlyList<object>` | The items being shown, from `ItemsSource` or `Items`. |
+| `SourceItems` <span class="millwork-access">protected</span> | `IReadOnlyList<object>` | The items being shown, from `ItemsSource` or `Items`. |
 
 ## Methods
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `OnItemsChanged()` <span class="kit-access">protected</span> | `void` | Called when the items or their template change, to build the content again. |
+| `OnItemsChanged()` <span class="millwork-access">protected</span> | `void` | Called when the items or their template change, to build the content again. |
 
 ## Notes to inheritors
 
@@ -53,4 +53,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [CompositionHelpers component](/components/composition-helpers)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

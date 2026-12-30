@@ -38,7 +38,7 @@ for (const file of files) {
   if (/<Api\b/.test(document)) failures.push(`${file}: keep API reference tables in the final API section.`)
 }
 
-// Every member the Kit declares on a component, or on a Kit type it derives from, has to be on its page.
+// Every member Millwork declares on a component, or on a Millwork type it derives from, has to be on its page.
 // The names come from the class reference, which is generated from the library.
 const reference = {}
 const classes = path.join(root, 'docs/csharp')
@@ -48,7 +48,7 @@ for (const file of fs.readdirSync(classes).filter(file => file.endsWith('.md')))
   if (!name) continue
   const members = section => [...(text.split(`\n## ${section}\n`)[1]?.split('\n## ')[0] ?? '').matchAll(/^\| `([A-Z]\w+)[^\n]*/gm)]
     // Protected and static members are for the class page, and inherited ones are read from the page that declares them.
-    .filter(match => !/kit-access|kit-from/.test(match[0])).map(match => match[1])
+    .filter(match => !/millwork-access|millwork-from/.test(match[0])).map(match => match[1])
   reference[name] = {
     bases: [...(/\*\*Inheritance:\*\*(.*)/.exec(text)?.[1] ?? '').matchAll(/\[(\w+)\]\(\/csharp\//g)].map(match => match[1]),
     Properties: members('Properties'), Methods: members('Methods'), Events: members('Events'),

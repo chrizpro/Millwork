@@ -23,7 +23,7 @@ Validation.AddRules(UsernameField,
   `TimeSpan.Zero` to run at once.
 - **It cancels what is stale.** A newer value cancels the check still waiting on an older one, and
   the token you are given is canceled — pass it to your request.
-- **It reports that it is waiting.** `kit:Validation.IsValidating` is true while a check is out.
+- **It reports that it is waiting.** `mw:Validation.IsValidating` is true while a check is out.
 - **A submit waits for it.** `SubmitCommand` does not run your command until every asynchronous rule
   has answered.
 
@@ -36,9 +36,9 @@ overwrite the message for the current one.
 `IsValidating` is an attached property, so any control can bind to it:
 
 ```xml
-<kit:TextField x:Name="Username" Label="Username" kit:Validation.Rule="required|min:3" />
-<StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding #Username.(kit:Validation.IsValidating)}">
-    <kit:Progress Variant="Circular" IsIndeterminate="True" Diameter="14" />
+<mw:TextField x:Name="Username" Label="Username" mw:Validation.Rule="required|min:3" />
+<StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding #Username.(mw:Validation.IsValidating)}">
+    <mw:Progress Variant="Circular" IsIndeterminate="True" Diameter="14" />
     <TextBlock Text="Checking whether it is free…" />
 </StackPanel>
 ```
@@ -70,10 +70,10 @@ private async Task CreateAccountAsync()
 ```
 
 ```xml
-<kit:TextField Label="Email"
-               Text="{Binding Email}"
-               ErrorText="{Binding EmailError}"
-               kit:Validation.Rule="required|email" />
+<mw:TextField Label="Email"
+              Text="{Binding Email}"
+              ErrorText="{Binding EmailError}"
+              mw:Validation.Rule="required|email" />
 ```
 
 An `ErrorText` you set — here through a binding — **wins** over the rules' messages for as long as it

@@ -2,8 +2,8 @@
 
 Events in order down a line: an order's progress, a deployment's history, an activity feed.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Timeline : ItemsControl
@@ -17,7 +17,7 @@ public class Timeline : ItemsControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var timeline = new Timeline
 {
@@ -79,7 +79,7 @@ Items are TimelineItems, or data with an ItemTemplate. The line stops at the las
 | `Complete()` | `void` | Marks every step done, by moving the current step past the last one. |
 | `MoveTo(int)` | `bool` | Moves to a step by index. Returns false for an invalid index or one the policy refuses. |
 | `Next()` | `bool` | Moves to the next step. |
-| `OnCurrentChanged(IndexSelectionChangedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `CurrentChanged`. |
+| `OnCurrentChanged(IndexSelectionChangedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `CurrentChanged`. |
 
 ::: details Declarations
 ```csharp
@@ -108,4 +108,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Timeline component](/components/timeline)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

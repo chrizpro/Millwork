@@ -19,7 +19,7 @@ It suits two to five short labels. With more, use a [Dropdown](/components/dropd
   :height="600" />
 
 ```xml
-<kit:SegmentedControl ItemsSource="{Binding Ranges}" SelectedItem="{Binding Range}" />
+<mw:SegmentedControl ItemsSource="{Binding Ranges}" SelectedItem="{Binding Range}" />
 ```
 
 Bind `SelectedItem`, or `SelectedIndex` if you prefer a number. You can also write the segments in XAML as
@@ -30,11 +30,11 @@ Bind `SelectedItem`, or `SelectedIndex` if you prefer a number. You can also wri
 <Figure src="/snapshots/fig-segmented-control-outlined-light.png" dark="/snapshots/fig-segmented-control-outlined-dark.png" alt="Outlined segments: one of a set, several toggles on at once, and a disabled row" />
 
 ```xml
-<kit:SegmentedControl Variant="Outlined" SelectionMode="Multiple, Toggle">
-    <kit:SegmentedControlItem Content="B" FontWeight="Bold" IsSelected="{Binding IsBold}" />
-    <kit:SegmentedControlItem Content="I" FontStyle="Italic" IsSelected="{Binding IsItalic}" />
-    <kit:SegmentedControlItem Content="U" IsSelected="{Binding IsUnderlined}" />
-</kit:SegmentedControl>
+<mw:SegmentedControl Variant="Outlined" SelectionMode="Multiple, Toggle">
+    <mw:SegmentedControlItem Content="B" FontWeight="Bold" IsSelected="{Binding IsBold}" />
+    <mw:SegmentedControlItem Content="I" FontStyle="Italic" IsSelected="{Binding IsItalic}" />
+    <mw:SegmentedControlItem Content="U" IsSelected="{Binding IsUnderlined}" />
+</mw:SegmentedControl>
 ```
 
 `SelectionMode="Multiple, Toggle"` lets each segment be switched on and off by itself. Bind the `IsSelected` of a segment to
@@ -65,12 +65,12 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- | --- |
 | `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which segments can be chosen by a tap, a key or a method. |
 | `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. |
-| `ItemsSource` | `IEnumerable?` | `null` | The segments. Inline SegmentedControlItem children work too. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Builds the content of a segment. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="kit-from kit-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
-| `SelectionMode` | `SelectionMode` | `Single` | How many items can be selected. `Multiple` and `Toggle` allow several, or none. <span class="kit-from kit-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The segments. Inline SegmentedControlItem children work too. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | Builds the content of a segment. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="millwork-from millwork-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
+| `SelectionMode` | `SelectionMode` | `Single` | How many items can be selected. `Multiple` and `Toggle` allow several, or none. <span class="millwork-from millwork-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Visible height and typography scale of every segment. |
 | `Variant` | [`SegmentedControlVariant`](/csharp/segmented-control-variant) | `Track` | `Track` shares one track; `Outlined` draws separate bordered segments. |
 
@@ -87,13 +87,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `SelectionCommitted` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | Raised after the selected segment changes. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|SegmentedControl`. A name with a colon is a state: add it to the type, as in `kit|SegmentedControl:large`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|SegmentedControl`. A name with a colon is a state: add it to the type, as in `mw|SegmentedControl:large`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -110,21 +110,21 @@ Style the control through its type, `kit|SegmentedControl`. A name with a colon 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDisabledForeground` | Text of `SegmentedControlItem:disabled`. |
-| `KitBrushFocusRing` | Border of `SegmentedControlItem:focus-visible`. |
-| `KitBrushForeground` | Text of `SegmentedControlItem:selected`. |
-| `KitBrushForegroundMuted` | Text of `SegmentedControlItem`. |
-| `KitBrushHover` | Background of `SegmentedControlItem:outlined:pointerover`. |
-| `KitBrushOutline` | Border of `SegmentedControlItem:outlined`. |
-| `KitBrushPrimary` | Border of `SegmentedControlItem:outlined:selected`. |
-| `KitBrushPrimarySubtle` | Background of `SegmentedControlItem:outlined:selected`. |
-| `KitBrushPrimaryText` | Text of `SegmentedControlItem:outlined:selected`. |
-| `KitBrushSurfaceRaised` | Background of `SegmentedControlItem:selected`. |
-| `KitBrushSurfaceVariant` | Background of `SegmentedControl`. |
-| `KitBorderThin` | Border thickness of `SegmentedControlItem:outlined`. |
-| `KitFontSizeLg` | Text size of `SegmentedControlItem:large`. |
-| `KitFontSizeMd` | Text size of `SegmentedControlItem`. |
-| `KitFontSizeSm` | Text size of `SegmentedControlItem:small`. |
-| `KitRadiusMd` | Corners of `SegmentedControl`. |
-| `KitRadiusSm` | Corners of `SegmentedControlItem`. |
-| `KitShadow1` | Shadow of `SegmentedControlItem:selected`. |
+| `MillworkBrushDisabledForeground` | Text of `SegmentedControlItem:disabled`. |
+| `MillworkBrushFocusRing` | Border of `SegmentedControlItem:focus-visible`. |
+| `MillworkBrushForeground` | Text of `SegmentedControlItem:selected`. |
+| `MillworkBrushForegroundMuted` | Text of `SegmentedControlItem`. |
+| `MillworkBrushHover` | Background of `SegmentedControlItem:outlined:pointerover`. |
+| `MillworkBrushOutline` | Border of `SegmentedControlItem:outlined`. |
+| `MillworkBrushPrimary` | Border of `SegmentedControlItem:outlined:selected`. |
+| `MillworkBrushPrimarySubtle` | Background of `SegmentedControlItem:outlined:selected`. |
+| `MillworkBrushPrimaryText` | Text of `SegmentedControlItem:outlined:selected`. |
+| `MillworkBrushSurfaceRaised` | Background of `SegmentedControlItem:selected`. |
+| `MillworkBrushSurfaceVariant` | Background of `SegmentedControl`. |
+| `MillworkBorderThin` | Border thickness of `SegmentedControlItem:outlined`. |
+| `MillworkFontSizeLg` | Text size of `SegmentedControlItem:large`. |
+| `MillworkFontSizeMd` | Text size of `SegmentedControlItem`. |
+| `MillworkFontSizeSm` | Text size of `SegmentedControlItem:small`. |
+| `MillworkRadiusMd` | Corners of `SegmentedControl`. |
+| `MillworkRadiusSm` | Corners of `SegmentedControlItem`. |
+| `MillworkShadow1` | Shadow of `SegmentedControlItem:selected`. |

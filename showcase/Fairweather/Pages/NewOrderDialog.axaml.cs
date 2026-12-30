@@ -1,5 +1,5 @@
-using AvaloniaControls.Kit.Controls;
-using AvaloniaControls.Kit.Validation;
+using Millwork.Controls;
+using Millwork.Validation;
 using Fairweather.Data;
 using Fairweather.Sky;
 

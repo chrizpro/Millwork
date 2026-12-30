@@ -21,16 +21,16 @@ or a form, use a [Sheet](/components/sheet).
   />
 
 ```xml
-<kit:NavigationDrawer IsOpen="{Binding IsMenuOpen}">
-    <kit:NavigationDrawer.Drawer>
+<mw:NavigationDrawer IsOpen="{Binding IsMenuOpen}">
+    <mw:NavigationDrawer.Drawer>
         <StackPanel>
-            <kit:ListItem LeadingContent="⌂" IsSelected="True">Home</kit:ListItem>
-            <kit:ListItem LeadingContent="✉">Inbox</kit:ListItem>
+            <mw:ListItem LeadingContent="⌂" IsSelected="True">Home</mw:ListItem>
+            <mw:ListItem LeadingContent="✉">Inbox</mw:ListItem>
         </StackPanel>
-    </kit:NavigationDrawer.Drawer>
+    </mw:NavigationDrawer.Drawer>
 
     <views:HomeView />
-</kit:NavigationDrawer>
+</mw:NavigationDrawer>
 ```
 
 The content is your page, and `Drawer` is the panel. Put the control at the root of the window, so that the panel can cover all
@@ -42,15 +42,15 @@ button, bind its command to the drawer's `OpenCommand`.
 ### Beside the page on a wide window
 
 ```xml
-<kit:NavigationDrawer Mode="Rail" ResponsiveBreakpoint="800" IsOpen="{Binding IsMenuOpen}">
-    <kit:NavigationDrawer.RailContent>
+<mw:NavigationDrawer Mode="Rail" ResponsiveBreakpoint="800" IsOpen="{Binding IsMenuOpen}">
+    <mw:NavigationDrawer.RailContent>
         <views:MenuIcons />
-    </kit:NavigationDrawer.RailContent>
-    <kit:NavigationDrawer.Drawer>
+    </mw:NavigationDrawer.RailContent>
+    <mw:NavigationDrawer.Drawer>
         <views:Menu />
-    </kit:NavigationDrawer.Drawer>
+    </mw:NavigationDrawer.Drawer>
     <views:HomeView />
-</kit:NavigationDrawer>
+</mw:NavigationDrawer>
 ```
 
 `Mode` decides how the drawer shares the window with the page:
@@ -83,7 +83,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `CloseCommand` | `ICommand` | `—` | Closes the drawer from an MVVM command. |
-| `Content` | `object?` | `null` | The page the drawer slides over. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | The page the drawer slides over. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Drawer` | `object?` | `null` | What the drawer holds. |
 | `DrawerHeight` | `double` | `280` | How tall the drawer is when it opens from the top or the bottom. |
 | `DrawerTemplate` | `IDataTemplate?` | `null` | Builds the drawer when Drawer is not a control. |
@@ -123,7 +123,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|NavigationDrawer`. A name with a colon is a state: add it to the type, as in `kit|NavigationDrawer:open`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|NavigationDrawer`. A name with a colon is a state: add it to the type, as in `mw|NavigationDrawer:open`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -137,6 +137,6 @@ Style the control through its type, `kit|NavigationDrawer`. A name with a colon 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushScrim` | Background of the scrim. |
-| `KitBrushSurfaceRaised` | Background. |
-| `KitShadow4` | Shadow of the drawer. |
+| `MillworkBrushScrim` | Background of the scrim. |
+| `MillworkBrushSurfaceRaised` | Background. |
+| `MillworkShadow4` | Shadow of the drawer. |

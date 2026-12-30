@@ -46,11 +46,11 @@ for (const entry of fs.readdirSync(components)) {
   // The generated States table holds only states of the control itself; the text above it can name those of a part.
   const states = /#### States\n([\s\S]*?)(?:\n#|$)/.exec(source.slice(heading))?.[1]
   const state = new RegExp('`(?:' + typeName + ')?(:[a-z][a-z-]*)`').exec(states ?? '')?.[1]
-  const token = /`(Kit(?:Brush|Radius|FontSize|Spacing|Control|Border|Duration|Shadow)\w+)`/.exec(table)?.[1]
+  const token = /`(Millwork(?:Brush|Radius|FontSize|Spacing|Control|Border|Duration|Shadow)\w+)`/.exec(table)?.[1]
 
-  const sentences = [`Style the control through its type, \`kit|${typeName}\`.`]
-  if (state) sentences.push(`A name with a colon is a state: add it to the type, as in \`kit|${typeName}${state}\`.`)
-  if (token) sentences.push('A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`.')
+  const sentences = [`Style the control through its type, \`mw|${typeName}\`.`]
+  if (state) sentences.push(`A name with a colon is a state: add it to the type, as in \`mw|${typeName}${state}\`.`)
+  if (token) sentences.push('A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`.')
   sentences.push('The [Styling guide](/guide/styling) has complete examples.')
   const note = `### Styling\n\n${marker}\n\n${sentences.join(' ')}\n\n`
 

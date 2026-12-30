@@ -1,11 +1,11 @@
 # ChartBase Class
 
-What every Kit chart shares: values, accent, plot padding, tooltips and highlighting. Grid lines, the
+What every Millwork chart shares: values, accent, plot padding, tooltips and highlighting. Grid lines, the
 value range, axis labels and zooming belong to [CartesianChartBase](/csharp/cartesian-chart-base), because
 a pie or a heat map has no axes to apply them to.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public abstract class ChartBase : Control
@@ -20,7 +20,7 @@ public abstract class ChartBase : Control
 
 | Name | Description |
 | --- | --- |
-| `ChartBase()` <span class="kit-access">protected</span> | Creates a `ChartBase`. |
+| `ChartBase()` <span class="millwork-access">protected</span> | Creates a `ChartBase`. |
 
 ## Fields
 
@@ -43,31 +43,31 @@ public abstract class ChartBase : Control
 | `Accent` | `IBrush?` | The main color of the chart. When null, the theme's primary color. |
 | `CategoryLabels` | `IReadOnlyList<string>` | Names of the values, by index. Used in tooltips, by assistive technology and along the category axis. |
 | `DataItemsProvider` | `Func<IReadOnlyList<ChartDataItem>>?` | Supplies the items that tooltips, highlighting and assistive technology describe, for a chart whose data does not come from its own properties. |
-| `DefaultFill` <span class="kit-access">protected</span> | `IBrush` | The soft fill used under lines and behind boxes when no fill is set. |
+| `DefaultFill` <span class="millwork-access">protected</span> | `IBrush` | The soft fill used under lines and behind boxes when no fill is set. |
 | `HighlightedItem` | [`ChartDataItem`](/csharp/chart-data-item)`?` | The value the pointer, the keyboard or `Highlight()` is on, or null. Read-only. |
 | `IsInteractive` | `bool` | Whether pointer and keyboard input can highlight and activate values. |
-| `Plot` <span class="kit-access">protected</span> | `Rect` | The rectangle the data is drawn in, in the chart's coordinates. |
+| `Plot` <span class="millwork-access">protected</span> | `Rect` | The rectangle the data is drawn in, in the chart's coordinates. |
 | `PlotPadding` | `Thickness` | The room kept around the plot for labels and captions. |
-| `Primary` <span class="kit-access">protected</span> | `IBrush` | The brush the chart draws with: `Accent`, or the theme's primary color. |
+| `Primary` <span class="millwork-access">protected</span> | `IBrush` | The brush the chart draws with: `Accent`, or the theme's primary color. |
 | `TooltipFormatter` | `Func<ChartDataItem, string>?` | Writes the tooltip for a value. Unset, the tooltip reads `Label: value`. |
 | `TooltipMode` | [`ChartTooltipMode`](/csharp/chart-tooltip-mode) | Whether a tooltip describes one value or every value at the same index. |
 | `Values` | `IReadOnlyList<double>` | The numbers to draw. Replace the list to change them. |
-| `ViewportPlot` <span class="kit-access">protected</span> | `Rect` | The visible plot area, inside `PlotPadding`. |
+| `ViewportPlot` <span class="millwork-access">protected</span> | `Rect` | The visible plot area, inside `PlotPadding`. |
 
 ## Methods
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `CategoryLabel(int)` <span class="kit-access">protected</span> | `string` | The label of a category, or its number when it has none. |
+| `CategoryLabel(int)` <span class="millwork-access">protected</span> | `string` | The label of a category, or its number when it has none. |
 | `ClearValues()` | `void` | Removes every value. |
-| `DrawInteractionOverlay(DrawingContext)` <span class="kit-access">protected</span> | `void` | Draws the ring around the highlighted value. |
-| `FormatValue(double)` <span class="kit-access">protected</span> | `string` | Formats a value for tooltips and assistive technology. |
+| `DrawInteractionOverlay(DrawingContext)` <span class="millwork-access">protected</span> | `void` | Draws the ring around the highlighted value. |
+| `FormatValue(double)` <span class="millwork-access">protected</span> | `string` | Formats a value for tooltips and assistive technology. |
 | `GetAccessibleData()` | `IReadOnlyList<ChartDataItem>` | Every item the chart shows, as data. Use it to offer the same figures as a table. |
-| `GetDataItems()` <span class="kit-access">protected</span> | `IReadOnlyList<ChartDataItem>` | The values a person can point at, with their positions. |
+| `GetDataItems()` <span class="millwork-access">protected</span> | `IReadOnlyList<ChartDataItem>` | The values a person can point at, with their positions. |
 | `Highlight(string?, int)` | `void` | Highlights an item as if the pointer were over it. Pass a null series to clear it. |
-| `HitTestItem(Point, IReadOnlyList<ChartDataItem>)` <span class="kit-access">protected</span> | [`ChartDataItem`](/csharp/chart-data-item)`?` | Finds the value under a position: by default the nearest one, within reach. |
-| `OnDataChanged()` <span class="kit-access">protected</span> | `void` | Called after the data changes. Raises `DataChanged`. |
-| `ResourceBrush(string, IBrush)` <span class="kit-access">protected</span> | `IBrush` | Finds a theme brush by its resource key, or returns the fallback. |
+| `HitTestItem(Point, IReadOnlyList<ChartDataItem>)` <span class="millwork-access">protected</span> | [`ChartDataItem`](/csharp/chart-data-item)`?` | Finds the value under a position: by default the nearest one, within reach. |
+| `OnDataChanged()` <span class="millwork-access">protected</span> | `void` | Called after the data changes. Raises `DataChanged`. |
+| `ResourceBrush(string, IBrush)` <span class="millwork-access">protected</span> | `IBrush` | Finds a theme brush by its resource key, or returns the fallback. |
 | `SetValues(IEnumerable<double>?)` | `void` | Replaces the values. |
 | `TryGetValue(int, double)` | `bool` | Reads a value by index. Returns false when the index is out of range. |
 | `TryHitTest(Point, ChartDataItem)` | `bool` | Finds the item at a position in the chart's coordinates. |
@@ -113,4 +113,4 @@ Override these to change what the control does. Call the base method unless you 
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

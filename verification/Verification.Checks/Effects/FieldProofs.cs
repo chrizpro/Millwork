@@ -1,14 +1,14 @@
-using AvaloniaControls.Kit.Primitives;
+using Millwork.Primitives;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
-using AvaloniaControls.Kit.Adaptive;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Adaptive;
+using Millwork.Controls;
 using TextBox = Avalonia.Controls.TextBox;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 public static partial class Proofs
 {

@@ -16,8 +16,8 @@ time and nothing else. To pick a date, or a date and a time together, use
   caption="Press a field to open its wheels." />
 
 ```xml
-<kit:TimeField Label="Reminder" SelectedTime="{Binding Reminder}" MinuteIncrement="5" />
-<kit:TimeField Label="Departure" SelectedTime="{Binding Departure}" Is24Hour="True" />
+<mw:TimeField Label="Reminder" SelectedTime="{Binding Reminder}" MinuteIncrement="5" />
+<mw:TimeField Label="Departure" SelectedTime="{Binding Departure}" Is24Hour="True" />
 ```
 
 The picker inside is the framework's `TimePicker`. Its wheels are already sized for a finger and
@@ -64,7 +64,7 @@ appointment slots. `HideUnavailableTimes` leaves out the slots that cannot be ch
 
 ### Not in this version
 
-The wheels are the framework's, in the Kit's colors and type, and they open in a popup on a phone as well, not in a sheet.
+The wheels are the framework's, in Millwork's colors and type, and they open in a popup on a phone as well, not in a sheet.
 They still show times that cannot be chosen, and explain why when you confirm one. `UseDigitalList` with
 `HideUnavailableTimes` lists only the ones that can.
 
@@ -79,16 +79,16 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `ClockIdentifier` | `string` | `—` | What the inner picker is told, derived from Is24Hour. |
 | `DigitalIncrement` | `TimeSpan` | `00:30:00` | Gap between the times in the list. |
 | `DraftValue` | `TimeSpan?` | `null` | The time being chosen, before it is accepted. Read-only. |
-| `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ExcludedTimes` | `ObservableCollection<TimeSpan>` | empty | Unavailable times of day; collection changes refresh constraints. |
-| `HelperText` | `string?` | `null` | Guidance below the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `HelperText` | `string?` | `null` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `HideUnavailableTimes` | `bool` | `false` | Leaves unavailable times out of the list. |
 | `Is24Hour` | `bool` | `false` | Uses a 24-hour clock instead of AM and PM. |
 | `IsClearable` | `bool` | `false` | Offers a button to clear the selected time. |
 | `IsEditing` | `bool` | `false` | Whether a draft is in progress. Read-only. |
-| `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing valid model updates. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing valid model updates. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IsTimeUnavailable` | `Func<TimeSpan, bool>?` | `null` | Returns true for an unavailable time, such as a booked appointment. |
-| `Label` | `string?` | `null` | Caption above the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `Label` | `string?` | `null` | Caption above the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `MaxTime` | `TimeSpan?` | `null` | Inclusive latest accepted time. |
 | `MinTime` | `TimeSpan?` | `null` | Inclusive earliest accepted time. An earlier maximum makes an overnight interval. |
 | `MinuteIncrement` | `int` | `1` | Step between the minutes offered: 5 or 15 for appointments. |
@@ -97,7 +97,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `RequireConfirmation` | `bool` | `false` | Keeps a new time as a draft until it is applied, with Apply and Cancel buttons in the picker. |
 | `SelectedTime` | `TimeSpan?` | `null` | The chosen time of day, or null. Binds two-way. |
 | `Shortcuts` | `ObservableCollection<`[`PickerShortcut`](/csharp/picker-shortcut)`<TimeSpan>>` | `empty` | One-press choices such as Now or Noon, listed in the picker. |
-| `SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `TimeFormat` | `string?` | `null` | How the time is written, as a .NET format such as `HH:mm`. When null, it follows `Is24Hour`. |
 | `UseDigitalList` | `bool` | `false` | Shows a list of times instead of wheels. |
 | `UseTextEntry` | `bool` | `false` | Lets the time be typed as well as picked. |
@@ -133,7 +133,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|TimeField`. A name with a colon is a state: add it to the type, as in `kit|TimeField:error`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|TimeField`. A name with a colon is a state: add it to the type, as in `mw|TimeField:error`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -150,12 +150,12 @@ Style the control through its type, `kit|TimeField`. A name with a colon is a st
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the picker in `:error`. |
-| `KitBrushDangerText` | Text of the helper in `:error`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the label. |
-| `KitBrushForegroundSubtle` | Text of the helper. |
-| `KitBrushOutline` | Border of the picker. |
-| `KitFontSizeSm` | Text size of the label; text size of the helper. |
-| `KitRadiusMd` | Corners of the picker. |
-| `KitTouchTargetMin` | Minimum height of the picker. |
+| `MillworkBrushDanger` | Border of the picker in `:error`. |
+| `MillworkBrushDangerText` | Text of the helper in `:error`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the label. |
+| `MillworkBrushForegroundSubtle` | Text of the helper. |
+| `MillworkBrushOutline` | Border of the picker. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the helper. |
+| `MillworkRadiusMd` | Corners of the picker. |
+| `MillworkTouchTargetMin` | Minimum height of the picker. |

@@ -2,8 +2,8 @@
 
 A named series of evenly spaced observations shared by bar, line, area, and radar charts.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ChartSeries : AvaloniaObject
@@ -51,4 +51,4 @@ public sealed class ChartSeries : AvaloniaObject
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

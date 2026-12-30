@@ -17,22 +17,22 @@ Three small controls that arrange others:
 List the avatars inside it, or bind `ItemsSource` and draw each person with a template.
 
 ```xml
-<kit:AvatarGroup MaxVisible="3">
-    <kit:Avatar Initials="AL" />
-    <kit:Avatar Initials="GH" />
-    <kit:Avatar Initials="AT" />
-    <kit:Avatar Initials="BL" />
-</kit:AvatarGroup>
+<mw:AvatarGroup MaxVisible="3">
+    <mw:Avatar Initials="AL" />
+    <mw:Avatar Initials="GH" />
+    <mw:Avatar Initials="AT" />
+    <mw:Avatar Initials="BL" />
+</mw:AvatarGroup>
 ```
 
 ```xml
-<kit:AvatarGroup ItemsSource="{Binding Members}" MaxVisible="5" TotalCount="{Binding MemberCount}">
-    <kit:AvatarGroup.ItemTemplate>
+<mw:AvatarGroup ItemsSource="{Binding Members}" MaxVisible="5" TotalCount="{Binding MemberCount}">
+    <mw:AvatarGroup.ItemTemplate>
         <DataTemplate>
-            <kit:Avatar Initials="{Binding Initials}" ColorSeed="{Binding Name}" AutoColor="True" />
+            <mw:Avatar Initials="{Binding Initials}" ColorSeed="{Binding Name}" AutoColor="True" />
         </DataTemplate>
-    </kit:AvatarGroup.ItemTemplate>
-</kit:AvatarGroup>
+    </mw:AvatarGroup.ItemTemplate>
+</mw:AvatarGroup>
 ```
 
 Set `TotalCount` when you loaded only the first few people: with three shown and a total of 128, the last circle reads
@@ -45,12 +45,12 @@ The child is what the badge sits on. `BadgeContent` takes a number, text, or a w
 want its variants, its `99+` limit or a plain dot.
 
 ```xml
-<kit:BadgeDecorator>
-    <kit:BadgeDecorator.BadgeContent>
-        <kit:Badge Count="{Binding Unread}" MaxCount="99" />
-    </kit:BadgeDecorator.BadgeContent>
-    <kit:Button Content="Inbox" Variant="Tonal" />
-</kit:BadgeDecorator>
+<mw:BadgeDecorator>
+    <mw:BadgeDecorator.BadgeContent>
+        <mw:Badge Count="{Binding Unread}" MaxCount="99" />
+    </mw:BadgeDecorator.BadgeContent>
+    <mw:Button Content="Inbox" Variant="Tonal" />
+</mw:BadgeDecorator>
 ```
 
 `BadgeHorizontalAlignment` and `BadgeVerticalAlignment` move it to another corner. The badge never takes the pointer, so
@@ -59,11 +59,11 @@ the control under it stays easy to press.
 ### Button group
 
 ```xml
-<kit:ButtonGroup Variant="Outlined" Size="Small">
-    <kit:Button Content="Copy" Command="{Binding CopyCommand}" />
-    <kit:Button Content="Paste" Command="{Binding PasteCommand}" />
-    <kit:Button Content="Delete" Command="{Binding DeleteCommand}" />
-</kit:ButtonGroup>
+<mw:ButtonGroup Variant="Outlined" Size="Small">
+    <mw:Button Content="Copy" Command="{Binding CopyCommand}" />
+    <mw:Button Content="Paste" Command="{Binding PasteCommand}" />
+    <mw:Button Content="Delete" Command="{Binding DeleteCommand}" />
+</mw:ButtonGroup>
 ```
 
 The group sets `Size`, `Variant` and the corners of every button in it, so set those on the group. `Orientation` stacks
@@ -118,11 +118,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|AvatarGroup`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|AvatarGroup`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| Kit surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |
+| Millwork surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -130,4 +130,4 @@ Style the control through its type, `kit|AvatarGroup`. A name that starts with `
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushSurface` | The ring that keeps overlapping avatars apart. |
+| `MillworkBrushSurface` | The ring that keeps overlapping avatars apart. |

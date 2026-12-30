@@ -3,7 +3,7 @@ using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 using Fairweather.Controls;
 using Fairweather.Data;
 using Fairweather.Sky;
@@ -47,7 +47,7 @@ public partial class MixerPage : SkyPage
         Clear.ValueChanged += (_, e) => { if (!_syncing) _weather.Fog = 1 - e.NewValue; };
         Hours.ValueTextFormatter = Controls.Convert.ClockText;
 
-        _house.Brush = Themes.Wardrobe.Current.Brush("SkyTeal"); _yours.Brush = Themes.Wardrobe.Current.Brush("KitBrushPrimary");
+        _house.Brush = Themes.Wardrobe.Current.Brush("SkyTeal"); _yours.Brush = Themes.Wardrobe.Current.Brush("MillworkBrushPrimary");
         Shape.Labels = ["Cloud", "Rain", "Snow", "Wind", "Thunder", "Fog"];
         Shape.Series = [_house, _yours]; Shape.Minimum = 0; Shape.Maximum = 1;
 
@@ -56,7 +56,7 @@ public partial class MixerPage : SkyPage
         Paint.PropertyChanged += (_, e) => { if (e.Property == ColorField.ColorProperty && !_syncing) { _weather.Sunset = Paint.Color; Natural.IsChecked = false; } };
         foreach (var color in SunsetPaints)
         {
-            var dab = new AvaloniaControls.Kit.Controls.Button { Width = 40, Height = 40, MinWidth = 40, Padding = default, CornerRadius = new CornerRadius(20), Background = new SolidColorBrush(color), RippleBrush = Brushes.White };
+            var dab = new Millwork.Controls.Button { Width = 40, Height = 40, MinWidth = 40, Padding = default, CornerRadius = new CornerRadius(20), Background = new SolidColorBrush(color), RippleBrush = Brushes.White };
             Avalonia.Automation.AutomationProperties.SetName(dab, $"Use {ColorPicker.ToHex(color, false)}");
             dab.Click += (_, _) => { Paint.Color = color; _weather.Sunset = color; if (_weather.Hour is < 16 or > 19.5) _weather.Hour = 18; };
             Paints.Children.Add(dab);
@@ -79,7 +79,7 @@ public partial class MixerPage : SkyPage
         Follow(null, new PropertyChangedEventArgs(null));
     }
 
-    private IEnumerable<AvaloniaControls.Kit.Controls.CheckBox> Trims => Trimmings.Children.OfType<AvaloniaControls.Kit.Controls.CheckBox>();
+    private IEnumerable<Millwork.Controls.CheckBox> Trims => Trimmings.Children.OfType<Millwork.Controls.CheckBox>();
     private WeatherRecipe House => WeatherRecipe.House.FirstOrDefault(r => r.Name == _weather.Name) ?? WeatherRecipe.House[0];
     private static readonly WeatherRecipe Yesterday = new("Yesterday", 13, .85, Rain: .55, Wind: .7, Thunder: .3, Fog: .25);
     private static HsvColor HsvOf(Color color) => color.ToHsv();

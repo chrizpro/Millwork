@@ -2,8 +2,8 @@
 
 A labeled, lazily computed picker shortcut. Null means clear.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record PickerShortcut<T>
@@ -39,4 +39,4 @@ public PickerShortcut(string Label, Func<T?> GetValue, bool Accept = true);
 ## See also
 
 - [DateTimeField component](/components/date-time-field)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

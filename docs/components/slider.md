@@ -10,11 +10,11 @@ where it lies, such as a volume or a price range. For an exact number, use a [Nu
 ### Basic use
 
 ```xml
-<kit:Slider Label="Volume"
-            Minimum="0" Maximum="100"
-            Value="{Binding Volume}"
-            ShowValue="True"
-            ValueSuffix="%" />
+<mw:Slider Label="Volume"
+           Minimum="0" Maximum="100"
+           Value="{Binding Volume}"
+           ShowValue="True"
+           ValueSuffix="%" />
 ```
 
 <Example
@@ -32,9 +32,9 @@ It is an Avalonia `Slider`, so `Minimum`, `Maximum`, `SmallChange` and `LargeCha
 ### Units and format
 
 ```xml
-<kit:Slider Label="Storage" Maximum="512" ShowValue="True" ValueSuffix=" GB" />
-<kit:Slider Label="Opacity" Maximum="1" ShowValue="True" ValueFormat="P0" />
-<kit:Slider Label="Budget"  Maximum="500" ShowValue="True" ValueFormat="C0" />
+<mw:Slider Label="Storage" Maximum="512" ShowValue="True" ValueSuffix=" GB" />
+<mw:Slider Label="Opacity" Maximum="1" ShowValue="True" ValueFormat="P0" />
+<mw:Slider Label="Budget"  Maximum="500" ShowValue="True" ValueFormat="C0" />
 ```
 
 `ValueFormat` is a .NET number format, and `ValueSuffix` is added after it. Without a format, the value has at most two
@@ -50,9 +50,9 @@ decimals.
   caption="Drag either thumb. Press F6 to switch thumbs from the keyboard." />
 
 ```xml
-<kit:Slider Label="Price" IsRange="True" Minimum="0" Maximum="500"
-            Value="{Binding LowPrice}" UpperValue="{Binding HighPrice}"
-            ShowValue="True" ValueSuffix=" USD" MinimumDistance="20" />
+<mw:Slider Label="Price" IsRange="True" Minimum="0" Maximum="500"
+           Value="{Binding LowPrice}" UpperValue="{Binding HighPrice}"
+           ShowValue="True" ValueSuffix=" USD" MinimumDistance="20" />
 ```
 
 `Value` is the lower end and `UpperValue` the upper end. Both bind two-way, and `Range` gives them as a pair. The label, ticks,
@@ -74,10 +74,10 @@ sizes and messages work as they do for one value.
 
 ```xml
 <!-- Marks, no snapping -->
-<kit:Slider ShowTicks="True" TickFrequency="10" />
+<mw:Slider ShowTicks="True" TickFrequency="10" />
 
 <!-- Snapping, no marks -->
-<kit:Slider TickFrequency="5" IsSnapToTickEnabled="True" />
+<mw:Slider TickFrequency="5" IsSnapToTickEnabled="True" />
 ```
 
 `ShowTicks` draws marks and `IsSnapToTickEnabled` moves the value to them. The two are separate: a volume slider may move in
@@ -102,7 +102,7 @@ steps of five without showing them.
   :height="430" />
 
 ```xml
-<kit:Slider Orientation="Vertical" Height="180" Value="{Binding Gain}" />
+<mw:Slider Orientation="Vertical" Height="180" Value="{Binding Gain}" />
 ```
 
 A vertical slider takes its length from `Height`.
@@ -112,8 +112,8 @@ A vertical slider takes its length from `Height`.
 <Figure src="/snapshots/fig-slider-origin-light.png" dark="/snapshots/fig-slider-origin-dark.png" alt="Sliders whose filled portion starts at the start, at the center, and at the end" />
 
 ```xml
-<kit:Slider Minimum="-10" Maximum="10" Origin="Center" Value="4" />
-<kit:Slider Minimum="0" Maximum="100" Origin="End" Value="30" />
+<mw:Slider Minimum="-10" Maximum="10" Origin="Center" Value="4" />
+<mw:Slider Minimum="0" Maximum="100" Origin="End" Value="30" />
 ```
 
 `Origin="Center"` suits a value that goes both ways, such as a balance. It applies to a slider with one value.
@@ -168,13 +168,13 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsRange` | `bool` | `false` | Adds a second thumb. `Value` is the lower end and `UpperValue` the upper. |
 | `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. |
 | `Label` | `string?` | `null` | Caption above the track. |
-| `LargeChange` | `double` | `10` | How far Page Up and Page Down move the value. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `LargeChange` | `double` | `10` | How far Page Up and Page Down move the value. <span class="millwork-from millwork-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
 | `Mapping` | [`ISliderScale`](/csharp/i-slider-scale)`?` | `null` | How values are spread along the track, such as `LogarithmicSliderScale`. |
 | `Marks` | `ObservableCollection<`[`SliderMark`](/csharp/slider-mark)`>` | `empty` | Named stops along the track. |
-| `Maximum` | `double` | `100` | The high end of the range. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
-| `Minimum` | `double` | `0` | The low end of the range. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `Maximum` | `double` | `100` | The high end of the range. <span class="millwork-from millwork-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `Minimum` | `double` | `0` | The low end of the range. <span class="millwork-from millwork-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
 | `MinimumDistance` | `double` | `0` | The nearest the two thumbs may come. |
-| `Orientation` | `Orientation` | `Horizontal` | Whether it runs across or down. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Slider](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Slider))</span> |
+| `Orientation` | `Orientation` | `Horizontal` | Whether it runs across or down. <span class="millwork-from millwork-from--avalonia">(Inherited from [Avalonia.Controls.Slider](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Slider))</span> |
 | `Origin` | [`SliderOrigin`](/csharp/slider-origin) | `Start` | Where the filled portion of the rail starts. |
 | `Range` | `SliderRange` | `—` | Both ends as one pair. Read-only. |
 | `Scale` | `Func<double, double>?` | `null` | Transforms the raw value for labels. Does not alter the native track's position mapping. |
@@ -182,11 +182,11 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `ShowValue` | `bool` | `false` | Shows the current value at the trailing end of the label row. |
 | `ShowValueTooltip` | `bool` | `true` | Shows the value in a bubble above the thumb while it is dragged. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium or Large. Moves the track thickness and the thumb together. |
-| `SmallChange` | `double` | `1` | How far an arrow key moves the value. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `SmallChange` | `double` | `1` | How far an arrow key moves the value. <span class="millwork-from millwork-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
 | `SnapToMarksOnly` | `bool` | `false` | Lets the thumb stop only at the `Marks`. |
 | `TrackMode` | [`SliderTrackMode`](/csharp/slider-track-mode) | `Normal` | Which part of the track is filled. |
 | `UpperValue` | `double` | `100` | The upper end of a range. Binds two-way. |
-| `Value` | `double` | `0` | The current value, kept between `Minimum` and `Maximum`. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `Value` | `double` | `0` | The current value, kept between `Minimum` and `Maximum`. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
 | `ValueFormat` | `string?` | `null` | Standard .NET numeric format string for the readout and the bubble. Defaults to 0.##. |
 | `ValueLabelMode` | [`SliderValueLabelMode`](/csharp/slider-value-label-mode) | `Drag` | When the bubble over the thumb is shown. |
 | `ValueSuffix` | `string?` | `null` | Appended after the formatted value, for a unit that should not go through the format string. |
@@ -217,20 +217,20 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Slider`. A name with a colon is a state: add it to the type, as in `kit|Slider:dragging`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Slider`. A name with a colon is a state: add it to the type, as in `mw|Slider:dragging`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:origin-offset` | Pseudo-class set while the fill starts away from the minimum. |
-| `KitBrushPrimary` / `Pressed` / `Subtle` | The filled track, the pressed thumb and the hover halo. |
-| `KitBrushSurfaceVariant` | The unfilled track. |
-| `KitBrushDanger` / `DangerText` | The error appearance. |
-| `KitSliderTrackSm` / `Md` / `Lg` | Track thickness — 3, 4 and 6. |
-| `KitSliderThumbSm` / `Md` / `Lg` | Thumb diameter — 14, 18 and 22. |
-| `KitSliderThumbTouch` | Thumb diameter on touch — 26. |
-| `KitSliderDecreaseTheme` | The part of the track before the thumb. |
-| `KitSliderIncreaseTheme` | The part of the track after the thumb. |
-| `KitSliderThumbTheme` | The thumb. |
+| `MillworkBrushPrimary` / `Pressed` / `Subtle` | The filled track, the pressed thumb and the hover halo. |
+| `MillworkBrushSurfaceVariant` | The unfilled track. |
+| `MillworkBrushDanger` / `DangerText` | The error appearance. |
+| `MillworkSliderTrackSm` / `Md` / `Lg` | Track thickness — 3, 4 and 6. |
+| `MillworkSliderThumbSm` / `Md` / `Lg` | Thumb diameter — 14, 18 and 22. |
+| `MillworkSliderThumbTouch` | Thumb diameter on touch — 26. |
+| `MillworkSliderDecreaseTheme` | The part of the track before the thumb. |
+| `MillworkSliderIncreaseTheme` | The part of the track after the thumb. |
+| `MillworkSliderThumbTheme` | The thumb. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -260,25 +260,25 @@ Style the control through its type, `kit|Slider`. A name with a colon is a state
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Background of the decrease button in `Slider:error`; background of the thumb in `Slider:error`. |
-| `KitBrushDangerText` | Text of the helper in `Slider:error`; text of the label in `Slider:error`. |
-| `KitBrushDisabledForeground` | Background of the decrease button in `Slider:disabled`; background of the thumb in `Slider:disabled`. |
-| `KitBrushFocusRing` | Border of the thumb in `Slider:focus-visible`. |
-| `KitBrushForeground` | Text of `Slider`. |
-| `KitBrushForegroundMuted` | Text of the label in `Slider`. |
-| `KitBrushForegroundOnAccent` | Text of the display value in `Slider`. |
-| `KitBrushForegroundSubtle` | Fill of the ticks in `Slider`; text of the helper in `Slider`. |
-| `KitBrushPrimary` | Background of the origin fill in `Slider`; background of the bubble in `Slider`; background of the vertical bubble in `Slider`; background of the increase button in `Slider:track-inverted`. |
-| `KitBrushSurfaceVariant` | Background of `Slider`. |
-| `KitFontSizeSm` | Text size of `Slider`; text size of the display value in `Slider`; text size of the helper in `Slider`. |
-| `KitRadiusPill` | Corners of `Slider`. |
-| `KitRadiusSm` | Corners of the bubble in `Slider`; corners of the vertical bubble in `Slider`. |
-| `KitShadow2` | Shadow of the bubble in `Slider`; shadow of the vertical bubble in `Slider`. |
-| `KitSliderThumbLg` | Width of the thumb in `Slider:large`; height of the thumb in `Slider:large`. |
-| `KitSliderThumbMd` | Width of the thumb in `Slider`; height of the thumb in `Slider`. |
-| `KitSliderThumbSm` | Width of the thumb in `Slider:small`; height of the thumb in `Slider:small`. |
-| `KitSliderThumbTouch` | Width of the thumb in `Slider:touch`; height of the thumb in `Slider:touch`. |
-| `KitSliderTrackLg` | Height of the track background in `Slider:horizontal:large`; height of the decrease button in `Slider:horizontal:large`; height of the increase button in `Slider:horizontal:large`; width of the track background in `Slider:vertical:large`; and 2 more. |
-| `KitSliderTrackMd` | Height of the track background in `Slider`; height of the decrease button in `Slider`; height of the increase button in `Slider`; width of the track background in `Slider:vertical`; and 2 more. |
-| `KitSliderTrackSm` | Height of the track background in `Slider:horizontal:small`; height of the decrease button in `Slider:horizontal:small`; height of the increase button in `Slider:horizontal:small`; width of the track background in `Slider:vertical:small`; and 2 more. |
-| `KitTouchTargetMin` | Minimum height of the track root in `Slider:horizontal:touch`; minimum width of the track root in `Slider:vertical:touch`. |
+| `MillworkBrushDanger` | Background of the decrease button in `Slider:error`; background of the thumb in `Slider:error`. |
+| `MillworkBrushDangerText` | Text of the helper in `Slider:error`; text of the label in `Slider:error`. |
+| `MillworkBrushDisabledForeground` | Background of the decrease button in `Slider:disabled`; background of the thumb in `Slider:disabled`. |
+| `MillworkBrushFocusRing` | Border of the thumb in `Slider:focus-visible`. |
+| `MillworkBrushForeground` | Text of `Slider`. |
+| `MillworkBrushForegroundMuted` | Text of the label in `Slider`. |
+| `MillworkBrushForegroundOnAccent` | Text of the display value in `Slider`. |
+| `MillworkBrushForegroundSubtle` | Fill of the ticks in `Slider`; text of the helper in `Slider`. |
+| `MillworkBrushPrimary` | Background of the origin fill in `Slider`; background of the bubble in `Slider`; background of the vertical bubble in `Slider`; background of the increase button in `Slider:track-inverted`. |
+| `MillworkBrushSurfaceVariant` | Background of `Slider`. |
+| `MillworkFontSizeSm` | Text size of `Slider`; text size of the display value in `Slider`; text size of the helper in `Slider`. |
+| `MillworkRadiusPill` | Corners of `Slider`. |
+| `MillworkRadiusSm` | Corners of the bubble in `Slider`; corners of the vertical bubble in `Slider`. |
+| `MillworkShadow2` | Shadow of the bubble in `Slider`; shadow of the vertical bubble in `Slider`. |
+| `MillworkSliderThumbLg` | Width of the thumb in `Slider:large`; height of the thumb in `Slider:large`. |
+| `MillworkSliderThumbMd` | Width of the thumb in `Slider`; height of the thumb in `Slider`. |
+| `MillworkSliderThumbSm` | Width of the thumb in `Slider:small`; height of the thumb in `Slider:small`. |
+| `MillworkSliderThumbTouch` | Width of the thumb in `Slider:touch`; height of the thumb in `Slider:touch`. |
+| `MillworkSliderTrackLg` | Height of the track background in `Slider:horizontal:large`; height of the decrease button in `Slider:horizontal:large`; height of the increase button in `Slider:horizontal:large`; width of the track background in `Slider:vertical:large`; and 2 more. |
+| `MillworkSliderTrackMd` | Height of the track background in `Slider`; height of the decrease button in `Slider`; height of the increase button in `Slider`; width of the track background in `Slider:vertical`; and 2 more. |
+| `MillworkSliderTrackSm` | Height of the track background in `Slider:horizontal:small`; height of the decrease button in `Slider:horizontal:small`; height of the increase button in `Slider:horizontal:small`; width of the track background in `Slider:vertical:small`; and 2 more. |
+| `MillworkTouchTargetMin` | Minimum height of the track root in `Slider:horizontal:touch`; minimum width of the track root in `Slider:vertical:touch`. |

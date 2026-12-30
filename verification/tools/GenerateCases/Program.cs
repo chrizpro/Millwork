@@ -5,7 +5,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 
-var assembly = typeof(AvaloniaControls.Kit.Controls.Button).Assembly;
+var assembly = typeof(Millwork.Controls.Button).Assembly;
 var types = assembly.GetExportedTypes().Where(t => !t.IsAbstract && !t.ContainsGenericParameters &&
     (typeof(Control).IsAssignableFrom(t) || typeof(FlyoutBase).IsAssignableFrom(t)))
     .OrderBy(t => t.Name).ToArray();
@@ -32,7 +32,7 @@ var pages = Path.Combine(root, "Verification", "Pages");
 var checklist = Path.Combine(root, "checklists");
 Directory.CreateDirectory(pages);
 Directory.CreateDirectory(checklist);
-var catalog = new StringBuilder("// Generated catalog; edit page files freely. Regeneration is explicit.\nnamespace AvaloniaControls.Verification;\npublic static class ComponentCatalog\n{\n    public static IReadOnlyList<ComponentDefinition> All { get; } = new ComponentDefinition[]\n    {\n");
+var catalog = new StringBuilder("// Generated catalog; edit page files freely. Regeneration is explicit.\nnamespace Millwork.Verification;\npublic static class ComponentCatalog\n{\n    public static IReadOnlyList<ComponentDefinition> All { get; } = new ComponentDefinition[]\n    {\n");
 var nullability = new NullabilityInfoContext();
 var unsupported = new SortedSet<string>();
 var propertyCount = 0;
@@ -40,7 +40,7 @@ var caseCount = 0;
 foreach (var type in types)
 {
     var name = type.Name;
-    var code = new StringBuilder($"// Editable consumer examples for {type.FullName}.\n// Generated once from the installed NuGet API. Regeneration overwrites this file.\n#nullable enable\n#pragma warning disable CS0618, CS8625, CS8600, CS8601, CS8602, CS8603, CS8604\nusing Avalonia;\nusing Avalonia.Controls;\nusing AvaloniaControls.Verification;\nnamespace AvaloniaControls.Verification.Pages;\npublic static class {name}Cases\n{{\n    public static object Create()\n    {{\n        var control = new {TypeName(type)}();\n        SampleSetup.Initialize(control);\n        return control;\n    }}\n    public static IEnumerable<VerificationCase> Cases()\n    {{\n");
+    var code = new StringBuilder($"// Editable consumer examples for {type.FullName}.\n// Generated once from the installed NuGet API. Regeneration overwrites this file.\n#nullable enable\n#pragma warning disable CS0618, CS8625, CS8600, CS8601, CS8602, CS8603, CS8604\nusing Avalonia;\nusing Avalonia.Controls;\nusing Millwork.Verification;\nnamespace Millwork.Verification.Pages;\npublic static class {name}Cases\n{{\n    public static object Create()\n    {{\n        var control = new {TypeName(type)}();\n        SampleSetup.Initialize(control);\n        return control;\n    }}\n    public static IEnumerable<VerificationCase> Cases()\n    {{\n");
     code.AppendLine("        yield return new(\"Default\", \"Default\", \"Scenario\", \"Interact with the seeded default control. Verify appearance, keyboard focus, and pointer/touch behavior.\", \"SampleSetup.Initialize(control);\", _ => { }, o => o);");
     var rows = new StringBuilder($"# {name} property checklist\n\nExamples: [editable C#](../Verification/Pages/{name}Cases.cs). Shared data: [SampleSetup](../Verification/SampleSetup.cs).\n\nEach box records a manual result. A written example is not proof of correct behavior. Keep platform results separate.\n\n| Property | Declared by | Exercise | Desktop | Browser | Android | iOS | Notes / issue |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n");
     var componentProperties = type.GetProperties(BindingFlags.Public | BindingFlags.Instance)
@@ -78,7 +78,7 @@ foreach (var type in types)
                 ? "Read-only property: interact with the control, then inspect its live value. Collection properties are seeded in SampleSetup where applicable."
                 : "Compare with Default, inspect the live value, and interact with the control. Each example changes one property on a fresh seeded instance; edit the code to combine properties.";
             var initializer = initOnly ? $", () => SampleSetup.Prepared(new {TypeName(type)} {{ {property.Name} = {expression} }})" : "";
-            code.AppendLine($"\n        // {property.DeclaringType?.Name}.{property.Name}\n        yield return new(\n            {Quote(id)}, {Quote(property.Name)}, {Quote((inherited ? "Inherited " : "Kit ") + mode)},\n            {Quote(expectation)},\n            {Quote(shown)},\n            o => {{ {statement} }},\n            o => (({TypeName(type)})o).{property.Name}{initializer});");
+            code.AppendLine($"\n        // {property.DeclaringType?.Name}.{property.Name}\n        yield return new(\n            {Quote(id)}, {Quote(property.Name)}, {Quote((inherited ? "Inherited " : "Millwork ") + mode)},\n            {Quote(expectation)},\n            {Quote(shown)},\n            o => {{ {statement} }},\n            o => (({TypeName(type)})o).{property.Name}{initializer});");
         }
         rows.AppendLine($"| `{property.Name}` | `{property.DeclaringType?.Name}` | {mode}, {expressions.Length} example(s) | [ ] | [ ] | [ ] | [ ] | |");
     }
@@ -161,22 +161,22 @@ static IEnumerable<string> Expressions(Type type, string name, Type component)
         "Avalonia.Controls.Control" or "Avalonia.Input.IInputElement" => "new Avalonia.Controls.TextBox { Text = \"Target control\" }",
         "Avalonia.Controls.ScrollViewer" => "new Avalonia.Controls.ScrollViewer { Content = new Avalonia.Controls.TextBlock { Text = new string('x', 200) } }",
         "Avalonia.Controls.Selection.ISelectionModel" => "new Avalonia.Controls.Selection.SelectionModel<object>()",
-        "AvaloniaControls.Kit.Controls.ChartAxis" => "new global::AvaloniaControls.Kit.Controls.ChartAxis { Label = \"Value axis\" }",
-        "AvaloniaControls.Kit.Controls.CategoryChartBase" => "new global::AvaloniaControls.Kit.Controls.BarChart { Values = new double[] { 2, 8, 5 } }",
-        "AvaloniaControls.Kit.Controls.DataGridColumn" => "new global::AvaloniaControls.Kit.Controls.DataGridColumn { Header = \"Name\", Binding = new Avalonia.Data.Binding(\"Name\") }",
-        "AvaloniaControls.Kit.Controls.HierarchyModel" => "SampleData.Hierarchy()",
-        "AvaloniaControls.Kit.Controls.DataCollectionModel" => "SampleData.CollectionModel()",
-        "AvaloniaControls.Kit.Controls.DateRange" => "new global::AvaloniaControls.Kit.Controls.DateRange(new DateTimeOffset(2026, 10, 5, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2026, 10, 9, 0, 0, 0, TimeSpan.Zero))",
-        "AvaloniaControls.Kit.Controls.TimeRange" => "new global::AvaloniaControls.Kit.Controls.TimeRange(TimeSpan.FromHours(9), TimeSpan.FromHours(17))",
-        "AvaloniaControls.Kit.Controls.DateTimeRange" => "new global::AvaloniaControls.Kit.Controls.DateTimeRange(new DateTimeOffset(2026, 10, 5, 9, 0, 0, TimeSpan.Zero), new DateTimeOffset(2026, 10, 5, 17, 0, 0, TimeSpan.Zero))",
-        "AvaloniaControls.Kit.Controls.ISliderScale" => "new global::AvaloniaControls.Kit.Controls.LogarithmicSliderScale()",
-        "AvaloniaControls.Kit.Controls.IEditSession" => "new global::AvaloniaControls.Kit.Controls.EditSession<SampleRow>(new SampleRow(\"Alpha\", 25, \"Group A\"), row => row with { })",
-        "AvaloniaControls.Kit.Controls.Form" => "SampleData.Form()",
+        "Millwork.Controls.ChartAxis" => "new global::Millwork.Controls.ChartAxis { Label = \"Value axis\" }",
+        "Millwork.Controls.CategoryChartBase" => "new global::Millwork.Controls.BarChart { Values = new double[] { 2, 8, 5 } }",
+        "Millwork.Controls.DataGridColumn" => "new global::Millwork.Controls.DataGridColumn { Header = \"Name\", Binding = new Avalonia.Data.Binding(\"Name\") }",
+        "Millwork.Controls.HierarchyModel" => "SampleData.Hierarchy()",
+        "Millwork.Controls.DataCollectionModel" => "SampleData.CollectionModel()",
+        "Millwork.Controls.DateRange" => "new global::Millwork.Controls.DateRange(new DateTimeOffset(2026, 10, 5, 0, 0, 0, TimeSpan.Zero), new DateTimeOffset(2026, 10, 9, 0, 0, 0, TimeSpan.Zero))",
+        "Millwork.Controls.TimeRange" => "new global::Millwork.Controls.TimeRange(TimeSpan.FromHours(9), TimeSpan.FromHours(17))",
+        "Millwork.Controls.DateTimeRange" => "new global::Millwork.Controls.DateTimeRange(new DateTimeOffset(2026, 10, 5, 9, 0, 0, TimeSpan.Zero), new DateTimeOffset(2026, 10, 5, 17, 0, 0, TimeSpan.Zero))",
+        "Millwork.Controls.ISliderScale" => "new global::Millwork.Controls.LogarithmicSliderScale()",
+        "Millwork.Controls.IEditSession" => "new global::Millwork.Controls.EditSession<SampleRow>(new SampleRow(\"Alpha\", 25, \"Group A\"), row => row with { })",
+        "Millwork.Controls.Form" => "SampleData.Form()",
         "System.Globalization.CultureInfo" => "System.Globalization.CultureInfo.GetCultureInfo(\"fr-FR\")",
         "System.Collections.IEnumerable" => component.Name == "ColorPalette" ? "new Avalonia.Media.Color[] { Avalonia.Media.Colors.Coral, Avalonia.Media.Colors.CornflowerBlue, Avalonia.Media.Colors.LimeGreen }" : component.Name == "MenuFlyout" ? "new Avalonia.Controls.MenuItem[] { new Avalonia.Controls.MenuItem { Header = \"First action\" }, new Avalonia.Controls.MenuItem { Header = \"Second action\" } }" : "SampleData.Rows()",
         "System.Collections.IList" => "new System.Collections.ArrayList { \"Alpha\", \"Beta\", \"Gamma\" }",
-        "AvaloniaControls.Kit.Controls.ChartDataItem" => "new global::AvaloniaControls.Kit.Controls.ChartDataItem(\"series\", 0, \"Alpha\", 5, new Avalonia.Point(20, 20))",
-        "AvaloniaControls.Kit.Controls.DataGridPage" => "SampleData.DataPage()",
+        "Millwork.Controls.ChartDataItem" => "new global::Millwork.Controls.ChartDataItem(\"series\", 0, \"Alpha\", 5, new Avalonia.Point(20, 20))",
+        "Millwork.Controls.DataGridPage" => "SampleData.DataPage()",
         _ => null
     };
     if (expression is not null) { yield return expression; yield break; }
@@ -189,11 +189,11 @@ static IEnumerable<string> Expressions(Type type, string name, Type component)
             var itemType = arguments[0];
             var item = itemType.FullName switch
             {
-                "AvaloniaControls.Kit.Controls.BoxPlotItem" => "new global::AvaloniaControls.Kit.Controls.BoxPlotItem(1, 3, 5, 7, 9)",
-                "AvaloniaControls.Kit.Controls.HeatMapCell" => "new global::AvaloniaControls.Kit.Controls.HeatMapCell(0, 0, 5)",
-                "AvaloniaControls.Kit.Controls.BubbleMapPoint" => "new global::AvaloniaControls.Kit.Controls.BubbleMapPoint(1, 2, 5)",
-                "AvaloniaControls.Kit.Controls.ChartPoint" => "new global::AvaloniaControls.Kit.Controls.ChartPoint(1, 3)",
-                "AvaloniaControls.Kit.Controls.ChartSeries" => "new global::AvaloniaControls.Kit.Controls.ChartSeries { Label = \"Series\", Values = new double[] { 2, 8, 5 } }",
+                "Millwork.Controls.BoxPlotItem" => "new global::Millwork.Controls.BoxPlotItem(1, 3, 5, 7, 9)",
+                "Millwork.Controls.HeatMapCell" => "new global::Millwork.Controls.HeatMapCell(0, 0, 5)",
+                "Millwork.Controls.BubbleMapPoint" => "new global::Millwork.Controls.BubbleMapPoint(1, 2, 5)",
+                "Millwork.Controls.ChartPoint" => "new global::Millwork.Controls.ChartPoint(1, 3)",
+                "Millwork.Controls.ChartSeries" => "new global::Millwork.Controls.ChartSeries { Label = \"Series\", Values = new double[] { 2, 8, 5 } }",
                 _ => Expressions(itemType, name, component).FirstOrDefault()
             };
             if (item is not null)

@@ -7,7 +7,7 @@ gesture helpers or replacing the dialog template.
 ## Route one: compose an event handler
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 private void OnEditorClosing(object? sender, DialogClosingEventArgs e)
 {
@@ -26,7 +26,7 @@ Its save command clears `IsSaving` before requesting a successful close.
 
 ```csharp
 using Avalonia;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 public class SavingDialog : Dialog
 {
@@ -53,11 +53,11 @@ Use your application namespace for the specialized control:
 <local:SavingDialog Title="Edit profile"
                      IsOpen="{Binding IsEditorOpen, Mode=TwoWay}"
                      IsSaving="{Binding IsSaving}">
-  <kit:TextField Label="Name" Text="{Binding Name, Mode=TwoWay}" />
+  <mw:TextField Label="Name" Text="{Binding Name, Mode=TwoWay}" />
 </local:SavingDialog>
 ```
 
-`Dialog` already supplies its style key, so this subclass retains the Kit dialog theme. The new
+`Dialog` already supplies its style key, so this subclass retains the Millwork dialog theme. The new
 styled property makes the reusable policy bindable in XAML. Calling `base.OnClosing(e)` preserves
 event subscribers; the saving rule then adds a restriction without clearing another handler's
 cancellation.

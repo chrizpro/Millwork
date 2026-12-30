@@ -2,8 +2,8 @@
 
 Arguments for navigation policy and lifecycle events.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class NavigationStackEventArgs : CancelEventArgs
@@ -16,7 +16,7 @@ public sealed class NavigationStackEventArgs : CancelEventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new NavigationStack();
 control.Navigating += (sender, e) =>
@@ -52,4 +52,4 @@ public NavigationStackEventArgs(NavigationOperation operation, object? fromPage,
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

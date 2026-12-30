@@ -2,8 +2,8 @@
 
 Groups the fields inside it so they can be checked, submitted and reset together, and keeps the list of what is wrong.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Form : ContentControl
@@ -17,7 +17,7 @@ public class Form : ContentControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var form = new Form
 {
@@ -136,4 +136,4 @@ public Task<bool> ValidateAsync(string name);
 
 - [Forms](/validation/forms)
 - [Form API](/validation/api/form)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

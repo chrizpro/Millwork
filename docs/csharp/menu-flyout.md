@@ -2,8 +2,8 @@
 
 A MenuFlyout drawn in this library's style: for a SplitButton, or any control's Flyout.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class MenuFlyout : Avalonia.Controls.MenuFlyout
@@ -21,4 +21,4 @@ public class MenuFlyout : Avalonia.Controls.MenuFlyout
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

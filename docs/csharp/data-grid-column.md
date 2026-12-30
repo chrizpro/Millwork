@@ -2,8 +2,8 @@
 
 One column of a `DataGrid`: where a cell's value comes from and how it is shown.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class DataGridColumn : AvaloniaObject
@@ -137,4 +137,4 @@ public object? GetCellValue(object item);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

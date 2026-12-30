@@ -6,10 +6,10 @@ using Avalonia.Controls.Templates;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 using Avalonia.Styling;
-using AvaloniaControls.Kit.Controls;
-using K = global::AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
+using K = global::Millwork.Controls;
 
-namespace AvaloniaControls.Verification;
+namespace Millwork.Verification;
 
 public sealed record SampleRow(string Name, double Amount, string Group)
 {
@@ -62,7 +62,7 @@ public static class SampleData
     public static K.Form Form()
     {
         var field = new K.TextField { Name = "Email", Label = "Email", Text = "invalid" };
-        global::AvaloniaControls.Kit.Validation.Validation.SetRule(field, "required|email");
+        global::Millwork.Validation.Validation.SetRule(field, "required|email");
         var form = new K.Form { Content = new StackPanel { Spacing = 12, Children = { field, new K.ValidationSummary() } } };
         return form;
     }

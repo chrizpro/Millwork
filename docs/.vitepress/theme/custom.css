@@ -5,44 +5,44 @@
  */
 
 :root {
-    --vp-c-brand-1: var(--kit-brush-primary-text);
-    --vp-c-brand-2: var(--kit-brush-primary);
-    --vp-c-brand-3: var(--kit-brush-primary);
-    --vp-c-brand-soft: var(--kit-brush-primary-subtle);
+    --vp-c-brand-1: var(--millwork-brush-primary-text);
+    --vp-c-brand-2: var(--millwork-brush-primary);
+    --vp-c-brand-3: var(--millwork-brush-primary);
+    --vp-c-brand-soft: var(--millwork-brush-primary-subtle);
 
-    --vp-c-danger-1: var(--kit-brush-danger-text);
-    --vp-c-danger-soft: var(--kit-brush-danger-subtle);
+    --vp-c-danger-1: var(--millwork-brush-danger-text);
+    --vp-c-danger-soft: var(--millwork-brush-danger-subtle);
 
-    --vp-button-brand-bg: var(--kit-brush-primary);
-    --vp-button-brand-hover-bg: var(--kit-brush-primary-hover);
-    --vp-button-brand-active-bg: var(--kit-brush-primary-pressed);
-    --vp-button-brand-text: var(--kit-brush-foreground-on-accent);
+    --vp-button-brand-bg: var(--millwork-brush-primary);
+    --vp-button-brand-hover-bg: var(--millwork-brush-primary-hover);
+    --vp-button-brand-active-bg: var(--millwork-brush-primary-pressed);
+    --vp-button-brand-text: var(--millwork-brush-foreground-on-accent);
     --vp-button-brand-border: transparent;
 
-    --vp-home-hero-name-color: var(--kit-brush-primary);
+    --vp-home-hero-name-color: var(--millwork-brush-primary);
 }
 
 :root.dark {
-    --vp-c-brand-1: var(--kit-brush-primary-text);
-    --vp-c-brand-2: var(--kit-brush-primary);
-    --vp-c-brand-3: var(--kit-brush-primary);
-    --vp-c-brand-soft: var(--kit-brush-primary-subtle);
+    --vp-c-brand-1: var(--millwork-brush-primary-text);
+    --vp-c-brand-2: var(--millwork-brush-primary);
+    --vp-c-brand-3: var(--millwork-brush-primary);
+    --vp-c-brand-soft: var(--millwork-brush-primary-subtle);
 }
 
 /* The API path is the site's one visual thesis: a control is several public surfaces working
  * together, not a bag of properties. It deliberately reads as a connected rail rather than a set
  * of interchangeable feature cards. */
-.kit-api-path {
+.millwork-api-path {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     margin: 30px 0 22px;
     border: 1px solid var(--vp-c-divider);
-    border-radius: var(--kit-radius-lg, 14px);
+    border-radius: var(--millwork-radius-lg, 14px);
     overflow: hidden;
     background: var(--vp-c-bg-soft);
 }
 
-.kit-api-path__item {
+.millwork-api-path__item {
     position: relative;
     display: grid;
     gap: 3px;
@@ -51,38 +51,38 @@
     border-right: 1px solid var(--vp-c-divider);
 }
 
-.kit-api-path__item:last-child {
+.millwork-api-path__item:last-child {
     border-right: 0;
 }
 
-.kit-api-path__item::before {
+.millwork-api-path__item::before {
     content: '';
     position: absolute;
     inset: 0 0 auto;
     height: 3px;
-    background: var(--kit-brush-primary, var(--vp-c-brand-1));
-    opacity: calc(.35 + var(--kit-api-step, 0) * .14);
+    background: var(--millwork-brush-primary, var(--vp-c-brand-1));
+    opacity: calc(.35 + var(--millwork-api-step, 0) * .14);
 }
 
-.kit-api-path__item:nth-child(1) { --kit-api-step: 0; }
-.kit-api-path__item:nth-child(2) { --kit-api-step: 1; }
-.kit-api-path__item:nth-child(3) { --kit-api-step: 2; }
-.kit-api-path__item:nth-child(4) { --kit-api-step: 3; }
-.kit-api-path__item:nth-child(5) { --kit-api-step: 4; }
+.millwork-api-path__item:nth-child(1) { --millwork-api-step: 0; }
+.millwork-api-path__item:nth-child(2) { --millwork-api-step: 1; }
+.millwork-api-path__item:nth-child(3) { --millwork-api-step: 2; }
+.millwork-api-path__item:nth-child(4) { --millwork-api-step: 3; }
+.millwork-api-path__item:nth-child(5) { --millwork-api-step: 4; }
 
-.kit-api-path__item strong {
+.millwork-api-path__item strong {
     color: var(--vp-c-text-1);
     font-size: 13px;
     font-weight: 650;
 }
 
-.kit-api-path__item span {
+.millwork-api-path__item span {
     color: var(--vp-c-text-3);
     font-size: 12px;
     line-height: 1.35;
 }
 
-.kit-decision {
+.millwork-decision {
     display: grid;
     grid-template-columns: minmax(120px, .34fr) minmax(0, 1fr);
     gap: 0;
@@ -90,30 +90,30 @@
     border-top: 1px solid var(--vp-c-divider);
 }
 
-.kit-decision > div {
+.millwork-decision > div {
     display: contents;
 }
 
-.kit-decision dt,
-.kit-decision dd {
+.millwork-decision dt,
+.millwork-decision dd {
     margin: 0;
     padding: 12px 14px;
     border-bottom: 1px solid var(--vp-c-divider);
 }
 
-.kit-decision dt {
-    color: var(--kit-brush-primary-text, var(--vp-c-brand-1));
+.millwork-decision dt {
+    color: var(--millwork-brush-primary-text, var(--vp-c-brand-1));
     font-weight: 650;
 }
 
-.kit-decision dd {
+.millwork-decision dd {
     color: var(--vp-c-text-2);
 }
 
-.kit-principle {
+.millwork-principle {
     margin: 28px 0;
     padding: 18px 20px;
-    border-left: 4px solid var(--kit-brush-primary, var(--vp-c-brand-1));
+    border-left: 4px solid var(--millwork-brush-primary, var(--vp-c-brand-1));
     background: var(--vp-c-bg-soft);
     font-size: 18px;
     line-height: 1.5;
@@ -121,28 +121,28 @@
 }
 
 /* Token swatches on the theming page. */
-.kit-tokens {
+.millwork-tokens {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 12px;
     margin: 24px 0;
 }
 
-.kit-token {
+.millwork-token {
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 12px;
     border: 1px solid var(--vp-c-divider);
-    border-radius: var(--kit-radius-md, 10px);
+    border-radius: var(--millwork-radius-md, 10px);
     background: var(--vp-c-bg-soft);
 }
 
-.kit-token__swatch {
+.millwork-token__swatch {
     flex: 0 0 auto;
     width: 34px;
     height: 34px;
-    border-radius: var(--kit-radius-sm, 6px);
+    border-radius: var(--millwork-radius-sm, 6px);
     border: 1px solid var(--vp-c-divider);
     /* A checker plate so the translucent overlay tokens read as translucent. */
     background-image:
@@ -155,48 +155,48 @@
     overflow: hidden;
 }
 
-.kit-token__fill {
+.millwork-token__fill {
     /* A span is inline by default, which collapses a percentage height to nothing. */
     display: block;
     width: 100%;
     height: 100%;
 }
 
-.kit-token__text {
+.millwork-token__text {
     min-width: 0;
 }
 
-.kit-token__name {
+.millwork-token__name {
     font-family: var(--vp-font-family-mono);
     font-size: 12px;
     overflow-wrap: anywhere;
 }
 
-.kit-token__desc {
+.millwork-token__desc {
     font-size: 11.5px;
     color: var(--vp-c-text-3);
 }
 
 /* Platform notes. */
-.kit-platforms {
+.millwork-platforms {
     display: grid;
     gap: 10px;
     margin: 20px 0;
 }
 
-.kit-platform {
+.millwork-platform {
     display: grid;
     grid-template-columns: 90px 1fr;
     gap: 12px;
     align-items: start;
     padding: 12px 14px;
-    border-left: 3px solid var(--kit-brush-primary, var(--vp-c-brand-1));
-    border-radius: 0 var(--kit-radius-sm, 6px) var(--kit-radius-sm, 6px) 0;
+    border-left: 3px solid var(--millwork-brush-primary, var(--vp-c-brand-1));
+    border-radius: 0 var(--millwork-radius-sm, 6px) var(--millwork-radius-sm, 6px) 0;
     background: var(--vp-c-bg-soft);
     font-size: 14px;
 }
 
-.kit-platform__name {
+.millwork-platform__name {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -206,44 +206,44 @@
 }
 
 @media (max-width: 480px) {
-    .kit-api-path {
+    .millwork-api-path {
         grid-template-columns: 1fr;
     }
 
-    .kit-api-path__item {
+    .millwork-api-path__item {
         border-right: 0;
         border-bottom: 1px solid var(--vp-c-divider);
     }
 
-    .kit-api-path__item:last-child {
+    .millwork-api-path__item:last-child {
         border-bottom: 0;
     }
 
-    .kit-decision {
+    .millwork-decision {
         grid-template-columns: 1fr;
     }
 
-    .kit-decision > div {
+    .millwork-decision > div {
         display: block;
     }
 
-    .kit-decision dt {
+    .millwork-decision dt {
         padding-bottom: 3px;
         border-bottom: 0;
     }
 
-    .kit-decision dd {
+    .millwork-decision dd {
         padding-top: 3px;
     }
 
-    .kit-platform {
+    .millwork-platform {
         grid-template-columns: 1fr;
         gap: 4px;
     }
 }
 
 /* Class pages: which members to show, and where each comes from. */
-.kit-members {
+.millwork-members {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -251,15 +251,15 @@
     margin: 28px 0 0;
     padding: 6px 14px;
     border: 1px solid var(--vp-c-divider);
-    border-radius: var(--kit-radius-sm, 6px);
+    border-radius: var(--millwork-radius-sm, 6px);
     font-size: 14px;
 }
 
-.kit-members__label {
+.millwork-members__label {
     font-weight: 600;
 }
 
-.kit-members label {
+.millwork-members label {
     display: inline-flex;
     align-items: center;
     gap: 7px;
@@ -267,7 +267,7 @@
     cursor: pointer;
 }
 
-.kit-members input {
+.millwork-members input {
     width: 16px;
     height: 16px;
     margin: 0;
@@ -275,17 +275,17 @@
 }
 
 @media (pointer: coarse) {
-    .kit-members label {
+    .millwork-members label {
         min-height: 44px;
     }
 }
 
-.kit-from,
-.kit-access {
+.millwork-from,
+.millwork-access {
     color: var(--vp-c-text-2);
 }
 
-.kit-access {
+.millwork-access {
     font-size: 12px;
     white-space: nowrap;
 }
@@ -295,7 +295,7 @@
     display: none;
 }
 
-.vp-doc h2.kit-no-members::after {
+.vp-doc h2.millwork-no-members::after {
     content: "none declared here";
     margin-left: 10px;
     font-size: 14px;
@@ -305,47 +305,47 @@
 }
 
 /* Member tables. They fit the page, so that the description is never off to the side. */
-.kit-class-page .vp-doc table:not([hidden]),
-.kit-component-page .vp-doc h2#api ~ table:not([hidden]) {
+.millwork-class-page .vp-doc table:not([hidden]),
+.millwork-component-page .vp-doc h2#api ~ table:not([hidden]) {
     display: table;
     width: 100%;
     table-layout: fixed;
 }
 
-.kit-class-page .vp-doc td,
-.kit-component-page .vp-doc h2#api ~ table td {
+.millwork-class-page .vp-doc td,
+.millwork-component-page .vp-doc h2#api ~ table td {
     vertical-align: top;
     overflow-wrap: anywhere;
 }
 
-.kit-class-page .vp-doc th:first-child:nth-last-child(3),
-.kit-class-page .vp-doc th:first-child:nth-last-child(3) + th {
+.millwork-class-page .vp-doc th:first-child:nth-last-child(3),
+.millwork-class-page .vp-doc th:first-child:nth-last-child(3) + th {
     width: 29%;
 }
 
-.kit-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) {
+.millwork-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) {
     width: 24%;
 }
 
-.kit-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) + th {
+.millwork-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) + th {
     width: 21%;
 }
 
-.kit-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) + th + th {
+.millwork-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) + th + th {
     width: 14%;
 }
 
 /* On a phone each member is a block: its name, then its type and default, then what it does. */
 @media (max-width: 640px) {
-    .kit-class-page .vp-doc table:not([hidden]),
-    .kit-class-page .vp-doc table:not([hidden]) tbody,
-    .kit-component-page .vp-doc h2#api ~ table:not([hidden]),
-    .kit-component-page .vp-doc h2#api ~ table:not([hidden]) tbody {
+    .millwork-class-page .vp-doc table:not([hidden]),
+    .millwork-class-page .vp-doc table:not([hidden]) tbody,
+    .millwork-component-page .vp-doc h2#api ~ table:not([hidden]),
+    .millwork-component-page .vp-doc h2#api ~ table:not([hidden]) tbody {
         display: block;
     }
 
-    .kit-class-page .vp-doc table thead,
-    .kit-component-page .vp-doc h2#api ~ table thead {
+    .millwork-class-page .vp-doc table thead,
+    .millwork-component-page .vp-doc h2#api ~ table thead {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -353,8 +353,8 @@
         clip-path: inset(50%);
     }
 
-    .kit-class-page .vp-doc table tr:not([hidden]),
-    .kit-component-page .vp-doc h2#api ~ table tr:not([hidden]) {
+    .millwork-class-page .vp-doc table tr:not([hidden]),
+    .millwork-component-page .vp-doc h2#api ~ table tr:not([hidden]) {
         display: block;
         padding: 12px 0;
         background: none;
@@ -362,19 +362,19 @@
         border-top: 1px solid var(--vp-c-divider);
     }
 
-    .kit-class-page .vp-doc table td,
-    .kit-component-page .vp-doc h2#api ~ table td {
+    .millwork-class-page .vp-doc table td,
+    .millwork-component-page .vp-doc h2#api ~ table td {
         display: block;
         padding: 2px 0;
         border: 0;
     }
 
-    .kit-class-page .vp-doc table td:first-child,
-    .kit-component-page .vp-doc h2#api ~ table td:first-child {
+    .millwork-class-page .vp-doc table td:first-child,
+    .millwork-component-page .vp-doc h2#api ~ table td:first-child {
         font-weight: 600;
     }
 
-    .kit-component-page .vp-doc h2#api ~ table td:nth-child(3):nth-last-child(2)::before {
+    .millwork-component-page .vp-doc h2#api ~ table td:nth-child(3):nth-last-child(2)::before {
         content: "Default: ";
         color: var(--vp-c-text-2);
     }

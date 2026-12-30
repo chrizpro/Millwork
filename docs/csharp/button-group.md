@@ -2,8 +2,8 @@
 
 A set of adjacent buttons sharing size and visual treatment.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class ButtonGroup : CompositionItemsControl
@@ -23,8 +23,8 @@ public class ButtonGroup : CompositionItemsControl
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `ItemsSourceProperty` | `StyledProperty<IEnumerable?>` | Identifies the `ItemsSource` property. <span class="kit-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
-| `ItemTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `ItemTemplate` property. <span class="kit-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
+| `ItemsSourceProperty` | `StyledProperty<IEnumerable?>` | Identifies the `ItemsSource` property. <span class="millwork-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
+| `ItemTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `ItemTemplate` property. <span class="millwork-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
 | `OrientationProperty` | `StyledProperty<Orientation>` | Identifies the `Orientation` property. |
 | `SizeProperty` | `StyledProperty<ControlSize>` | Identifies the `Size` property. |
 | `VariantProperty` | `StyledProperty<ButtonVariant>` | Identifies the `Variant` property. |
@@ -33,19 +33,19 @@ public class ButtonGroup : CompositionItemsControl
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Items` | `ObservableCollection<object>` | The items, when they are listed in XAML or added in code. <span class="kit-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
-| `ItemsSource` | `IEnumerable?` | The items to show. When null, `Items` is used. <span class="kit-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
-| `ItemTemplate` | `IDataTemplate?` | How each item is drawn. <span class="kit-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
+| `Items` | `ObservableCollection<object>` | The items, when they are listed in XAML or added in code. <span class="millwork-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
+| `ItemsSource` | `IEnumerable?` | The items to show. When null, `Items` is used. <span class="millwork-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
+| `ItemTemplate` | `IDataTemplate?` | How each item is drawn. <span class="millwork-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
 | `Orientation` | `Orientation` | Whether the buttons run across or down. The default is `Horizontal`. |
 | `Size` | [`ControlSize`](/csharp/control-size) | The size of every button in the group. The default is `Medium`. |
-| `SourceItems` <span class="kit-access">protected</span> | `IReadOnlyList<object>` | The items being shown, from `ItemsSource` or `Items`. <span class="kit-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
+| `SourceItems` <span class="millwork-access">protected</span> | `IReadOnlyList<object>` | The items being shown, from `ItemsSource` or `Items`. <span class="millwork-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
 | `Variant` | [`ButtonVariant`](/csharp/button-variant) | How every button in the group looks. The default is `Outlined`. |
 
 ## Methods
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `OnItemsChanged()` <span class="kit-access">protected</span> | `void` | Called when the items or their template change, to build the content again. <span class="kit-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
+| `OnItemsChanged()` <span class="millwork-access">protected</span> | `void` | Called when the items or their template change, to build the content again. <span class="millwork-from">(Inherited from [CompositionItemsControl](/csharp/composition-items-control))</span> |
 
 ## Notes to inheritors
 
@@ -58,4 +58,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [CompositionHelpers component](/components/composition-helpers)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

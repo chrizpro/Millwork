@@ -2,8 +2,8 @@
 
 Two times of day. Either end can be open.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public readonly record struct TimeRange
@@ -37,4 +37,4 @@ public TimeRange(TimeSpan? Start, TimeSpan? End);
 ## See also
 
 - [TemporalRanges component](/components/temporal-ranges)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

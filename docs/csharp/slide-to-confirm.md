@@ -2,8 +2,8 @@
 
 A pill-shaped track with a circle you drag from the left to the right, and hold at the far end, before the action happens.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class SlideToConfirm : ContentControl
@@ -16,7 +16,7 @@ public class SlideToConfirm : ContentControl
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var slider = new SlideToConfirm
 {
@@ -70,7 +70,7 @@ For actions that are hard to undo and easy to trigger by accident on a touch scr
 | Name | Returns | Description |
 | --- | --- | --- |
 | `Confirm()` | `bool` | Confirms as if the circle had been dragged to the end and held. Returns false if already confirmed, read-only or disabled. |
-| `OnConfirmed()` <span class="kit-access">protected</span> | `void` | Raises `Confirmed`. |
+| `OnConfirmed()` <span class="millwork-access">protected</span> | `void` | Raises `Confirmed`. |
 | `Reset()` | `bool` | Slides the circle back to the start and clears `IsConfirmed`. |
 
 ## Events
@@ -91,4 +91,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [SlideToConfirm component](/components/slide-to-confirm)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

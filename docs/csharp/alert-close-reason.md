@@ -2,8 +2,8 @@
 
 Why an alert was asked to close.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum AlertCloseReason
@@ -14,7 +14,7 @@ public enum AlertCloseReason
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var alert = new Alert { Title = "Unsaved changes", IsClosable = true };
 
@@ -39,4 +39,4 @@ alert.Closing += (_, e) => e.Cancel = e.Reason == AlertCloseReason.Timeout;
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

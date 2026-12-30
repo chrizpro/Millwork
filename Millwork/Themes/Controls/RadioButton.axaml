@@ -1,0 +1,156 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls">
+    <ControlTheme x:Key="{x:Type mw:RadioButton}" TargetType="mw:RadioButton">
+        <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightMd}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                    <!-- The gap belongs to the label, so a control without one is only as wide as its indicator. -->
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Border Name="PART_FocusRing"
+                                Grid.Column="0"
+                                Margin="-3"
+                                BorderBrush="Transparent"
+                                BorderThickness="2"
+                                CornerRadius="999" />
+                        <Border Name="PART_Indicator"
+                                Grid.Column="0"
+                                Width="18"
+                                Height="18"
+                                Background="{DynamicResource MillworkBrushSurfaceRaised}"
+                                BorderBrush="{DynamicResource MillworkBrushOutlineStrong}"
+                                BorderThickness="{DynamicResource MillworkBorderThin}"
+                                CornerRadius="999">
+                            <Ellipse Name="PART_Dot"
+                                     Width="8"
+                                     Height="8"
+                                     Fill="{DynamicResource MillworkBrushForegroundOnAccent}"
+                                     IsVisible="False" />
+                        </Border>
+                        <ContentPresenter Grid.Column="1"
+                                          Margin="8,0,0,0"
+                                          IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Foreground="{TemplateBinding Foreground}"
+                                          RecognizesAccessKey="True" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:small">
+            <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightSm}" />
+            <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" />
+        </Style>
+        <Style Selector="^:small /template/ Border#PART_Indicator">
+            <Setter Property="Width" Value="14" />
+            <Setter Property="Height" Value="14" />
+        </Style>
+        <Style Selector="^:small /template/ Ellipse#PART_Dot">
+            <Setter Property="Width" Value="6" />
+            <Setter Property="Height" Value="6" />
+        </Style>
+        <Style Selector="^:large">
+            <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightLg}" />
+            <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeLg}" />
+        </Style>
+        <Style Selector="^:large /template/ Border#PART_Indicator">
+            <Setter Property="Width" Value="20" />
+            <Setter Property="Height" Value="20" />
+        </Style>
+        <Style Selector="^:large /template/ Ellipse#PART_Dot">
+            <Setter Property="Width" Value="10" />
+            <Setter Property="Height" Value="10" />
+        </Style>
+
+        <Style Selector="^:checked /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" />
+        </Style>
+        <Style Selector="^:checked /template/ Ellipse#PART_Dot">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:pointer:pointerover /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
+        </Style>
+        <Style Selector="^:pointer:checked:pointerover /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimaryHover}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimaryHover}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPressed}" />
+        </Style>
+        <Style Selector="^:checked:pressed /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimaryPressed}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimaryPressed}" />
+        </Style>
+        <Style Selector="^:focus-visible /template/ Border#PART_FocusRing">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Cursor" Value="Arrow" />
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushDisabledBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDisabledOutline}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Ellipse#PART_Dot">
+            <Setter Property="Opacity" Value="0.55" />
+        </Style>
+        <!-- Appearance, as on the check box: Outline colors the ring and the dot, Subtle tints the circle. -->
+        <Style Selector="^:outline:checked /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="^:outline:checked /template/ Ellipse#PART_Dot"><Setter Property="Fill" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
+        <Style Selector="^:pointer:outline:checked:pointerover /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" />
+        </Style>
+        <Style Selector="^:outline:checked:pressed /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtlePressed}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" />
+        </Style>
+
+        <Style Selector="^:subtle /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:subtle:checked /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:subtle:checked /template/ Ellipse#PART_Dot"><Setter Property="Fill" Value="{DynamicResource MillworkBrushPrimaryText}" /></Style>
+        <Style Selector="^:pointer:subtle:pointerover /template/ Border#PART_Indicator"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
+        <Style Selector="^:pointer:subtle:checked:pointerover /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtleHover}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:subtle:checked:pressed /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtlePressed}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:outline:disabled /template/ Border#PART_Indicator, ^:outline:disabled:checked /template/ Border#PART_Indicator, ^:subtle:disabled /template/ Border#PART_Indicator, ^:subtle:disabled:checked /template/ Border#PART_Indicator">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushDisabledBackground}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDisabledOutline}" />
+        </Style>
+        <Style Selector="^:outline:disabled /template/ Ellipse#PART_Dot, ^:subtle:disabled /template/ Ellipse#PART_Dot"><Setter Property="Fill" Value="{DynamicResource MillworkBrushDisabledForeground}" /></Style>
+        <Style Selector="^:touch">
+            <Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>
+

@@ -2,8 +2,8 @@
 
 Carries the breadcrumb that was pressed.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class BreadcrumbEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class BreadcrumbEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Breadcrumb();
 control.ItemInvoked += (sender, e) =>
@@ -46,4 +46,4 @@ public BreadcrumbEventArgs(object? item, int index);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

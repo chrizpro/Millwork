@@ -2,8 +2,8 @@
 
 A saved view of a `DataGrid`: its columns, sorts, search and page. It can be stored as JSON.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record DataGridViewState
@@ -36,4 +36,4 @@ public DataGridViewState(IReadOnlyList<DataGridColumnState> Columns, IReadOnlyLi
 ## See also
 
 - [DataGrid component](/components/data-grid)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

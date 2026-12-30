@@ -2,8 +2,8 @@
 
 One node of a Tree.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class TreeNode : TreeViewItem
@@ -89,4 +89,4 @@ public bool MoveTo(TreeNode newParent, int index);
 ## See also
 
 - [Tree component](/components/tree)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -2,8 +2,8 @@
 
 Cancelable arguments for sheet closing.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class SheetClosingEventArgs : CancelEventArgs
@@ -16,7 +16,7 @@ public sealed class SheetClosingEventArgs : CancelEventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Sheet();
 control.Closing += (sender, e) =>
@@ -45,4 +45,4 @@ public SheetClosingEventArgs(SheetCloseReason reason);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

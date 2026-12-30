@@ -1,0 +1,19 @@
+<!--
+    Motion tokens. Durations are deliberately short: these controls are used in dense UI and
+    long transitions read as lag rather than polish.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=netstandard">
+
+    <sys:TimeSpan x:Key="MillworkDurationInstant">00:00:00.0600000</sys:TimeSpan>
+    <sys:TimeSpan x:Key="MillworkDurationFast">00:00:00.1200000</sys:TimeSpan>
+    <sys:TimeSpan x:Key="MillworkDurationNormal">00:00:00.2000000</sys:TimeSpan>
+    <sys:TimeSpan x:Key="MillworkDurationSlow">00:00:00.3200000</sys:TimeSpan>
+    <sys:TimeSpan x:Key="MillworkDurationShimmer">00:00:01.4000000</sys:TimeSpan>
+
+    <CubicEaseOut x:Key="MillworkEasingStandard" />
+    <CubicEaseInOut x:Key="MillworkEasingEmphasized" />
+    <LinearEasing x:Key="MillworkEasingLinear" />
+
+</ResourceDictionary>

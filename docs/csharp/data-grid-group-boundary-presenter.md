@@ -2,8 +2,8 @@
 
 Group headers or subtotals adjoining a data row. These never enter the selection model.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridGroupBoundaryPresenter : StackPanel
@@ -33,4 +33,4 @@ public sealed class DataGridGroupBoundaryPresenter : StackPanel
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

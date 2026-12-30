@@ -2,8 +2,8 @@
 
 The part of a plot someone dragged out.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class ChartRegionEventArgs : EventArgs
@@ -37,4 +37,4 @@ public ChartRegionEventArgs(double start, double end, double minimum, double max
 ## See also
 
 - [LineChart component](/components/line-chart)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

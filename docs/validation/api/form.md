@@ -1,6 +1,6 @@
 # Form and its companions
 
-**Namespace:** `AvaloniaControls.Kit.Controls`
+**Namespace:** `Millwork.Controls`
 
 ## Form
 
@@ -99,19 +99,19 @@ is valid. Pseudo-class: `:shown`.
 ## Example
 
 ```xml
-<kit:Form x:Name="Checkout" Command="{Binding PayCommand}" FocusFirstInvalid="True">
+<mw:Form x:Name="Checkout" Command="{Binding PayCommand}" FocusFirstInvalid="True">
     <StackPanel Spacing="12">
-        <kit:ValidationSummary ShowBeforeSubmit="False" />
-        <kit:TextField Label="Card holder" kit:Validation.Rule="required" />
+        <mw:ValidationSummary ShowBeforeSubmit="False" />
+        <mw:TextField Label="Card holder" mw:Validation.Rule="required" />
         <StackPanel Spacing="4">
-            <kit:CheckBox x:Name="Terms" Content="I agree" kit:Validation.Rule="required" kit:Validation.Name="The terms" />
-            <kit:ValidationMessage For="{Binding #Terms}" />
+            <mw:CheckBox x:Name="Terms" Content="I agree" mw:Validation.Rule="required" mw:Validation.Name="The terms" />
+            <mw:ValidationMessage For="{Binding #Terms}" />
         </StackPanel>
-        <kit:Button Content="Pay"
-                    Command="{Binding #Checkout.SubmitCommand}"
-                    IsLoading="{Binding #Checkout.IsSubmitting}" />
+        <mw:Button Content="Pay"
+                   Command="{Binding #Checkout.SubmitCommand}"
+                   IsLoading="{Binding #Checkout.IsSubmitting}" />
     </StackPanel>
-</kit:Form>
+</mw:Form>
 ```
 
 ```csharp

@@ -2,8 +2,8 @@
 
 Shared surface of DateTimeField and TimeField: the field furniture around a picker.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public abstract class PickerField : TemplatedControl
@@ -18,7 +18,7 @@ public abstract class PickerField : TemplatedControl
 
 | Name | Description |
 | --- | --- |
-| `PickerField()` <span class="kit-access">protected</span> | Creates the field. |
+| `PickerField()` <span class="millwork-access">protected</span> | Creates the field. |
 
 ## Fields
 
@@ -44,7 +44,7 @@ public abstract class PickerField : TemplatedControl
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `ReportSelectionError(string?)` <span class="kit-access">protected</span> | `void` | Reports picker rejection without replacing an application-supplied ErrorText. |
+| `ReportSelectionError(string?)` <span class="millwork-access">protected</span> | `void` | Reports picker rejection without replacing an application-supplied ErrorText. |
 
 ::: details Declarations
 ```csharp
@@ -54,4 +54,4 @@ protected void ReportSelectionError(string? message);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -11,11 +11,11 @@ is not available. Text that people need in order to continue belongs on the page
 ### Basic use
 
 ```xml
-<kit:Button Icon="⧉" Variant="Text">
+<mw:Button Icon="⧉" Variant="Text">
     <ToolTip.Tip>
-        <kit:Tooltip Content="Copy link" />
+        <mw:Tooltip Content="Copy link" />
     </ToolTip.Tip>
-</kit:Button>
+</mw:Button>
 ```
 
 <Figure src="/snapshots/fig-tooltip-light.png" dark="/snapshots/fig-tooltip-dark.png" alt="Tooltips holding a single label, a sentence, and a shortcut with its description" />
@@ -31,7 +31,7 @@ description under it.
 ```xml
 <Button Content="Details" ToolTip.Placement="Top" ToolTip.ShowDelay="400">
   <ToolTip.Tip>
-    <kit:Tooltip Content="Learn more about this setting." ShowArrow="True" />
+    <mw:Tooltip Content="Learn more about this setting." ShowArrow="True" />
   </ToolTip.Tip>
 </Button>
 ```
@@ -60,7 +60,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `AccessibleDescription` | `string?` | `null` | What assistive technology reads for the target. Unset, a tip that is plain text is read as it is. |
-| `Content` | `object?` | `null` | The text, or any content. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | The text, or any content. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `LeaveDelay` | `int` | `150` | How long the tip stays after the pointer leaves, in milliseconds. |
 | `RecentOpenDelay` | `int` | `800` | For how long after one tip closes the next one opens without waiting, in milliseconds. |
 | `ShowArrow` | `bool` | `false` | Shows a downward-pointing arrow on the tooltip surface. |
@@ -87,7 +87,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Tooltip`. A name with a colon is a state: add it to the type, as in `kit|Tooltip:arrow`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Tooltip`. A name with a colon is a state: add it to the type, as in `mw|Tooltip:arrow`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -101,6 +101,6 @@ Style the control through its type, `kit|Tooltip`. A name with a colon is a stat
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForeground` | Background. |
-| `KitBrushSurface` | Text. |
-| `KitRadiusSm` | Corners. |
+| `MillworkBrushForeground` | Background. |
+| `MillworkBrushSurface` | Text. |
+| `MillworkRadiusSm` | Corners. |

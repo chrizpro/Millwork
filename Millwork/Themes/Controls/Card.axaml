@@ -1,0 +1,394 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls"
+                    xmlns:prim="clr-namespace:Millwork.Primitives">
+
+    <!-- Chevron used by the expandable header. Kept as its own theme so the card template stays
+         readable and so consumers can restyle just the chevron. -->
+    <ControlTheme x:Key="MillworkCardChevronTheme" TargetType="Button">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CubicEaseOut" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="ChevronRoot"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <Path Data="M 0,0 L 5,5 L 10,0"
+                          Stroke="{DynamicResource MillworkBrushForegroundMuted}"
+                          StrokeThickness="1.8"
+                          StrokeLineCap="Round"
+                          StrokeJoin="Round"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#ChevronRoot">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type mw:Card}" TargetType="mw:Card">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="{DynamicResource MillworkBorderThin}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusLg}" />
+        <Setter Property="Padding" Value="{DynamicResource MillworkCardPadding}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Top" />
+        <Setter Property="ClipToBounds" Value="False" />
+
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <!-- Focus and selection rings sit outside the surface so they read on every
+                         variant, including the filled one. -->
+                    <Border Name="PART_Ring"
+                            Margin="-3"
+                            BorderThickness="2"
+                            BorderBrush="Transparent"
+                            CornerRadius="{TemplateBinding CornerRadius}" />
+
+                    <Border Name="PART_Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            ClipToBounds="True">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" />
+                            </Transitions>
+                        </Border.Transitions>
+
+                        <Panel>
+                            <!-- real content -->
+                            <DockPanel Name="PART_Body" LastChildFill="True">
+
+                                <!-- Media is docked first so it bleeds to the card edges, outside
+                                     the padding that the body block applies to itself. -->
+                                <ContentPresenter Name="PART_Media"
+                                                  DockPanel.Dock="Top"
+                                                  IsVisible="False"
+                                                  Content="{TemplateBinding Media}"
+                                                  ContentTemplate="{TemplateBinding MediaTemplate}"
+                                                  HorizontalContentAlignment="Stretch"
+                                                  VerticalContentAlignment="Stretch" />
+
+                                <StackPanel Name="PART_Stack" Margin="{TemplateBinding Padding}" Spacing="12">
+
+                                    <!-- header: the gaps belong to the icon and the chevron, so a header without
+                                         them starts and ends in line with the body. -->
+                                    <Grid Name="PART_Header"
+                                          IsVisible="False"
+                                          ColumnDefinitions="Auto,*,Auto">
+                                        <ContentPresenter Name="PART_Icon"
+                                                          Grid.Column="0"
+                                                          Margin="0,0,12,0"
+                                                          IsVisible="False"
+                                                          VerticalAlignment="Top"
+                                                          Content="{TemplateBinding Icon}"
+                                                          ContentTemplate="{TemplateBinding IconTemplate}" />
+
+                                        <ContentPresenter Name="PART_HeaderContent"
+                                                          Grid.Column="1"
+                                                          IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                          Content="{TemplateBinding Header}"
+                                                          ContentTemplate="{TemplateBinding HeaderTemplate}" />
+
+                                        <StackPanel Name="PART_TitleBlock"
+                                                    Grid.Column="1"
+                                                    Spacing="2"
+                                                    IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNull}}">
+                                            <TextBlock Name="PART_Title"
+                                                       Text="{TemplateBinding Title}"
+                                                       IsVisible="{TemplateBinding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                       FontSize="{DynamicResource MillworkFontSizeLg}"
+                                                       FontWeight="SemiBold"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource MillworkBrushForeground}" />
+                                            <TextBlock Name="PART_Subtitle"
+                                                       Text="{TemplateBinding Subtitle}"
+                                                       IsVisible="{TemplateBinding Subtitle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                                       FontSize="{DynamicResource MillworkFontSizeSm}"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
+                                        </StackPanel>
+
+                                        <Button Name="PART_ExpandToggle"
+                                                Grid.Column="2"
+                                                Margin="12,0,0,0"
+                                                IsVisible="False"
+                                                Theme="{StaticResource MillworkCardChevronTheme}"
+                                                VerticalAlignment="Top" />
+                                    </Grid>
+
+                                    <!-- body -->
+                                    <ContentPresenter Name="PART_ContentPresenter"
+                                                      Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                      HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+
+                                    <ContentPresenter Name="PART_Empty"
+                                                      IsVisible="False"
+                                                      Content="{TemplateBinding EmptyContent}"
+                                                      HorizontalContentAlignment="Center" />
+
+                                    <!-- expandable region -->
+                                    <Border Name="PART_ExpandHost"
+                                            IsVisible="False"
+                                            ClipToBounds="True">
+                                        <Border.Transitions>
+                                            <Transitions>
+                                                <DoubleTransition Property="Height" Duration="0:0:0.2" Easing="CubicEaseOut" />
+                                            </Transitions>
+                                        </Border.Transitions>
+                                        <StackPanel Spacing="12">
+                                            <Border Height="1" Background="{DynamicResource MillworkBrushOutline}" />
+                                            <ContentPresenter Content="{TemplateBinding ExpandedContent}"
+                                                              ContentTemplate="{TemplateBinding ExpandedContentTemplate}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- footer -->
+                                    <StackPanel Name="PART_Footer" IsVisible="False" Spacing="12">
+                                        <Border Height="1" Background="{DynamicResource MillworkBrushOutline}" />
+                                        <ContentPresenter Content="{TemplateBinding Footer}"
+                                                          ContentTemplate="{TemplateBinding FooterTemplate}" />
+                                    </StackPanel>
+
+                                    <!-- actions -->
+                                    <ContentPresenter Name="PART_Actions"
+                                                      IsVisible="False"
+                                                      Content="{TemplateBinding Actions}"
+                                                      HorizontalAlignment="Right" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <!-- loading skeleton -->
+                            <!-- Mirrors the slot layout above rather than showing a generic block,
+                                 so the card does not visibly jump when the content arrives. -->
+                            <StackPanel Name="PART_Skeleton"
+                                        IsVisible="False"
+                                        Margin="{TemplateBinding Padding}"
+                                        Spacing="12">
+                                <prim:Skeleton Height="18" Width="180" HorizontalAlignment="Left" />
+                                <prim:Skeleton Height="12" Width="120" HorizontalAlignment="Left" />
+                                <prim:Skeleton Height="10" />
+                                <prim:Skeleton Height="10" />
+                                <prim:Skeleton Height="10" Width="220" HorizontalAlignment="Left" />
+                            </StackPanel>
+
+                            <!-- busy overlay -->
+                            <Border Name="PART_BusyOverlay"
+                                    IsVisible="False"
+                                    Background="{DynamicResource MillworkBrushScrim}">
+                                <!-- The indicator sits on its own chip. A bare ring and label over
+                                     dimmed body text is legible in a mock-up and unreadable over
+                                     real content. -->
+                                <Border HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="{DynamicResource MillworkBrushSurfaceRaised}"
+                                        CornerRadius="{DynamicResource MillworkRadiusPill}"
+                                        BoxShadow="{DynamicResource MillworkShadow2}"
+                                        Padding="14,8">
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <mw:Progress Variant="Circular" IsIndeterminate="True" Diameter="18" StrokeThickness="2.5" />
+                                        <ContentPresenter Content="{TemplateBinding BusyContent}"
+                                                          IsVisible="{TemplateBinding BusyContent, Converter={x:Static ObjectConverters.IsNotNull}}"
+                                                          VerticalAlignment="Center"
+                                                          Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                        </Panel>
+                    </Border>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- slot visibility -->
+        <Style Selector="^:has-media /template/ ContentPresenter#PART_Media">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-header /template/ Grid#PART_Header">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:expandable /template/ Grid#PART_Header">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-icon /template/ ContentPresenter#PART_Icon">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-footer /template/ StackPanel#PART_Footer">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-actions /template/ ContentPresenter#PART_Actions">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:expandable /template/ Button#PART_ExpandToggle">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:empty /template/ ContentPresenter#PART_Empty">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <!-- media placement -->
+        <Style Selector="^:media-bottom /template/ ContentPresenter#PART_Media">
+            <Setter Property="DockPanel.Dock" Value="Bottom" />
+        </Style>
+        <Style Selector="^:media-left /template/ ContentPresenter#PART_Media">
+            <Setter Property="DockPanel.Dock" Value="Left" />
+            <Setter Property="Width" Value="{Binding $parent[mw:Card].MediaSize}" />
+        </Style>
+        <Style Selector="^:media-right /template/ ContentPresenter#PART_Media">
+            <Setter Property="DockPanel.Dock" Value="Right" />
+            <Setter Property="Width" Value="{Binding $parent[mw:Card].MediaSize}" />
+        </Style>
+        <Style Selector="^:media-top /template/ ContentPresenter#PART_Media">
+            <Setter Property="Height" Value="{Binding $parent[mw:Card].MediaSize}" />
+        </Style>
+        <Style Selector="^:media-bottom /template/ ContentPresenter#PART_Media">
+            <Setter Property="Height" Value="{Binding $parent[mw:Card].MediaSize}" />
+        </Style>
+
+        <!-- actions alignment -->
+        <Style Selector="^[ActionsAlignment=Start] /template/ ContentPresenter#PART_Actions">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="^[ActionsAlignment=Center] /template/ ContentPresenter#PART_Actions">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="^[ActionsAlignment=Stretch] /template/ ContentPresenter#PART_Actions">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+        </Style>
+
+        <!-- surface variants -->
+        <Style Selector="^:elev-0 /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow0}" />
+        </Style>
+        <Style Selector="^:elev-1 /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow1}" />
+        </Style>
+        <Style Selector="^:elev-2 /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow2}" />
+        </Style>
+        <Style Selector="^:elev-3 /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow3}" />
+        </Style>
+        <Style Selector="^:elev-4 /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow4}" />
+        </Style>
+
+        <Style Selector="^:outlined">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+        </Style>
+        <Style Selector="^:outlined /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow0}" />
+        </Style>
+
+        <Style Selector="^:filled">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:filled /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow0}" />
+        </Style>
+
+        <!-- interaction -->
+        <Style Selector="^:clickable, ^:selectable">
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <!-- Hover lifts an elevated card a step and tints the flat variants. Hover is never the
+             only affordance: the pointer cursor and the focus ring carry the same signal on
+             touch and keyboard. -->
+        <Style Selector="^:pointer:clickable:pointerover /template/ Border#PART_Root">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceSunken}" />
+        </Style>
+        <Style Selector="^:pointer:selectable:pointerover /template/ Border#PART_Root">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceSunken}" />
+        </Style>
+        <Style Selector="^:pointer:elevated:clickable:pointerover /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow3}" />
+        </Style>
+        <Style Selector="^:elevated:clickable:pressed /template/ Border#PART_Root">
+            <Setter Property="BoxShadow" Value="{DynamicResource MillworkShadow1}" />
+        </Style>
+        <Style Selector="^:pointer:outlined:clickable:pointerover /template/ Border#PART_Root">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
+        </Style>
+
+        <Style Selector="^:selected /template/ Border#PART_Ring">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushSelectionRing}" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#PART_Root">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+        </Style>
+
+        <Style Selector="^:focus-visible /template/ Border#PART_Ring">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" />
+        </Style>
+
+        <!-- states -->
+        <Style Selector="^:loading /template/ DockPanel#PART_Body">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="^:loading /template/ StackPanel#PART_Skeleton">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:busy /template/ Border#PART_BusyOverlay">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:empty /template/ ContentPresenter#PART_Empty">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundSubtle}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.6" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <!-- expand chevron rotation -->
+        <Style Selector="^:expanded /template/ Button#PART_ExpandToggle">
+            <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        </Style>
+
+        <!-- ======================= adaptive ======================= -->
+        <!-- 20px of padding on each side of a 390px screen spends a tenth of the width on nothing.
+             The compact token trades it back for content. -->
+        <Style Selector="^:width-compact">
+            <Setter Property="Padding" Value="{DynamicResource MillworkCardPaddingCompact}" />
+            <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
+        </Style>
+        <!-- Size sets the room inside, on every screen: after the adaptive rule, so it wins over it. -->
+        <Style Selector="^:small"><Setter Property="Padding" Value="12" /></Style>
+        <Style Selector="^:large"><Setter Property="Padding" Value="28" /></Style>
+
+        <!-- Without hover there is nothing to lift, so a clickable card leans on its border
+             instead. This is the affordance that replaces the one touch cannot have. -->
+        <Style Selector="^:touch:clickable">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>

@@ -10,7 +10,7 @@ bar. For several people in one place use an [Avatar Group](/components/compositi
 ### Basic use
 
 ```xml
-<kit:Avatar Initials="CW" Status="Success" />
+<mw:Avatar Initials="CW" Status="Success" />
 ```
 
 <Example example="avatar"
@@ -27,8 +27,8 @@ Give every avatar initials, so that there is something to show when there is no 
 <Figure src="/snapshots/fig-avatar-colors-light.png" dark="/snapshots/fig-avatar-colors-dark.png" alt="Avatars with a different color for each person, and avatars at diameters from 24 to 112 pixels" />
 
 ```xml
-<kit:Avatar Initials="GH" AutoColor="True" ColorSeed="Grace Hopper" />
-<kit:Avatar Initials="AL" Diameter="80" />
+<mw:Avatar Initials="GH" AutoColor="True" ColorSeed="Grace Hopper" />
+<mw:Avatar Initials="AL" Diameter="80" />
 ```
 
 `AutoColor` picks a color from the person, so a list without pictures is not a row of identical circles. The same person
@@ -45,7 +45,7 @@ fit your layout.
 <Example example="avatar-options" poster="/snapshots/fig-avatar-options-light.png" posterDark="/snapshots/fig-avatar-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
 ```xml
-<kit:Avatar Initials="AM" ImageStretch="Uniform" FallbackContent="●" />
+<mw:Avatar Initials="AM" ImageStretch="Uniform" FallbackContent="●" />
 ```
 
 `Source` takes an `IImage` that your app has loaded. If loading fails, leave `Source` empty and the fallback appears.
@@ -66,7 +66,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- | --- |
 | `AutoColor` | `bool` | `false` | Picks the colors from the person. |
 | `ColorSeed` | `string?` | `null` | What `AutoColor` chooses from. Unset, it uses `Initials`. |
-| `Content` | `object?` | `null` | Drawn in place of the image and the initials. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | Drawn in place of the image and the initials. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Diameter` | `double` | `NaN` | Exact size in pixels. Not a number uses `Size`. |
 | `FallbackContent` | `object?` | `null` | Content used instead of initials when there is no image. |
 | `FallbackContentTemplate` | `IDataTemplate?` | `null` | Template for fallback content. |
@@ -93,9 +93,9 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Avatar`. A name with a colon is a state: add it to the type, as in `kit|Avatar:circle`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Avatar`. A name with a colon is a state: add it to the type, as in `mw|Avatar:circle`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
-The fallback surface uses `KitBrushPrimarySubtle`; status dots use `KitBrushSuccess`, `KitBrushWarning` and `KitBrushDanger` and remain legible against `KitBrushSurface`.
+The fallback surface uses `MillworkBrushPrimarySubtle`; status dots use `MillworkBrushSuccess`, `MillworkBrushWarning` and `MillworkBrushDanger` and remain legible against `MillworkBrushSurface`.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -120,22 +120,22 @@ The fallback surface uses `KitBrushPrimarySubtle`; status dots use `KitBrushSucc
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Background of the status in `:status-danger`. |
-| `KitBrushDangerSubtle` | Background in `:tone-3`. |
-| `KitBrushDangerText` | Text in `:tone-3`. |
-| `KitBrushForeground` | Text in `:tone-2`. |
-| `KitBrushForegroundMuted` | Text in `:tone-4`. |
-| `KitBrushPrimarySubtle` | Background. |
-| `KitBrushPrimaryText` | Text. |
-| `KitBrushSuccess` | Background of the status in `:status-success`. |
-| `KitBrushSuccessSubtle` | Background in `:tone-1`. |
-| `KitBrushSuccessText` | Text in `:tone-1`. |
-| `KitBrushSurface` | Border of the status. |
-| `KitBrushSurfaceVariant` | Background in `:tone-4`. |
-| `KitBrushWarning` | Background of the status in `:status-warning`. |
-| `KitBrushWarningSubtle` | Background in `:tone-2`. |
-| `KitFontSizeLg` | Text size in `:large`. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size in `:small`. |
-| `KitRadiusMd` | Corners in `:square`. |
-| `KitRadiusPill` | Corners; corners of the status. |
+| `MillworkBrushDanger` | Background of the status in `:status-danger`. |
+| `MillworkBrushDangerSubtle` | Background in `:tone-3`. |
+| `MillworkBrushDangerText` | Text in `:tone-3`. |
+| `MillworkBrushForeground` | Text in `:tone-2`. |
+| `MillworkBrushForegroundMuted` | Text in `:tone-4`. |
+| `MillworkBrushPrimarySubtle` | Background. |
+| `MillworkBrushPrimaryText` | Text. |
+| `MillworkBrushSuccess` | Background of the status in `:status-success`. |
+| `MillworkBrushSuccessSubtle` | Background in `:tone-1`. |
+| `MillworkBrushSuccessText` | Text in `:tone-1`. |
+| `MillworkBrushSurface` | Border of the status. |
+| `MillworkBrushSurfaceVariant` | Background in `:tone-4`. |
+| `MillworkBrushWarning` | Background of the status in `:status-warning`. |
+| `MillworkBrushWarningSubtle` | Background in `:tone-2`. |
+| `MillworkFontSizeLg` | Text size in `:large`. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size in `:small`. |
+| `MillworkRadiusMd` | Corners in `:square`. |
+| `MillworkRadiusPill` | Corners; corners of the status. |

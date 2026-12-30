@@ -2,8 +2,8 @@
 
 A stack of pages with push and pop, a slide between them, and the platform back gesture wired to Pop.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class NavigationStack : TemplatedControl
@@ -51,8 +51,8 @@ A page can be any object. A control is shown as it is. For anything else, the vi
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `OnNavigated(NavigationStackEventArgs)` <span class="kit-access">protected</span> | `void` | Raises the detailed and compatibility completion events. |
-| `OnNavigating(NavigationStackEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Navigating`. Override to apply a reusable navigation policy. |
+| `OnNavigated(NavigationStackEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises the detailed and compatibility completion events. |
+| `OnNavigating(NavigationStackEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `Navigating`. Override to apply a reusable navigation policy. |
 | `Pop()` | `bool` | Removes the top page. Does nothing, and returns false, on the root. |
 | `PopToRoot()` | `bool` | Removes every page above the root. |
 | `Push(object)` | `bool` | Puts a page on top of the stack. |
@@ -89,4 +89,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [NavigationStack component](/components/navigation-stack)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

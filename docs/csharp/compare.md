@@ -2,8 +2,8 @@
 
 Shows two pieces of content in the same space, with a draggable divider that reveals one or the other.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Compare : TemplatedControl
@@ -17,7 +17,7 @@ public class Compare : TemplatedControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var compare = new Compare
 {
@@ -72,7 +72,7 @@ Both contents are laid out at the full size of the control and the second is cli
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `OnPositionCommitted(CompareEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `PositionCommitted`. |
+| `OnPositionCommitted(CompareEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `PositionCommitted`. |
 
 ::: details Declarations
 ```csharp
@@ -97,4 +97,4 @@ Override these to change what the control does. Call the base method unless you 
 ## See also
 
 - [Compare component](/components/compare)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Media;
 
-namespace AvaloniaControls.Verification.Effects;
+namespace Millwork.Verification.Effects;
 
 /// <summary>
 /// Checks that the text settings every control inherits, <c>Foreground</c>, <c>FontSize</c>, <c>FontWeight</c> and
@@ -59,8 +59,8 @@ public static class TextChecks
             if (setting is { } s) ((TemplatedControl)c).SetValue(s.Property, s.Value);
         }, scene =>
         {
-            if (scene.Control is global::AvaloniaControls.Kit.Controls.Sheet sheet) sheet.IsOpen = true;
-            if (scene.Control is global::AvaloniaControls.Kit.Controls.Dialog dialog) dialog.IsOpen = true;
+            if (scene.Control is global::Millwork.Controls.Sheet sheet) sheet.IsOpen = true;
+            if (scene.Control is global::Millwork.Controls.Dialog dialog) dialog.IsOpen = true;
             var shot = scene.Picture();
             read = scene.Text();
             return shot;

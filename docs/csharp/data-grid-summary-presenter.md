@@ -2,8 +2,8 @@
 
 Table summaries held below the vertically scrolling data.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class DataGridSummaryPresenter : StackPanel
@@ -21,4 +21,4 @@ public sealed class DataGridSummaryPresenter : StackPanel
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

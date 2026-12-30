@@ -2,8 +2,8 @@
 
 Cancelable closure arguments carrying the reason.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class AlertClosingEventArgs : CancelEventArgs
@@ -34,4 +34,4 @@ public AlertClosingEventArgs(AlertCloseReason reason);
 ## See also
 
 - [Alert component](/components/alert)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

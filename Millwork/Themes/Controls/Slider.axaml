@@ -1,0 +1,437 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:mw="clr-namespace:Millwork.Controls"
+                    xmlns:conv="clr-namespace:Millwork.Converters">
+
+    <!-- The two halves of the track are RepeatButtons, which is what Slider's own code looks for.
+         The decrease side carries the accent fill; the increase side is invisible and exists only so
+         a press on the empty part of the track still steps the value. -->
+    <ControlTheme x:Key="MillworkSliderDecreaseTheme" TargetType="RepeatButton">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="Fill"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MillworkSliderIncreaseTheme" TargetType="RepeatButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="MillworkSliderThumbTheme" TargetType="Thumb">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <!-- The halo is drawn outside the knob and stays transparent until the pointer
+                         is over it, so the knob's own size never changes. Growing the knob on hover
+                         would move the track's travel under the cursor mid-gesture. -->
+                    <Border Name="Halo"
+                            Margin="-8"
+                            Background="Transparent"
+                            CornerRadius="{DynamicResource MillworkRadiusPill}" />
+
+                    <Border Name="Knob"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="2"
+                            CornerRadius="{DynamicResource MillworkRadiusPill}"
+                            BoxShadow="{DynamicResource MillworkShadow1}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover /template/ Border#Halo">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#Knob">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimaryPressed}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type mw:Slider}" TargetType="mw:Slider">
+        <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
+        <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
+        <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="MinWidth" Value="160" />
+        <Setter Property="ClipToBounds" Value="False" />
+
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusPill}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Margin="{TemplateBinding Padding}" Spacing="4" ClipToBounds="False">
+
+                    <!-- Label row. Not hit-testable: a press anywhere in a Slider moves the value,
+                         and clicking a caption should not change a setting. -->
+                    <Grid Name="PART_LabelRow"
+                          IsVisible="False"
+                          IsHitTestVisible="False"
+                          ColumnDefinitions="*,Auto">
+                        <TextBlock Name="PART_Label"
+                                   Grid.Column="0"
+                                   Text="{TemplateBinding Label}"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}"
+                                   Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
+
+                        <TextBlock Name="PART_Value"
+                                   Grid.Column="1"
+                                   IsVisible="False"
+                                   Text="{TemplateBinding DisplayValue}"
+                                   FontSize="{TemplateBinding FontSize}"
+                                   FontWeight="{TemplateBinding FontWeight}"
+                                   Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+
+                    <!-- One Track for both orientations. Two would need two elements named
+                         PART_Track, and a name scope allows only one — which is also the only name
+                         the base Slider looks for when it wires up dragging. -->
+                    <Panel Name="TrackRoot" MinHeight="32" Background="Transparent" ClipToBounds="False">
+                        <Border Name="TrackBackground"
+                                Height="{DynamicResource MillworkSliderTrackMd}"
+                                VerticalAlignment="Center"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="{TemplateBinding CornerRadius}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+
+                        <!-- The fill for an origin that is not the start: drawn in code between the origin and the thumb,
+                             in place of the decrease side's fill. -->
+                        <Border Name="PART_OriginFill"
+                                IsVisible="False"
+                                IsHitTestVisible="False"
+                                Background="{DynamicResource MillworkBrushPrimary}"
+                                CornerRadius="{TemplateBinding CornerRadius}" />
+
+                        <!-- The two-thumb track, drawn instead of the single-thumb one when IsRange is on. -->
+                        <mw:SliderRangeTrack Name="PART_RangeTrack" IsVisible="False" />
+
+                        <TickBar Name="Ticks"
+                                 IsVisible="False"
+                                 Height="4"
+                                 Margin="0,26,0,0"
+                                 VerticalAlignment="Center"
+                                 Fill="{DynamicResource MillworkBrushForegroundSubtle}"
+                                 Placement="Bottom"
+                                 Orientation="{TemplateBinding Orientation}"
+                                 Minimum="{TemplateBinding Minimum}"
+                                 Maximum="{TemplateBinding Maximum}"
+                                 TickFrequency="{TemplateBinding TickFrequency}"
+                                 Ticks="{TemplateBinding Ticks}"
+                                 IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                                 ReservedSpace="{Binding #PART_Track.Thumb.Bounds}" />
+
+                        <Track Name="PART_Track"
+                               Orientation="{TemplateBinding Orientation}"
+                               Minimum="{TemplateBinding Minimum}"
+                               Maximum="{TemplateBinding Maximum}"
+                               Value="{TemplateBinding Value, Mode=TwoWay}"
+                               IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                            <Track.DecreaseButton>
+                                <RepeatButton Name="PART_DecreaseButton"
+                                              Height="{DynamicResource MillworkSliderTrackMd}"
+                                              VerticalAlignment="Center"
+                                              CornerRadius="{TemplateBinding CornerRadius}"
+                                              Theme="{StaticResource MillworkSliderDecreaseTheme}" />
+                            </Track.DecreaseButton>
+                            <Track.IncreaseButton>
+                                <RepeatButton Name="PART_IncreaseButton"
+                                              Height="{DynamicResource MillworkSliderTrackMd}"
+                                              VerticalAlignment="Center"
+                                              Theme="{StaticResource MillworkSliderIncreaseTheme}" />
+                            </Track.IncreaseButton>
+
+                            <Thumb Name="PART_Thumb"
+                                   Width="{DynamicResource MillworkSliderThumbMd}"
+                                   Height="{DynamicResource MillworkSliderThumbMd}"
+                                   Theme="{StaticResource MillworkSliderThumbTheme}" />
+                        </Track>
+
+                        <!-- The bubble follows the thumb through a margin taken from the thumb's
+                             bounds. The host is exactly as large as the thumb. The room inside it is
+                             fixed, wider than any value and centered on the thumb, with the bubble at
+                             the edge nearest the thumb, so neither the thumb's size nor the value's
+                             length moves the bubble onto the thumb. -->
+                        <Panel Name="BubbleHost"
+                               IsVisible="False"
+                               HorizontalAlignment="Left"
+                               VerticalAlignment="Center"
+                               ClipToBounds="False"
+                               IsHitTestVisible="False"
+                               Width="{Binding #PART_Track.Thumb.Bounds.Width}"
+                               Height="{Binding #PART_Track.Thumb.Bounds.Height}"
+                               Margin="{Binding #PART_Track.Thumb.Bounds, Converter={x:Static conv:MillworkConverters.RectToLeftMargin}}">
+                            <Panel Width="200" Height="48" Margin="-100,-54,-100,0" HorizontalAlignment="Center" VerticalAlignment="Top">
+                            <Border Name="Bubble"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Bottom"
+                                    MinWidth="34"
+                                    Padding="8,4"
+                                    Background="{DynamicResource MillworkBrushPrimary}"
+                                    CornerRadius="{DynamicResource MillworkRadiusSm}"
+                                    BoxShadow="{DynamicResource MillworkShadow2}">
+                                <TextBlock Text="{TemplateBinding DisplayValue}"
+                                           HorizontalAlignment="Center"
+                                           FontSize="{DynamicResource MillworkFontSizeSm}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MillworkBrushForegroundOnAccent}" />
+                            </Border>
+                            </Panel>
+                        </Panel>
+
+                        <Panel Name="VerticalBubbleHost"
+                               IsVisible="False"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Top"
+                               ClipToBounds="False"
+                               IsHitTestVisible="False"
+                               Width="{Binding #PART_Track.Thumb.Bounds.Width}"
+                               Height="{Binding #PART_Track.Thumb.Bounds.Height}"
+                               Margin="{Binding #PART_Track.Thumb.Bounds, Converter={x:Static conv:MillworkConverters.RectToTopMargin}}">
+                            <Panel Width="200" Height="48" Margin="-206,-24,0,-24" HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Border Name="VerticalBubble"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    MinWidth="34"
+                                    Padding="8,4"
+                                    Background="{DynamicResource MillworkBrushPrimary}"
+                                    CornerRadius="{DynamicResource MillworkRadiusSm}"
+                                    BoxShadow="{DynamicResource MillworkShadow2}">
+                                <TextBlock Text="{TemplateBinding DisplayValue}"
+                                           HorizontalAlignment="Center"
+                                           FontSize="{DynamicResource MillworkFontSizeSm}"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource MillworkBrushForegroundOnAccent}" />
+                            </Border>
+                            </Panel>
+                        </Panel>
+                    </Panel>
+
+                    <mw:SliderMarksPresenter Name="PART_Marks" TextElement.FontWeight="Normal" IsVisible="False" />
+                    <TextBlock Name="PART_Helper"
+                               IsVisible="False"
+                               IsHitTestVisible="False"
+                               Margin="0,2,0,0"
+                               FontSize="{DynamicResource MillworkFontSizeSm}"
+                               FontWeight="Normal"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource MillworkBrushForegroundSubtle}"
+                               Text="{TemplateBinding HelperText}" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- Range mode: the single-thumb parts step aside for the range track. -->
+        <Style Selector="^:range /template/ Border#TrackBackground"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^:range /template/ Track#PART_Track"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^:range /template/ TickBar#Ticks"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^:range /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="False" /></Style>
+        <!-- With an origin in the middle or at the end, the decrease side stops drawing its fill. -->
+        <Style Selector="^:origin-offset /template/ RepeatButton#PART_DecreaseButton"><Setter Property="Background" Value="Transparent" /></Style>
+        <Style Selector="^:range /template/ Panel#VerticalBubbleHost"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^:range /template/ mw|SliderRangeTrack#PART_RangeTrack"><Setter Property="IsVisible" Value="True" /></Style>
+
+        <Style Selector="^:horizontal:label-always /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
+        <!-- A bubble that is always there gets room of its own instead of covering what is above the slider. -->
+        <Style Selector="^:horizontal:label-always:not(:range) /template/ Panel#TrackRoot"><Setter Property="Margin" Value="0,24,0,0" /></Style>
+        <Style Selector="^:horizontal:label-hover:pointerover /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:horizontal:label-hover:focus-within /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:label-never /template/ Panel#BubbleHost"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^:vertical:label-always /template/ Panel#VerticalBubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:vertical:label-hover:pointerover /template/ Panel#VerticalBubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:vertical:label-hover:focus-within /template/ Panel#VerticalBubbleHost"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:label-never /template/ Panel#VerticalBubbleHost"><Setter Property="IsVisible" Value="False" /></Style>
+        <Style Selector="^:track-inverted /template/ RepeatButton#PART_DecreaseButton"><Setter Property="Background" Value="Transparent" /></Style>
+        <Style Selector="^:track-inverted /template/ RepeatButton#PART_IncreaseButton"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
+        <Style Selector="^:track-none /template/ RepeatButton#PART_DecreaseButton"><Setter Property="Background" Value="Transparent" /></Style>
+        <Style Selector="^:track-none /template/ RepeatButton#PART_IncreaseButton"><Setter Property="Background" Value="Transparent" /></Style>
+        <Style Selector="^:horizontal:has-mark-labels /template/ mw|SliderMarksPresenter#PART_Marks"><Setter Property="IsVisible" Value="True" /></Style>
+        <!-- ======================= slot visibility ======================= -->
+        <Style Selector="^:has-label /template/ Grid#PART_LabelRow">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:show-value /template/ Grid#PART_LabelRow">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:show-value /template/ TextBlock#PART_Value">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:has-helper /template/ TextBlock#PART_Helper">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:show-ticks /template/ TickBar#Ticks">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:horizontal:show-ticks /template/ Panel#TrackRoot">
+            <Setter Property="MinHeight" Value="46" />
+        </Style>
+        <Style Selector="^:horizontal:value-tooltip:dragging /template/ Panel#BubbleHost">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:vertical:value-tooltip:dragging /template/ Panel#VerticalBubbleHost">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <!-- ======================= vertical ======================= -->
+        <!-- Everything in the template is expressed along the horizontal axis, so going vertical
+             means swapping which dimension is fixed and which one stretches. The alignments matter
+             as much as the sizes: a repeat button left on VerticalAlignment=Center with an auto
+             height collapses to nothing, which shows up as a track with no fill on it. -->
+        <Style Selector="^:vertical">
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="^:vertical /template/ Panel#TrackRoot">
+            <Setter Property="MinWidth" Value="32" />
+            <Setter Property="MinHeight" Value="120" />
+        </Style>
+        <Style Selector="^:vertical /template/ Border#TrackBackground">
+            <Setter Property="Height" Value="NaN" />
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackMd}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="^:vertical /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Height" Value="NaN" />
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackMd}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="^:vertical /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Height" Value="NaN" />
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackMd}" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="^:vertical /template/ TickBar#Ticks">
+            <Setter Property="Height" Value="NaN" />
+            <Setter Property="Width" Value="4" />
+            <Setter Property="Margin" Value="26,0,0,0" />
+            <Setter Property="Placement" Value="Right" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+        </Style>
+        <Style Selector="^:vertical:show-ticks /template/ Panel#TrackRoot">
+            <Setter Property="MinWidth" Value="46" />
+        </Style>
+
+        <!-- ======================= size ramp ======================= -->
+        <!-- Split by orientation rather than ordered after the vertical block, because the ramp
+             changes the track's thickness and which dimension that is depends on the axis. -->
+        <Style Selector="^:horizontal:small /template/ Border#TrackBackground">
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderTrackSm}" />
+        </Style>
+        <Style Selector="^:horizontal:small /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderTrackSm}" />
+        </Style>
+        <Style Selector="^:horizontal:small /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderTrackSm}" />
+        </Style>
+        <Style Selector="^:horizontal:small /template/ Panel#TrackRoot">
+            <Setter Property="MinHeight" Value="24" />
+        </Style>
+
+        <Style Selector="^:horizontal:large /template/ Border#TrackBackground">
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderTrackLg}" />
+        </Style>
+        <Style Selector="^:horizontal:large /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderTrackLg}" />
+        </Style>
+        <Style Selector="^:horizontal:large /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderTrackLg}" />
+        </Style>
+        <Style Selector="^:horizontal:large /template/ Panel#TrackRoot">
+            <Setter Property="MinHeight" Value="38" />
+        </Style>
+
+        <Style Selector="^:vertical:small /template/ Border#TrackBackground">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackSm}" />
+        </Style>
+        <Style Selector="^:vertical:small /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackSm}" />
+        </Style>
+        <Style Selector="^:vertical:small /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackSm}" />
+        </Style>
+
+        <Style Selector="^:vertical:large /template/ Border#TrackBackground">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackLg}" />
+        </Style>
+        <Style Selector="^:vertical:large /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackLg}" />
+        </Style>
+        <Style Selector="^:vertical:large /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderTrackLg}" />
+        </Style>
+
+        <Style Selector="^:small /template/ Thumb#PART_Thumb">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderThumbSm}" />
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderThumbSm}" />
+        </Style>
+        <Style Selector="^:large /template/ Thumb#PART_Thumb">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderThumbLg}" />
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderThumbLg}" />
+        </Style>
+
+        <!-- ======================= error ======================= -->
+        <Style Selector="^:error /template/ TextBlock#PART_Helper">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
+            <Setter Property="Text" Value="{Binding $parent[mw:Slider].ErrorText}" />
+        </Style>
+        <Style Selector="^:error /template/ TextBlock#PART_Label">
+            <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
+        </Style>
+        <Style Selector="^:error /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushDanger}" />
+        </Style>
+        <Style Selector="^:error /template/ Thumb#PART_Thumb">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushDanger}" />
+        </Style>
+
+        <!-- ======================= focus ======================= -->
+        <Style Selector="^:focus-visible /template/ Thumb#PART_Thumb">
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" />
+        </Style>
+
+        <!-- ======================= disabled ======================= -->
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.55" />
+        </Style>
+        <Style Selector="^:disabled /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Thumb#PART_Thumb">
+            <Setter Property="Background" Value="{DynamicResource MillworkBrushDisabledForeground}" />
+            <Setter Property="Cursor" Value="Arrow" />
+        </Style>
+
+        <!-- ======================= adaptive ======================= -->
+        <!-- Declared last so it outranks the size ramp. The knob itself grows rather than only its
+             hit area: an 18px target a finger cannot aim at should not pretend to be aimable, and a
+             larger invisible target would move the thumb without explaining why. -->
+        <Style Selector="^:touch /template/ Thumb#PART_Thumb">
+            <Setter Property="Width" Value="{DynamicResource MillworkSliderThumbTouch}" />
+            <Setter Property="Height" Value="{DynamicResource MillworkSliderThumbTouch}" />
+        </Style>
+        <Style Selector="^:horizontal:touch /template/ Panel#TrackRoot">
+            <Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        </Style>
+        <Style Selector="^:vertical:touch /template/ Panel#TrackRoot">
+            <Setter Property="MinWidth" Value="{DynamicResource MillworkTouchTargetMin}" />
+        </Style>
+
+    </ControlTheme>
+</ResourceDictionary>

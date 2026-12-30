@@ -2,8 +2,8 @@
 
 Visual emphasis of a `Button`, from most to least prominent.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum ButtonVariant
@@ -14,7 +14,7 @@ public enum ButtonVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Button { Variant = ButtonVariant.Filled };
 ```
@@ -38,4 +38,4 @@ var control = new Button { Variant = ButtonVariant.Filled };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

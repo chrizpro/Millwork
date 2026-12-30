@@ -38,10 +38,10 @@ rule. It also means you can stack rules in the order that reads best without wor
 
 ```xml
 <!-- Optional, but if given, it must be a website. -->
-<kit:TextField Label="Website" kit:Validation.Rule="url" />
+<mw:TextField Label="Website" mw:Validation.Rule="url" />
 
 <!-- Required, and must be a website. -->
-<kit:TextField Label="Website" kit:Validation.Rule="required|url" />
+<mw:TextField Label="Website" mw:Validation.Rule="required|url" />
 ```
 
 What counts as empty is the same everywhere — `ValidationRule.IsEmpty(value)` is public so your own
@@ -67,15 +67,15 @@ server whether a username is free when it is also three characters too short.
 
 ## The short form
 
-`kit:Validation.Rule` takes rules separated by `|`, with arguments after a colon:
+`mw:Validation.Rule` takes rules separated by `|`, with arguments after a colon:
 
 ```xml
-<kit:TextField kit:Validation.Rule="required|email" />
-<kit:TextField kit:Validation.Rule="required|min:3|max:20" />
-<kit:NumericField kit:Validation.Rule="range:16,130" />
-<kit:NumericField kit:Validation.Rule="range:16," />       <!-- at least 16, no upper bound -->
-<kit:TextField kit:Validation.Rule="pattern:\d{5}" />
-<kit:TextField IsPassword="True" kit:Validation.Rule="matches:Password" />
+<mw:TextField mw:Validation.Rule="required|email" />
+<mw:TextField mw:Validation.Rule="required|min:3|max:20" />
+<mw:NumericField mw:Validation.Rule="range:16,130" />
+<mw:NumericField mw:Validation.Rule="range:16," />       <!-- at least 16, no upper bound -->
+<mw:TextField mw:Validation.Rule="pattern:\d{5}" />
+<mw:TextField IsPassword="True" mw:Validation.Rule="matches:Password" />
 ```
 
 Some rules have a second name, for people arriving from elsewhere:
@@ -107,13 +107,13 @@ code with `AddRules`, do not also set `Rule` on the same control afterwards.
 Use elements when a rule has a message of your own, or a property you want to bind:
 
 ```xml
-<kit:TextField Label="Email">
-    <kit:Validation.Rules>
-        <kit:RequiredRule Message="{Binding Strings.EmailRequired}" />
-        <kit:EmailRule Message="That is not an email address." />
-        <kit:MaxLengthRule Length="{Binding Limits.Email}" />
-    </kit:Validation.Rules>
-</kit:TextField>
+<mw:TextField Label="Email">
+    <mw:Validation.Rules>
+        <mw:RequiredRule Message="{Binding Strings.EmailRequired}" />
+        <mw:EmailRule Message="That is not an email address." />
+        <mw:MaxLengthRule Length="{Binding Limits.Email}" />
+    </mw:Validation.Rules>
+</mw:TextField>
 ```
 
 Rules are `AvaloniaObject`s, so `Message`, `Length`, `Minimum`, `Maximum`, `Pattern` and `Other` are

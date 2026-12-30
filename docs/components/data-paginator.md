@@ -16,10 +16,10 @@ Bind the page, the page size and the total. `PageIndex` and `PageSize` bind two-
 ```xml
 <StackPanel Spacing="12">
     <ItemsControl ItemsSource="{Binding Rows}" />
-    <kit:DataPaginator PageIndex="{Binding PageIndex}"
-                       PageSize="{Binding PageSize}"
-                       TotalCount="{Binding Total}"
-                       PageRequested="OnPageRequested" />
+    <mw:DataPaginator PageIndex="{Binding PageIndex}"
+                      PageSize="{Binding PageSize}"
+                      TotalCount="{Binding Total}"
+                      PageRequested="OnPageRequested" />
 </StackPanel>
 ```
 
@@ -96,8 +96,8 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|DataPaginator`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|DataPaginator`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| Kit surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |
+| Millwork surface, foreground, primary and outline resources | Shared colors used by the composed/native controls. |

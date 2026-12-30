@@ -8,11 +8,11 @@ report columns and assignment screens where the resulting order matters.
 ## Examples
 
 ```xml
-<kit:PickList SourceItems="{Binding AvailableColumns}"
-              TargetItems="{Binding ReportColumns}"
-              SourceHeader="Available columns"
-              TargetHeader="In the report"
-              Moved="OnColumnsMoved" />
+<mw:PickList SourceItems="{Binding AvailableColumns}"
+             TargetItems="{Binding ReportColumns}"
+             SourceHeader="Available columns"
+             TargetHeader="In the report"
+             Moved="OnColumnsMoved" />
 ```
 
 <Example example="pick-list" poster="/snapshots/fig-pick-list-light.png" posterDark="/snapshots/fig-pick-list-dark.png" :height="500" caption="Move one or many items between lists, then reorder the chosen collection." />
@@ -65,7 +65,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|PickList`. A name with a colon is a state: add it to the type, as in `kit|PickList:reorderable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|PickList`. A name with a colon is a state: add it to the type, as in `mw|PickList:reorderable`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -79,5 +79,5 @@ Style the control through its type, `kit|PickList`. A name with a colon is a sta
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForegroundMuted` | Text of the source header; text of the target header. |
-| `KitFontSizeSm` | Text size of the source header; text size of the target header. |
+| `MillworkBrushForegroundMuted` | Text of the source header; text of the target header. |
+| `MillworkFontSizeSm` | Text size of the source header; text size of the target header. |

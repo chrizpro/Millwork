@@ -38,7 +38,7 @@ jobs:
       # Running the tests is not optional here: it is what writes the token stylesheet the site
       # imports and renders every figure the pages embed.
       - name: Generate tokens and figures
-        run: dotnet test AvaloniaControls.Kit.Tests/AvaloniaControls.Kit.Tests.csproj -c Release
+        run: dotnet test Millwork.Tests/Millwork.Tests.csproj -c Release
 
       - name: Publish the playground
         run: npm run docs:playground

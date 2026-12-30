@@ -2,8 +2,8 @@
 
 The path from the root to the current page, each step a link back to it. The last crumb is the current page and is not a link.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public class Breadcrumb : ItemsControl
@@ -17,7 +17,7 @@ public class Breadcrumb : ItemsControl
 
 ```csharp
 using Avalonia.Controls;
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var path = new Breadcrumb
 {
@@ -69,7 +69,7 @@ A path with more than `MaxItems` crumbs shows its root, … and the last crumbs.
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `Collapse(int, int, bool)` <span class="kit-access">static</span> | `(int, int)` | Which crumbs a path of `count` shows, and which one stands for the hidden middle. |
+| `Collapse(int, int, bool)` <span class="millwork-access">static</span> | `(int, int)` | Which crumbs a path of `count` shows, and which one stands for the hidden middle. |
 
 ::: details Declarations
 ```csharp
@@ -86,4 +86,4 @@ public static (int, int) Collapse(int count, int maxItems, bool expanded);
 ## See also
 
 - [Breadcrumb component](/components/breadcrumb)
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

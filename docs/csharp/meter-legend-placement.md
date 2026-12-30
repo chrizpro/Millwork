@@ -2,8 +2,8 @@
 
 Where the legend of a `MeterGroup` sits relative to its bar.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum MeterLegendPlacement
@@ -14,7 +14,7 @@ public enum MeterLegendPlacement
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new MeterGroup { LegendPlacement = MeterLegendPlacement.Bottom };
 ```
@@ -35,4 +35,4 @@ var control = new MeterGroup { LegendPlacement = MeterLegendPlacement.Bottom };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

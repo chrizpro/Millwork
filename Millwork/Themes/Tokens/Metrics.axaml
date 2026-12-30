@@ -1,0 +1,71 @@
+<!--
+    Non-color tokens: spacing, radii, sizing and typography. These do not vary by theme
+    variant, so they live outside ThemeDictionaries and can be overridden by a consumer with a
+    plain resource of the same key.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=netstandard">
+
+    <!-- Spacing: a 4pt scale. -->
+    <sys:Double x:Key="MillworkSpacing1">2</sys:Double>
+    <sys:Double x:Key="MillworkSpacing2">4</sys:Double>
+    <sys:Double x:Key="MillworkSpacing3">8</sys:Double>
+    <sys:Double x:Key="MillworkSpacing4">12</sys:Double>
+    <sys:Double x:Key="MillworkSpacing5">16</sys:Double>
+    <sys:Double x:Key="MillworkSpacing6">20</sys:Double>
+    <sys:Double x:Key="MillworkSpacing7">24</sys:Double>
+    <sys:Double x:Key="MillworkSpacing8">32</sys:Double>
+
+    <Thickness x:Key="MillworkPaddingCompact">12,6</Thickness>
+    <Thickness x:Key="MillworkPaddingDefault">16,10</Thickness>
+    <Thickness x:Key="MillworkPaddingComfortable">20,14</Thickness>
+    <Thickness x:Key="MillworkCardPadding">20</Thickness>
+    <Thickness x:Key="MillworkCardPaddingCompact">14</Thickness>
+
+    <!-- Radii -->
+    <CornerRadius x:Key="MillworkRadiusNone">0</CornerRadius>
+    <CornerRadius x:Key="MillworkRadiusSm">6</CornerRadius>
+    <CornerRadius x:Key="MillworkRadiusMd">10</CornerRadius>
+    <CornerRadius x:Key="MillworkRadiusLg">14</CornerRadius>
+    <CornerRadius x:Key="MillworkRadiusXl">20</CornerRadius>
+    <CornerRadius x:Key="MillworkRadiusPill">999</CornerRadius>
+
+    <!-- Border weights -->
+    <Thickness x:Key="MillworkBorderThin">1</Thickness>
+    <Thickness x:Key="MillworkBorderThick">2</Thickness>
+    <sys:Double x:Key="MillworkFocusRingThickness">2</sys:Double>
+
+    <!-- Typography. Sizes are device-independent pixels; the family is inherited from the host
+         app so the library does not force a font download onto WASM consumers. -->
+    <sys:Double x:Key="MillworkFontSizeXs">11</sys:Double>
+    <sys:Double x:Key="MillworkFontSizeSm">12</sys:Double>
+    <sys:Double x:Key="MillworkFontSizeMd">14</sys:Double>
+    <sys:Double x:Key="MillworkFontSizeLg">16</sys:Double>
+    <sys:Double x:Key="MillworkFontSizeXl">20</sys:Double>
+    <sys:Double x:Key="MillworkFontSize2Xl">26</sys:Double>
+
+    <!-- Control heights. Large clears the 44px touch-target floor for mobile. -->
+    <sys:Double x:Key="MillworkControlHeightSm">30</sys:Double>
+    <sys:Double x:Key="MillworkControlHeightMd">38</sys:Double>
+    <sys:Double x:Key="MillworkControlHeightLg">46</sys:Double>
+
+    <!-- The floor every interactive control is raised to when the last input was a finger. Both
+         Apple and Google publish 44pt/48dp; 44 is the number that satisfies each. -->
+    <sys:Double x:Key="MillworkTouchTargetMin">44</sys:Double>
+
+    <!-- Slider. The thumb grows a step on touch: a finger cannot aim at an 18px target, and
+         enlarging the visible knob is honest where enlarging only the hit area is not. -->
+    <sys:Double x:Key="MillworkSliderTrackSm">3</sys:Double>
+    <sys:Double x:Key="MillworkSliderTrackMd">4</sys:Double>
+    <sys:Double x:Key="MillworkSliderTrackLg">6</sys:Double>
+    <sys:Double x:Key="MillworkSliderThumbSm">14</sys:Double>
+    <sys:Double x:Key="MillworkSliderThumbMd">18</sys:Double>
+    <sys:Double x:Key="MillworkSliderThumbLg">22</sys:Double>
+    <sys:Double x:Key="MillworkSliderThumbTouch">26</sys:Double>
+
+    <sys:Double x:Key="MillworkIconSizeSm">14</sys:Double>
+    <sys:Double x:Key="MillworkIconSizeMd">16</sys:Double>
+    <sys:Double x:Key="MillworkIconSizeLg">20</sys:Double>
+
+</ResourceDictionary>

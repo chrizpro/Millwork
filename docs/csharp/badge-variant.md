@@ -2,8 +2,8 @@
 
 Color treatment of a `Badge`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public enum BadgeVariant
@@ -14,7 +14,7 @@ public enum BadgeVariant
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Badge { Variant = BadgeVariant.Danger };
 ```
@@ -35,4 +35,4 @@ var control = new Badge { Variant = BadgeVariant.Danger };
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

@@ -45,7 +45,7 @@ it practical:
 | A checkmark spilled out of small check boxes | A fixed path designed for an 18px box, in a 14px one. |
 | The snackbar action was unreadable | It was an unstyled framework `Button`: dark text on a dark surface. |
 | `TopAppBar` left a gap beside a plain title | It reserved the navigation column whether or not there was navigation. |
-| Eight controls rendered as plain text | The list and feedback theme file was never merged into `KitTheme`. `ListItem`, `SettingsRow` (since merged into `ListItem`), `Divider`, `Badge`, `Progress`, `Alert`, `Dialog` and `Tooltip` had no control theme outside their own tests. |
+| Eight controls rendered as plain text | The list and feedback theme file was never merged into `MillworkTheme`. `ListItem`, `SettingsRow` (since merged into `ListItem`), `Divider`, `Badge`, `Progress`, `Alert`, `Dialog` and `Tooltip` had no control theme outside their own tests. |
 | A `Badge` in a row stretched to the row's height | The template set no alignment, so beside tall content it filled the height instead of staying a pill. |
 | `OtpField.HasError` did nothing | The error style lived on the control, and lost to the cells' own styles on the `ItemsControl` inside it. |
 

@@ -11,14 +11,14 @@ pages that people can visit in any order, use [Tabs](/components/tabs).
 ### Basic use
 
 ```xml
-<kit:Steps x:Name="Checkout" IsLinear="True">
-  <kit:StepItem Header="Account" Description="Name and email"><views:AccountStep /></kit:StepItem>
-  <kit:StepItem Header="Plan" Description="Seats and billing"><views:PlanStep /></kit:StepItem>
-  <kit:StepItem Header="Payment" HasError="{Binding PaymentRejected}"><views:PaymentStep /></kit:StepItem>
-</kit:Steps>
+<mw:Steps x:Name="Checkout" IsLinear="True">
+  <mw:StepItem Header="Account" Description="Name and email"><views:AccountStep /></mw:StepItem>
+  <mw:StepItem Header="Plan" Description="Seats and billing"><views:PlanStep /></mw:StepItem>
+  <mw:StepItem Header="Payment" HasError="{Binding PaymentRejected}"><views:PaymentStep /></mw:StepItem>
+</mw:Steps>
 
-<kit:Button Content="Back" Command="{Binding #Checkout.BackCommand}" />
-<kit:Button Content="Continue" Command="{Binding #Checkout.NextCommand}" />
+<mw:Button Content="Back" Command="{Binding #Checkout.BackCommand}" />
+<mw:Button Content="Continue" Command="{Binding #Checkout.NextCommand}" />
 ```
 
 <Example example="steps" poster="/snapshots/fig-steps-light.png" posterDark="/snapshots/fig-steps-dark.png" :height="520" caption="A linear wizard; Continue unlocks the next step and completed steps remain revisitable." />
@@ -69,12 +69,12 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `FurthestIndex` | `int` | `—` | Read-only furthest stage reached. |
 | `IsLinear` | `bool` | `true` | Requires steps to be reached in order. |
 | `IsVertical` | `bool` | `false` | Lists the steps down the side in place of across the top. |
-| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
-| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `NextCommand` | `ICommand` | `—` | Moves to the next step. Bind a Continue button to it. |
-| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
-| `StepItem.Content` | `object?` | `null` | The page shown while this is the current step. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `StepItem.Content` | `object?` | `null` | The page shown while this is the current step. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `StepItem.Description` | `string?` | `null` | A line under the title: what the step asks for. |
 | `StepItem.HasError` | `bool` | `false` | Marks a step whose input was rejected, so it can be found and fixed. |
 | `StepItem.Number` | `string` | `—` | The step's position, from one, as the marker shows it. |
@@ -92,17 +92,17 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Steps`. A name with a colon is a state: add it to the type, as in `kit|Steps:first-step`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Steps`. A name with a colon is a state: add it to the type, as in `mw|Steps:first-step`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+| `MillworkBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -124,19 +124,19 @@ Style the control through its type, `kit|Steps`. A name with a colon is a state:
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushDanger` | Border of the marker in `StepItem:error`. |
-| `KitBrushDangerSubtle` | Background of the marker in `StepItem:error`. |
-| `KitBrushDangerText` | Text of the number in `StepItem:error`; text of the header in `StepItem:error`. |
-| `KitBrushFocusRing` | Border of the marker in `StepItem:focus-visible`. |
-| `KitBrushForeground` | Text of `StepItem`. |
-| `KitBrushForegroundMuted` | Text of the number in `StepItem`; text of the header in `StepItem`. |
-| `KitBrushForegroundOnAccent` | Line of the check in `StepItem`. |
-| `KitBrushForegroundSubtle` | Background of the dash in `StepItem`; text of the description in `StepItem`; text of the note in `StepItem`. |
-| `KitBrushOutline` | Background of the connector in `StepItem`; border of the marker in `StepItem:skipped`. |
-| `KitBrushOutlineStrong` | Border of the marker in `StepItem`. |
-| `KitBrushPrimary` | Border of the marker in `StepItem:current`, `StepItem:complete`; background of the marker in `StepItem:complete`; background of the connector in `StepItem:complete`. |
-| `KitBrushPrimarySubtle` | Background of the marker in `StepItem:current`. |
-| `KitBrushPrimaryText` | Text of the number in `StepItem:current`. |
-| `KitBrushSurface` | Background of the marker in `StepItem`. |
-| `KitFontSizeMd` | Text size of `StepItem`. |
-| `KitFontSizeSm` | Text size of the number in `StepItem`; text size of the description in `StepItem`; text size of the note in `StepItem`. |
+| `MillworkBrushDanger` | Border of the marker in `StepItem:error`. |
+| `MillworkBrushDangerSubtle` | Background of the marker in `StepItem:error`. |
+| `MillworkBrushDangerText` | Text of the number in `StepItem:error`; text of the header in `StepItem:error`. |
+| `MillworkBrushFocusRing` | Border of the marker in `StepItem:focus-visible`. |
+| `MillworkBrushForeground` | Text of `StepItem`. |
+| `MillworkBrushForegroundMuted` | Text of the number in `StepItem`; text of the header in `StepItem`. |
+| `MillworkBrushForegroundOnAccent` | Line of the check in `StepItem`. |
+| `MillworkBrushForegroundSubtle` | Background of the dash in `StepItem`; text of the description in `StepItem`; text of the note in `StepItem`. |
+| `MillworkBrushOutline` | Background of the connector in `StepItem`; border of the marker in `StepItem:skipped`. |
+| `MillworkBrushOutlineStrong` | Border of the marker in `StepItem`. |
+| `MillworkBrushPrimary` | Border of the marker in `StepItem:current`, `StepItem:complete`; background of the marker in `StepItem:complete`; background of the connector in `StepItem:complete`. |
+| `MillworkBrushPrimarySubtle` | Background of the marker in `StepItem:current`. |
+| `MillworkBrushPrimaryText` | Text of the number in `StepItem:current`. |
+| `MillworkBrushSurface` | Background of the marker in `StepItem`. |
+| `MillworkFontSizeMd` | Text size of `StepItem`. |
+| `MillworkFontSizeSm` | Text size of the number in `StepItem`; text size of the description in `StepItem`; text size of the note in `StepItem`. |

@@ -2,8 +2,8 @@
 
 What a rule is given to judge: the value, the control it came from, and the field's name for messages.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Validation`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed record ValidationContext
@@ -54,4 +54,4 @@ public bool IsFilled(string name);
 
 ## See also
 
-- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [Millwork.Validation namespace](/csharp/namespaces/validation)

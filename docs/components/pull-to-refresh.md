@@ -13,7 +13,7 @@ There is no pull with a keyboard, and people with a mouse do not expect one, so 
 <Example example="pull-to-refresh" poster="/snapshots/fig-pull-to-refresh-light.png" posterDark="/snapshots/fig-pull-to-refresh-dark.png" :height="560" phoneOnly />
 
 ```xml
-<kit:PullToRefresh RefreshCommand="{Binding RefreshCommand}">…</kit:PullToRefresh>
+<mw:PullToRefresh RefreshCommand="{Binding RefreshCommand}">…</mw:PullToRefresh>
 ```
 
 `RefreshCommand` runs when people have pulled further than `Threshold`. While the list is
@@ -46,7 +46,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Content` | `object?` | `null` | What is pulled down to refresh. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Content` | `object?` | `null` | What is pulled down to refresh. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `IsRefreshing` | `bool` | `false` | Two-way flag indicating that refresh work is running. |
 | `PullProgress` | `double` | `0` | Read-only pull distance as a fraction of Threshold, clamped to 0–1. |
 | `RefreshCommand` | `ICommand?` | `null` | Runs when people have pulled far enough, or when `RequestRefresh()` is called. |
@@ -71,7 +71,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|PullToRefresh`. A name with a colon is a state: add it to the type, as in `kit|PullToRefresh:pulling`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|PullToRefresh`. A name with a colon is a state: add it to the type, as in `mw|PullToRefresh:pulling`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -86,4 +86,4 @@ Style the control through its type, `kit|PullToRefresh`. A name with a colon is 
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushForegroundMuted` | Text of the prompt. |
+| `MillworkBrushForegroundMuted` | Text of the prompt. |

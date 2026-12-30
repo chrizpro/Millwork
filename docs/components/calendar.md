@@ -12,7 +12,7 @@ field.
 <Example example="calendar" poster="/snapshots/fig-calendar-light.png" posterDark="/snapshots/fig-calendar-dark.png" :height="860" caption="Choose a day, switch to a range, and press the month title to jump to another month or year." />
 
 ```xml
-<kit:Calendar SelectedDate="{Binding Due, Mode=TwoWay}" />
+<mw:Calendar SelectedDate="{Binding Due, Mode=TwoWay}" />
 ```
 
 `SelectedDate` is two-way. Pressing a day sets it, and setting it from a binding shows that day's month, so a bound
@@ -30,9 +30,9 @@ value is never out of sight. If the date you bind carries a time of day, pressin
 | `None` | Days cannot be chosen. The calendar only shows dates and markers. |
 
 ```xml
-<kit:Calendar SelectionMode="Range"
-              RangeStart="{Binding From, Mode=TwoWay}"
-              RangeEnd="{Binding To, Mode=TwoWay}" />
+<mw:Calendar SelectionMode="Range"
+             RangeStart="{Binding From, Mode=TwoWay}"
+             RangeEnd="{Binding To, Mode=TwoWay}" />
 ```
 
 While the first day of a range is chosen and the last is not, the days under the pointer preview the range.
@@ -136,16 +136,16 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `kit|Calendar`. A name with a colon is a state: add it to the type, as in `kit|Calendar:large`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Calendar`. A name with a colon is a state: add it to the type, as in `mw|Calendar:large`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `KitBrushSurface`, `KitBrushOutline` | The calendar surface and its border. |
-| `KitBrushPrimary` | The chosen day and the ring around today. |
-| `KitBrushPrimarySubtle` | The band behind a range. |
-| `KitBrushHover` | A day under the pointer. |
-| `KitBrushFocusRing` | The focused day, from the keyboard. |
-| `KitBrushForegroundSubtle` | Days of the neighboring months and week numbers. |
+| `MillworkBrushSurface`, `MillworkBrushOutline` | The calendar surface and its border. |
+| `MillworkBrushPrimary` | The chosen day and the ring around today. |
+| `MillworkBrushPrimarySubtle` | The band behind a range. |
+| `MillworkBrushHover` | A day under the pointer. |
+| `MillworkBrushFocusRing` | The focused day, from the keyboard. |
+| `MillworkBrushForegroundSubtle` | Days of the neighboring months and week numbers. |
 | `Border.cell:selected`, `:today`, `:outside`, `:disabled`, `:in-range`, `:range-start`, `:range-end`, `:focused` | State selectors on each day cell, month cell and year cell. Match them as descendants of the calendar. |
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
@@ -161,18 +161,18 @@ Style the control through its type, `kit|Calendar`. A name with a colon is a sta
 
 | Resource | Where it is used |
 | --- | --- |
-| `KitBrushFocusRing` | Border of the disc in `:focused`. |
-| `KitBrushForeground` | Text. |
-| `KitBrushForegroundMuted` | Text of the weekday. |
-| `KitBrushForegroundOnAccent` | Text of the number in `:selected`; background of the dot in `:selected`. |
-| `KitBrushForegroundSubtle` | Text of the weeknumber; text of the number in `:outside`. |
-| `KitBrushHover` | Background of the disc in `:pointerover`. |
-| `KitBrushOutline` | Border. |
-| `KitBrushPrimary` | Border of the disc in `:today`; background of the disc in `:selected`. |
-| `KitBrushPrimaryHover` | Background of the disc in `:selected:pointerover`. |
-| `KitBrushPrimarySubtle` | Background in `:in-range`, `:range-start`, `:range-end`. |
-| `KitBrushPrimaryText` | Text of the number in `:today`; text of the today button. |
-| `KitBrushSurface` | Background. |
-| `KitFontSizeMd` | Text size. |
-| `KitFontSizeSm` | Text size of the weekday; text size of the weeknumber. |
-| `KitRadiusMd` | Corners. |
+| `MillworkBrushFocusRing` | Border of the disc in `:focused`. |
+| `MillworkBrushForeground` | Text. |
+| `MillworkBrushForegroundMuted` | Text of the weekday. |
+| `MillworkBrushForegroundOnAccent` | Text of the number in `:selected`; background of the dot in `:selected`. |
+| `MillworkBrushForegroundSubtle` | Text of the weeknumber; text of the number in `:outside`. |
+| `MillworkBrushHover` | Background of the disc in `:pointerover`. |
+| `MillworkBrushOutline` | Border. |
+| `MillworkBrushPrimary` | Border of the disc in `:today`; background of the disc in `:selected`. |
+| `MillworkBrushPrimaryHover` | Background of the disc in `:selected:pointerover`. |
+| `MillworkBrushPrimarySubtle` | Background in `:in-range`, `:range-start`, `:range-end`. |
+| `MillworkBrushPrimaryText` | Text of the number in `:today`; text of the today button. |
+| `MillworkBrushSurface` | Background. |
+| `MillworkFontSizeMd` | Text size. |
+| `MillworkFontSizeSm` | Text size of the weekday; text size of the weeknumber. |
+| `MillworkRadiusMd` | Corners. |

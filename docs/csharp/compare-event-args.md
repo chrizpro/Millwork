@@ -2,8 +2,8 @@
 
 Carries where the divider of a `Compare` came to rest.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Controls`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public sealed class CompareEventArgs : EventArgs
@@ -16,7 +16,7 @@ public sealed class CompareEventArgs : EventArgs
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using Millwork.Controls;
 
 var control = new Compare();
 control.PositionCommitted += (sender, e) =>
@@ -45,4 +45,4 @@ public CompareEventArgs(double position);
 
 ## See also
 
-- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Millwork.Controls namespace](/csharp/namespaces/controls)

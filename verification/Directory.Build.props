@@ -5,6 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <IsPackable>false</IsPackable>
-    <KitPackageVersion Condition="'$(KitPackageVersion)' == ''">0.1.0-local</KitPackageVersion>
+    <MillworkPackageVersion Condition="'$(MillworkPackageVersion)' == ''">0.1.0-local</MillworkPackageVersion>
   </PropertyGroup>
 </Project>

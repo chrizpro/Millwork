@@ -2,8 +2,8 @@
 
 Validation for any form control, as attached properties: rules, when they run, and where the message goes.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit.dll`
+**Namespace:** `Millwork.Validation`  
+**Assembly:** `Millwork.dll`
 
 ```csharp
 public static class Validation
@@ -55,31 +55,31 @@ A field is any control with rules attached.
 
 | Name | Returns | Description |
 | --- | --- | --- |
-| `AddRules<T>(T, ValidationRule[])` <span class="kit-access">static</span> | `T` | Adds rules to a field from code. |
-| `DisplayName(Control)` <span class="kit-access">static</span> | `string` | The name a field goes by in messages: its `NameProperty`, its label, or its `Name`. |
-| `FindField(Control, string)` <span class="kit-access">static</span> | `Control?` | Finds another field by name: in the same `Form`, matching its `Name`, `NameProperty` or label without regard to case, or else any control of that `Name` in the same XAML name scope. |
-| `GetDependsOn(Control)` <span class="kit-access">static</span> | `string?` | Gets the other fields this field's rules read. |
-| `GetError(Control)` <span class="kit-access">static</span> | `string?` | The field's current message, or null when it is valid or has not been checked. |
-| `GetIsDirty(Control)` <span class="kit-access">static</span> | `bool` | Whether the field's value has changed. |
-| `GetIsTouched(Control)` <span class="kit-access">static</span> | `bool` | Whether the field has had focus and lost it. |
-| `GetIsValid(Control)` <span class="kit-access">static</span> | `bool` | Whether the field passes its synchronous rules right now, without having shown anything. False for a required field that is still empty, while `GetError()` is still null: use it to enable a Submit button. |
-| `GetIsValidating(Control)` <span class="kit-access">static</span> | `bool` | Whether an asynchronous rule on the field is still waiting. |
-| `GetMode(Control)` <span class="kit-access">static</span> | [`ValidationMode`](/csharp/validation-mode) | Gets when the field checks itself. |
-| `GetName(Control)` <span class="kit-access">static</span> | `string?` | Gets the field's name in messages. |
-| `GetRule(Control)` <span class="kit-access">static</span> | `string?` | Gets rules in short form. |
-| `GetRules(Control)` <span class="kit-access">static</span> | [`ValidationRuleCollection`](/csharp/validation-rule-collection) | The field's rules, created on first use. |
-| `GetValueProperty(Control)` <span class="kit-access">static</span> | `AvaloniaProperty?` | Gets the property validated. |
-| `ReadValue(Control)` <span class="kit-access">static</span> | `object?` | The value a field is judged on. |
-| `Reset(Control)` <span class="kit-access">static</span> | `void` | Clears a field's message and forgets that it was touched or changed. Its current value becomes the one it is compared with from now on. |
-| `ResolveValueProperty(Control)` <span class="kit-access">static</span> | `AvaloniaProperty?` | Which property holds a control's value: the override if set, otherwise the one its type is for. |
-| `SetDependsOn(Control, string?)` <span class="kit-access">static</span> | `void` | Names the other fields that a rule written as a function reads, separated by commas, so this field is checked again when one of them changes. The built-in rules that name another field need no help. |
-| `SetMode(Control, ValidationMode)` <span class="kit-access">static</span> | `void` | Sets when the field, or every field inside this control, checks itself. |
-| `SetName(Control, string?)` <span class="kit-access">static</span> | `void` | Sets the field's name in messages. Without it, the control's `Label` is used. |
-| `SetRule(Control, string?)` <span class="kit-access">static</span> | `void` | Sets rules in short form: `required\|email\|min:8`. |
-| `SetRules(Control, ValidationRuleCollection?)` <span class="kit-access">static</span> | `void` | Replaces the field's rules. |
-| `SetValueProperty(Control, AvaloniaProperty?)` <span class="kit-access">static</span> | `void` | Sets the property validated, for a control the default guess does not know. |
-| `Validate(Control)` <span class="kit-access">static</span> | `bool` | Checks a field's rules now, whatever its mode, and shows the result. Asynchronous rules are started but not awaited. |
-| `ValidateAsync(Control)` <span class="kit-access">static</span> | `Task<bool>` | Checks a field's rules now, waiting for any asynchronous ones, and shows the result. |
+| `AddRules<T>(T, ValidationRule[])` <span class="millwork-access">static</span> | `T` | Adds rules to a field from code. |
+| `DisplayName(Control)` <span class="millwork-access">static</span> | `string` | The name a field goes by in messages: its `NameProperty`, its label, or its `Name`. |
+| `FindField(Control, string)` <span class="millwork-access">static</span> | `Control?` | Finds another field by name: in the same `Form`, matching its `Name`, `NameProperty` or label without regard to case, or else any control of that `Name` in the same XAML name scope. |
+| `GetDependsOn(Control)` <span class="millwork-access">static</span> | `string?` | Gets the other fields this field's rules read. |
+| `GetError(Control)` <span class="millwork-access">static</span> | `string?` | The field's current message, or null when it is valid or has not been checked. |
+| `GetIsDirty(Control)` <span class="millwork-access">static</span> | `bool` | Whether the field's value has changed. |
+| `GetIsTouched(Control)` <span class="millwork-access">static</span> | `bool` | Whether the field has had focus and lost it. |
+| `GetIsValid(Control)` <span class="millwork-access">static</span> | `bool` | Whether the field passes its synchronous rules right now, without having shown anything. False for a required field that is still empty, while `GetError()` is still null: use it to enable a Submit button. |
+| `GetIsValidating(Control)` <span class="millwork-access">static</span> | `bool` | Whether an asynchronous rule on the field is still waiting. |
+| `GetMode(Control)` <span class="millwork-access">static</span> | [`ValidationMode`](/csharp/validation-mode) | Gets when the field checks itself. |
+| `GetName(Control)` <span class="millwork-access">static</span> | `string?` | Gets the field's name in messages. |
+| `GetRule(Control)` <span class="millwork-access">static</span> | `string?` | Gets rules in short form. |
+| `GetRules(Control)` <span class="millwork-access">static</span> | [`ValidationRuleCollection`](/csharp/validation-rule-collection) | The field's rules, created on first use. |
+| `GetValueProperty(Control)` <span class="millwork-access">static</span> | `AvaloniaProperty?` | Gets the property validated. |
+| `ReadValue(Control)` <span class="millwork-access">static</span> | `object?` | The value a field is judged on. |
+| `Reset(Control)` <span class="millwork-access">static</span> | `void` | Clears a field's message and forgets that it was touched or changed. Its current value becomes the one it is compared with from now on. |
+| `ResolveValueProperty(Control)` <span class="millwork-access">static</span> | `AvaloniaProperty?` | Which property holds a control's value: the override if set, otherwise the one its type is for. |
+| `SetDependsOn(Control, string?)` <span class="millwork-access">static</span> | `void` | Names the other fields that a rule written as a function reads, separated by commas, so this field is checked again when one of them changes. The built-in rules that name another field need no help. |
+| `SetMode(Control, ValidationMode)` <span class="millwork-access">static</span> | `void` | Sets when the field, or every field inside this control, checks itself. |
+| `SetName(Control, string?)` <span class="millwork-access">static</span> | `void` | Sets the field's name in messages. Without it, the control's `Label` is used. |
+| `SetRule(Control, string?)` <span class="millwork-access">static</span> | `void` | Sets rules in short form: `required\|email\|min:8`. |
+| `SetRules(Control, ValidationRuleCollection?)` <span class="millwork-access">static</span> | `void` | Replaces the field's rules. |
+| `SetValueProperty(Control, AvaloniaProperty?)` <span class="millwork-access">static</span> | `void` | Sets the property validated, for a control the default guess does not know. |
+| `Validate(Control)` <span class="millwork-access">static</span> | `bool` | Checks a field's rules now, whatever its mode, and shows the result. Asynchronous rules are started but not awaited. |
+| `ValidateAsync(Control)` <span class="millwork-access">static</span> | `Task<bool>` | Checks a field's rules now, waiting for any asynchronous ones, and shows the result. |
 
 ::: details Declarations
 ```csharp
@@ -113,4 +113,4 @@ public static Task<bool> ValidateAsync(Control control);
 
 ## See also
 
-- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [Millwork.Validation namespace](/csharp/namespaces/validation)
