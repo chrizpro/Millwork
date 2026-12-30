@@ -86,7 +86,7 @@ onBeforeUnmount(() => {
           </label>
         </div>
       </fieldset>
-      <div class="kit-appearance__footer"><span>{{ isDark ? 'Dark' : 'Light' }} appearance</span><button type="button" :disabled="!ready" @click="reset">Reset</button></div>
+      <div class="kit-appearance__footer"><span>{{ ready && isDark ? 'Dark' : 'Light' }} appearance</span><button type="button" :disabled="!ready" @click="reset">Reset</button></div>
     </div>
   </details>
 </template>

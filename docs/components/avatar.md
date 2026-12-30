@@ -2,28 +2,16 @@
 
 ## Overview
 
-A person or entity representation with image, initials fallback, and optional presence status.
+A person, a team or another entity, shown as a picture or as initials. Use it beside a name in a list, a comment or an app
+bar. For several people in one place use an [Avatar Group](/components/composition-helpers).
 
 ## Examples
 
-### Presentation and behavior options
-
-
-<Example example="avatar-options" poster="/snapshots/fig-avatar-options-light.png" posterDark="/snapshots/fig-avatar-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```xml
-<kit:Avatar Initials="AM" ImageStretch="Uniform" FallbackContent="●" />
-```
-
-`Source` takes precedence over `FallbackContent`, which takes precedence over `Initials`. Use `FallbackContentTemplate` for an avatar illustration or arbitrary view-model content. `ImageStretch` only affects the image; it does not change the avatar shape. Image loading remains application-owned: supply a decoded `IImage`, or switch to fallback content after a load failure.
-
-A compact person or entity representation with image, initials fallback, shape and presence status.
+### Basic use
 
 ```xml
 <kit:Avatar Initials="CW" Status="Success" />
 ```
-
-When `Source` is supplied it fills the avatar; `Initials` remains the lightweight fallback for unavailable images.
 
 <Example example="avatar"
   poster="/snapshots/fig-avatar-light.png"
@@ -31,11 +19,10 @@ When `Source` is supplied it fills the avatar; `Initials` remains the lightweigh
   :height="500"
   caption="Change initials, shape, status and size in the live control." />
 
-### More options
+An avatar shows the first of these that it has: the picture in `Source`, the content in `FallbackContent`, the `Initials`.
+Give every avatar initials, so that there is something to show when there is no picture.
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
-
-### Diameter and automatic color
+### A color for each person
 
 <Figure src="/snapshots/fig-avatar-colors-light.png" dark="/snapshots/fig-avatar-colors-dark.png" alt="Avatars with a different color for each person, and avatars at diameters from 24 to 112 pixels" />
 
@@ -44,11 +31,34 @@ The [Advanced controls guide](/guide/advanced-controls) covers the newer interac
 <kit:Avatar Initials="AL" Diameter="80" />
 ```
 
-`Diameter` sets an exact width and height in pixels and scales the text to fit, for sizes between and beyond small, medium and large. `AutoColor` chooses a background and text color from the person, so a list of people without photos is not a row of identical circles. The same seed always gets the same color on every run and every machine. `ColorSeed` is what it chooses from, such as a full name or an id. Unset, it uses `Initials`.
+`AutoColor` picks a color from the person, so a list without pictures is not a row of identical circles. The same person
+gets the same color every time and on every device. The color comes from `ColorSeed`, such as a full name or an id, or from
+the initials when that is not set.
+
+### An exact size
+
+`Diameter` sets the width and height in pixels and fits the text to it. Use it when `Small`, `Medium` and `Large` do not
+fit your layout.
+
+### A picture and its fallback
+
+<Example example="avatar-options" poster="/snapshots/fig-avatar-options-light.png" posterDark="/snapshots/fig-avatar-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```xml
+<kit:Avatar Initials="AM" ImageStretch="Uniform" FallbackContent="●" />
+```
+
+`Source` takes an `IImage` that your app has loaded. If loading fails, leave `Source` empty and the fallback appears.
+`ImageStretch` says how the picture fills the shape, and `FallbackContentTemplate` draws the fallback from your own data.
+
+## Usage notes
+
+- `Status` adds a dot in the corner. The dot is a color only, so say the status in text as well when it matters.
+- Write the person's name next to the avatar, or set `AutomationProperties.Name`. A screen reader cannot tell who "CW" is.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Avatar`](/csharp/avatar) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -56,11 +66,11 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- | --- |
 | `AutoColor` | `bool` | `false` | Picks the colors from the person. |
 | `ColorSeed` | `string?` | `null` | What `AutoColor` chooses from. Unset, it uses `Initials`. |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
+| `Content` | `object?` | `null` | Drawn in place of the image and the initials. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Diameter` | `double` | `NaN` | Exact size in pixels. Not a number uses `Size`. |
 | `FallbackContent` | `object?` | `null` | Content used instead of initials when there is no image. |
 | `FallbackContentTemplate` | `IDataTemplate?` | `null` | Template for fallback content. |
-| `ImageStretch` | `Stretch` | `Stretch.UniformToFill` | Scaling applied to the avatar image. |
+| `ImageStretch` | `Stretch` | `UniformToFill` | Scaling applied to the avatar image. |
 | `Initials` | `string?` | `null` | Short textual fallback, normally one or two initials. |
 | `Shape` | [`AvatarShape`](/csharp/avatar-shape) | `Circle` | Circle or rounded Square. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small (30px), Medium (38px) or Large (46px). |
@@ -83,34 +93,49 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Avatar`. Entries written as `Avatar:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Avatar:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Avatar`. A name with a colon is a state: add it to the type, as in `kit|Avatar:circle`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 The fallback surface uses `KitBrushPrimarySubtle`; status dots use `KitBrushSuccess`, `KitBrushWarning` and `KitBrushDanger` and remain legible against `KitBrushSurface`.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:tone-1` to `:tone-4` | Pseudo-classes set by `AutoColor`. The default tone uses the primary tint. |
-| `Avatar` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitBrushSuccess` | Success brush from the active theme. |
-| `KitBrushSurface` | Surface brush from the active theme. |
-| `KitBrushWarning` | Warning brush from the active theme. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusPill` | Radius Pill theme metric. |
-| `Avatar:circle` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:has-fallback` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:has-source` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:has-status` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:small` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:square` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:status-danger` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:status-success` | State selector maintained by the control; use it in styles to customize that state. |
-| `Avatar:status-warning` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:circle`, `:square` | `Shape` has this value. |
+| `:has-content` | `Content` is set. |
+| `:has-fallback` | `FallbackContent` is set. |
+| `:has-source` | `Source` is set. |
+| `:has-status` | `Status` is anything but `None`. |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:status-danger`, `:status-success`, `:status-warning` | `Status` has this value. |
+| `:tone-1`, `:tone-2`, `:tone-3`, `:tone-4` | `AutoColor` picked this one of its colors. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Background of the status in `:status-danger`. |
+| `KitBrushDangerSubtle` | Background in `:tone-3`. |
+| `KitBrushDangerText` | Text in `:tone-3`. |
+| `KitBrushForeground` | Text in `:tone-2`. |
+| `KitBrushForegroundMuted` | Text in `:tone-4`. |
+| `KitBrushPrimarySubtle` | Background. |
+| `KitBrushPrimaryText` | Text. |
+| `KitBrushSuccess` | Background of the status in `:status-success`. |
+| `KitBrushSuccessSubtle` | Background in `:tone-1`. |
+| `KitBrushSuccessText` | Text in `:tone-1`. |
+| `KitBrushSurface` | Border of the status. |
+| `KitBrushSurfaceVariant` | Background in `:tone-4`. |
+| `KitBrushWarning` | Background of the status in `:status-warning`. |
+| `KitBrushWarningSubtle` | Background in `:tone-2`. |
+| `KitFontSizeLg` | Text size in `:large`. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size in `:small`. |
+| `KitRadiusMd` | Corners in `:square`. |
+| `KitRadiusPill` | Corners; corners of the status. |

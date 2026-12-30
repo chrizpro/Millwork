@@ -92,29 +92,29 @@ Use a `List` when people choose among rows, or when the rows come from a collect
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`List`](/csharp/list) and [`ListItem`](/csharp/list-item) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `List.DisableGutters` | `bool` | `false` | Removes horizontal row padding, inherited by rows. |
-| `List.DividerInset` | `Thickness` | `0,0,0,0` | Insets the row dividers, inherited by rows. |
+| `List.DividerInset` | `Thickness` | `0` | Insets the row dividers, inherited by rows. |
 | `List.Header` | `object?` | `null` | Optional fixed header above the scrollable rows. |
 | `List.HeaderTemplate` | `IDataTemplate?` | `null` | Template for the fixed header. |
 | `List.IsDense` | `bool` | `false` | Uses compact row spacing. Inherited by rows unless locally overridden. |
-| `List.ItemsSource` | `IEnumerable?` | `null` | The collection the rows are created from. |
-| `List.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. |
-| `List.SelectedIndex` | `int` | `—` | ListBox selection state and behavior. |
-| `List.SelectedItem` | `object?` | `—` | ListBox selection state and behavior. |
-| `List.SelectedItems` | `IList?` | `—` | Inherited from ListBox. |
+| `List.ItemsSource` | `IEnumerable?` | `null` | The collection the rows are created from. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `List.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `List.SelectedIndex` | `int` | `—` | ListBox selection state and behavior. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `List.SelectedItem` | `object?` | `—` | ListBox selection state and behavior. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `List.SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="kit-from kit-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
 | `List.ShowDividers` | `bool` | `true` | Adds a rule between rows. |
-| `ListItem.Content` | `object?` | `null` | The main line. Inherited from ContentControl. |
+| `ListItem.Content` | `object?` | `null` | The main line of the row. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `ListItem.DisableGutters` | `bool` | `false` | Removes horizontal padding, normally inherited from the list. |
-| `ListItem.DividerInset` | `Thickness` | `0,0,0,0` | Insets the bottom rule, normally inherited from the list. |
+| `ListItem.DividerInset` | `Thickness` | `0` | Insets the bottom rule, normally inherited from the list. |
 | `ListItem.HasDivider` | `bool` | `false` | Whether the row has a bottom rule. Managed by the list. |
 | `ListItem.IsDense` | `bool` | `false` | Compact spacing, normally inherited from the list. |
-| `ListItem.IsSelected` | `bool` | `false` | Whether the row is selected. Two-way. A list sets it for the rows it creates. |
+| `ListItem.IsSelected` | `bool` | `false` | Whether the row is selected. Two-way. A list sets it for the rows it creates. <span class="kit-from kit-from--avalonia">(Inherited from [ListBoxItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBoxItem))</span> |
 | `ListItem.LeadingContent` | `object?` | `null` | Icon or other content before the main text. |
 | `ListItem.LeadingContentTemplate` | `IDataTemplate?` | `null` | Template for leading content. |
 | `ListItem.SupportingText` | `string?` | `null` | Optional line under the main content. |
@@ -136,19 +136,17 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `List.SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
+| `List.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `ListItem.SelectionChanged` | `EventArgs` | Raised after the row's selection state changes. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|List`. Entries written as `List:state` are selector forms: append the pseudo-class to the type selector, such as `kit|List:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|List`. A name with a colon is a state: add it to the type, as in `kit|List:has-header`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `List`, `ListItem` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
 | `KitBrushFocusRing` | The row's outline when focused from the keyboard. |
 | `KitBrushForeground` | Row text. |
 | `KitBrushForegroundMuted` | Supporting text and the value. |
@@ -157,10 +155,34 @@ This table is a styling reference, not a list of properties to set on the contro
 | `KitBrushPrimarySubtle` | A selected row. |
 | `KitFontSizeSm` | Supporting text size. |
 | `KitTouchTargetMin` | The least height of a dense row on a touch screen. |
-| `List:has-header` | State selector maintained by the control; use it in styles to customize that state. |
-| `ListItem:dense` | State selector maintained by the control; use it in styles to customize that state. |
-| `ListItem:divided` | State selector maintained by the control; use it in styles to customize that state. |
-| `ListItem:has-leading`, `:has-supporting`, `:has-trailing` | State selectors maintained by the control; use them in styles to customize a row with that slot. |
-| `ListItem:custom-value` | State selector maintained by the control; use it in styles to customize a row with value content. |
-| `ListItem:no-gutters` | State selector maintained by the control; use it in styles to customize that state. |
-| `ListItem:touch` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `List:has-header` | `Header` is set. |
+| `ListItem:custom-value` | `ValueContent` is set. |
+| `ListItem:dense` | `IsDense` is true. |
+| `ListItem:divided` | A line is drawn under it. |
+| `ListItem:has-leading` | There is something before the text. |
+| `ListItem:has-supporting` | There is a second line of text. |
+| `ListItem:has-trailing` | There is something after the text. |
+| `ListItem:no-gutters` | `DisableGutters` is true. |
+| `ListItem:touch` | The last input was a finger. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of `ListItem:focus-visible`. |
+| `KitBrushForeground` | Text of `ListItem`. |
+| `KitBrushForegroundMuted` | Text of the supporting in `ListItem`; text of the value text in `ListItem`. |
+| `KitBrushHover` | Background of `ListItem:pointerover`. |
+| `KitBrushOutline` | Border of `List`; background of the divider in `ListItem`. |
+| `KitBrushPrimarySubtle` | Background of `ListItem:selected`. |
+| `KitBrushSurfaceRaised` | Background of `List`. |
+| `KitFontSizeSm` | Text size of the supporting in `ListItem`. |
+| `KitRadiusMd` | Corners of `List`. |
+| `KitTouchTargetMin` | Minimum height of `ListItem:dense:touch`. |

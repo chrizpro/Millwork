@@ -3,42 +3,52 @@
 The value must equal another field's: a password and its confirmation.
 
 **Namespace:** `AvaloniaControls.Kit.Validation`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [ValidationRule](/csharp/validation-rule) → [MatchesRule](/csharp/matches-rule)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class MatchesRule : ValidationRule
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [ValidationRule](/csharp/validation-rule) → [MatchesRule](/csharp/matches-rule)
+
+<!-- inherits Avalonia.AvaloniaObject -->
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `MatchesRule()` | Initializes a new instance of the `MatchesRule` class. |
+| `MatchesRule()` | Creates a `MatchesRule`. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
+| `MessageProperty` | `StyledProperty<string?>` | Identifies the `Message` property. <span class="kit-from">(Inherited from [ValidationRule](/csharp/validation-rule))</span> |
 | `OtherProperty` | `StyledProperty<string?>` | Identifies the `Other` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Other` | `string?` | Gets or sets the name of the other field: its Name, Validation.Name or label, found in the same form or XAML name scope. |
+| `Message` | `string?` | The message shown when the rule fails. `{0}` is the field's name. Leave it unset for the rule's own wording. <span class="kit-from">(Inherited from [ValidationRule](/csharp/validation-rule))</span> |
+| `Other` | `string?` | The `Name` of the other control, found in the same XAML name scope. |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `FindOther(Control)` | Finds the control this rule compares against, from the one being validated. |
-| `GetDependencies(Control)` | Returns the other field, so this field is checked again when it changes. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `Check(ValidationContext)` | `string?` | Checks a value. <span class="kit-from">(Inherited from [ValidationRule](/csharp/validation-rule))</span> |
+| `DefaultMessage(ValidationContext)` <span class="kit-access">protected</span> | `string` | The wording used when `Message` is not set. `{0}` is the field's name. <span class="kit-from">(Inherited from [ValidationRule](/csharp/validation-rule))</span> |
+| `FindOther(Control)` | `Control?` | Finds the control this rule compares against, from the one being validated. |
+| `GetDependencies(Control)` | `IEnumerable<Control>` | The other fields this rule's answer depends on. When one of them changes, the field is checked again, so a message that is no longer true goes away and one that now is true appears. <span class="kit-from">(Inherited from [ValidationRule](/csharp/validation-rule))</span> |
+| `IsValid(ValidationContext)` <span class="kit-access">protected</span> | `bool` | Whether the value passes. <span class="kit-from">(Inherited from [ValidationRule](/csharp/validation-rule))</span> |
 
-## Inherited members
-
-From [ValidationRule](/csharp/validation-rule): see the documentation for the members it declares.
+::: details Declarations
+```csharp
+public Control? FindOther(Control from);
+```
+:::
 
 ## See also
 
--[AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)
+- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)

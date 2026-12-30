@@ -3,12 +3,13 @@
 ChartOrientation.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [ChartOrientation](/csharp/chart-orientation)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum ChartOrientation
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [ChartOrientation](/csharp/chart-orientation)
 
 ## Examples
 
@@ -18,13 +19,17 @@ using AvaloniaControls.Kit.Controls;
 var control = new BarChart { Orientation = ChartOrientation.Vertical };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
-| `Vertical` | 0 |  |
-| `Horizontal` | 1 |  |
+| `Vertical` | 0 | The bars stand up. |
+| `Horizontal` | 1 | The bars run across. |
 
 ## Used by
 
 - [`BarChart.Orientation`](/csharp/bar-chart)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

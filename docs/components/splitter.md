@@ -38,8 +38,8 @@ its own, as in the stacked example above.
   <kit:Splitter.First><TextBox AcceptsReturn="True" /></kit:Splitter.First>
   <kit:Splitter.Second>
     <kit:Splitter>
-      <kit:Splitter.First><Preview /></kit:Splitter.First>
-      <kit:Splitter.Second><Console /></kit:Splitter.Second>
+      <kit:Splitter.First><local:PreviewPane /></kit:Splitter.First>
+      <kit:Splitter.Second><local:LogPane /></kit:Splitter.Second>
     </kit:Splitter>
   </kit:Splitter.Second>
 </kit:Splitter>
@@ -67,7 +67,7 @@ layouts with several regions.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Splitter`](/csharp/splitter) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -101,18 +101,34 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Splitter`. Entries written as `Splitter:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Splitter:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Splitter`. A name with a colon is a state: add it to the type, as in `kit|Splitter:collapsed`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `Splitter` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
 | `KitBrushOutline` | The line along the divider. |
 | `KitBrushOutlineStrong` | The grip on the divider. |
 | `KitBrushPrimary` | The line and grip while hovered or dragged. |
 | `KitBrushPrimarySubtle` | The divider when focused from the keyboard. |
-| `Splitter:vertical` | State selector maintained by the control; use it in styles to customize stacked panes. |
-| `Splitter:dragging` | State selector maintained by the control; use it in styles to customize that state. |
-| `Splitter:collapsed` | State selector maintained by the control; use it in styles to customize that state. |
-| `Splitter:collapsible` | State selector maintained by the control; use it in styles to customize that state. |
-| `Splitter:readonly` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:collapsed` | Either pane is collapsed. |
+| `:collapsible` | `IsCollapsible` is true. |
+| `:dragging` | Someone is dragging it. |
+| `:readonly` | `IsReadOnly` is true. |
+| `:vertical` | `Orientation` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForegroundMuted` | Text of the collapse glyph. |
+| `KitBrushOutline` | Background of the line. |
+| `KitBrushOutlineStrong` | Background of the grip; border of the collapse button. |
+| `KitBrushPrimary` | Background of the grip in `:pointerover`, `:dragging`; background of the line in `:pointerover`, `:dragging`. |
+| `KitBrushPrimarySubtle` | Background of the handle in `:focus-visible`. |
+| `KitBrushSurfaceRaised` | Background of the collapse button. |

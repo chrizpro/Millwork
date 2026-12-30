@@ -3,12 +3,13 @@
 Which way a `SpeedDial` opens its actions.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [SpeedDialDirection](/csharp/speed-dial-direction)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum SpeedDialDirection
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [SpeedDialDirection](/csharp/speed-dial-direction)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new SpeedDial { Direction = SpeedDialDirection.Up };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -30,3 +31,7 @@ var control = new SpeedDial { Direction = SpeedDialDirection.Up };
 ## Used by
 
 - [`SpeedDial.Direction`](/csharp/speed-dial)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

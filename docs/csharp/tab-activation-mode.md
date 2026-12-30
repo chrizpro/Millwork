@@ -3,12 +3,13 @@
 When keyboard focus activates a tab.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [TabActivationMode](/csharp/tab-activation-mode)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum TabActivationMode
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [TabActivationMode](/csharp/tab-activation-mode)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new Tabs { ActivationMode = TabActivationMode.Automatic };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -28,3 +29,7 @@ var control = new Tabs { ActivationMode = TabActivationMode.Automatic };
 ## Used by
 
 - [`Tabs.ActivationMode`](/csharp/tabs)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

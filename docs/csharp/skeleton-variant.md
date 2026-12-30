@@ -3,22 +3,23 @@
 Shape of a skeleton placeholder.
 
 **Namespace:** `AvaloniaControls.Kit.Primitives`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [SkeletonVariant](/csharp/skeleton-variant)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum SkeletonVariant
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [SkeletonVariant](/csharp/skeleton-variant)
+
 ## Examples
 
 ```csharp
-using AvaloniaControls.Kit.Controls;
+using AvaloniaControls.Kit.Primitives;
 
 var control = new Skeleton { Variant = SkeletonVariant.Rounded };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -29,3 +30,7 @@ var control = new Skeleton { Variant = SkeletonVariant.Rounded };
 ## Used by
 
 - [`Skeleton.Variant`](/csharp/skeleton)
+
+## See also
+
+- [AvaloniaControls.Kit.Primitives namespace](/csharp/namespaces/primitives)

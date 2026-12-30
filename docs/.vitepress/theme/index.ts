@@ -20,6 +20,7 @@ import PostHeader from './components/PostHeader.vue'
 import ComponentNav from './components/ComponentNav.vue'
 import HomeShowcase from './components/HomeShowcase.vue'
 import AppearanceSettings from './components/AppearanceSettings.vue'
+import MemberFilter from './components/MemberFilter.vue'
 import './site.css'
 
 export default {
@@ -41,5 +42,6 @@ export default {
     app.component('SectionCards', SectionCards)
     app.component('BlogIndex', BlogIndex)
     app.component('LatestPosts', LatestPosts)
+    app.component('MemberFilter', MemberFilter)
   },
 } satisfies Theme

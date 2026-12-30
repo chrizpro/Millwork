@@ -3,12 +3,15 @@
 An accessible, keyboard-operable rating selector rendered as a row of stars.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [Rating](/csharp/rating)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class Rating : TemplatedControl
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [Rating](/csharp/rating)
+
+<!-- inherits Avalonia.Controls.Primitives.TemplatedControl -->
 
 ## Examples
 
@@ -30,59 +33,83 @@ rating.RatingCommitted += (_, _) => System.Diagnostics.Debug.WriteLine(rating.Va
 
 | Name | Description |
 | --- | --- |
-| `Rating()` | Initializes a new instance of the `Rating` class. |
+| `Rating()` | Creates a five-step rating control. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `AllowClearProperty` | `StyledProperty<bool>` | Identifies the `AllowClear` property. |
-| `ToggleOnClickProperty` | `StyledProperty<bool>` | Identifies the `ToggleOnClick` property. |
 | `ActiveBrushProperty` | `StyledProperty<IBrush?>` | Identifies the `ActiveBrush` property. |
-| `InactiveBrushProperty` | `StyledProperty<IBrush?>` | Identifies the `InactiveBrush` property. |
-| `SymbolGeometryProperty` | `StyledProperty<Geometry?>` | Identifies the `SymbolGeometry` property. |
-| `ValueProperty` | `StyledProperty<double>` | Identifies the `Value` property. |
-| `MaximumProperty` | `StyledProperty<int>` | Identifies the `Maximum` property. |
-| `IsReadOnlyProperty` | `StyledProperty<bool>` | Identifies the `IsReadOnly` property. |
-| `SizeProperty` | `StyledProperty<ControlSize>` | Identifies the `Size` property. |
-| `CanRateProperty` | `StyledProperty<Func<double, bool>?>` | Identifies the `CanRate` property. |
+| `AllowClearProperty` | `StyledProperty<bool>` | Identifies the `AllowClear` property. |
 | `AllowHalfProperty` | `StyledProperty<bool>` | Identifies the `AllowHalf` property. |
+| `CanRateProperty` | `StyledProperty<Func<double, bool>?>` | Identifies the `CanRate` property. |
+| `EmptySymbolGeometryProperty` | `StyledProperty<Geometry?>` | Identifies the `EmptySymbolGeometry` property. |
+| `HighlightSelectedOnlyProperty` | `StyledProperty<bool>` | Identifies the `HighlightSelectedOnly` property. |
+| `HoverValueProperty` | `DirectProperty<Rating, double?>` | Identifies the `HoverValue` property. |
+| `InactiveBrushProperty` | `StyledProperty<IBrush?>` | Identifies the `InactiveBrush` property. |
+| `IsReadOnlyProperty` | `StyledProperty<bool>` | Identifies the `IsReadOnly` property. |
+| `MaximumProperty` | `StyledProperty<int>` | Identifies the `Maximum` property. |
+| `PrecisionProperty` | `StyledProperty<double>` | Identifies the `Precision` property. |
+| `SizeProperty` | `StyledProperty<ControlSize>` | Identifies the `Size` property. |
+| `SymbolGeometryProperty` | `StyledProperty<Geometry?>` | Identifies the `SymbolGeometry` property. |
+| `ToggleOnClickProperty` | `StyledProperty<bool>` | Identifies the `ToggleOnClick` property. |
+| `ValueProperty` | `StyledProperty<double>` | Identifies the `Value` property. |
+| `ValueTextFormatterProperty` | `StyledProperty<Func<double, string>?>` | Identifies the `ValueTextFormatter` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `ActiveBrush` | `IBrush?` | Gets or sets the custom brush for selected symbols. The default is `null`. |
-| `AllowClear` | `bool` | Gets or sets whether the user can clear the rating back to zero. The default is `true`. |
-| `AllowHalf` | `bool` | Gets or sets whether half-star values can be selected. |
-| `CanRate` | `Func<double, bool>?` | Gets or sets the composable policy for user and imperative rating requests. |
-| `InactiveBrush` | `IBrush?` | Gets or sets the custom brush for unselected symbols. The default is `null`. |
-| `IsReadOnly` | `bool` | Gets or sets whether the control is display-only. |
-| `Maximum` | `int` | Gets or sets the number of available rating steps. The default is `5`. |
-| `Size` | `ControlSize` | Gets or sets the visual size of the stars. The default is `ControlSize.Medium`. |
-| `SymbolGeometry` | `Geometry?` | Gets or sets the custom vector geometry replacing the star. The default is `null`. |
-| `ToggleOnClick` | `bool` | Gets or sets whether clicking the selected rating clears it. It has an effect only when AllowClear is enabled. The default is `false`. |
-| `Value` | `double` | Gets or sets the selected value, constrained from zero through Maximum. |
+| `ActiveBrush` | `IBrush?` | Custom brush for selected symbols. |
+| `AllowClear` | `bool` | Allows interaction to clear the rating to zero. The default is `true`. |
+| `AllowHalf` | `bool` | Allows half-star values and half-step keyboard changes. |
+| `CanRate` | `Func<double, bool>?` | Decides whether a rating can be given. |
+| `EmptySymbolGeometry` | `Geometry?` | The shape of an empty star. When null, the same shape as a filled one. |
+| `HighlightSelectedOnly` | `bool` | Fills only the chosen star, not the ones before it. |
+| `HoverValue` | `double?` | The score under the pointer, or null. Read-only. |
+| `InactiveBrush` | `IBrush?` | Custom brush for unselected symbols. |
+| `IsReadOnly` | `bool` | Whether the control is display-only. |
+| `Maximum` | `int` | Number of available rating steps. Defaults to five. |
+| `Precision` | `double` | Smallest rating step, between zero and one. AllowHalf remains a compatibility shortcut when Precision is one. The default is `1`. |
+| `Size` | [`ControlSize`](/csharp/control-size) | Visual size of the stars. Defaults to `Medium`. |
+| `SymbolGeometry` | `Geometry?` | Custom vector geometry replacing the star. |
+| `ToggleOnClick` | `bool` | Clicking the selected rating clears it when AllowClear is enabled. |
+| `Value` | `double` | The selected value, constrained from zero through `Maximum`. |
+| `ValueText` | `string` | The score as text, such as "4 of 5". |
+| `ValueTextFormatter` | `Func<double, string>?` | Writes the score as words, such as "Good", for the label and for screen readers. |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `ClearRating()` | Clears the rating to zero. |
-| `protected virtual OnRatingCommitted()` | Raises RatingCommitted. |
-| `SetRating(double)` | Requests a rating between zero and Maximum. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `ClearRating()` | `bool` | Clears the rating to zero. |
+| `OnRatingCommitted()` <span class="kit-access">protected</span> | `void` | Raises `RatingCommitted`. |
+| `SetRating(double)` | `bool` | Requests a rating between zero and `Maximum`. |
+
+::: details Declarations
+```csharp
+public bool ClearRating();
+protected virtual void OnRatingCommitted();
+public bool SetRating(double value);
+```
+:::
 
 ## Events
 
 | Name | Event data | Description |
 | --- | --- | --- |
-| `RatingCommitted` | `EventArgs` | Occurs after a rating request commits. |
+| `HoverChanged` | `EventArgs` | Raised when the pointer moves to another score. |
+| `RatingCommitted` | `EventArgs` | Raised after a rating request commits. |
 
-## Inherited members
+## Notes to inheritors
 
-From [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl): see the documentation for the members it declares.
+Override these to change what the control does. Call the base method unless you mean to replace it.
+
+| Member | What the base does |
+| --- | --- |
+| `void OnRatingCommitted()` | Raises `RatingCommitted`. |
 
 ## See also
 
 - [Rating component](/components/rating)
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

@@ -3,12 +3,13 @@
 How an `Alert` is presented.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [AlertPresentation](/csharp/alert-presentation)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum AlertPresentation
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [AlertPresentation](/csharp/alert-presentation)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new Alert { Presentation = AlertPresentation.Inline };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -28,3 +29,7 @@ var control = new Alert { Presentation = AlertPresentation.Inline };
 ## Used by
 
 - [`Alert.Presentation`](/csharp/alert)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

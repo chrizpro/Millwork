@@ -3,39 +3,39 @@
 The saturation and brightness square of a ColorPicker, for one hue.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ColorSpectrum](/csharp/color-spectrum)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class ColorSpectrum : Control
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [ColorSpectrum](/csharp/color-spectrum)
+
+<!-- inherits Avalonia.Controls.Control -->
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `ColorSpectrum()` | Initializes a new instance of the `ColorSpectrum` class. |
+| `ColorSpectrum()` | Creates a `ColorSpectrum`. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
+| `BrightnessProperty` | `StyledProperty<double>` | Identifies the `Brightness` property. |
 | `HueProperty` | `StyledProperty<double>` | Identifies the `Hue` property. |
 | `SaturationProperty` | `StyledProperty<double>` | Identifies the `Saturation` property. |
-| `BrightnessProperty` | `StyledProperty<double>` | Identifies the `Brightness` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Brightness` | `double` | Gets or sets the vertical position of the thumb, 1 at the top. The default is `1`. |
-| `Hue` | `double` | Gets or sets the hue the square is drawn for, in degrees. |
-| `Saturation` | `double` | Gets or sets the horizontal position of the thumb, from 0 to 1. |
-
-## Inherited members
-
-From [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control): see the documentation for the members it declares.
+| `Brightness` | `double` | Vertical position of the thumb, 1 at the top. Binds two-way. The default is `1`. |
+| `Hue` | `double` | The hue the square is drawn for, in degrees. |
+| `Saturation` | `double` | Horizontal position of the thumb, from 0 to 1. Binds two-way. |
 
 ## See also
 
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [ColorPicker component](/components/color-picker)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

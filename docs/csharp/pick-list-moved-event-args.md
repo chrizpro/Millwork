@@ -3,12 +3,15 @@
 Carries what a `PickList` moved.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [PickListMovedEventArgs](/csharp/pick-list-moved-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class PickListMovedEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [PickListMovedEventArgs](/csharp/pick-list-moved-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,14 +25,25 @@ control.Moved += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `PickListMovedEventArgs(IReadOnlyList<object>, PickListDirection)` | Carries what a `PickList` moved. |
+
+::: details Declarations
+```csharp
+public PickListMovedEventArgs(IReadOnlyList<object> items, PickListDirection direction);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Direction` | `PickListDirection` | Where they went. |
+| `Direction` | [`PickListDirection`](/csharp/pick-list-direction) | Where they went. |
 | `Items` | `IReadOnlyList<object>` | The items that moved. |
 
+## See also
 
-## Used by
-
-- [`PickList.Moved`](/csharp/pick-list)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

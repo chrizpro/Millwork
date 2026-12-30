@@ -2,10 +2,12 @@
 
 ## Overview
 
-One choice from a small, visible set. For a long list or a choice that needs filtering, use
-[Dropdown](/components/dropdown) instead.
+Picks one of a few options that are all visible. For short options side by side, a
+[Segmented Control](/components/segmented-control) takes less room. For a long list, use a [Dropdown](/components/dropdown).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <StackPanel>
@@ -14,19 +16,6 @@ One choice from a small, visible set. For a long list or a choice that needs fil
 </StackPanel>
 ```
 
-`RadioButton` derives from Avalonia's built-in radio button, so controls with the same `GroupName`
-keep the framework's exclusive-selection, keyboard and accessibility behavior.
-
-::: tip Every example is the real control
-The posters are rendered by the test suite. Press **Try it** to make a selection in the WebAssembly
-playground, or switch to **Phone** to see the touch-sized row.
-:::
-
-### Exclusive selection
-
-Give every option in one logical choice the same non-empty `GroupName`. Keep the label specific: a
-radio button answers a question, so "Express delivery" is better than "Option 2".
-
 <Example
   example="radio-button-states"
   poster="/snapshots/fig-radio-button-states-light.png"
@@ -34,10 +23,9 @@ radio button answers a question, so "Express delivery" is better than "Option 2"
   :height="480"
   caption="Choose an option, then turn Enabled off to inspect the disabled treatment." />
 
-A group should normally have one checked option when it becomes usable. If no selection is valid,
-make the field required and explain what must be selected instead of disguising a missing value.
+Radio buttons with the same `GroupName` belong together, and choosing one clears the others.
 
-### A group
+### Bind a group
 
 <Figure src="/snapshots/fig-radio-button-group-light.png" dark="/snapshots/fig-radio-button-group-dark.png" alt="Three radio buttons under a caption, the middle one selected" />
 
@@ -47,13 +35,7 @@ make the field required and explain what must be selected instead of disguising 
 <kit:RadioButton Content="Lifetime" GroupName="Billing" IsChecked="{Binding IsLifetime}" />
 ```
 
-For two to five short options shown side by side, a
-[Segmented Control](/components/segmented-control) takes less room and says the same thing.
-
-### Size and touch
-
-`Size` uses the shared interactive-control ramp. The dot and label grow together for pointer density,
-then the entire row is raised to the 44px target when the last input was a finger.
+### Size
 
 <Example
   example="radio-button-sizing"
@@ -61,28 +43,37 @@ then the entire row is raised to the 44px target when the last input was a finge
   posterDark="/snapshots/fig-radio-button-sizing-dark.png"
   :height="420" />
 
-### Appearance
+With touch, every size is at least 44 pixels tall.
 
-`Appearance` works the same way as it does on [`CheckBox`](/components/checkbox): `Solid` fills the dot's circle, `Subtle` tints it and draws the dot in the primary color, and `Outline` draws only a primary ring and dot. See the figure there for all three side by side.
+### Emphasis
 
 ```xml
 <kit:RadioButton Content="Monthly" GroupName="plan" Appearance="Subtle" />
 ```
 
+`Appearance` is `Solid`, `Subtle` or `Outline`, as on a [Checkbox](/components/checkbox#emphasis), where a picture shows all
+three.
+
+## Usage notes
+
+- Select the most likely option to begin with. If there is no good default, leave them all empty and make the choice required
+  with a [rule](/validation/).
+- Put the question above the group, and make each label an answer to it.
+
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`RadioButton`](/csharp/radio-button) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Appearance` | [`Appearance`](/csharp/appearance) | `Solid` | How the selected state is drawn: a solid fill, a subtle tint, or an outline. |
-| `Command` | `ICommand?` | `null` | Inherited command, with CommandParameter and normal selection behavior. |
-| `CommandParameter` | `object?` | `null` | Inherited from Button. |
-| `Content` | `object?` | `null` | Inherited label or custom content beside the indicator. |
-| `GroupName` | `string?` | `null` | Inherited group identifier. Buttons with the same name select exclusively. |
-| `IsChecked` | `bool?` | `false` | Inherited selected state. Set one option in a group to true initially. |
+| `Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Content` | `object?` | `null` | The label, or any content, beside the dot. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `GroupName` | `string?` | `null` | Buttons with the same name belong together: selecting one clears the others. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.RadioButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_RadioButton))</span> |
+| `IsChecked` | `bool?` | `false` | Whether this option is chosen. Set one in a group to true to begin with. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
 | `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium or Large. Changes the indicator, label and row height together. |
 
@@ -96,16 +87,15 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `Checked` | `RoutedEventArgs` | Inherited from ToggleButton. |
-| `Unchecked` | `RoutedEventArgs` | Inherited from ToggleButton. |
-| `Click` | `RoutedEventArgs` | Inherited from Button. |
+| `Checked` | `RoutedEventArgs` | Raised when it is switched on. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Unchecked` | `RoutedEventArgs` | Raised when it is switched off. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|RadioButton`. Entries written as `RadioButton:state` are selector forms: append the pseudo-class to the type selector, such as `kit|RadioButton:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|RadioButton`. A name with a colon is a state: add it to the type, as in `kit|RadioButton:large`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -116,50 +106,48 @@ This table is a styling reference, not a list of properties to set on the contro
 | `KitBrushDisabledBackground` / `DisabledForeground` | Disabled indicator and label. |
 | `KitControlHeightSm` / `Md` / `Lg` | Pointer row-height ramp. |
 | `KitTouchTargetMin` | Minimum row height after touch input. |
-| `RadioButton` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerHover` | Danger Hover brush from the active theme. |
-| `KitBrushDangerPressed` | Danger Pressed brush from the active theme. |
-| `KitBrushDangerSubtle` | Danger Subtle brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushDisabledOutline` | Disabled Outline brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushHover` | Hover brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPressed` | Pressed brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimarySubtleHover` | Primary Subtle Hover brush from the active theme. |
-| `KitBrushPrimarySubtlePressed` | Primary Subtle Pressed brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitIconSizeLg` | Icon Size Lg theme metric. |
-| `KitIconSizeMd` | Icon Size Md theme metric. |
-| `KitIconSizeSm` | Icon Size Sm theme metric. |
-| `KitPaddingComfortable` | Padding Comfortable theme metric. |
-| `KitPaddingCompact` | Padding Compact theme metric. |
-| `KitPaddingDefault` | Padding Default theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusNone` | Radius None theme metric. |
-| `KitRadiusPill` | Radius Pill theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `KitShadow0` | Shadow0 theme metric. |
-| `KitShadow1` | Shadow1 theme metric. |
-| `KitShadow2` | Shadow2 theme metric. |
-| `KitShadow3` | Shadow3 theme metric. |
-| `KitShadow4` | Shadow4 theme metric. |
-| `RadioButton:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `RadioButton:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `RadioButton:pointer` | State selector maintained by the control; use it in styles to customize that state. |
-| `RadioButton:small` | State selector maintained by the control; use it in styles to customize that state. |
-| `RadioButton:touch` | State selector maintained by the control; use it in styles to customize that state. |
-| `RadioButton:width-compact` | State selector maintained by the control; use it in styles to customize that state. |
-| `RadioButton:width-expanded` | State selector maintained by the control; use it in styles to customize that state. |
-| `RadioButton:width-medium` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:outline`, `:subtle` | `Appearance` has this value. |
+| `:pointer` | The last input was a mouse or a pen. |
+| `:touch` | The last input was a finger. |
+| `:width-compact` | The window is 600 wide or less. |
+| `:width-expanded` | The window is wider than 1024. |
+| `:width-medium` | The window is between 600 and 1024 wide. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDisabledBackground` | Background of the indicator in `:disabled`, `:outline:disabled`, `:outline:disabled:checked` and 2 more states. |
+| `KitBrushDisabledForeground` | Text in `:disabled`; fill of the dot in `:outline:disabled`, `:subtle:disabled`. |
+| `KitBrushDisabledOutline` | Border of the indicator in `:disabled`, `:outline:disabled`, `:outline:disabled:checked` and 2 more states. |
+| `KitBrushFocusRing` | Border of the focus ring in `:focus-visible`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundOnAccent` | Fill of the dot. |
+| `KitBrushHover` | Background of the indicator in `:pointer:pointerover`, `:pointer:subtle:pointerover`. |
+| `KitBrushOutlineStrong` | Border of the indicator. |
+| `KitBrushPressed` | Background of the indicator in `:pressed`. |
+| `KitBrushPrimary` | Background of the indicator in `:checked`; border of the indicator in `:checked`, `:outline:checked`, `:pointer:outline:checked:pointerover` and 1 more states; fill of the dot in `:outline:checked`. |
+| `KitBrushPrimaryHover` | Background of the indicator in `:pointer:checked:pointerover`; border of the indicator in `:pointer:checked:pointerover`. |
+| `KitBrushPrimaryPressed` | Background of the indicator in `:checked:pressed`; border of the indicator in `:checked:pressed`. |
+| `KitBrushPrimarySubtle` | Background of the indicator in `:pointer:outline:checked:pointerover`, `:subtle:checked`. |
+| `KitBrushPrimarySubtleHover` | Background of the indicator in `:pointer:subtle:checked:pointerover`. |
+| `KitBrushPrimarySubtlePressed` | Background of the indicator in `:outline:checked:pressed`, `:subtle:checked:pressed`. |
+| `KitBrushPrimaryText` | Fill of the dot in `:subtle:checked`. |
+| `KitBrushSurfaceRaised` | Background of the indicator. |
+| `KitBrushSurfaceVariant` | Background of the indicator in `:subtle`. |
+| `KitBorderThin` | Border thickness of the indicator. |
+| `KitControlHeightLg` | Minimum height in `:large`. |
+| `KitControlHeightMd` | Minimum height. |
+| `KitControlHeightSm` | Minimum height in `:small`. |
+| `KitFontSizeLg` | Text size in `:large`. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size in `:small`. |
+| `KitTouchTargetMin` | Minimum height in `:touch`. |

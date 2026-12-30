@@ -3,16 +3,15 @@
 A compact count or status label used to annotate another element.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [Badge](/csharp/badge)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class Badge : ContentControl
 ```
 
-## Remarks
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [Badge](/csharp/badge)
 
-Set Count for a number, which is capped at MaxCount and hides itself at zero; set Content for anything else; or set IsDot for a plain indicator.
+<!-- inherits Avalonia.Controls.ContentControl -->
 
 ## Examples
 
@@ -23,47 +22,55 @@ using AvaloniaControls.Kit.Controls;
 var unread = new Badge { Count = 120, MaxCount = 99 };
 ```
 
+## Remarks
+
+Set `Count` for a number. It is capped at `MaxCount` and hidden at zero. Set the content for anything else, or `IsDot` for a dot.
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `Badge()` | Initializes a new instance of the `Badge` class. |
+| `Badge()` | Creates a content badge. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `IsInvisibleProperty` | `StyledProperty<bool>` | Identifies the `IsInvisible` property. |
+| `AppearanceProperty` | `StyledProperty<Appearance>` | Identifies the `Appearance` property. |
 | `CountFormatterProperty` | `StyledProperty<Func<int, string>?>` | Identifies the `CountFormatter` property. |
-| `IsDotProperty` | `StyledProperty<bool>` | Identifies the `IsDot` property. |
-| `VariantProperty` | `StyledProperty<BadgeVariant>` | Identifies the `Variant` property. |
 | `CountProperty` | `StyledProperty<int?>` | Identifies the `Count` property. |
+| `IsDotProperty` | `StyledProperty<bool>` | Identifies the `IsDot` property. |
+| `IsInvisibleProperty` | `StyledProperty<bool>` | Identifies the `IsInvisible` property. |
 | `MaxCountProperty` | `StyledProperty<int>` | Identifies the `MaxCount` property. |
 | `ShowZeroProperty` | `StyledProperty<bool>` | Identifies the `ShowZero` property. |
+| `VariantProperty` | `StyledProperty<BadgeVariant>` | Identifies the `Variant` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Count` | `int?` | Gets or sets a number to show. |
-| `CountFormatter` | `Func<int, string>?` | Gets or sets the optional formatter for counts, including values above MaxCount. The default is `null`. |
+| `Appearance` | [`Appearance`](/csharp/appearance) | How the `Variant` color is used: `Solid`, the default, fills the badge; `Subtle` tints it with the color in the text; and `Outline` draws a border and the text. A dot is always solid. |
+| `Count` | `int?` | Gets or sets a number to show. Above `MaxCount` it reads as `99+`; at zero the badge hides unless `ShowZero` is set. Takes precedence over `Content`. |
+| `CountFormatter` | `Func<int, string>?` | Optional formatter for counts, including values above MaxCount. |
 | `IsDot` | `bool` | Gets or sets whether this badge is rendered as a content-free status dot. |
-| `IsInvisible` | `bool` | Gets or sets whether the badge is hidden. Hiding it does not change its count. The default is `false`. |
-| `MaxCount` | `int` | Gets or sets the largest count shown exactly. The default is `99`. |
-| `ShowZero` | `bool` | Gets or sets whether a Count of zero is shown rather than hidden. |
-| `Variant` | `BadgeVariant` | Gets or sets the color treatment. |
+| `IsInvisible` | `bool` | Hides the badge without changing its count. |
+| `MaxCount` | `int` | Gets or sets the largest count shown exactly. Defaults to 99. |
+| `ShowZero` | `bool` | Gets or sets whether a `Count` of zero is shown rather than hidden. |
+| `Variant` | [`BadgeVariant`](/csharp/badge-variant) | Gets or sets the color treatment. Defaults to `Danger`. |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `FormatCount(int, int)` | The text a Count is shown as: the number, or the cap followed by a plus. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `FormatCount(int, int)` <span class="kit-access">static</span> | `string` | The text a `Count` is shown as: the number, or the cap followed by a plus. |
 
-## Inherited members
-
-From [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl): see the documentation for the members it declares.
+::: details Declarations
+```csharp
+public static string FormatCount(int count, int maxCount);
+```
+:::
 
 ## See also
 
 - [Badge component](/components/badge)
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

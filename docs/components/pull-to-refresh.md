@@ -2,10 +2,13 @@
 
 ## Overview
 
-`PullToRefresh` tracks a downward touch gesture and runs `RefreshCommand` after `Threshold` is
-crossed. Keep `IsRefreshing` true until the asynchronous refresh completes.
+Put it around a list, and people can pull the list down to load it again.
+
+There is no pull with a keyboard, and people with a mouse do not expect one, so offer a refresh button on a desktop.
 
 ## Examples
+
+### Basic use
 
 <Example example="pull-to-refresh" poster="/snapshots/fig-pull-to-refresh-light.png" posterDark="/snapshots/fig-pull-to-refresh-dark.png" :height="560" phoneOnly />
 
@@ -13,12 +16,10 @@ crossed. Keep `IsRefreshing` true until the asynchronous refresh completes.
 <kit:PullToRefresh RefreshCommand="{Binding RefreshCommand}">…</kit:PullToRefresh>
 ```
 
-`RequestRefresh()` checks the command and begins the same busy state as the gesture.
-`CompleteRefresh()` ends it. `RefreshCommandParameter`, `RefreshRequested`, `RefreshCompleted`, and
-their protected hooks make asynchronous orchestration explicit without requiring a gesture.
+`RefreshCommand` runs when people have pulled further than `Threshold`. While the list is
+scrolled down, a drag scrolls it as usual. The pull works at its top.
 
-The figure shows the content at rest and while `IsRefreshing` is true: the indicator sits above the
-content rather than over it, so the list stays readable while it updates.
+### Finishing
 
 ```csharp
 [RelayCommand]
@@ -29,18 +30,26 @@ private async Task RefreshAsync()
 }
 ```
 
+`IsRefreshing` turns on by itself when the pull starts the command. Set it to false when the work is done, also after an error.
+Until then the indicator stays above the content and another pull does nothing.
+
+## Usage notes
+
+- **To refresh from code**, for example from a button, call `RequestRefresh()`. It shows the same indicator.
+- `PullProgress` goes from 0 to 1 during the pull, for an indicator of your own.
+
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`PullToRefresh`](/csharp/pull-to-refresh) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
+| `Content` | `object?` | `null` | What is pulled down to refresh. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `IsRefreshing` | `bool` | `false` | Two-way flag indicating that refresh work is running. |
 | `PullProgress` | `double` | `0` | Read-only pull distance as a fraction of Threshold, clamped to 0–1. |
-| `RefreshCommand` | `ICommand?` | `null` | Command executed after a refresh request commits. |
+| `RefreshCommand` | `ICommand?` | `null` | Runs when people have pulled far enough, or when `RequestRefresh()` is called. |
 | `RefreshCommandParameter` | `object?` | `null` | Value passed to RefreshCommand. |
 | `Threshold` | `double` | `72` | Downward distance in device-independent pixels required to request refresh. |
 
@@ -62,12 +71,19 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|PulltoRefresh`. Entries written as `PulltoRefresh:state` are selector forms: append the pseudo-class to the type selector, such as `kit|PulltoRefresh:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|PullToRefresh`. A name with a colon is a state: add it to the type, as in `kit|PullToRefresh:pulling`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `PullToRefresh` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `PullToRefresh:pulling` | State selector maintained by the control; use it in styles to customize that state. |
-| `PullToRefresh:refreshing` | State selector maintained by the control; use it in styles to customize that state. |
+| `:pulling` | The content is pulled down. |
+| `:refreshing` | `IsRefreshing` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForegroundMuted` | Text of the prompt. |

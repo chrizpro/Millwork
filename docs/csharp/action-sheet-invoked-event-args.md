@@ -3,12 +3,15 @@
 Arguments raised when an action-sheet item is invoked.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [ActionSheetInvokedEventArgs](/csharp/action-sheet-invoked-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class ActionSheetInvokedEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [ActionSheetInvokedEventArgs](/csharp/action-sheet-invoked-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,13 +25,24 @@ control.ActionInvoked += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `ActionSheetInvokedEventArgs(ActionSheetItem)` | Arguments raised when an action-sheet item is invoked. |
+
+::: details Declarations
+```csharp
+public ActionSheetInvokedEventArgs(ActionSheetItem item);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Item` | `ActionSheetItem` | The invoked item. |
+| `Item` | [`ActionSheetItem`](/csharp/action-sheet-item) | The invoked item. |
 
+## See also
 
-## Used by
-
-- [`ActionSheet.ActionInvoked`](/csharp/action-sheet)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

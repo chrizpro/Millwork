@@ -3,43 +3,38 @@
 One box of a `OtpField`.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [OtpCell](/csharp/otp-cell)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
-public record OtpCell
+public sealed record OtpCell
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [OtpCell](/csharp/otp-cell)
+
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `OtpCell(string, bool, bool)` | One box of a `OtpField`. |
+
+::: details Declarations
+```csharp
+public OtpCell(string Text, bool IsActive, bool IsFilled);
+```
+:::
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Cells` | `IReadOnlyList<OtpCell>` | The boxes, as the template draws them. |
-| `DigitsOnly` | `bool` | Accepts digits alone, and asks the platform for its numeric keyboard. |
-| `HasError` | `bool` | Switches the boxes to their error appearance, for a code that was rejected. |
-| `IsActive` | `bool` |  |
-| `IsComplete` | `bool` | Whether every box is filled. |
-| `IsFilled` | `bool` |  |
-| `IsMasked` | `bool` | Shows a dot in place of each character. |
-| `Length` | `int` | How many characters the code has. |
-| `Text` | `string` |  |
-
-## Methods
-
-| Name | Returns | Description |
-| --- | --- | --- |
-| `ClearCode()` | `void` | Clears the code and, optionally, its error state without replacing bindings. |
-| `SetCode()` | `void` | Sets a pasted or restored code through the same sanitization path as user input. |
-| `TrySubmit()` | `bool` | Submits the current code when complete. |
-
-## Events
-
-| Name | Event data | Description |
-| --- | --- | --- |
-| `Completed` | `EventHandler?` | Raised when the last box is filled. |
-| `Submitted` | `EventHandler?` | Raised when `TrySubmit` accepts a complete code. |
-
+| `IsActive` | `bool` | Whether the next character typed lands here. |
+| `IsFilled` | `bool` | Whether the box holds a character. |
+| `Text` | `string` | What the box shows: the character, its mask, or nothing. |
 
 ## Used by
 
 - [`OtpField.Cells`](/csharp/otp-field)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

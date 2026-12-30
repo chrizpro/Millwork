@@ -2,22 +2,12 @@
 
 ## Overview
 
-A visual separator for groups of related content.
+A line between groups of content, across or down, with an optional label. If two groups only need to look separate, more
+space between them is often enough.
 
 ## Examples
 
-### Presentation and behavior options
-
-
-<Example example="divider-options" poster="/snapshots/fig-divider-options-light.png" posterDark="/snapshots/fig-divider-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```xml
-<kit:Divider Label="OR" LineThickness="2" LabelAlignment="Left" />
-```
-
-`LineThickness` applies to horizontal and vertical separators, including lines beside a label. `LabelAlignment` supports Left, Center, and Right on horizontal labeled dividers; Stretch uses the centered layout. Inherited `Background` is the line brush. Negative or non-finite thickness becomes zero.
-
-A horizontal or vertical rule between groups of related content.
+### Basic use
 
 ```xml
 <kit:Divider />
@@ -27,25 +17,32 @@ A horizontal or vertical rule between groups of related content.
 
 <Figure src="/snapshots/fig-divider-light.png" dark="/snapshots/fig-divider-dark.png" alt="Dividers between groups, with a label, vertical between actions, and as a date in a thread" />
 
-Use a divider between logical groups, not as a replacement for spacing: two groups that are simply
-far apart need margin, not a line.
+A vertical divider needs a height, or a parent that gives it one.
 
-### With a label
+### Label and thickness
 
-`Label` breaks a horizontal divider in the middle for a short piece of text: `OR` between two ways to
-sign in, or a day between two days of messages. It has no effect on a vertical divider.
+<Example example="divider-options" poster="/snapshots/fig-divider-options-light.png" posterDark="/snapshots/fig-divider-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```xml
+<kit:Divider Label="OR" LineThickness="2" LabelAlignment="Left" />
+```
+
+`Label` puts a short text in the line, such as *or* between two ways to sign in, or a date between messages.
+`LabelAlignment` puts it on the left, in the center or on the right. A vertical divider has no label.
+
+`Background` is the color of the line.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Divider`](/csharp/divider) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Label` | `string?` | `null` | Text in a break in the middle of a horizontal divider. |
-| `LabelAlignment` | `HorizontalAlignment` | `HorizontalAlignment.Center` | Positions the label at the left, center, or right of the line. |
-| `LineThickness` | `double` | `1d` | Thickness of the separator in device-independent pixels. |
+| `LabelAlignment` | `HorizontalAlignment` | `Center` | Positions the label at the left, center, or right of the line. |
+| `LineThickness` | `double` | `1` | Thickness of the separator in device-independent pixels. |
 | `Orientation` | `Orientation` | `Horizontal` | Horizontal stretches across its container; Vertical down it. |
 
 ### Methods
@@ -64,15 +61,21 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Divider`. Entries written as `Divider:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Divider:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|Divider`. A name with a colon is a state: add it to the type, as in `kit|Divider:has-label`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `Divider` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `Divider:has-label` | State selector maintained by the control; use it in styles to customize that state. |
-| `Divider:horizontal` | State selector maintained by the control; use it in styles to customize that state. |
-| `Divider:vertical` | State selector maintained by the control; use it in styles to customize that state. |
+| `:has-label` | `Label` is set. |
+| `:horizontal`, `:vertical` | `Orientation` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForegroundMuted` | Text of the label in `:has-label`. |
+| `KitBrushOutline` | Background. |
+| `KitFontSizeSm` | Text size of the label in `:has-label`. |

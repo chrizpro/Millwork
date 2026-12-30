@@ -59,6 +59,28 @@ Setting a brush directly affects that property on that instance. A control may d
 pressed, loading, or disabled states through separate template elements and tokens. For a complete
 color change across states, override the relevant token family.
 
+### The five box properties
+
+Every Kit control that has a box draws it from the standard Avalonia properties: `Background`,
+`BorderBrush`, `BorderThickness`, `CornerRadius` and `Padding`. They apply to the control's main
+surface:
+
+| Control | Main surface |
+| --- | --- |
+| A field, such as `TextField`, `Dropdown` or `DateTimeField` | The input box, not the label or the message under it |
+| An overlay, such as `Dialog`, `Sheet` or `NavigationDrawer` | The panel, not the scrim behind it |
+| Anything else | The whole control |
+
+```xml
+<kit:Card Variant="Filled" Background="#FFF4E5" CornerRadius="20" Padding="28" />
+```
+
+A variant or a size only chooses defaults, so your own value wins over it and stays when `Variant`
+changes. Hover, pressed, focused, selected and error states still show on top of your colors.
+
+`Divider`, `TimeField` and `DateTimeField` ignore `Padding`: a line has nothing to pad, and the
+pickers inside those two fields set their own spacing.
+
 ## Share styles with classes
 
 Put styles in the view that owns the controls, and opt into them with `Classes`:
@@ -90,10 +112,10 @@ The first two buttons share defaults. The third keeps its own appearance. Move t
 
 | Selector | Matches |
 | --- | --- |
-| `kit|Button` | Kit buttons within the style's scope |
-| `kit|Button.settings-action` | Kit buttons with that class |
-| `kit|Button.settings-action:disabled` | That class while disabled |
-| `kit|Button#SaveButton` | The Kit button named `SaveButton` |
+| `kit\|Button` | Kit buttons within the style's scope |
+| `kit\|Button.settings-action` | Kit buttons with that class |
+| `kit\|Button.settings-action:disabled` | That class while disabled |
+| `kit\|Button#SaveButton` | The Kit button named `SaveButton` |
 
 Use `kit:` in element names and `kit|` in selectors. `Classes` contains space-separated class names,
 without the selector's dot. Pseudo-classes such as `:disabled`, `:pointerover`, or Kit's `:loading`
@@ -274,16 +296,21 @@ Sparkline's appearance properties. Refer to each chart's API table for its suppo
 | Symptom | Check |
 | --- | --- |
 | A Kit control has no visual presentation | Register `KitTheme` and retain the base theme. |
-| A selector matches nothing | Use `kit|Button` for a Kit button; check its class/name and the style's scope. |
+| A selector matches nothing | Use `kit\|Button` for a Kit button; check its class/name and the style's scope. |
 | A setter loses to a property on the element | Local property values override style setters; remove the local value if the style should control it. |
+| A setter on a plain type selector, such as `kit\|Card`, loses to a variant | Add a class, such as `kit\|Card.promo`. Kit chooses variants with pseudo-classes, which outrank a selector that has only a type. |
 | A value changes only during hover or loading | Check pseudo-class styles and template elements for that state. |
 | Colors stay fixed when switching themes | Use `DynamicResource` and supply the appropriate Light/Dark token resources. |
 | A token override has no effect | Check its exact key, resource type, scope, and whether that control/property uses it. |
 | A custom theme removes the control's presentation | Retain Kit's theme with `BasedOn`, or supply a complete template. |
 
 Styles are resolved by property priority, state, scope, and declaration order. Adding another setter
-does not override a local value or necessarily override a state-specific style. Use Avalonia's
-DevTools to inspect the actual property value, matched styles, and resource scope.
+does not override a local value or necessarily override a state-specific style.
+
+To see which of these it is, open the [Inspector](/inspector/) and select the control. **Styles** lists every selector
+aimed at it and whether it matches, **Value sources** shows which setter won, and **Force state** holds a hover or
+pressed state still while you look. [Why does my style have no effect?](/inspector/problems#why-does-my-style-have-no-effect)
+goes through it step by step.
 
 Before sharing a style, check light/dark themes, keyboard focus, hover, pressed, disabled, and any
 loading or validation states the component supports. Template-part selectors are control-specific;

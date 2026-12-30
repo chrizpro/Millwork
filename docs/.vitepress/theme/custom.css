@@ -241,3 +241,141 @@
         gap: 4px;
     }
 }
+
+/* Class pages: which members to show, and where each comes from. */
+.kit-members {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin: 28px 0 0;
+    padding: 6px 14px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: var(--kit-radius-sm, 6px);
+    font-size: 14px;
+}
+
+.kit-members__label {
+    font-weight: 600;
+}
+
+.kit-members label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    cursor: pointer;
+}
+
+.kit-members input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--vp-c-brand-1);
+}
+
+@media (pointer: coarse) {
+    .kit-members label {
+        min-height: 44px;
+    }
+}
+
+.kit-from,
+.kit-access {
+    color: var(--vp-c-text-2);
+}
+
+.kit-access {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.vp-doc table[hidden],
+.vp-doc tr[hidden] {
+    display: none;
+}
+
+.vp-doc h2.kit-no-members::after {
+    content: "none declared here";
+    margin-left: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--vp-c-text-2);
+}
+
+/* Member tables. They fit the page, so that the description is never off to the side. */
+.kit-class-page .vp-doc table:not([hidden]),
+.kit-component-page .vp-doc h2#api ~ table:not([hidden]) {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.kit-class-page .vp-doc td,
+.kit-component-page .vp-doc h2#api ~ table td {
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.kit-class-page .vp-doc th:first-child:nth-last-child(3),
+.kit-class-page .vp-doc th:first-child:nth-last-child(3) + th {
+    width: 29%;
+}
+
+.kit-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) {
+    width: 24%;
+}
+
+.kit-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) + th {
+    width: 21%;
+}
+
+.kit-component-page .vp-doc h2#api ~ table th:first-child:nth-last-child(4) + th + th {
+    width: 14%;
+}
+
+/* On a phone each member is a block: its name, then its type and default, then what it does. */
+@media (max-width: 640px) {
+    .kit-class-page .vp-doc table:not([hidden]),
+    .kit-class-page .vp-doc table:not([hidden]) tbody,
+    .kit-component-page .vp-doc h2#api ~ table:not([hidden]),
+    .kit-component-page .vp-doc h2#api ~ table:not([hidden]) tbody {
+        display: block;
+    }
+
+    .kit-class-page .vp-doc table thead,
+    .kit-component-page .vp-doc h2#api ~ table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .kit-class-page .vp-doc table tr:not([hidden]),
+    .kit-component-page .vp-doc h2#api ~ table tr:not([hidden]) {
+        display: block;
+        padding: 12px 0;
+        background: none;
+        border: 0;
+        border-top: 1px solid var(--vp-c-divider);
+    }
+
+    .kit-class-page .vp-doc table td,
+    .kit-component-page .vp-doc h2#api ~ table td {
+        display: block;
+        padding: 2px 0;
+        border: 0;
+    }
+
+    .kit-class-page .vp-doc table td:first-child,
+    .kit-component-page .vp-doc h2#api ~ table td:first-child {
+        font-weight: 600;
+    }
+
+    .kit-component-page .vp-doc h2#api ~ table td:nth-child(3):nth-last-child(2)::before {
+        content: "Default: ";
+        color: var(--vp-c-text-2);
+    }
+}

@@ -2,16 +2,20 @@
 
 ## Overview
 
-A toast, also called a snackbar, is a short message that floats over the screen to say that something just happened: "Changes saved", "Message archived", "Conversation deleted · Undo". It goes away by itself. There are two ways to show one:
+A toast, also called a snackbar, is a short message that floats over the page to say that something just happened, such as
+"Changes saved". It goes away by itself.
 
-- **`ToastHost`** shows many messages, from anywhere in the app. You call `Show`, and it queues what does not fit and removes each toast after its time.
-- **`Alert` as a snackbar** is one message whose open state you own and can bind. It suits a view model that raises "archived" by setting a property.
+There are two ways to show one:
 
-Use a toast for an event. For a message that stays true on the screen until something changes, such as "This form has errors", use an inline [Alert](/components/alert).
+- `ToastHost` takes messages from anywhere in the app, and shows a few at a time.
+- An `Alert` with `Presentation="Snackbar"` is one message that you show and hide with a binding.
+
+For something that stays true until people act, such as "This form has errors", use an inline [Alert](/components/alert). A toast is
+easily missed, so do not use one for anything important.
 
 ## Examples
 
-### Many messages, from anywhere
+### Messages from anywhere
 
 <Example
   example="toast-host"
@@ -21,12 +25,16 @@ Use a toast for an event. For a message that stays true on the screen until some
   caption="Press the buttons quickly: three show at once and the rest take a place as one leaves."
   phoneOnly />
 
+Put one host over your page:
+
 ```xml
 <Panel>
     <views:InboxView />
     <kit:ToastHost x:Name="Toasts" />
 </Panel>
 ```
+
+Then call `Show()`:
 
 ```csharp
 Toasts.Show("Changes saved.", AlertSeverity.Success);
@@ -35,19 +43,11 @@ Toasts.Show("Conversation deleted.", AlertSeverity.Error,
     actionText: "Undo", action: () => Restore(conversation));
 ```
 
-`ToastHost` is the call-and-forget half: many messages, from anywhere, none of which the caller has to close.
+A toast stays for `Duration`, four seconds. The last argument of `Show()` is what the button does, and pressing it closes the toast.
+`MaxVisible` toasts show at a time, three by default, and the others wait.
 
-`Show` returns the toast, and `Dismiss` takes it away early. A duration of `TimeSpan.Zero` keeps a
-toast until it is dismissed, for a message that must be acknowledged. Pressing the action runs it and
-dismisses the toast.
-
-The host is a method call, not a binding, because a toast is an event rather than a state. Have the
-view call `Show` in response to something the view model raises.
-
-`CanShowToast` is the composition point for suppression or deduplication. `ToastQueued`,
-`ToastPresented`, and `ToastDismissed` expose the queue lifecycle; dismissal reports whether it
-timed out, its action ran, its close affordance was pressed, or the host was cleared. Derive and
-override `CreateToast` when a product needs its own `ToastItem` subtype.
+`Show()` returns the toast. Pass it to `Dismiss()` to remove it early, or to `Update()` to change its text. For a message that stays until people close it, use a duration of
+`TimeSpan.Zero`.
 
 ### One snackbar you bind
 
@@ -69,32 +69,35 @@ override `CreateToast` when a product needs its own `ToastItem` subtype.
 </kit:Alert>
 ```
 
+Bind `IsOpen`, or call `Open()`:
+
 ```csharp
 Archived.Open();
 ```
 
-A snackbar is an [`Alert`](/components/alert) at its quietest: an inverted bar, centered at the bottom of the space it is given, with the message on the left and one action on the right. Start it closed with `IsOpen="False"`, and open it by calling `Open()` or by binding `IsOpen` two-way to your view model. The `Severity` still shows, as a colored icon, but it no longer tints the bar, and an `Info` snackbar shows no icon at all. Snackbars are made for phones; on a wide screen, an inline alert or a dialog usually fits better. `IsFullWidth` stretches the bar across the space, up to `MaxWidth`, which is 560 by default.
+`AutoHideDuration` is how long it stays. Without it, the snackbar stays until it is closed. `ActionText` and `ActionCommand` add a
+button. Using it also closes the snackbar, unless you set `DismissOnAction="False"`. For a control of your own in its place, use `ActionContent`.
 
-Reach for the host when messages come from many places or can arrive faster than people read them. Reach for a bound snackbar when one screen has one message and a view model decides when it shows.
+The time stops while the pointer is over the snackbar, while focus is inside it, and while the window is in the background.
+`PauseOnPointerOver`, `PauseOnFocus` and `PauseWhenWindowInactive` turn that off. `RestartAutoHide()` starts it again.
 
-**The action.** `ActionText` adds a button, and `ActionCommand` with `ActionCommandParameter` runs when it is used. `InvokeAction()` checks `CanExecute`, passes the parameter, raises `ActionInvoked` and, by default, closes the alert with the reason `Action`. Set `DismissOnAction="False"` when the result arrives later. `ActionContent` replaces the built-in button with any control; it owns its own interactions, and calling `InvokeAction()` from it uses the standard behavior.
-
-**Closing by itself.** `AutoHideDuration` is how long the message stays, such as `0:0:5` for five seconds. Zero, the default, leaves it open until closed. The timer waits while the pointer is over the snackbar (`PauseOnPointerOver`), while focus is inside it (`PauseOnFocus`) and while the window is in the background (`PauseWhenWindowInactive`), all on by default. `ResumeHideDuration` replaces the time that was left after a pause when it is greater than zero. `RestartAutoHide()` starts the interval again, `PauseAutoHide()` and `ResumeAutoHide()` pause it by hand, and changing the content or calling `Open()` on an open snackbar restarts it. A timeout that `Closing` cancels does not retry on its own.
-
-**Escape.** `CloseOnEscape` is true by default and lets Escape close a snackbar, a closable alert or one with an `AutoHideDuration`.
-
-`Opening`, `Opened`, `Closing` and `Closed` report the open state, and `Closing` can cancel it. Its arguments carry a `Reason`: `Programmatic`, `Timeout`, `Action`, `EscapeKey` or `CloseButton`.
+To know why it closed, read `Reason` in the arguments of `Closing`: `Programmatic`, `Timeout`, `Action`, `EscapeKey` or
+`CloseButton`.
 
 ## Usage notes
 
+- **To leave out some messages**, such as the same one twice, set `CanShowToast`.
+- **To know that a toast has gone**, handle `ToastDismissed`. It also says why.
+- `IsFullWidth` makes a snackbar as wide as the page, up to its `MaxWidth` of 560.
+
 ### Not in this version
 
-Enter and exit animation, swipe to dismiss, and a safe-area inset: on a phone with a home indicator,
-give the host a bottom margin for now.
+Toasts do not slide in or out, and cannot be swiped away. On a phone with a bar at the bottom of the screen, give the host a
+bottom margin.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`ToastHost`](/csharp/toast-host) and [`Alert`](/csharp/alert) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -102,17 +105,17 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- | --- |
 | `Alert.ActionCommand` | `ICommand?` | `null` | Command run by the action. |
 | `Alert.ActionText` | `string?` | `null` | Caption of the built-in action button. |
-| `Alert.AutoHideDuration` | `TimeSpan` | `00:00:00` | How long it stays. Zero leaves it open until closed. |
+| `Alert.AutoHideDuration` | `TimeSpan` | `0` | How long it stays. Zero leaves it open until closed. |
 | `Alert.CloseOnEscape` | `bool` | `true` | Lets Escape close it. |
 | `Alert.DismissOnAction` | `bool` | `true` | Whether using the action closes the snackbar. |
 | `Alert.IsFullWidth` | `bool` | `false` | Stretches across the available width, up to `MaxWidth`. |
 | `Alert.IsOpen` | `bool` | `true` | Whether the snackbar is shown. Binds two-way. |
 | `Alert.PauseOnPointerOver`, `PauseOnFocus`, `PauseWhenWindowInactive` | `bool` | `true` | Pause the timer while the pointer is over it, focus is in it, or the window is in the background. |
 | `Alert.Presentation` | [`AlertPresentation`](/csharp/alert-presentation) | `Inline` | Set to `Snackbar` for a floating bar. |
-| `CanShowToast` | `Func<`[`ToastItem`](/csharp/toast-item)`, bool>?` | `null` | Composable suppression or deduplication policy. |
-| `Duration` | `TimeSpan` | `4s` | How long a toast stays when Show is not given a duration. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `CanShowToast` | `Func<`[`ToastItem`](/csharp/toast-item)`, bool>?` | `null` | Decides whether a toast is shown. Use it to leave out a message that is already on the screen. |
+| `Duration` | `TimeSpan` | `4 s` | How long a toast stays when Show is not given a duration. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `MaxVisible` | `int` | `3` | How many toasts show at once. The rest queue. |
 | `PauseOnPointerOver` | `bool` | `true` | Keeps hovered messages available; leaving resumes their remaining lifetime. |
 | `PendingCount` | `int` | `—` | How many toasts are waiting for room. |
@@ -146,11 +149,28 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|ToastandSnackbar`. Entries written as `ToastandSnackbar:state` are selector forms: append the pseudo-class to the type selector, such as `kit|ToastandSnackbar:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|ToastHost`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
-| Token or style target | Purpose |
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
 | --- | --- |
-| `ToastHost` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
+| `ToastItem:error`, `ToastItem:info`, `ToastItem:success`, `ToastItem:warning` | `Severity` has this value. |
+| `ToastItem:has-action` | The toast has an action. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Background of the stripe in `ToastItem:error`. |
+| `KitBrushForeground` | Background of `ToastItem`. |
+| `KitBrushPrimary` | Background of the stripe in `ToastItem`. |
+| `KitBrushSuccess` | Background of the stripe in `ToastItem:success`. |
+| `KitBrushSurface` | Text of `ToastItem`. |
+| `KitBrushWarning` | Background of the stripe in `ToastItem:warning`. |
+| `KitRadiusMd` | Corners of `ToastItem`. |
+| `KitShadow3` | Shadow of the frame in `ToastItem`. |

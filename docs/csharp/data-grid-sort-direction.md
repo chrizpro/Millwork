@@ -3,22 +3,27 @@
 Sort state of a `DataGridColumn`.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [DataGridSortDirection](/csharp/data-grid-sort-direction)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum DataGridSortDirection
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [DataGridSortDirection](/csharp/data-grid-sort-direction)
 
 ## Examples
 
 ```csharp
 using AvaloniaControls.Kit.Controls;
 
-var control = new DataGrid { SortDirection = DataGridSortDirection.None };
+var grid = new DataGrid();
+var name = new DataGridColumn { Header = "Name" };
+grid.Columns.Add(name);
+
+grid.Sort(name, DataGridSortDirection.Descending);
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -31,3 +36,9 @@ var control = new DataGrid { SortDirection = DataGridSortDirection.None };
 - [`DataGrid.SortDirection`](/csharp/data-grid)
 - [`DataGridColumn.SortDirection`](/csharp/data-grid-column)
 - [`DataGridGroupDescriptor.SortDirection`](/csharp/data-grid-group-descriptor)
+- [`DataGridQuerySort.Direction`](/csharp/data-grid-query-sort)
+- [`DataGridSortDescriptor.Direction`](/csharp/data-grid-sort-descriptor)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

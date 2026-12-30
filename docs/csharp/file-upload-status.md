@@ -3,22 +3,23 @@
 Where a `FileUploadEntry` is in its upload.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [FileUploadStatus](/csharp/file-upload-status)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum FileUploadStatus
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [FileUploadStatus](/csharp/file-upload-status)
 
 ## Examples
 
 ```csharp
 using AvaloniaControls.Kit.Controls;
 
-var control = new FileUploadEntry { Status = FileUploadStatus.Pending };
+var entry = new FileUploadEntry("report.pdf", 48_000) { Status = FileUploadStatus.Uploading, Progress = 40 };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -30,3 +31,7 @@ var control = new FileUploadEntry { Status = FileUploadStatus.Pending };
 ## Used by
 
 - [`FileUploadEntry.Status`](/csharp/file-upload-entry)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

@@ -2,14 +2,18 @@
 
 ## Overview
 
-`ContextMenu` opens at the user's point of intent; `MenuFlyout` opens from an explicit button or
-flyout host. Both use the same `MenuItem`, including icons, shortcuts, check/radio state, submenus
-and destructive styling.
+A menu. `ContextMenu` opens where people right-click, or press and hold on a touch screen. `MenuFlyout` opens from a button. Both
+hold `MenuItem`s.
+
+People do not see that something has a context menu, so offer its actions somewhere else too. On a phone, an
+[Action Sheet](/components/action-sheet) is easier to use.
 
 ## Examples
 
+### Basic use
+
 ```xml
-<Border ContextMenuOpening="OnOpening">
+<Border>
   <Border.ContextMenu>
     <kit:ContextMenu>
       <kit:MenuItem Header="Copy" Icon="⧉" InputGesture="Ctrl+C"
@@ -24,37 +28,55 @@ and destructive styling.
 
 <Example example="context-menu" poster="/snapshots/fig-context-menu-light.png" posterDark="/snapshots/fig-context-menu-dark.png" :height="480" caption="Right-click or press and hold the surface in the live example." />
 
-A header of `-` is rendered as a separator. Nest `MenuItem` values for a submenu. All normal
-Avalonia menu properties remain available: `Command`, `CommandParameter`, `Icon`, `InputGesture`,
-`ToggleType`, `GroupName`, `IsChecked` and `StaysOpenOnClick`.
+A header of `-` is a line between items. `IsDestructive` makes an item red. `InputGesture` only shows the shortcut. To make it work, add a
+`KeyBinding` to the window.
 
-`ContextMenu`, `MenuFlyout`, their presenter, and `MenuItem` derive from Avalonia's corresponding
-classes. That preserves keyboard navigation, placement, opening/closing events and data-driven
-`ItemsSource` composition while leaving every template replaceable.
+### From a button
+
+```xml
+<kit:Button Content="More">
+  <kit:Button.Flyout>
+    <kit:MenuFlyout Placement="BottomEdgeAlignedLeft">
+      <kit:MenuItem Header="Rename" Command="{Binding RenameCommand}" />
+      <kit:MenuItem Header="Move to">
+        <kit:MenuItem Header="Archive" Command="{Binding ArchiveCommand}" />
+      </kit:MenuItem>
+    </kit:MenuFlyout>
+  </kit:Button.Flyout>
+</kit:Button>
+```
+
+A `MenuItem` inside another makes a submenu.
+
+## Usage notes
+
+- **For an item that can be on or off**, set `ToggleType` and bind `IsChecked`. With a `GroupName`, only one item of the group is on.
+- **To keep the menu open after a press**, set `StaysOpenOnClick="True"`.
+- **To create the items from a list**, set `ItemsSource`.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`ContextMenu`](/csharp/context-menu), [`MenuFlyout`](/csharp/menu-flyout) and [`MenuItem`](/csharp/menu-item) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
-| `MenuFlyout.ItemsSource` | `IEnumerable?` | `null` | Data items used to build the menu. |
-| `MenuFlyout.ItemTemplate` | `IDataTemplate?` | `null` | Template used to present menu items. |
-| `MenuItem.Command` | `ICommand?` | `null` | Action executed when the menu item is invoked. |
-| `MenuItem.CommandParameter` | `object?` | `null` | Value passed to Command when the action runs. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection of menu items. Use it instead of writing them in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MenuFlyout.ItemsSource` | `IEnumerable?` | `null` | Data items used to build the menu. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuFlyout](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuFlyout))</span> |
+| `MenuFlyout.ItemTemplate` | `IDataTemplate?` | `null` | Template used to present menu items. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuFlyout](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuFlyout))</span> |
+| `MenuItem.Command` | `ICommand?` | `null` | Action executed when the menu item is invoked. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
+| `MenuItem.CommandParameter` | `object?` | `null` | Value passed to Command when the action runs. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
 | `MenuItem.GestureText` | `string?` | `—` | InputGesture as the menu writes it, such as Ctrl+S. |
-| `MenuItem.IsChecked` | `bool` | `false` | Current checked state of a selectable menu item. |
+| `MenuItem.IsChecked` | `bool` | `false` | Current checked state of a selectable menu item. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
 | `MenuItem.IsDestructive` | `bool` | `false` | Marks an entry that deletes or cannot be undone. |
-| `MenuItem.ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `MenuItem.ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
-| `MenuItem.SelectedIndex` | `int` | `—` | Inherited from SelectingItemsControl. |
-| `MenuItem.SelectedItem` | `object?` | `—` | Inherited from SelectingItemsControl. |
-| `SelectedIndex` | `int` | `—` | Inherited from SelectingItemsControl. |
-| `SelectedItem` | `object?` | `—` | Inherited from SelectingItemsControl. |
+| `MenuItem.ItemsSource` | `IEnumerable?` | `null` | The collection of items in the submenu. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MenuItem.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MenuItem.SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `MenuItem.SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Methods
 
@@ -66,34 +88,47 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
-| `MenuItem.Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. |
-| `MenuItem.SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `MenuItem.Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.MenuItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_MenuItem))</span> |
+| `MenuItem.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|ContextMenuandMenuFlyout`. Entries written as `ContextMenuandMenuFlyout:state` are selector forms: append the pseudo-class to the type selector, such as `kit|ContextMenuandMenuFlyout:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|ContextMenu`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `ContextMenu`, `MenuFlyoutPresenter`, `MenuItem` | Style these visual controls or replace their control themes. MenuFlyout uses MenuFlyoutPresenter to display its items. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushHover` | Hover brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushPopupBackground` | Popup Background brush from the active theme. |
-| `KitBrushPopupBorder` | Popup Border brush from the active theme. |
-| `KitBrushPressed` | Pressed brush from the active theme. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `KitShadow3` | Shadow3 theme metric. |
-| `MenuItem:destructive` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `MenuItem:destructive` | `IsDestructive` is true. |
+| `MenuItem:open` | Its submenu is open. |
+| `MenuItem:separator` | It is a separator line, written as a header of `-`. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDangerText` | Text of `MenuItem:destructive`. |
+| `KitBrushDisabledForeground` | Text of `MenuItem:disabled`. |
+| `KitBrushForeground` | Text of `MenuItem`. |
+| `KitBrushForegroundMuted` | Line of the chevron in `MenuItem`. |
+| `KitBrushForegroundSubtle` | Text of the gesture text in `MenuItem`. |
+| `KitBrushHover` | Background of the layout root in `MenuItem:selected`, `MenuItem:open`. |
+| `KitBrushOutline` | Background of the frame in `MenuItem:separator`. |
+| `KitBrushPopupBackground` | Background of `ContextMenu`; background of `MenuFlyoutPresenter`; background of the frame in `MenuItem`. |
+| `KitBrushPopupBorder` | Border of `ContextMenu`; border of `MenuFlyoutPresenter`; border of the frame in `MenuItem`. |
+| `KitBrushPressed` | Background of the layout root in `MenuItem:pressed`. |
+| `KitBorderThin` | Border thickness of `ContextMenu`; border thickness of `MenuFlyoutPresenter`; border thickness of the frame in `MenuItem`. |
+| `KitFontSizeMd` | Text size of `MenuItem`. |
+| `KitFontSizeSm` | Text size of the gesture text in `MenuItem`. |
+| `KitRadiusMd` | Corners of `ContextMenu`; corners of `MenuFlyoutPresenter`; corners of the frame in `MenuItem`. |
+| `KitRadiusSm` | Corners of `MenuItem`. |
+| `KitShadow3` | Shadow of the frame in `ContextMenu`; shadow of the frame in `MenuFlyoutPresenter`; shadow of the frame in `MenuItem`. |

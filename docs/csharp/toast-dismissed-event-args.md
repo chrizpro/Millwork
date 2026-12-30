@@ -3,12 +3,15 @@
 Arguments raised after a toast is dismissed.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ToastEventArgs](/csharp/toast-event-args) → [ToastDismissedEventArgs](/csharp/toast-dismissed-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class ToastDismissedEventArgs : ToastEventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [ToastEventArgs](/csharp/toast-event-args) → [ToastDismissedEventArgs](/csharp/toast-dismissed-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,13 +25,25 @@ control.ToastDismissed += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `ToastDismissedEventArgs(ToastItem, ToastDismissReason)` | Arguments raised after a toast is dismissed. |
+
+::: details Declarations
+```csharp
+public ToastDismissedEventArgs(ToastItem toast, ToastDismissReason reason);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Reason` | `ToastDismissReason` | Why the toast was removed. |
+| `Reason` | [`ToastDismissReason`](/csharp/toast-dismiss-reason) | Why the toast was removed. |
+| `Toast` | [`ToastItem`](/csharp/toast-item) | The affected toast. <span class="kit-from">(Inherited from [ToastEventArgs](/csharp/toast-event-args))</span> |
 
+## See also
 
-## Used by
-
-- [`ToastHost.ToastDismissed`](/csharp/toast-host)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

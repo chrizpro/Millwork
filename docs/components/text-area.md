@@ -2,9 +2,12 @@
 
 ## Overview
 
-A multiline field for notes, descriptions, and longer-form input.
+A field for text of several lines, such as a note or a description. For formatted text, use a
+[Rich Text Editor](/components/rich-text-editor).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:TextArea Label="Release notes" Text="{Binding Notes}" HelperText="Visible to your team" />
@@ -12,7 +15,7 @@ A multiline field for notes, descriptions, and longer-form input.
 
 <Example example="text-area" poster="/snapshots/fig-text-area-light.png" posterDark="/snapshots/fig-text-area-dark.png" :height="360" caption="TextArea keeps Avalonia's native multiline editing, selection, and input-method behavior." />
 
-`TextArea` inherits field labels, supporting/error text, filled/outlined variants, and sizing from `TextField`, while enabling multiline input.
+### Look and errors
 
 ```xml
 <!-- Filled, with a watermark and no label text above it. -->
@@ -22,80 +25,105 @@ A multiline field for notes, descriptions, and longer-form input.
 <kit:TextArea Label="Description" Text="{Binding Description}" ErrorText="{Binding DescriptionError}" />
 ```
 
-Enter inserts a newline. Unlike `TextField`, a text area never submits on Enter.
+Label, helper text, errors, sizes, variants and the character count work as in a [Text Field](/components/text-field).
 
-### More options
+## Usage notes
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+- <kbd>Enter</kbd> starts a new line, so a text area is not submitted with it.
+- **To let it grow with the text**, set `AutoSize="True"`. It starts at `MinRows` lines and scrolls after `MaxRows`. Otherwise, give
+  it a `Height` that shows how much text you expect.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`TextArea`](/csharp/text-area) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ErrorText` | `string?` | `null` | Validation text which replaces HelperText. |
-| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. |
-| `IsClearable` | `bool` | `false` | Shows a clear action while text is present. |
-| `Label` | `string?` | `null` | Caption displayed above the entry surface. |
-| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. |
-| `SubmitOnEnter` | `bool` | `false` | Whether Enter invokes Submit instead of being ignored. |
-| `Text` | `string?` | `null` | Inherited from TextBox. |
-| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined or filled treatment. |
+| `AutoSize` | `bool` | `false` | Grows with the text, from `MinRows` to `MaxRows` lines, and scrolls after that. Off, the area keeps the height it is given. |
+| `CharacterCountText` | `string` | — | The counter text, such as "17 / 80". <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ErrorText` | `string?` | `null` | Validation text which replaces HelperText. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `IsClearable` | `bool` | `false` | Shows a clear action while text is present. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `IsRequired` | `bool` | `false` | Shows a required marker. Use Form validation to enforce required input. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Label` | `string?` | `null` | Caption displayed above the entry surface. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `LeadingContent` | `object?` | `null` | Content before the editor, such as a search icon or currency symbol. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `LeadingContentTemplate` | `IDataTemplate?` | `null` | How the content at the start is drawn. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `MaxRows` | `int` | `10` | Most lines shown while `AutoSize` is on, before the text scrolls. Ten by default. |
+| `MinRows` | `int` | `3` | Fewest lines shown while `AutoSize` is on. Three by default. |
+| `RequiredMarker` | `string` | `"*"` | The mark after the label of a required field. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ReserveHelperSpace` | `bool` | `false` | Retains a supporting-text row to prevent validation layout jumps. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `ShowCharacterCount` | `bool` | `false` | Shows the length against `MaxLength` under the field. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `SubmitOnEnter` | `bool` | `false` | Whether Enter invokes Submit instead of being ignored. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Text` | `string?` | `null` | The text in the field. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TrailingContent` | `object?` | `null` | Content after the editor. Action controls retain their own keyboard focus. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `TrailingContentTemplate` | `IDataTemplate?` | `null` | How the content at the end is drawn. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined or filled treatment. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `ClearText()` | `bool` | Clears the current text. |
-| `SetText(string? text)` | `void` | Replaces the text without replacing an existing binding. |
-| `Submit()` | `bool` | Commits the current text as an intent. Returns false when disabled or read-only. |
+| `ClearText()` | `bool` | Clears the current text. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `SetText(string? text)` | `void` | Replaces the text without replacing an existing binding. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Submit()` | `bool` | Commits the current text as an intent. Returns false when disabled or read-only. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. |
-| `Submitted` | `EventArgs` | Raised when Submit is invoked. |
-| `TextChanged` | `TextChangedEventArgs` | Inherited from TextBox. |
+| `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `Submitted` | `EventArgs` | Raised when Submit is invoked. <span class="kit-from">(Inherited from [TextField](/csharp/text-field))</span> |
+| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|TextArea`. Entries written as `TextArea:state` are selector forms: append the pseudo-class to the type selector, such as `kit|TextArea:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|TextArea`. A name with a colon is a state: add it to the type, as in `kit|TextArea:clearable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `TextArea` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `TextArea:clearable` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:error` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:field-filled` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:field-outlined` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:has-helper` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:has-label` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:has-text` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:multiline` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextArea:small` | State selector maintained by the control; use it in styles to customize that state. |
+| `:clearable` | `IsClearable` is true and there is something to clear. |
+| `:error` | `ErrorText` is set. |
+| `:field-filled`, `:field-flushed`, `:field-outlined` | `Variant` has this value. |
+| `:has-helper` | `HelperText` or `ErrorText` is set. |
+| `:has-label` | `Label` is set. |
+| `:has-text` | `Text` is set. |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:multiline` | Always. It tells a text area from a text field. |
+| `:over-limit` | The text is as long as `MaxLength` allows. |
+| `:password` | `IsPassword` is true. |
+| `:reveal-button` | It is a password field and `ShowRevealButton` is true. |
+| `:revealed` | It is a password field and the password is shown. |
+| `:show-count` | `ShowCharacterCount` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
+| `KitBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
+| `KitBrushDisabledForeground` | Text in `:disabled`. |
+| `KitBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the label. |
+| `KitBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
+| `KitBrushOutline` | Border. |
+| `KitBrushOutlineStrong` | Border in `:field-flushed`. |
+| `KitBrushPrimaryText` | Text of the reveal button. |
+| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
+| `KitBorderThin` | Border thickness. |
+| `KitControlHeightLg` | Minimum height in `:large`. |
+| `KitControlHeightMd` | Minimum height. |
+| `KitControlHeightSm` | Minimum height in `:small`. |
+| `KitFontSizeLg` | Text size in `:large`. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
+| `KitRadiusMd` | Corners. |

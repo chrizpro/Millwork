@@ -2,13 +2,14 @@
 
 How strongly a control is colored, independent of which color it is.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`
-**Assembly:** `AvaloniaControls.Kit`
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [Appearance](/csharp/appearance)
+**Namespace:** `AvaloniaControls.Kit.Controls`  
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum Appearance
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [Appearance](/csharp/appearance)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new CheckBox { Appearance = Appearance.Subtle };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -28,7 +29,11 @@ var control = new CheckBox { Appearance = Appearance.Subtle };
 
 ## Used by
 
-- [`CheckBox.Appearance`](/csharp/check-box)
-- [`RadioButton.Appearance`](/csharp/radio-button)
 - [`Alert.Appearance`](/csharp/alert)
 - [`Badge.Appearance`](/csharp/badge)
+- [`CheckBox.Appearance`](/csharp/check-box)
+- [`RadioButton.Appearance`](/csharp/radio-button)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

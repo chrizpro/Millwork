@@ -2,11 +2,14 @@
 
 ## Overview
 
-`Carousel` shows full-width pages one at a time. People move between them by swiping or dragging, by
-pressing a dot, or, if you turn them on, with previous and next arrows. It can also move on its own.
-Onboarding, image galleries, product highlights and card carousels are all this.
+Full-width pages, one at a time. People swipe or drag, press a dot, or use arrows if you turn them on. It suits an
+introduction to an app, photos and product highlights.
+
+People often miss what is on the later pages, so do not put anything there that they must see.
 
 ## Examples
+
+### Basic use
 
 <Example
   example="carousel"
@@ -23,13 +26,7 @@ Onboarding, image galleries, product highlights and card carousels are all this.
 </kit:Carousel>
 ```
 
-`Carousel` derives from Avalonia's own `Carousel`, so items, selection, the slide transition and
-`Next()` / `Previous()` are the framework's. What it adds is the swipe, the dots, the arrows and
-automatic movement.
-
-For explicit intent, `MoveTo`, `MoveNext`, and `MovePrevious` return whether a move committed.
-`IsLooping` wraps those methods and swipe navigation at either end. `CanSelectIndex` is the
-composable guard; `PageChanged` and `OnPageChanged` are the observation and inheritance routes.
+`SelectedIndex` binds two-way. To create pages from a collection, set `ItemsSource` and `ItemTemplate`.
 
 ### Arrows
 
@@ -39,12 +36,10 @@ composable guard; `PageChanged` and `OnPageChanged` are the observation and inhe
 </kit:Carousel>
 ```
 
-`ShowArrows` draws a previous and a next button over the pages. Swiping and the dots work either way;
-the arrows are for people on a mouse or keyboard who expect something to press. Without
-`IsLooping`, each arrow disables itself at its end. The arrows sit on top of the pages, so leave
-about 44px of padding down each side of a page that has text near its edges.
+`ShowArrows` draws a button at each side, for people with a mouse. Each arrow disables itself at the first or last page, unless
+`IsLooping` is on. The arrows lie over the page, so keep about 44 pixels free at the sides.
 
-### Automatic movement
+### Moving by itself
 
 ```xml
 <kit:Carousel AutoPlay="True" AutoPlayInterval="0:0:5" IsPaused="{Binding Paused}">
@@ -52,47 +47,47 @@ about 44px of padding down each side of a page that has text near its edges.
 </kit:Carousel>
 ```
 
-With `AutoPlay`, the carousel moves to the next page every `AutoPlayInterval` and wraps from the last
-page to the first. It waits while the pointer is over it, focus is inside it or a finger is down, so a
-page is never taken away mid-read, and a page someone chooses stays for a full interval. A small pause
-button appears beside the dots; `IsPaused` is the same switch, two-way, so you can read or set it.
-Automatic movement does not run at all when `KitPreferences.ReduceMotion` is on.
+`AutoPlay` shows each page for `AutoPlayInterval` and then starts again from the first. It waits while the pointer is over it, while focus
+is inside it and while a finger is down. A small button beside the dots pauses it, and `IsPaused` does the same from your
+view model.
 
-Motion that people cannot stop is an accessibility problem, so keep the pause button, and think twice
-before autoplaying content people need to read.
+It does not move when people have asked for less motion (`KitPreferences.ReduceMotion`). Avoid it for text that people need to
+read.
 
-### PageIndicator
-
-The dots are a control of their own, for when the pages are something else: bind `Count` and
-`SelectedIndex` and place it wherever the design wants it. Pressing a dot selects its page.
+### The dots
 
 ```xml
 <kit:PageIndicator Count="4" SelectedIndex="{Binding Step}" />
 ```
 
-### More options
+The dots are a control of their own, the [Page Indicator](/components/page-indicator). `IndicatorMode` changes them to text or a progress track, and `ShowIndicator="False"`
+removes them.
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+## Usage notes
+
+- **To keep people on a page**, for example until they accept the terms, set `CanSelectIndex`.
+- **From code**, `MoveNext()`, `MovePrevious()` and `MoveTo()` return false when the page did not change.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Carousel`](/csharp/carousel) and [`PageIndicator`](/csharp/page-indicator) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `AutoPlay` | `bool` | `false` | Moves to the next page on a timer, wrapping at the end. Waits while hovered, focused or pressed, and is off under reduced motion. |
-| `AutoPlayInterval` | `TimeSpan` | `00:00:05` | Time each page is shown. At least 200 milliseconds. |
-| `CanSelectIndex` | `Func<int, bool>?` | `null` | Composable policy for swipe and imperative page selection. |
+| `AutoPlayInterval` | `TimeSpan` | `5 s` | Time each page is shown. At least 200 milliseconds. |
+| `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which pages people can go to. |
+| `IndicatorMode` | [`PageIndicatorMode`](/csharp/page-indicator-mode) | `Dots` | Presentation used by the page indicator. |
 | `IsLooping` | `bool` | `false` | Wraps swipe and MoveNext/MovePrevious at either end. |
 | `IsPaused` | `bool` | `false` | Holds automatic movement still. Two-way; the pause button toggles it. |
 | `IsPlaying` | `bool` | `—` | True while the timer is actually advancing pages. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `PageIndicator.Count` | `int` | `0` | How many dots. |
-| `SelectedIndex` | `int` | `0` | Inherited from Carousel, along with ItemsSource, PageTransition, Next() and Previous(). |
-| `SelectedItem` | `object?` | `—` | Inherited from SelectingItemsControl. |
+| `SelectedIndex` | `int` | `0` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `ShowArrows` | `bool` | `false` | Shows previous and next buttons over the pages. |
 | `ShowIndicator` | `bool` | `true` | Whether the row of dots is shown. |
 
@@ -101,8 +96,8 @@ Component members and the commonly used inherited members are listed below. Stan
 | Method | Returns | Description |
 | --- | --- | --- |
 | `AdvanceAutoPlay()` | `bool` | Moves one page forward the way a timer tick does, wrapping at the end. |
-| `MoveNext()` | `bool` | Moves one page, respecting IsLooping. |
-| `MovePrevious()` | `bool` | Moves one page, respecting IsLooping. |
+| `MoveNext()` | `bool` | Moves forward, wrapping when `IsLooping` is true. |
+| `MovePrevious()` | `bool` | Moves backward, wrapping when `IsLooping` is true. |
 | `MoveTo(int index)` | `bool` | Moves to an allowed page. |
 | `PageIndicator.SelectIndex(int index)` | `bool` | Selects an allowed dot and preserves its binding. |
 
@@ -111,18 +106,32 @@ Component members and the commonly used inherited members are listed below. Stan
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `PageChanged` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | The current page changed. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `PageIndicator.SelectionCommitted` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | A pointer or method selected a dot. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Carousel`. Entries written as `Carousel:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Carousel:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Carousel`. A name with a colon is a state: add it to the type, as in `kit|Carousel:arrows`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
-| Token or style target | Purpose |
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
 | --- | --- |
-| `Carousel` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
+| `:arrows` | `ShowArrows` is true. |
+| `:autoplay` | `AutoPlay` is true. |
+| `:paused` | `IsPaused` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForeground` | Text of the carousel arrow. |
+| `KitBrushForegroundMuted` | Text of the carousel playpause. |
+| `KitBrushOutline` | Border of the carousel arrow. |
+| `KitBrushSurfaceRaised` | Background of the carousel arrow. |

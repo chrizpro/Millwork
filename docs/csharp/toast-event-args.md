@@ -3,12 +3,16 @@
 Arguments for toast host lifecycle events.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [ToastEventArgs](/csharp/toast-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class ToastEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [ToastEventArgs](/csharp/toast-event-args)  
+**Derived:** [ToastDismissedEventArgs](/csharp/toast-dismissed-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,14 +26,24 @@ control.ToastQueued += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `ToastEventArgs(ToastItem)` | Arguments for toast host lifecycle events. |
+
+::: details Declarations
+```csharp
+public ToastEventArgs(ToastItem toast);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Toast` | `ToastItem` | The affected toast. |
+| `Toast` | [`ToastItem`](/csharp/toast-item) | The affected toast. |
 
+## See also
 
-## Used by
-
-- [`ToastHost.ToastQueued`](/csharp/toast-host)
-- [`ToastHost.ToastPresented`](/csharp/toast-host)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

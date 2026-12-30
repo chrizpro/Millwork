@@ -2,10 +2,11 @@
 
 ## Overview
 
-`TopAppBar` anchors back navigation, a concise screen title, and screen-level actions. Enable
-`IsElevated` when content scrolls beneath it.
+The bar at the top of a screen: a back or menu button, the title, and a few actions.
 
 ## Examples
+
+### Basic use
 
 <Example example="top-app-bar" poster="/snapshots/fig-top-app-bar-light.png" posterDark="/snapshots/fig-top-app-bar-dark.png" :height="560" phoneOnly />
 
@@ -13,8 +14,9 @@
 <kit:TopAppBar IsElevated="True" NavigationContent="←" Actions="⋮">Inbox</kit:TopAppBar>
 ```
 
-The figure shows the three arrangements screens use: a title alone, a title between back navigation
-and actions, and an elevated bar over content that has scrolled beneath it.
+The content is the title. Without `NavigationContent`, the title moves to the edge.
+
+### Buttons
 
 ```xml
 <kit:TopAppBar Content="Design review">
@@ -30,26 +32,42 @@ and actions, and an elevated bar over content that has scrolled beneath it.
 </kit:TopAppBar>
 ```
 
-Without `NavigationContent` the title moves to the leading edge rather than leaving a gap where the
-back button would be. Bind the back button to a [Navigation Stack](/components/navigation-stack)'s
-`BackCommand` and it disables itself on the root page.
+Bind the back button to the `BackCommand` of a [Navigation Stack](/components/navigation-stack), and it disables itself on
+the first page. Keep to two or three actions, and put the rest in a [menu](/components/context-menu) or an
+[Action Sheet](/components/action-sheet).
 
-### More options
+### Following the scrolling
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+```xml
+<DockPanel>
+    <kit:TopAppBar DockPanel.Dock="Top" Content="Inbox" ScrollSource="{Binding #Page}" />
+    <ScrollViewer x:Name="Page">
+        <views:MessageList />
+    </ScrollViewer>
+</DockPanel>
+```
+
+With a `ScrollSource`, the bar gets its shadow once the page has scrolled. Set `HideOnScroll="True"` to hide
+the bar while people scroll down and bring it back when they scroll up. The space it stood in stays, so lay the bar over
+the page if you use this.
+
+To set the shadow yourself, use `IsElevated`.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`TopAppBar`](/csharp/top-app-bar) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Actions` | `object?` | `null` | Trailing action content, commonly icon buttons. |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
+| `Content` | `object?` | `null` | Shown in place of `Title`, when a line of text is not enough. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `ElevateOnScroll` | `bool` | `true` | Draws the shadow only after `ScrollSource` has been scrolled. |
+| `HideOnScroll` | `bool` | `false` | Hides the bar while scrolling down and shows it again when scrolling up. Its space stays. |
 | `IsElevated` | `bool` | `false` | Adds the theme elevation treatment to the app bar. |
 | `NavigationContent` | `object?` | `null` | Leading navigation content, commonly a back or menu button. |
+| `ScrollSource` | `ScrollViewer?` | `null` | The scroll viewer to follow for `ElevateOnScroll` and `HideOnScroll`. |
 
 ### Methods
 
@@ -67,15 +85,23 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|TopAppBar`. Entries written as `TopAppBar:state` are selector forms: append the pseudo-class to the type selector, such as `kit|TopAppBar:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|TopAppBar`. A name with a colon is a state: add it to the type, as in `kit|TopAppBar:elevated`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `TopAppBar` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitShadow2` | Shadow2 theme metric. |
-| `TopAppBar:elevated` | State selector maintained by the control; use it in styles to customize that state. |
-| `TopAppBar:has-actions` | State selector maintained by the control; use it in styles to customize that state. |
-| `TopAppBar:has-navigation` | State selector maintained by the control; use it in styles to customize that state. |
+| `:elevated` | `IsElevated` is true. |
+| `:has-actions` | `Actions` is set. |
+| `:has-navigation` | `NavigationContent` is set. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushSurfaceRaised` | Background. |
+| `KitFontSizeLg` | Text size. |
+| `KitFontSizeMd` | Text size of the nav; text size of the actions. |
+| `KitShadow2` | Shadow in `:elevated`. |

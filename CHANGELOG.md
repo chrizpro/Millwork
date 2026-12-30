@@ -19,6 +19,8 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - On touch, every interactive control is raised to the `KitTouchTargetMin` (44px) floor and hover
   styles are suppressed rather than fired by a tap.
 - `Skeleton` and `SelectionSheet` primitives.
+- `KitSymbols` — a small font with the arrows and marks the templates draw, so they also appear in a browser,
+  which has no other font to borrow them from.
 
 **Layout and display**
 - `Calendar` — an inline month with `SelectionMode` (single, multiple, range, none), `SelectedDate`,
@@ -101,12 +103,42 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - `Avatar.Diameter` and `AutoColor`; `Button.LoadingText` and `LoadingPlacement`; `Progress.IsStriped` and `Shape`; `Card.Size`.
 
 **Documentation**
+- Every component page says what the control is for, what to use in its place, and how to do the common things, with its
+  members at the end.
+- The C# API has a page for each class in the .NET style, and *Build on the Kit* pages with tested examples of a chart, a
+  field and a control of your own.
 - Documentation site with a live playground per control, each with a device frame that runs the
   playground at real phone and tablet dimensions with the mobile code path forced.
 - One-component figures for every component page, rendered by the test suite from the real controls.
 - Guides, recipes, a C# API reference, a Validation section, release notes and a blog.
 
+### Changed
+- `Background`, `BorderBrush`, `BorderThickness`, `CornerRadius` and `Padding` now work on every
+  control that has a box. Variants and sizes only set defaults, so an application's own value wins. A
+  test holds every control to this, set before or after loading.
+- `Dialog.SurfacePadding` is now `Dialog.Padding`.
+- `CartesianChartBase` holds the grid, axis, range and zoom members. `PieChart` and `HeatMap` no
+  longer offer settings they never drew.
+- `Alert.Closing` carries `AlertClosingEventArgs`, so a handler can see the reason and cancel.
+- Children written inside `AvatarGroup`, `ButtonGroup` and `BadgeDecorator` in XAML are their items or content.
+- Every public property has been checked to do something you can see or read, set before or after loading. The checks are
+  in `verification/Verification.Checks` (`--effects`, `--reach`, `--text`).
+- Every field shares one definition of `Label`, `HelperText`, `ErrorText` and `IsReadOnly`
+  (`FieldProperties`), and every overlay one definition of its focus properties
+  (`ModalFocusProperties`). Custom fields adopt them with `AddOwner`.
+
 ### Fixed
+- The gap beside a part that is not there: a `Card` title without an icon sat 12 pixels further in than the text below
+  it, and a `CheckBox`, `RadioButton` or `Switch` without a label kept the room for one.
+- `ButtonGroup` drew a double line between outlined buttons, and stacked buttons had different widths.
+- The validation properties, such as `Validation.Error`, were registered under another type, so a binding or a selector
+  could not find them by name.
+- `KitBrushInfo` was missing from the theme. The fifth series of a chart and the fifth part of a `MeterGroup` used a
+  color that did not follow the theme.
+- `RadarChart` stretched off center when zoomed, and drew axis labels and reference lines flat across the
+  circle. Labels now follow the first spoke, reference lines are rings, and it no longer zooms.
+- A forbidden date or time picked in `DateTimeField` or `TimeField` stayed in the picker and hid every
+  later `SelectedDate` or `SelectedTime`.
 - An `ErrorText` bound to a view-model property that was null hid the validation rules' message.
 - `ValidateAsync` ran an asynchronous rule twice.
 - `OtpField.HasError` never reached the boxes: the error style lost to the boxes' own styles.
@@ -120,14 +152,15 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - The list and feedback theme (`ListItem`, `Divider`, `Badge`, `Progress`,
   `Snackbar`, `Dialog`, `Tooltip`) was never merged into `KitTheme`, so those controls rendered as
   plain text outside their own tests.
+- A control derived from a Kit control keeps the Kit's look. Many lost their theme before.
+- Charts, `PageIndicator`, the slider's range track and its marks redraw when the theme changes between light and dark.
+- `PullToRefresh` no longer refreshes when people drag a list that is scrolled down. The pull starts at the top.
 
 ### Known gaps
 - `RichTextEditor` stores markdown rather than a formatted-run document, and its preview renders a
   subset: no tables, nested lists, footnotes or inline HTML.
 - `Sheet` has one resting detent, not a set of stops to drag between, and does not yet inset itself
   for safe areas.
-- `Slider` is single-value. A range slider is a different value model, not a flag on this one.
-- `Dropdown` has no type-ahead search and no multi-select. Both change the selection model rather
-  than the template, so they are deliberately left out rather than half-built.
-- `DataGrid` has no in-place edit mode, grouping, frozen columns or column reordering.
+- `DataGrid` cannot fold groups of rows, or reorder columns by dragging.
+- Pages, drawers and sheets act on a swipe when the finger lifts, and do not follow it.
 - Nothing yet insets itself for a notch or a home indicator.

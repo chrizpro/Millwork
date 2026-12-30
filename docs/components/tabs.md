@@ -2,11 +2,16 @@
 
 ## Overview
 
-`Tabs` puts a strip of equal-width tabs above the content of whichever is selected. Swipe the content
-sideways to move between them. It works on desktop, mobile, and browser targets; swiping is an
-optional interaction, and pressing a tab selects its page directly.
+A strip of tabs above the content of the selected one. People press a tab, use the arrow keys, or swipe the content
+sideways.
+
+Use tabs for parts of one page that people switch between. For the main areas of an app, use a
+[Navigation Drawer](/components/navigation-drawer) or [Bottom Navigation](/components/bottom-navigation). For steps in a
+fixed order, use [Steps](/components/steps).
 
 ## Examples
+
+### Basic use
 
 <Example
   example="tabs"
@@ -24,17 +29,9 @@ optional interaction, and pressing a tab selects its page directly.
 </kit:Tabs>
 ```
 
-`Tabs` derives from `TabControl` and `Tab` from `TabItem`, so `ItemsSource`, `SelectedItem`,
-`SelectedIndex`, `ContentTemplate` and keyboard navigation are the framework's.
+To create tabs from a collection, set `ItemsSource`, and `ContentTemplate` for the page of each item.
 
-The swipe takes the pointer only once a drag has clearly become horizontal. A press on a button in the
-page is still a press, and a mostly vertical drag is left for a list to scroll.
-
-Call `SelectIndex`, `SelectNext`, or `SelectPrevious` for intent-driven navigation. Set
-`CanSelectIndex` to reject a destination for swipe and method calls without subclassing; override
-`OnSelectionCommitted` when building a reusable tab family.
-
-### Variants and strip placement
+### Looks and position
 
 <Figure src="/snapshots/fig-tabs-variants-light.png" dark="/snapshots/fig-tabs-variants-dark.png" alt="Tabs in the line, pills and enclosed variants, and tabs with the strip on the left" />
 
@@ -47,67 +44,108 @@ Call `SelectIndex`, `SelectNext`, or `SelectPrevious` for intent-driven navigati
 <kit:Tabs Variant="Line" TabStripPlacement="Left">...</kit:Tabs>
 ```
 
-`Variant` has three values. `Line`, the default, draws a rule along the strip with a bar under the selected tab. `Pills` removes the rule and tints the selected tab as a pill. `Enclosed` puts the strip in a shallow track and raises the selected tab out of it.
+`Variant` is the look:
 
-`TabStripPlacement` moves the strip to the `Top`, `Bottom`, `Left` or `Right`. The rule and the selection bar move to the side that faces the content.
+- `Line`, the default, draws a rule along the strip and a bar under the selected tab.
+- `Pills` tints the selected tab, without a rule.
+- `Enclosed` puts the strip in a track and raises the selected tab out of it.
+
+`TabStripPlacement` puts the strip at the `Top`, `Bottom`, `Left` or `Right`.
+
+### Many tabs
+
+Tabs are equally wide and fill the strip. Set `IsFitted="False"` to make each one as wide as its text. When they do not fit, the
+strip scrolls and shows buttons at its ends. `ScrollButtons` decides when those appear, and `ShowHeaderScrollbar` adds a
+scrollbar.
+
+There is no menu that lists the hidden tabs. With many destinations, a
+[Navigation Drawer](/components/navigation-drawer) is easier to scan.
 
 ## Usage notes
 
-### Not in this version
-
-A strip that scrolls when there are more tabs than fit, and content that follows the finger during
-the swipe. Use three to five tabs; past that, a `NavigationDrawer` is the better shape.
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+- **To stop someone from leaving a tab**, for example one with unsaved changes, set `CanSelectIndex`. It applies to presses,
+  keys, swipes and your own code.
+- **When a tab is slow to load**, set `ActivationMode="Manual"`. The arrow keys then only move the focus, and
+  <kbd>Enter</kbd> or <kbd>Space</kbd> opens the tab.
+- Buttons and scrolling lists inside a page keep working. A swipe starts only when the drag is clearly horizontal, and the
+  page changes when the finger lifts.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Tabs`](/csharp/tabs) and [`Tab`](/csharp/tab) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `ActivationMode` | [`TabActivationMode`](/csharp/tab-activation-mode) | `Automatic` | Automatic activation selects on arrow navigation. Manual activation waits for Enter or Space. |
-| `CanSelectIndex` | `Func<int, bool>?` | `null` | Composable policy for swipe and imperative tab selection. |
+| `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which tabs can be chosen by a tap, a key, a swipe or a method. |
 | `IsFitted` | `bool` | `true` | Stretches headers to equal widths. False sizes each header to its content. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `LoopFocus` | `bool` | `true` | Arrow navigation wraps when true and skips disabled tabs. |
-| `SelectedIndex` | `int` | `—` | Inherited from TabControl, along with ItemsSource and ContentTemplate. |
-| `SelectedItem` | `object?` | `—` | Inherited from TabControl, along with ItemsSource and ContentTemplate. |
-| `Tab.Content` | `object?` | `null` | What the tab selects. |
-| `Tab.Header` | `object?` | `null` | What the tab shows in the strip. |
+| `ScrollButtons` | [`OverflowButtonVisibility`](/csharp/overflow-button-visibility) | `Auto` | When to show buttons that scroll the headers. |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `ShowHeaderScrollbar` | `bool` | `false` | Shows a scrollbar under the headers when they do not fit. |
+| `Tab.Content` | `object?` | `null` | What the tab selects. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Tab.Header` | `object?` | `null` | What the tab shows in the strip. <span class="kit-from kit-from--avalonia">(Inherited from [HeaderedContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_HeaderedContentControl))</span> |
 | `Variant` | [`TabsVariant`](/csharp/tabs-variant) | `Line` | Line, Pills or Enclosed. Each tab inherits it. |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
+| `RevealSelectedHeader()` | `void` | Scrolls the strip so that the selected header is in view. The page around the tabs stays where it is. |
+| `ScrollHeaders(int direction)` | `void` | Scrolls the headers: a negative direction toward the first tab, a positive one toward the last. |
 | `SelectIndex(int index)` | `bool` | Selects an allowed tab. |
-| `SelectNext()` | `bool` | Moves one tab without crossing an edge. |
-| `SelectPrevious()` | `bool` | Moves one tab without crossing an edge. |
+| `SelectNext()` | `bool` | Selects the next tab without moving beyond the end. |
+| `SelectPrevious()` | `bool` | Selects the previous tab without moving beyond the start. |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `SelectionCommitted` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | The selected tab changed, with previous and current indexes. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Tabs`. Entries written as `Tabs:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Tabs:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Tabs`. A name with a colon is a state: add it to the type, as in `kit|Tabs:enclosed`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:pills`, `:enclosed` | Pseudo-classes on `Tabs` and `Tab`, set from `Variant`. |
 | `:strip-left`, `:strip-right`, `:strip-bottom` | Pseudo-classes on `Tab`, set from `TabStripPlacement`. |
-| `Tabs` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `Tabs:enclosed`, `Tabs:pills` | `Variant` has this value. |
+| `Tab:enclosed`, `Tab:pills` | `Variant` has this value. |
+| `Tab:strip-bottom`, `Tab:strip-left`, `Tab:strip-right` | The tabs' `TabStripPlacement` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDisabledForeground` | Text of `Tab:disabled`. |
+| `KitBrushForeground` | Text of `Tab:enclosed:selected`. |
+| `KitBrushForegroundMuted` | Text of `Tab`. |
+| `KitBrushHover` | Background of `Tab:pills:pointerover`, `Tab:enclosed:pointerover`, `Tab:focus-visible`. |
+| `KitBrushOutline` | Border of the strip in `Tabs`. |
+| `KitBrushPressed` | Background of `Tab:pressed`. |
+| `KitBrushPrimary` | Background of the indicator in `Tab`. |
+| `KitBrushPrimarySubtle` | Background of `Tab:pills:selected`. |
+| `KitBrushPrimaryText` | Text of `Tab:selected`. |
+| `KitBrushSurfaceRaised` | Background of the strip in `Tabs`; background of `Tab:enclosed:selected`. |
+| `KitBrushSurfaceVariant` | Background of the strip in `Tabs:enclosed`. |
+| `KitFontSizeMd` | Text size of `Tab`. |
+| `KitRadiusMd` | Corners of the strip in `Tabs:enclosed`. |
+| `KitRadiusPill` | Corners of `Tab:pills`. |
+| `KitRadiusSm` | Corners of `Tab:enclosed`. |

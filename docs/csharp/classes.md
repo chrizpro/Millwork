@@ -1,22 +1,6 @@
-# Class index
+# All namespaces
 
-Public types in `AvaloniaControls.Kit`, by namespace. A type name is a link where it has its own page;
-the other types are described by the [component pages](/components/).
-
-In XAML, one namespace covers all of them:
-
-```xml
-xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
-```
-
-In C#, add a `using` for each namespace you use. Where Kit and Avalonia share a name (`Button`,
-`CheckBox`, `Slider`, `MenuItem`), alias one of them:
-
-```csharp
-using KitButton = AvaloniaControls.Kit.Controls.Button;
-```
-
-## Namespaces
+Every public type in `AvaloniaControls.Kit`, by namespace.
 
 | Namespace | Description |
 | --- | --- |
@@ -28,8 +12,21 @@ using KitButton = AvaloniaControls.Kit.Controls.Button;
 | [AvaloniaControls.Kit.Themes](/csharp/namespaces/themes) | Contains the Kit theme, which you add to the application styles. |
 | [AvaloniaControls.Kit.Converters](/csharp/namespaces/converters) | Contains value converters used by the control themes. |
 
-## Global namespace
+## In XAML
 
-| Class | Description |
-| --- | --- |
-| KitXmlns | Holds the XAML namespace URI, `KitXmlns.Uri`. |
+One XML namespace covers all of them:
+
+```xml
+xmlns:kit="https://schemas.avaloniacontrols.dev/kit"
+```
+
+## In C#
+
+Add a `using` for each namespace you use. The Kit has controls with the same name as an Avalonia one, such as `Button`,
+`CheckBox`, `Slider` and `MenuItem`. In a file that uses both namespaces, give one of them an alias:
+
+```csharp
+using KitButton = AvaloniaControls.Kit.Controls.Button;
+```
+
+The XML namespace is also available in code, as `KitXmlns.Uri`. That class is in the global namespace.

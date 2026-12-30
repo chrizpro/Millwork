@@ -21,13 +21,9 @@ The control edits both supplied `IList` instances in place, so use mutable colle
 also moves an item. `ItemTemplate` is shared by both sides. Set `CanReorder="False"` when target
 order has no meaning.
 
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
-
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`PickList`](/csharp/pick-list) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -35,22 +31,29 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- | --- |
 | `CanReorder` | `bool` | `true` | Shows target ordering actions. |
 | `ItemTemplate` | `IDataTemplate?` | `null` | Shared row template. |
-| `SourceHeader` | `object?` | `Available` | Content above each list. |
-| `SourceItems` | `IList?` | `null` | Mutable available and chosen collections. |
-| `TargetHeader` | `object?` | `Chosen` | Content above each list. |
-| `TargetItems` | `IList?` | `null` | Mutable available and chosen collections. |
+| `ItemTextSelector` | `Func<object, string>?` | `null` | The text an item is searched by. Unset, the item's `ToString` is used. |
+| `ShowFilters` | `bool` | `false` | Shows search fields and select-all actions above each list. |
+| `SourceFilter` | `string` | `empty` | Search text for available items. |
+| `SourceHeader` | `object?` | `"Available"` | Caption above the available list. |
+| `SourceItems` | `IList?` | `null` | What can be chosen. Edited in place as items move. |
+| `TargetFilter` | `string` | `empty` | Search text for chosen items. |
+| `TargetHeader` | `object?` | `"Chosen"` | Caption above the chosen list. |
+| `TargetItems` | `IList?` | `null` | What has been chosen, in order. Edited in place as items move. |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `MoveAllToSource()` | `bool` | Moves a whole collection. |
-| `MoveAllToTarget()` | `bool` | Moves a whole collection. |
-| `MoveDown()` | `bool` | Reorders selected target items. |
+| `MoveAllToSource()` | `bool` | Moves every visible chosen item back to the available list. |
+| `MoveAllToTarget()` | `bool` | Moves every visible available item to the chosen list. |
+| `MoveDown()` | `bool` | Moves the selected chosen items one place later. |
 | `MoveItems(IEnumerable<object> items, PickListDirection direction)` | `bool` | Moves specified items programmatically. |
-| `MoveToSource()` | `bool` | Moves selected items. |
-| `MoveToTarget()` | `bool` | Moves selected items. |
-| `MoveUp()` | `bool` | Reorders selected target items. |
+| `MoveToSource()` | `bool` | Moves the selected chosen items back to the available list. |
+| `MoveToTarget()` | `bool` | Moves the selected available items to the end of the chosen list. |
+| `MoveUp()` | `bool` | Moves the selected chosen items one place earlier. |
+| `RefreshFilters()` | `void` | Refreshes visible items after plain list or label changes. |
+| `SelectAllVisibleSource(bool select = true)` | `void` | Selects all visible available items, or clears their selection. |
+| `SelectAllVisibleTarget(bool select = true)` | `void` | Selects all visible chosen items, or clears their selection. |
 
 ### Events
 
@@ -62,14 +65,19 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|PickList`. Entries written as `PickList:state` are selector forms: append the pseudo-class to the type selector, such as `kit|PickList:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|PickList`. A name with a colon is a state: add it to the type, as in `kit|PickList:reorderable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `PickList` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitPickListButton` | Pick List Button theme metric. |
-| `KitPickListList` | Pick List List theme metric. |
-| `PickList:reorderable` | State selector maintained by the control; use it in styles to customize that state. |
+| `:reorderable` | `CanReorder` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForegroundMuted` | Text of the source header; text of the target header. |
+| `KitFontSizeSm` | Text size of the source header; text size of the target header. |

@@ -2,11 +2,14 @@
 
 ## Overview
 
-An instrument face with a needle and visible scale. Choose it when the position of a value within
-a range is part of what the user needs to read: temperature, bearing, pressure, or a target level.
-For a tactile rotary control, use [Knob](/components/knob).
+A round scale with a needle, for a value that people read by its position: a temperature, a pressure, a direction.
+
+To set something by turning it, such as a volume, use a [Knob](/components/knob). For a value that people cannot change, use a
+[Progress](/components/progress) with `Variant="Gauge"`. For most settings, a [Slider](/components/slider) is easier to use.
 
 ## Examples
+
+### Basic use
 
 <Example
   example="dial"
@@ -20,53 +23,52 @@ For a tactile rotary control, use [Knob](/components/knob).
           TickFrequency="2" IsSnapToTickEnabled="True" FormatString="{}{0:0}°" />
 ```
 
-`Dial` derives from Avalonia `RangeBase`, so `Minimum`, `Maximum`, `Value`, `SmallChange` and
-`LargeChange` work as expected. `Value` binds two-way. A drag follows the pointer's angle around
-the face; arrow keys, Page Up/Down and Home/End provide keyboard input. The wheel changes the value
-only while the control has focus. A drag past the open ends of the scale stops at the end rather
-than wrapping around.
+`Value` binds two-way. People drag around the face, or use the arrow keys, <kbd>Page Up</kbd>, <kbd>Page Down</kbd>,
+<kbd>Home</kbd> and <kbd>End</kbd>. The mouse wheel works while the dial has focus.
 
-The scale shows eleven positions by default. Set `TickFrequency` to place marks at value intervals;
-`IsSnapToTickEnabled` also constrains selection to those intervals. `StartAngle` and `SweepAngle`
-control the scale's arc. `FormatString` accepts a numeric format or a composite string.
+`TickFrequency` is the distance between the marks. `IsSnapToTickEnabled` keeps the value on them. `FormatString` is how the
+value is written.
 
-The face is a replaceable `DialFace` in `PART_Gauge`; the same range behavior can be paired with a
-different control template.
+## Usage notes
+
+- **To change the arc**, set `StartAngle` and `SweepAngle`, in degrees.
+- **To refuse some values**, set `CanChangeValue`.
+- **To change the face**, replace the control theme. Its `PART_Gauge` is a `DialFace`.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Dial`](/csharp/dial) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `CanChangeValue` | `Func<double, bool>?` | `null` | Policy applied to pointer, keyboard, wheel, and method requests. |
-| `Diameter` | `double` | `80` | Theme dimensions that can be overridden. |
-| `FormatString` | `string` | `0.##` | Value display format. |
-| `Fraction` | `double` | `—` | Derived display state for templates. |
+| `Diameter` | `double` | `80` | Width and height of the dial face. Set by `Size` through the theme. |
+| `FormatString` | `string` | `"0.##"` | Value display format. |
+| `Fraction` | `double` | `—` | How far along the arc the value is, from 0 to 1. Read-only. |
 | `IsSnapToTickEnabled` | `bool` | `false` | Constrains changes to tick values. |
 | `Label` | `string?` | `null` | Caption below the face. |
-| `LargeChange` | `double` | `10` | Keyboard step sizes. |
-| `Maximum` | `double` | `100` | Range bounds. |
-| `Minimum` | `double` | `0` | Range bounds. |
+| `LargeChange` | `double` | `10` | Keyboard step sizes. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `Maximum` | `double` | `100` | Range bounds. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `Minimum` | `double` | `0` | Range bounds. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
 | `ShowValue` | `bool` | `true` | Displays the numeric value below the face. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Face and type scale. |
-| `SmallChange` | `double` | `1` | Keyboard step sizes. |
-| `StartAngle` | `double` | `-135` | Scale arc in degrees clockwise from twelve o’clock. |
-| `SweepAngle` | `double` | `270` | Scale arc in degrees clockwise from twelve o’clock. |
-| `TickCount` | `int` | `—` | Derived display state for templates. |
+| `SmallChange` | `double` | `1` | Keyboard step sizes. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `StartAngle` | `double` | `-135` | Where the arc begins, in degrees clockwise from twelve o'clock. |
+| `SweepAngle` | `double` | `270` | How far round the arc runs, from 30 to 360 degrees. |
+| `TickCount` | `int` | `—` | How many tick marks `TickFrequency` produces. Read-only. |
 | `TickFrequency` | `double` | `0` | Value interval between ticks; zero uses the default visual scale. |
-| `TrackThickness` | `double` | `6` | Theme dimensions that can be overridden. |
-| `Value` | `double` | `0` | Two-way range value. |
-| `ValueText` | `string` | `—` | Derived display state for templates. |
+| `TrackThickness` | `double` | `6` | Stroke width of the arc. |
+| `Value` | `double` | `0` | Two-way range value. <span class="kit-from kit-from--avalonia">(Inherited from [RangeBase](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_RangeBase))</span> |
+| `ValueText` | `string` | `—` | The value as the dial shows it. Read-only. |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `Decrease()` | `bool` | Moves one effective step. |
-| `Increase()` | `bool` | Moves one effective step. |
+| `Decrease()` | `bool` | Moves one effective step counter-clockwise. |
+| `Increase()` | `bool` | Moves one effective step clockwise. |
 | `SetDialValue(double value)` | `bool` | Requests a value through snapping, clamping, and policy. |
 
 ### Events
@@ -79,24 +81,29 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Dial`. Entries written as `Dial:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Dial:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|Dial`. A name with a colon is a state: add it to the type, as in `kit|Dial:dragging`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `Dial` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitFontSize2Xl` | Font Size2Xl theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `Dial:dragging` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dial:has-label` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dial:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dial:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dial:small` | State selector maintained by the control; use it in styles to customize that state. |
+| `Dial:dragging` | Someone is dragging it. |
+| `Dial:has-label` | `Label` is set. |
+| `Dial:large`, `Dial:medium`, `Dial:small` | `Size` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDisabledForeground` | Text of `Dial:disabled`; value brush of the gauge in `Dial:disabled`. |
+| `KitBrushFocusRing` | Focus brush of the gauge in `Dial:focus-visible`. |
+| `KitBrushForeground` | Text of `Dial`. |
+| `KitBrushForegroundMuted` | Text of the label in `Dial`. |
+| `KitBrushPrimary` | Value brush of the gauge in `Dial`. |
+| `KitBrushSurfaceRaised` | Thumb brush of the gauge in `Dial`. |
+| `KitBrushSurfaceVariant` | Track brush of the gauge in `Dial`. |
+| `KitFontSize2Xl` | Text size of `Dial:large`. |
+| `KitFontSizeLg` | Text size of `Dial`. |
+| `KitFontSizeSm` | Text size of the label in `Dial`; text size of `Dial:small`. |

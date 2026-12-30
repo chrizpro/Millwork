@@ -2,9 +2,16 @@
 
 ## Overview
 
-A single-line field with label, helper/error text, filled and outlined treatments, and the `ControlSize` ramp.
+A field for one line of text, with a label, helper text and an error message. It can also be a password field, count
+characters, and format a phone number while people type.
+
+For several lines, use a [Text Area](/components/text-area). There are also fields for a
+[number](/components/numeric-field), a [date](/components/date-time-field), a [code](/components/otp-field) and a
+[search](/components/search-bar).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:TextField Label="Name" Text="{Binding Name}" HelperText="Shown to your team" IsClearable="True" />
@@ -12,10 +19,10 @@ A single-line field with label, helper/error text, filled and outlined treatment
 
 <Example example="text-field" poster="/snapshots/fig-text-field-variants-light.png" posterDark="/snapshots/fig-text-field-variants-dark.png" :height="360" caption="The same native editing, selection, IME and keyboard behavior is retained from Avalonia TextBox." />
 
-### Validation and disabled
+`Text` binds two-way. `Watermark` is the gray text in an empty field. It disappears when people type, so do not use it as the label.
+`IsClearable` adds a button that empties the field.
 
-`ErrorText` is the switch: a non-empty value turns the outline to the danger color and takes the
-place of `HelperText`, so there is nothing to clear to show one or the other.
+### Errors
 
 <Figure src="/snapshots/fig-text-field-validation-light.png" dark="/snapshots/fig-text-field-validation-dark.png" alt="A field in its error state beside a disabled field" />
 
@@ -26,14 +33,15 @@ place of `HelperText`, so there is nothing to clear to show one or the other.
                ErrorText="{Binding EmailError}" />
 ```
 
-To have rules fill `ErrorText` for you — required, email, a minimum length, a match with another
-field — see [Validation](/validation/):
+When `ErrorText` has a value, the field turns red and shows it in place of the helper text. You can also leave this to a rule:
 
 ```xml
 <kit:TextField Label="Email" kit:Validation.Rule="required|email" />
 ```
 
-### Flushed
+See [Validation](/validation/) for the rules, and for forms.
+
+### Without a box
 
 <Figure src="/snapshots/fig-text-field-flushed-light.png" dark="/snapshots/fig-text-field-flushed-dark.png" alt="Flushed text fields: empty, with a value, with helper text, with an error, a password field and a dropdown, each with only a line under the text" />
 
@@ -41,24 +49,16 @@ field — see [Validation](/validation/):
 <kit:TextField Label="Name" Variant="Flushed" Text="{Binding Name}" />
 ```
 
-`Variant="Flushed"` is for fields that sit directly on the page or inside a card or a table cell, where a box would be too much. It draws only a line under the text, flush with the surface: no fill, no outline on the other sides, no rounded corners and no side padding, so the text lines up with the label and with the content around it. The line thickens and takes the focus color when the field is focused, and turns red for an error. It never removes the focus indicator.
-
-Flushed works with the whole family: `TextArea`, `SearchBar`, `NumericField` and a password field, and with [`Dropdown`](/components/dropdown).
+`Variant` is `Outlined`, `Filled` or `Flushed`. A flushed field has only a line under the text. Use it inside a card or a
+table, where a box would be too much. The other fields and the [Dropdown](/components/dropdown) have it too.
 
 ### Sizes
 
 <Figure src="/snapshots/fig-text-field-sizes-light.png" dark="/snapshots/fig-text-field-sizes-dark.png" alt="Small, medium and large text fields" />
 
-`Size` sets the height and type together. On touch, every size is raised to the 44px target floor.
+`Size` is `Small`, `Medium` or `Large`. On touch screens all sizes are at least 44 pixels tall.
 
-`TextField` exposes `Label`, `HelperText`, `ErrorText`, `Variant`, `Size`, and inherited `Text`, `Watermark`, `IsReadOnly`, and `IsEnabled` properties. Use `IsClearable` when clearing is a useful recovery action.
-
-`SetText()` and `ClearText()` preserve a two-way `Text` binding. `Submit()` raises `Submitted`; set
-`SubmitOnEnter` when Enter should use that path. `TextCleared`, `Submitted`, `OnTextCleared`, and
-`OnSubmitted` provide event and inheritance routes for specialized fields. Multiline `TextArea`
-leaves `SubmitOnEnter` off so Enter remains a newline.
-
-### Password field
+### Password
 
 <Example example="password-field" poster="/snapshots/fig-password-field-light.png" posterDark="/snapshots/fig-password-field-dark.png" :height="360" caption="Hidden, revealed, rejected and the filled treatment. Press Show to reveal the text." />
 
@@ -66,9 +66,8 @@ leaves `SubmitOnEnter` off so Enter remains a newline.
 <kit:TextField Label="Password" IsPassword="True" Text="{Binding Password}" />
 ```
 
-Set `IsPassword` and the field masks what is typed, as a password box does: the text shows as dots and cannot be copied out. A **Show** and **Hide** button at the end of the field reveals the text on demand, so people can check what they typed. It has its own accessible name, "Show password" and "Hide password". Everything else is the text field you already know: label, helper and error text, filled or outlined, sizes, and validation.
-
-`IsPasswordRevealed` is the reveal state and binds two-way. To reveal from a control of your own, turn the built-in button off with `ShowRevealButton="False"` and bind the state:
+`IsPassword` hides the text and keeps it from being copied. A button at the end shows it again, so that people can check what they
+typed. To use a checkbox of your own, turn the button off:
 
 ```xml
 <kit:TextField Label="Password" IsPassword="True" ShowRevealButton="False"
@@ -76,11 +75,8 @@ Set `IsPassword` and the field masks what is typed, as a password box does: the 
 <kit:CheckBox Content="Show password" IsChecked="{Binding ShowPassword}" />
 ```
 
-`Reveal()`, `Conceal()` and `ToggleReveal()` change the state without replacing a binding, and return whether it changed. They do nothing, and return false, when the field is not a password field. `RevealChanged` reports the change. For a confirmation field, use the `matches` validation rule: `kit:Validation.Rule="required|matches:Password"`.
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+To ask for the same password twice, use the `matches` rule on the second field:
+`kit:Validation.Rule="required|matches:Password"`.
 
 ### Character count
 
@@ -90,7 +86,7 @@ The [Advanced controls guide](/guide/advanced-controls) covers the newer interac
 <kit:TextField Label="Bio" MaxLength="80" ShowCharacterCount="True" />
 ```
 
-`ShowCharacterCount` shows "17 / 80" under the field when `MaxLength` is set. The count turns red when the text reaches the limit.
+`ShowCharacterCount` shows "17 / 80" when `MaxLength` is set.
 
 ### Mask
 
@@ -98,31 +94,47 @@ The [Advanced controls guide](/guide/advanced-controls) covers the newer interac
 <kit:TextField Label="Phone" Mask="(000) 000-0000" />
 ```
 
-`Mask` formats the text as the user types. A `0` is a digit, `A` is a letter, `*` is a letter or digit, and every other character is a literal that is filled in for the user. `Text` holds the formatted value, such as "(555) 123-4567", and `UnmaskedText` holds only what the user typed, "5551234567".
+`Mask` formats the text while people type. `0` is a digit, `A` is a letter and `*` is either. Other characters are filled
+in. `Text` has the formatted text, "(555) 123-4567", and `UnmaskedText` only what people typed, "5551234567".
+
+## Usage notes
+
+- **To act on <kbd>Enter</kbd>**, set `SubmitOnEnter="True"` and handle `Submitted`.
+- **To keep the form from jumping** when an error appears, set `ReserveHelperSpace="True"`.
+- `IsRequired` only draws the mark beside the label. Add the `required` rule to check it.
+- `LeadingContent` and `TrailingContent` put an icon or a unit inside the field.
+- To make a field for a type of your own, see [Make a field of your own](/csharp/own-field).
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`TextField`](/csharp/text-field) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ShowCharacterCount` | `bool` | `false` | Shows the length against `MaxLength` under the field. |
 | `CharacterCountText` | `string` | — | The counter text, such as "17 / 80". |
-| `Mask` | `string?` | `null` | Input pattern: `0` digit, `A` letter, `*` letter or digit, anything else literal. |
-| `UnmaskedText` | `string` | — | The text without the mask's literal characters. |
-| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined, filled, or flushed: a line under the text and nothing else. |
-| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. |
-| `Label` | `string?` | `null` | Caption displayed above the entry surface. |
-| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. |
 | `ErrorText` | `string?` | `null` | Validation text which replaces HelperText. |
+| `HelperText` | `string?` | `null` | Supporting text displayed below the surface unless an error is present. |
 | `IsClearable` | `bool` | `false` | Shows a clear action while text is present. |
-| `SubmitOnEnter` | `bool` | `false` | Whether Enter invokes Submit instead of being ignored. |
-| `Text` | `string?` | `null` | Inherited from TextBox. |
 | `IsPassword` | `bool` | `false` | Masks the text as dots and adds a Show and Hide button. The text cannot be copied out. |
 | `IsPasswordRevealed` | `bool` | `false` | Whether a password field shows its text instead of masking it. Binds two-way. |
+| `IsRequired` | `bool` | `false` | Shows a required marker. Use Form validation to enforce required input. |
+| `Label` | `string?` | `null` | Caption displayed above the entry surface. |
+| `LeadingContent` | `object?` | `null` | Content before the editor, such as a search icon or currency symbol. |
+| `LeadingContentTemplate` | `IDataTemplate?` | `null` | How the content at the start is drawn. |
+| `Mask` | `string?` | `null` | Input pattern: `0` digit, `A` letter, `*` letter or digit, anything else literal. |
+| `RequiredMarker` | `string` | `"*"` | The mark after the label of a required field. |
+| `ReserveHelperSpace` | `bool` | `false` | Retains a supporting-text row to prevent validation layout jumps. |
+| `ShowCharacterCount` | `bool` | `false` | Shows the length against `MaxLength` under the field. |
 | `ShowRevealButton` | `bool` | `true` | Shows the Show and Hide button in a password field. |
+| `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Shared control size ramp. |
+| `SubmitOnEnter` | `bool` | `false` | Whether Enter invokes Submit instead of being ignored. |
+| `Text` | `string?` | `null` | The text in the field. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
+| `TrailingContent` | `object?` | `null` | Content after the editor. Action controls retain their own keyboard focus. |
+| `TrailingContentTemplate` | `IDataTemplate?` | `null` | How the content at the end is drawn. |
+| `UnmaskedText` | `string` | — | The text without the mask's literal characters. |
+| `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined, filled, or flushed: a line under the text and nothing else. |
 
 ### Methods
 
@@ -141,47 +153,59 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- |
 | `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. |
 | `Submitted` | `EventArgs` | Raised when Submit is invoked. |
-| `TextChanged` | `TextChangedEventArgs` | Inherited from TextBox. |
+| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 | `RevealChanged` | `EventArgs` | Raised after a password field's reveal state changes. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|TextField`. Entries written as `TextField:state` are selector forms: append the pseudo-class to the type selector, such as `kit|TextField:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|TextField`. A name with a colon is a state: add it to the type, as in `kit|TextField:clearable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:show-count`, `:over-limit` | Pseudo-classes for the character counter. |
 | `KitBrushPrimaryText` | The Show and Hide button of a password field. |
-| `TextField:password`, `TextField:revealed`, `TextField:reveal-button` | State selectors maintained by the control; use them in styles to customize a password field. |
-| `TextField:field-outlined`, `:field-filled`, `:field-flushed` | State selectors maintained by the control; use them in styles to customize a variant. |
-| `TextField` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `TextField:clearable` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:error` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:field-filled` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:field-outlined` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:has-helper` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:has-label` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:has-text` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `TextField:small` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:clearable` | `IsClearable` is true and there is something to clear. |
+| `:error` | `ErrorText` is set. |
+| `:field-filled`, `:field-flushed`, `:field-outlined` | `Variant` has this value. |
+| `:has-helper` | `HelperText` or `ErrorText` is set. |
+| `:has-label` | `Label` is set. |
+| `:has-text` | `Text` is set. |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:over-limit` | The text is as long as `MaxLength` allows. |
+| `:password` | `IsPassword` is true. |
+| `:reveal-button` | It is a password field and `ShowRevealButton` is true. |
+| `:revealed` | It is a password field and the password is shown. |
+| `:show-count` | `ShowCharacterCount` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the field in `:error`, `:field-flushed:error`. |
+| `KitBrushDangerText` | Text of the required; text of the counter in `:show-count:over-limit`; text of the helper in `:error`. |
+| `KitBrushDisabledForeground` | Text in `:disabled`. |
+| `KitBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the label. |
+| `KitBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
+| `KitBrushOutline` | Border. |
+| `KitBrushOutlineStrong` | Border in `:field-flushed`. |
+| `KitBrushPrimaryText` | Text of the reveal button. |
+| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
+| `KitBorderThin` | Border thickness. |
+| `KitControlHeightLg` | Minimum height in `:large`. |
+| `KitControlHeightMd` | Minimum height. |
+| `KitControlHeightSm` | Minimum height in `:small`. |
+| `KitFontSizeLg` | Text size in `:large`. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
+| `KitRadiusMd` | Corners. |

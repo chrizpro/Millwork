@@ -2,10 +2,14 @@
 
 ## Overview
 
-A drop zone, platform file picker and upload queue. The control validates selection and represents
-progress; your application owns transport to the server.
+A place to drop or choose files, with a list of the files under it. It checks the type, the size and the number of files, and
+shows the progress of each.
+
+It does not send anything. Your code does the upload and tells the control how far it is.
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:FileUpload x:Name="Attachments"
@@ -17,9 +21,12 @@ progress; your application owns transport to the server.
 
 <Example example="file-upload" poster="/snapshots/fig-file-upload-light.png" posterDark="/snapshots/fig-file-upload-dark.png" :height="560" caption="Drag files in or use the native picker; type, size and count limits are checked first." />
 
-`FilesAdded` gives accepted `FileUploadEntry` values. Read `entry.File` and perform the upload, then
-update `Status`, `Progress` and `Error`; those are bindable Avalonia properties and the queue reacts
-immediately. `FileRejected` distinguishes `FileType`, `TooLarge` and `TooMany`.
+`Accept` lists the allowed file extensions. `MaxFileSize` is in bytes, and zero means no limit, as it does for `MaxFiles`.
+
+### Sending the files
+
+`FilesAdded` gives you the files that passed the checks. Send each one, and set its `Status` and `Progress` as you go. The
+list updates by itself.
 
 ```csharp
 private async void OnFilesAdded(object? sender, IReadOnlyList<FileUploadEntry> entries)
@@ -33,9 +40,20 @@ private async void OnFilesAdded(object? sender, IReadOnlyList<FileUploadEntry> e
 }
 ```
 
+When an upload fails, set `Status` to `Failed` and put the reason in `Error`.
+
+## Usage notes
+
+- **To tell people why a file was refused**, handle `FileRejected`. Its `Reason` is `FileType`, `TooLarge`, `TooSmall`,
+  `TooMany` or `CustomValidation`.
+- **For a check of your own**, set `ValidateFile`.
+- **For a single file**, such as a profile picture, set `AllowMultiple="False"`. A new file then replaces the old one.
+- **In a small space**, such as a comment box, set `IsCompact="True"`.
+- `Title`, `Description` and `BrowseText` change the wording.
+
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`FileUpload`](/csharp/file-upload) and [`FileUploadEntry`](/csharp/file-upload-entry) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -44,8 +62,8 @@ Component members and the commonly used inherited members are listed below. Stan
 | `Accept` | `string?` | `null` | Comma-separated extensions or picker patterns. |
 | `AllowDrop` | `bool` | `true` | Allows dropping files. Browse remains available when false. |
 | `AllowMultiple` | `bool` | `true` | Allows a queue; false replaces the current file. |
-| `BrowseText` | `string` | `Choose files` | Drop-zone copy. |
-| `Description` | `string?` | `null` | Drop-zone copy. |
+| `BrowseText` | `string` | `"Choose files"` | The caption of the button that opens the picker. |
+| `Description` | `string?` | `null` | A second line in the drop zone. Without one, the accepted types and limits are described instead. |
 | `Files` | `ObservableCollection<`[`FileUploadEntry`](/csharp/file-upload-entry)`>` | `—` | Accepted queue displayed by the control. |
 | `FileUploadEntry.Error` | `string?` | `null` | Why the upload failed. |
 | `FileUploadEntry.File` | `IStorageFile?` | `—` | The platform file, to open and read. Null for an entry created in code. |
@@ -64,7 +82,7 @@ Component members and the commonly used inherited members are listed below. Stan
 | `MaxFileSize` | `long` | `0` | Per-file byte limit; zero is unlimited. |
 | `MinFileSize` | `long` | `0` | Smallest accepted size in bytes. Zero has no minimum; unknown sizes are accepted. |
 | `RemoveCommand` | `ICommand` | `—` | Removes the entry passed as its parameter. The remove button on each row runs it. |
-| `Title` | `string?` | `Drop files here` | Drop-zone copy. |
+| `Title` | `string?` | `"Drop files here"` | The first line in the drop zone. |
 | `ValidateFile` | `Func<`[`FileUploadEntry`](/csharp/file-upload-entry)`, bool>?` | `null` | Additional file acceptance rule, after built-in type, size, and count checks. |
 
 ### Methods
@@ -89,27 +107,37 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|FileUpload`. Entries written as `FileUpload:state` are selector forms: append the pseudo-class to the type selector, such as `kit|FileUpload:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|FileUpload`. A name with a colon is a state: add it to the type, as in `kit|FileUpload:compact`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `FileUpload` | Apply styles or replace the control theme. FileUploadEntry holds queue data rather than a visual template. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitFileRemoveButton` | File Remove Button theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `FileUpload:compact` | State selector maintained by the control; use it in styles to customize that state. |
-| `FileUpload:drag-over` | State selector maintained by the control; use it in styles to customize that state. |
-| `FileUpload:has-files` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:compact` | `IsCompact` is true. |
+| `:drag-over` | Files are held over it and can be dropped. |
+| `:has-files` | At least one file is listed. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Line of the dash. |
+| `KitBrushDangerText` | Text of the text. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the hint; line of the icon; text of the text. |
+| `KitBrushOutline` | Border of the frame. |
+| `KitBrushOutlineStrong` | Border. |
+| `KitBrushPrimary` | Line of the dash in `:drag-over`. |
+| `KitBrushPrimarySubtle` | Background of the icon; background of the fill in `:drag-over`. |
+| `KitBrushPrimaryText` | Line of the icon. |
+| `KitBrushSurfaceRaised` | Background of the frame. |
+| `KitBrushSurfaceVariant` | Background of the frame. |
+| `KitFontSizeSm` | Text size of the hint; text size of the text. |
+| `KitRadiusMd` | Corners of the frame. |
+| `KitRadiusSm` | Corners of the frame. |

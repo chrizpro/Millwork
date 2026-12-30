@@ -1,209 +1,128 @@
 # Extending controls
 
-Start with the narrowest extension point that expresses the change. A local visual adjustment should
-not require a subclass; a different selection rule should not require a replacement template.
+There are six ways to change a control. They are listed from the smallest to the largest; start at the top and stop at the
+first one that does what you need.
 
-The library supports two complementary routes: compose a control from public pieces, or derive from
-it and override a focused behavioral hook. Composition is usually easier to reuse. Inheritance is
-valuable when a control is genuinely a specialized kind of another control.
+| Way | Use it to | Example |
+| --- | --- | --- |
+| [Properties and tokens](#change-values) | Change a size, a color or a shape | A pill-shaped button, a green brand color |
+| [Content and item templates](#replace-one-region) | Draw one part yourself | An avatar beside each name in a dropdown |
+| [Delegates and events](#change-a-decision) | Decide something for one control | Archived customers cannot be chosen |
+| [A control theme](#share-an-appearance) | Reuse an appearance, or replace the structure | A quiet button style for settings pages |
+| [A subclass](#make-a-reusable-kind) | Reuse a behavior | A `CustomerPicker` that always refuses archived customers |
+| [Base classes and models](#build-something-new) | Make a control the Kit does not have | A new kind of chart |
 
-## The extension ladder
+## Change values
 
-<dl class="kit-decision">
-  <div><dt>Tokens and properties</dt><dd>Change values while keeping the default structure and behavior.</dd></div>
-  <div><dt>Content templates</dt><dd>Replace one region or the presentation of an item.</dd></div>
-  <div><dt>Policy objects</dt><dd>Replace a cohesive algorithm such as filtering, validation, or data loading.</dd></div>
-  <div><dt>Control themes</dt><dd>Replace the visual structure while keeping the behavior.</dd></div>
-  <div><dt>Subclass hooks</dt><dd>Specialize a semantic decision or lifecycle.</dd></div>
-</dl>
-
-Move down the ladder only when the preceding option cannot express the requirement. This keeps
-application code coupled to the smallest possible part of the control.
-
-## Change values with properties and tokens
-
-Properties handle instance-level choices:
+A property changes one control:
 
 ```xml
-<kit:Button Variant="Tonal" Size="Large" Shape="Pill" />
+<kit:Button Content="Save" Variant="Tonal" Size="Large" Shape="Pill" />
 ```
 
-Tokens handle system-level choices:
+A token changes every control in its scope. Put it in the application's resources, or in those of one view:
 
 ```xml
 <SolidColorBrush x:Key="KitBrushPrimary" Color="#FF006C67" />
 <x:Double x:Key="KitRadiusMd">4</x:Double>
 ```
 
-Choose a token when every instance should follow. Choose a control property when the decision belongs
-to one use. The [theming guide](/guide/theming) lists the shared visual vocabulary.
+[Theming](/guide/theming) lists the tokens, and [Styling](/guide/styling) explains which scope to choose.
 
-## Replace one region with a template
+## Replace one region
 
-Suppose the dropdown behavior is right, but a person must be shown with an avatar, name, and team.
-Keep its selection, keyboard navigation, popup, and compact sheet presentation; replace only the item
-presentation.
+Content such as a header, an icon or an item can be any control or template. The dropdown below keeps its keyboard support,
+popup and phone sheet, and only draws its items differently:
 
 ```xml
-<kit:Dropdown ItemsSource="{Binding People}"
-              SelectedItem="{Binding Owner}">
+<kit:Dropdown ItemsSource="{Binding People}" SelectedItem="{Binding Owner}">
     <kit:Dropdown.ItemTemplate>
         <DataTemplate DataType="vm:Person">
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
-                <kit:Avatar Initials="{Binding Initials}" />
-                <StackPanel Grid.Column="1">
-                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
-                    <TextBlock Text="{Binding Team}" Opacity=".68" />
-                </StackPanel>
-            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <kit:Avatar Initials="{Binding Initials}" Size="Small" />
+                <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+            </StackPanel>
         </DataTemplate>
     </kit:Dropdown.ItemTemplate>
 </kit:Dropdown>
 ```
 
-The control still owns how an item is reached and selected. The application owns what that item
-looks like.
+See [Custom dropdown items](/recipes/custom-items) for the whole recipe.
 
-## Compose a behavioral rule
+## Change a decision
 
-Consider a customer picker that may show archived customers for context but must not commit them.
-A delegate is sufficient when the rule is small:
+Many controls ask your code a question through a delegate property:
 
 ```csharp
-customerPicker.CanSelectItem = item =>
-    item is Customer { IsArchived: false };
+customerPicker.CanSelectItem = item => item is Customer { IsArchived: false };
+
+grid.Filter = item => ((Order)item).Total > 1000;
 ```
 
-When the behavior has multiple related decisions, use a policy:
+Events whose name ends in *-ing* come before a change, and can stop it:
 
 ```csharp
-public interface ISelectionPolicy
+dialog.Closing += (_, e) =>
 {
-    bool CanSelect(object item);
-    string? GetDisabledReason(object item);
-}
-
-customerPicker.SelectionPolicy = new CustomerSelectionPolicy();
+    if (hasUnsavedChanges && e.Reason is DialogCloseReason.EscapeKey or DialogCloseReason.ScrimPressed)
+        e.Cancel = true;
+};
 ```
 
-The policy can be shared by several pickers and tested without a visual tree. It also gives the
-control enough information to render a disabled item and explain why it cannot be selected.
+These apply however the change is made: with the mouse, the keyboard, a finger or a binding. Handling `KeyDown` instead
+would cover only the keyboard.
 
-Policies are a good fit for:
+## Share an appearance
 
-- filtering and searching;
-- validation;
-- value formatting;
-- async data loading;
-- placement and collision rules;
-- authorization and selection rules.
-
-They are less useful for a single boolean or label; use an ordinary property there.
-
-::: info API direction
-Policy examples describe the extension model the library is adopting. A component page documents
-the policies and hooks that control currently implements; their presence here is not a promise that
-every control already has each member.
-:::
-
-## Specialize behavior with a base class
-
-Inheritance is appropriate when the application is creating a reusable kind of the original control.
-The same customer rule can become a control:
-
-```csharp
-public sealed class CustomerPicker : AutoComplete
-{
-    protected override bool CanCommitSuggestion(object suggestion)
-    {
-        return suggestion is Customer { IsArchived: false };
-    }
-}
-```
-
-The inherited control retains filtering, focus, keyboard navigation, touch presentation, loading,
-templates, and accessibility. Only the selection decision changes.
-
-Prefer a semantic hook such as `CanCommitSuggestion` or `OnClosing` over a raw input hook such as
-`OnKeyDown`. A semantic hook applies to every input path. A keyboard override can accidentally make
-mouse, touch, and automation behave differently.
-
-### Intercept a lifecycle
-
-An editor dialog may be the standard dialog in every respect except that it protects unsaved work:
-
-```csharp
-public sealed class EditorDialog : Dialog
-{
-    public bool HasUnsavedChanges { get; set; }
-
-    protected override void OnClosing(DialogClosingEventArgs e)
-    {
-        base.OnClosing(e);
-
-        if (HasUnsavedChanges &&
-            e.Reason is DialogCloseReason.EscapeKey
-                or DialogCloseReason.ScrimPressed)
-        {
-            e.Cancel = true;
-        }
-    }
-}
-```
-
-Calling `base` first allows the control's contract to run before the specialization narrows it. A
-component's reference page should say whether a hook is called before or after the corresponding
-event and which state has already changed.
-
-## Replace the complete appearance
-
-If the behavior is correct but the anatomy is not, provide another `ControlTheme`:
+A `ControlTheme` based on the Kit's own collects settings under a name:
 
 ```xml
-<ControlTheme x:Key="CompactDialogTheme"
-              TargetType="kit:Dialog"
-              BasedOn="{StaticResource {x:Type kit:Dialog}}">
-    <Setter Property="Template">
-        <ControlTemplate>
-            <!-- Application-specific structure using the documented parts. -->
-        </ControlTemplate>
-    </Setter>
+<ControlTheme x:Key="QuietAction" TargetType="kit:Button"
+              BasedOn="{StaticResource {x:Type kit:Button}}">
+  <Setter Property="Variant" Value="Outlined" />
+  <Setter Property="Size" Value="Small" />
 </ControlTheme>
 ```
 
 ```xml
-<kit:Dialog Theme="{StaticResource CompactDialogTheme}" />
+<kit:Button Content="Reset" Theme="{StaticResource QuietAction}" />
 ```
 
-A replacement template must honor required template parts. Optional parts can be omitted and lose
-only their corresponding affordance. The component page is the contract: it lists part names,
-types, whether they are required, public pseudo-classes, and the properties the default template
-binds.
+The same theme can set `Template` to replace the structure of the control. Then keep the elements whose names start with
+`PART_`, because the control looks for them. Each class page lists them under **Template parts**, and each component page
+lists the states you can style. See [A reusable local control theme](/recipes/control-themes).
 
-Do not reach into the default template by visual-tree position. An element that is not a documented
-part is an implementation detail and may move between releases.
+## Make a reusable kind
 
-## Choose composition or inheritance
-
-<dl class="kit-decision">
-  <div><dt>Choose composition</dt><dd>The rule varies per instance, should be injected, or should be tested without a control.</dd></div>
-  <div><dt>Choose inheritance</dt><dd>You are publishing a reusable specialized control with a stable semantic difference.</dd></div>
-  <div><dt>Choose a theme</dt><dd>The behavior is already correct and only the visual anatomy differs.</dd></div>
-  <div><dt>Request a hook</dt><dd>The only available override is raw input or private template structure. That indicates a missing semantic extension point.</dd></div>
-</dl>
-
-Both routes should converge on the same protected decision method. A composable policy is consulted
-by the base implementation; a derived control may override that implementation. This prevents two
-customization systems from acquiring different behavior.
+When several screens need the same behavior, put it in a subclass. Methods named `Can…` make a decision and methods named
+`On…` run at a moment:
 
 ```csharp
-protected virtual bool CanCommitSuggestion(object suggestion)
+public class CustomerPicker : Dropdown
 {
-    return SelectionPolicy?.CanSelect(suggestion)
-        ?? CanSelectItem?.Invoke(suggestion)
-        ?? true;
+    protected override bool CanCommitSelection(object item) =>
+        base.CanCommitSelection(item) && item is Customer { IsArchived: false };
 }
 ```
 
-That is the balance the library aims for: simple applications configure controls, larger applications
-compose policies, and control authors still have a precise inheritance surface when they need one.
+The subclass keeps the theme of the control. [Derive from a control](/csharp/derive) covers properties, states and styles
+of your own, and [Overridable members](/csharp/overridable-members) lists what can be overridden.
+
+## Build something new
+
+Parts of the Kit are made to be reused in controls of your own:
+
+- [Draw your own chart](/csharp/own-chart), with the axes, tooltips and keyboard support already there.
+- [Make a field of your own](/csharp/own-field) that has a label and an error, and works with validation.
+- [Use the models on their own](/csharp/models): paging, trees, drafts and filters without their controls.
+
+## Property, event or subclass?
+
+| Situation | Choose |
+| --- | --- |
+| The rule is different on each screen | A delegate or an event |
+| The rule needs something only the view model knows | A delegate or an event |
+| The same rule is used in several places | A subclass |
+| Only the appearance differs | A control theme |
+
+If the only thing left to override is a raw input method such as `OnKeyDown`, a hook is missing. Please open an issue.

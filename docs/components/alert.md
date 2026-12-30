@@ -2,11 +2,15 @@
 
 ## Overview
 
-`Alert` is a message with a meaning: information, success, a warning or an error. It can have a title,
-an action and a close button. In the flow of a page it sits beside the content it explains, and stays until it is closed. For a message that
-floats over the screen and goes away by itself, see [Toast and snackbar](/components/toast-host).
+A message on the page: information, success, a warning or an error. It stays beside what it is about until the situation
+changes or someone closes it.
+
+For a message that goes away by itself, use a [Toast](/components/toast-host). To make people answer first, use a
+[Dialog](/components/dialog). For an error in one field, set the `ErrorText` of that field.
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:Alert Severity="Warning" Title="Storage nearly full" IsClosable="True">
@@ -20,11 +24,9 @@ floats over the screen and goes away by itself, see [Toast and snackbar](/compon
   :height="560"
   caption="Change severity, edit the message, or close the live alert." />
 
-`Severity` is `Info`, `Success`, `Warning` or `Error`, and sets the colors and the icon. Use a `Title` for a
-scannable summary and the content for the next useful detail. An inline alert is a state, not an event: it stays
-beside what it is about until the situation changes or it is closed.
+`Severity` is `Info`, `Success`, `Warning`, `Error` or `Neutral`, and sets the color and the icon. `Title` is optional.
 
-### Presentation and behavior options
+### An action, and another icon
 
 <Example example="alert-options" poster="/snapshots/fig-alert-options-light.png" posterDark="/snapshots/fig-alert-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
@@ -37,14 +39,10 @@ beside what it is about until the situation changes or it is closed.
 </kit:Alert>
 ```
 
-`Icon` replaces the built-in severity glyph; `ShowIcon="False"` hides either kind. `ActionContent` is independent
-of the close button, and its commands own their behavior. `IconTemplate` and `ActionContentTemplate` render
-view-model data in those slots. `CloseButtonText` gives the close button a localizable accessible name.
+`ActionContent` can be any control. `Icon` replaces the icon, and `ShowIcon="False"` removes it. `CloseButtonText` is what a screen
+reader says for the close button.
 
 ### Opening and closing
-
-`IsOpen` is true by default, so an alert shows as soon as it exists. Bind it two-way to show and hide the
-alert from your view model, or call `Open()` and `Close()` from code.
 
 ```xml
 <kit:Alert IsOpen="{Binding ShowBanner, Mode=TwoWay}" IsClosable="True">
@@ -52,24 +50,12 @@ alert from your view model, or call `Open()` and `Close()` from code.
 </kit:Alert>
 ```
 
-`Opening` and `Closing` can cancel a method call or a bound change, and `Opened` and `Closed` observe the
-result. The arguments to `Closing` are `AlertClosingEventArgs`, whose `Reason` says why: `Programmatic`,
-`Timeout`, `Action`, `EscapeKey` or `CloseButton`. `LastCloseReason` keeps the most recent one, including
-inside `Closed`. Derived alerts can override `OnOpening`, `OnOpened`, `OnClosing` and `OnClosed`.
+An alert is open unless you set `IsOpen` to false. Bind it two-way, or use `Open()` and `Close()`. With an `AutoHideDuration` it
+closes by itself.
 
-### Closing by itself
+To keep it open, handle `Closing` and set `e.Cancel`. The `Reason` in the arguments says who or what is closing it.
 
-`AutoHideDuration` is how long the alert stays open, such as `0:0:5` for five seconds. Zero, the default, leaves it open until it is closed. It works on any alert. The timer waits while the pointer is over the alert, while focus is inside it and while the window is in the background. The [Toast and snackbar](/components/toast-host#one-snackbar-you-bind) page covers the timer, the pause options and the action in full.
-
-### As a snackbar
-
-Set `Presentation="Snackbar"` and the alert becomes a short-lived bar at the bottom of the screen: a message that something just happened. That is a toast you bind, so it is documented with the other toasts, on [Toast and snackbar](/components/toast-host#one-snackbar-you-bind).
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
-
-### Appearance, neutral and loading
+### Stronger, quieter, or busy
 
 <Figure src="/snapshots/fig-alert-appearance-light.png" dark="/snapshots/fig-alert-appearance-dark.png" alt="Alerts in the subtle, solid and outline appearances, a neutral alert, and an alert with a spinner" />
 
@@ -79,13 +65,17 @@ The [Advanced controls guide](/guide/advanced-controls) covers the newer interac
 <kit:Alert Severity="Info" IsLoading="True" Title="Importing 1,204 rows…" />
 ```
 
-`Appearance` decides how strongly the severity color is used. `Subtle`, the default, tints the surface. `Solid` fills it with the severity color for a banner that must be seen. `Outline` draws only the border and the text. A snackbar is always the inverted bar and ignores `Appearance`.
+`Appearance` is `Subtle`, `Solid` or `Outline`. Keep `Solid` for a message that people must not miss. `IsLoading` shows a spinner in
+place of the icon.
 
-`AlertSeverity.Neutral` is a plain gray notice, for something that is not news. `IsLoading` shows a spinner in place of the icon, for a message about work that is still going on.
+### As a snackbar
+
+With `Presentation="Snackbar"`, the alert becomes a bar at the bottom of the page. See
+[Toast and Snackbar](/components/toast-host#one-snackbar-you-bind).
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Alert`](/csharp/alert) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -97,10 +87,10 @@ Component members and the commonly used inherited members are listed below. Stan
 | `ActionContentTemplate` | `IDataTemplate?` | `null` | Template for action content. |
 | `ActionText` | `string?` | `null` | Caption of the built-in action button. Empty hides it. |
 | `Appearance` | [`Appearance`](/csharp/appearance) | `Subtle` | Subtle tint, solid fill or outline. |
-| `AutoHideDuration` | `TimeSpan` | `00:00:00` | Delay before the alert closes itself. Zero disables the timer. |
-| `CloseButtonText` | `string` | `Dismiss` | Accessible label for the close button. |
+| `AutoHideDuration` | `TimeSpan` | `0` | Delay before the alert closes itself. Zero disables the timer. |
+| `CloseButtonText` | `string` | `"Dismiss"` | Accessible label for the close button. |
 | `CloseOnEscape` | `bool` | `true` | Allows Escape inside the alert to close it. |
-| `Content` | `object?` | `null` | Inherited message content. |
+| `Content` | `object?` | `null` | The message. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `DismissOnAction` | `bool` | `true` | Whether using the action closes the alert. |
 | `Icon` | `object?` | `null` | Custom icon replacing the severity glyph. |
 | `IconTemplate` | `IDataTemplate?` | `null` | Template for custom icon content. |
@@ -113,7 +103,7 @@ Component members and the commonly used inherited members are listed below. Stan
 | `PauseOnPointerOver` | `bool` | `true` | Pauses auto-hide while the pointer is over the alert. |
 | `PauseWhenWindowInactive` | `bool` | `true` | Pauses auto-hide while the window is in the background. |
 | `Presentation` | [`AlertPresentation`](/csharp/alert-presentation) | `Inline` | `Inline` in the page, or `Snackbar`, a floating bar. See [Toast and snackbar](/components/toast-host#one-snackbar-you-bind). |
-| `ResumeHideDuration` | `TimeSpan` | `00:00:00` | Delay after resuming. Zero uses the time remaining when paused. |
+| `ResumeHideDuration` | `TimeSpan` | `0` | Delay after resuming. Zero uses the time remaining when paused. |
 | `Severity` | [`AlertSeverity`](/csharp/alert-severity) | `Info` | Info, Success, Warning or Error semantic treatment. |
 | `ShowIcon` | `bool` | `true` | Whether severity or custom icons are shown. |
 | `Title` | `string?` | `null` | Optional heading above the message. |
@@ -136,7 +126,7 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- |
 | `Opening` | `CancelEventArgs` | Cancelable, before opening. |
 | `Opened` | `EventArgs` | Raised after opening. |
-| `Closing` | `CancelEventArgs` | Cancelable, before closing. The arguments are `AlertClosingEventArgs` with a `Reason`. |
+| `Closing` | [`AlertClosingEventArgs`](/csharp/alert-closing-event-args) | Before closing, with the `Reason`. Set `Cancel` to keep the alert open. |
 | `Closed` | `EventArgs` | Raised after closing. |
 | `ActionInvoked` | `RoutedEventArgs` | Raised after the action is used. |
 
@@ -144,40 +134,59 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Alert`. Entries written as `Alert:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Alert:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Alert`. A name with a colon is a state: add it to the type, as in `kit|Alert:closable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Info uses the primary subtle surface. Success, warning and error map to `KitBrushSuccessSubtle`, `KitBrushWarningSubtle` and `KitBrushDangerSubtle`; override those semantic tokens to retheme alerts consistently. A snackbar uses `KitBrushForeground` for the bar and `KitBrushSurface` for its text.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:neutral`, `:solid`, `:outline`, `:loading` | Pseudo-classes set from `Severity`, `Appearance` and `IsLoading`. |
-| `Alert` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerSubtle` | Danger Subtle brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
 | `KitBrushForeground` | The snackbar bar. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitBrushSuccess` | Success brush from the active theme. |
-| `KitBrushSuccessSubtle` | Success Subtle brush from the active theme. |
 | `KitBrushSurface` | The snackbar text. |
-| `KitBrushWarning` | Warning brush from the active theme. |
-| `KitBrushWarningSubtle` | Warning Subtle brush from the active theme. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `Alert:snackbar` | State selector maintained by the control; use it in styles to customize the snackbar presentation. |
-| `Alert:closed` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:closable` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:custom-icon` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:custom-action` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:error` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:full-width` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:has-action` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:has-title` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:info` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:no-icon` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:success` | State selector maintained by the control; use it in styles to customize that state. |
-| `Alert:warning` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:closable` | `IsClosable` is true. |
+| `:closed` | `IsOpen` is false. |
+| `:custom-action` | `ActionContent` is set. |
+| `:custom-icon` | `Icon` is set. |
+| `:error`, `:info`, `:neutral`, `:success`, `:warning` | `Severity` has this value. |
+| `:full-width` | `IsFullWidth` is true. |
+| `:has-action` | `ActionText` is set. |
+| `:has-title` | `Title` is set. |
+| `:loading` | `IsLoading` is true. |
+| `:no-icon` | `ShowIcon` is false. |
+| `:outline`, `:solid` | `Appearance` has this value. |
+| `:snackbar` | `Presentation` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border in `:error`, `:solid:error`; background in `:solid:error`; text of the error icon in `:snackbar:error`. |
+| `KitBrushDangerSubtle` | Background in `:error`. |
+| `KitBrushDangerText` | Text in `:error`. |
+| `KitBrushForeground` | Text in `:neutral`, `:solid:warning`; background in `:solid:neutral`, `:snackbar`, `:snackbar:success` and 2 more states; border in `:solid:neutral`. |
+| `KitBrushForegroundMuted` | Text of the info icon in `:neutral`. |
+| `KitBrushForegroundOnAccent` | Text in `:solid`. |
+| `KitBrushForegroundOnStatus` | Text in `:solid:success`, `:solid:error`. |
+| `KitBrushOutline` | Border in `:neutral`. |
+| `KitBrushPrimary` | Border; background in `:solid`. |
+| `KitBrushPrimarySubtle` | Background. |
+| `KitBrushPrimaryText` | Text. |
+| `KitBrushSuccess` | Border in `:success`, `:solid:success`; background in `:solid:success`; text of the success icon in `:snackbar:success`. |
+| `KitBrushSuccessSubtle` | Background in `:success`. |
+| `KitBrushSuccessText` | Text in `:success`. |
+| `KitBrushSurface` | Text in `:solid:neutral`, `:snackbar`, `:snackbar:success` and 2 more states; text of the info icon in `:solid:neutral`. |
+| `KitBrushSurfaceVariant` | Background in `:neutral`. |
+| `KitBrushWarning` | Border in `:warning`, `:solid:warning`; background in `:solid:warning`; text of the warning icon in `:snackbar:warning`. |
+| `KitBrushWarningSubtle` | Background in `:warning`. |
+| `KitBrushWarningText` | Text in `:warning`. |
+| `KitBorderThin` | Border thickness. |
+| `KitFontSizeMd` | Text size. |
+| `KitRadiusMd` | Corners. |
+| `KitRadiusSm` | Corners of the frame. |

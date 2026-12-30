@@ -2,25 +2,12 @@
 
 ## Overview
 
-What a screen shows in place of content it does not have: an icon, a title, a line of explanation and a way forward.
+What a screen shows when there is nothing to show: why it is empty, and what to do next. Use it in place of an empty list,
+grid or search result. While content is still loading, use a [Skeleton](/components/skeleton) instead.
 
 ## Examples
 
-### Presentation and behavior options
-
-<Example example="empty-state-options" poster="/snapshots/fig-empty-state-options-light.png" posterDark="/snapshots/fig-empty-state-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```xml
-<kit:EmptyState Title="No documents" Description="Create your first document."
-                Icon="▤" IconSize="80" ContentSpacing="16">
-  <kit:Button Content="Create document" Command="{Binding CreateCommand}" />
-</kit:EmptyState>
-```
-
-`IconTemplate` can render illustrations or view-model data instead of a glyph. `IconSize` sizes its surrounding surface; `ContentSpacing` controls the gap between sections. Both reject negative/non-finite values. Keep recovery actions in the inherited content slot, using `ContentTemplate` when they are data-driven.
-
-Explains why a view has no content and gives the user a useful next step. It works well inside an
-empty [List](/components/list), grid, or search result view.
+### Basic use
 
 ```xml
 <kit:EmptyState Icon="▤" Title="No projects yet"
@@ -31,22 +18,42 @@ empty [List](/components/list), grid, or search result view.
 
 <Example example="empty-state" poster="/snapshots/fig-empty-state-light.png" posterDark="/snapshots/fig-empty-state-dark.png" :height="400" caption="A specific explanation and a direct next action." />
 
-The inherited `Content` is the action region, so it can hold a button, link, or custom content.
-Each region is optional; the layout closes up when an icon, description, or action is absent.
+The content of the control is the place for an action. The icon, description and action are all optional, and the layout
+closes up around the ones you leave out.
+
+### Icon and spacing
+
+<Example example="empty-state-options" poster="/snapshots/fig-empty-state-options-light.png" posterDark="/snapshots/fig-empty-state-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```xml
+<kit:EmptyState Title="No documents" Description="Create your first document."
+                Icon="▤" IconSize="80" ContentSpacing="16">
+  <kit:Button Content="Create document" Command="{Binding CreateCommand}" />
+</kit:EmptyState>
+```
+
+`IconTemplate` draws an illustration instead of a character. `IconSize` is the size of the surface behind it, and
+`ContentSpacing` the space between the parts.
+
+## Usage notes
+
+- Say which kind of empty it is. *No projects yet* needs a create button. *Nothing matches "alpha"* needs a way to clear the
+  search.
+- Name the action after what it does, such as *Create project*.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`EmptyState`](/csharp/empty-state) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Content` | `object?` | `null` | Optional action region. |
-| `ContentSpacing` | `double` | `8d` | Gap between the empty-state content sections. |
+| `Content` | `object?` | `null` | Optional action region. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `ContentSpacing` | `double` | `8` | Gap between the empty-state content sections. |
 | `Description` | `string?` | `null` | Explanation and direction. |
 | `Icon` | `object?` | `null` | Optional glyph or image above the title. |
-| `IconSize` | `double` | `64d` | Size of the illustration surface. |
+| `IconSize` | `double` | `64` | Size of the illustration surface. |
 | `IconTemplate` | `IDataTemplate?` | `null` | Template for the illustration or icon. |
 | `Title` | `string?` | `null` | Short statement of what is missing. |
 
@@ -66,17 +73,24 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|EmptyState`. Entries written as `EmptyState:state` are selector forms: append the pseudo-class to the type selector, such as `kit|EmptyState:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|EmptyState`. A name with a colon is a state: add it to the type, as in `kit|EmptyState:has-action`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `EmptyState` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `EmptyState:has-action` | State selector maintained by the control; use it in styles to customize that state. |
-| `EmptyState:has-description` | State selector maintained by the control; use it in styles to customize that state. |
-| `EmptyState:has-icon` | State selector maintained by the control; use it in styles to customize that state. |
+| `:has-action` | `Content` or `ActionText` is set. |
+| `:has-description` | `Description` is set. |
+| `:has-icon` | `Icon` is set. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the description. |
+| `KitBrushPrimarySubtle` | Background of the icon. |
+| `KitBrushPrimaryText` | Text of the icon. |
+| `KitFontSizeLg` | Text size of the title. |

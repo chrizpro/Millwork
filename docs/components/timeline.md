@@ -2,27 +2,14 @@
 
 ## Overview
 
-Events in order down a line: an order's progress, a deployment's history, an activity feed. Set
-`Mode="Stepper"` and the same control becomes a stepper: numbered steps toward a goal, with the current one
-highlighted and the ones before it marked done.
+Events in order, down a line: the history of an order, a deployment or a conversation. With `Mode="Stepper"` it shows
+progress instead: numbered steps, with the finished ones checked and the current one highlighted.
+
+If each step has a page of content with Back and Next, use [Steps](/components/steps).
 
 ## Examples
 
-### Presentation and behavior options
-
-
-<Example example="timeline-options" poster="/snapshots/fig-timeline-options-light.png" posterDark="/snapshots/fig-timeline-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```xml
-<kit:Timeline ItemSpacing="8" ShowConnectors="False">
-  <kit:TimelineItem Header="Build completed" Time="09:41" Content="All checks passed." />
-  <kit:TimelineItem Header="Published" Time="09:45" />
-</kit:Timeline>
-```
-
-`ItemSpacing` and `ShowConnectors` inherit into each `TimelineItem`; a local item setting overrides the group value. Spacing does not add a gap after the final entry, and the final connector stays hidden. `TimelineItem.HeaderTemplate` and `MarkerTemplate` provide data-driven title and marker slots. Existing body templates and time-column sizing remain available.
-
-Displays an ordered history with time, marker, heading and arbitrary detail content.
+### Basic use
 
 ```xml
 <kit:Timeline TimeWidth="88">
@@ -36,8 +23,22 @@ Displays an ordered history with time, marker, heading and arbitrary detail cont
 
 <Example example="timeline" poster="/snapshots/fig-timeline-light.png" posterDark="/snapshots/fig-timeline-dark.png" :height="520" caption="Status variants and custom markers communicate state without constraining the event body." />
 
-Use `ItemsSource` and an `ItemTemplate` for data-driven histories. `TimeWidth` aligns timestamps
-across the collection; each item inherits it unless explicitly overridden.
+`TimeWidth` gives all times the same width, so the line stays straight. For events from your data, set `ItemsSource` and an
+`ItemTemplate`.
+
+### Spacing and lines
+
+<Example example="timeline-options" poster="/snapshots/fig-timeline-options-light.png" posterDark="/snapshots/fig-timeline-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```xml
+<kit:Timeline ItemSpacing="8" ShowConnectors="False">
+  <kit:TimelineItem Header="Build completed" Time="09:41" Content="All checks passed." />
+  <kit:TimelineItem Header="Published" Time="09:45" />
+</kit:Timeline>
+```
+
+`ItemSpacing` and `ShowConnectors` apply to every item, unless an item sets its own. `MarkerTemplate` and `HeaderTemplate`
+draw the marker and the title from your data.
 
 ### As a stepper
 
@@ -52,51 +53,38 @@ across the collection; each item inherits it unless explicitly overridden.
 </kit:Timeline>
 ```
 
-In a stepper, each entry becomes a numbered step. `CurrentIndex` counts from zero and binds two-way. The steps before it
-show a check mark and a filled line, the one at it is highlighted, and the rest are outlined and dimmed. Set it past
-the last step, or call `Complete()`, and every step is done; set it to -1 and none has started. Each step takes its
-title from `Header` and a line of detail from its content, so it needs no extra parts. `HasError` marks a step whose
-work was rejected, in the danger color with an exclamation mark, without disturbing the steps around it. A
-custom `Marker` replaces the number.
+`CurrentIndex` is the current step, counted from zero. Steps before it are done. Use -1 when nothing has started. `Complete()`
+marks every step as done.
 
-`Orientation` runs the steps across the page, each with an equal share of the width, or down it, which is
-the default. A stepper across the page suits a few short steps; down the page suits longer titles and
-details. Only a stepper turns across. A history of events always runs down, and `Time` and `Alignment` are
-for histories.
+- **Move** by binding `CurrentIndex`, or with `Next()`, `Back()` and `MoveTo(index)`.
+- **Let people press a step** with `IsInteractive`.
+- **Refuse a move** with `CanMoveTo`, for example while the form is not valid.
+- **Show a problem** with `HasError` on an item.
+- **Turn it across** with `Orientation="Horizontal"`. That suits a few short steps. A history always runs down.
 
-**Moving.** The stepper shows where you are, and your application moves it: bind `CurrentIndex`, or call `Next()`,
-`Back()` or `MoveTo(index)`. `CanGoNext` and `CanGoBack` say whether there is somewhere to go, and
-`CanMoveTo` is a policy that can refuse a move, such as stepping forward over invalid input.
-`CurrentChanged` reports the old and new step. Set `IsInteractive` and people can press a step to go to it,
-through the same policy.
-
-A stepper shows progress; it holds no content. When each step has a page of its own, with Back and Next and a
-rule that steps are reached in order, use [`Steps`](/components/steps), the wizard.
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+`Time` and `Alignment` are for histories and do nothing in a stepper.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Timeline`](/csharp/timeline) and [`TimelineItem`](/csharp/timeline-item) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
+| `Alignment` | [`TimelineAlignment`](/csharp/timeline-alignment) | `Right` | Which side of the line the entries are on. |
 | `CanGoBack` | `bool` | `—` | Whether `Back()` has somewhere to go. Read-only. |
 | `CanGoNext` | `bool` | `—` | Whether `Next()` has somewhere to go. Read-only. |
 | `CanMoveTo` | `Func<int, bool>?` | `null` | Policy for moving to a step. |
 | `CurrentIndex` | `int` | `0` | The step the work has reached, from zero. Steps before it are done. Binds two-way. |
 | `IsInteractive` | `bool` | `false` | Lets people press a step to make it current. |
-| `ItemSpacing` | `double` | `26d` | Space below each entry except the final entry. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ItemSpacing` | `double` | `26` | Space below each entry except the final entry. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `Mode` | [`TimelineMode`](/csharp/timeline-mode) | `Events` | `Events`, a history, or `Stepper`, numbered steps with a current one. |
 | `Orientation` | `Orientation` | `Vertical` | Down the page or across it. Applies to a stepper only. |
 | `ShowConnectors` | `bool` | `true` | Whether lines connect timeline entries. |
-| `TimelineItem.Content` | `object?` | `null` | Inherited from ContentControl. |
+| `TimelineItem.Content` | `object?` | `null` | The detail under the heading. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `TimelineItem.HasError` | `bool` | `false` | Marks a step whose work was rejected, in a stepper. |
 | `TimelineItem.Header` | `object?` | `null` | The title of the entry. |
 | `TimelineItem.HeaderTemplate` | `IDataTemplate?` | `null` | Template for the entry title. |
@@ -108,7 +96,7 @@ Component members and the commonly used inherited members are listed below. Stan
 | `TimelineItem.Time` | `string?` | `null` | When it happened, as it should read: 09:41, Yesterday, 12 Mar. |
 | `TimelineItem.TimeWidth` | `double` | `88` | Width of the time column. Set by the timeline. |
 | `TimelineItem.Variant` | [`TimelineVariant`](/csharp/timeline-variant) | `Primary` | The marker's color. |
-| `TimeWidth` | `double` | `80` | Shared width of the time column. |
+| `TimeWidth` | `double` | `88` | Shared width of the time column. |
 
 ### Methods
 
@@ -129,32 +117,44 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Timeline`. Entries written as `Timeline:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Timeline:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Timeline`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `Timeline`, `TimelineItem` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushSuccess` | Success brush from the active theme. |
-| `KitBrushSurface` | Surface brush from the active theme. |
-| `KitBrushWarning` | Warning brush from the active theme. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `TimelineItem:danger` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:has-header` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:has-marker` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:last` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:neutral` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:primary` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:success` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:timed` | State selector maintained by the control; use it in styles to customize that state. |
-| `TimelineItem:warning` | State selector maintained by the control; use it in styles to customize that state. |
-| `Timeline:stepper` | State selector maintained by the control; use it in styles to customize a stepper. |
-| `Timeline:horizontal` | State selector maintained by the control; use it in styles to customize a stepper across the page. |
-| `TimelineItem:completed`, `:current`, `:upcoming`, `:error` | State selectors maintained by each step of a stepper. |
+| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `TimelineItem:completed`, `TimelineItem:current`, `TimelineItem:upcoming` | The timeline is a stepper and the item is before, at or after the current step. |
+| `TimelineItem:danger`, `TimelineItem:neutral`, `TimelineItem:primary`, `TimelineItem:success`, `TimelineItem:warning` | `Variant` has this value. |
+| `TimelineItem:error` | `HasError` is true, in a stepper. |
+| `TimelineItem:has-header` | `Header` is set. |
+| `TimelineItem:has-marker` | `Marker` is set. |
+| `TimelineItem:horizontal` | The timeline is a stepper that runs across. |
+| `TimelineItem:interactive` | The item can be pressed. |
+| `TimelineItem:last` | It is the last item. |
+| `TimelineItem:stepper` | The timeline's `Mode` is `Stepper`. |
+| `TimelineItem:timed` | The timeline has a column for times. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Background of the dot in `TimelineItem:danger`, `TimelineItem:stepper:error`. |
+| `KitBrushDangerText` | Text of the header in `TimelineItem:stepper:error`. |
+| `KitBrushForeground` | Text of `TimelineItem`. |
+| `KitBrushForegroundMuted` | Text of the time in `TimelineItem`; text of the content in `TimelineItem`; text of the marker in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`; text of the step text in `TimelineItem:stepper:upcoming`; and 1 more. |
+| `KitBrushForegroundOnAccent` | Text of the marker in `TimelineItem`; text of the step text in `TimelineItem`. |
+| `KitBrushForegroundOnStatus` | Text of the marker in `TimelineItem:success`, `TimelineItem:warning`, `TimelineItem:danger` and 1 more states; text of the step text in `TimelineItem:success`, `TimelineItem:warning`, `TimelineItem:danger` and 1 more states. |
+| `KitBrushOutline` | Background of the line in `TimelineItem`. |
+| `KitBrushOutlineStrong` | Border of the dot in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`. |
+| `KitBrushPrimary` | Background of the dot in `TimelineItem`; background of the line in `TimelineItem:stepper:completed`. |
+| `KitBrushPrimarySubtle` | Border of the dot in `TimelineItem:stepper:current`. |
+| `KitBrushSuccess` | Background of the dot in `TimelineItem:success`. |
+| `KitBrushSurface` | Border of the dot in `TimelineItem`; background of the dot in `TimelineItem:neutral`, `TimelineItem:stepper:upcoming`. |
+| `KitBrushWarning` | Background of the dot in `TimelineItem:warning`. |
+| `KitFontSizeSm` | Text size of the time in `TimelineItem`; text size of the marker in `TimelineItem`; text size of the step text in `TimelineItem`. |

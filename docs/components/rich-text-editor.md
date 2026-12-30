@@ -1,14 +1,19 @@
 # Rich Text Editor
 
-Part of [Extensions](/extensions/). Currently included in `AvaloniaControls.Kit`; separate NuGet packaging is planned.
-
+Part of [Extensions](/extensions/). It is currently included in `AvaloniaControls.Kit`; a NuGet package of its own is planned.
 
 ## Overview
 
-A text editor with a formatting toolbar, keyboard shortcuts and a live preview. Works on every
-target — desktop, mobile and the browser.
+An editor for formatted text, with a toolbar and a live preview. The text is Markdown, a plain `string` that you can store
+anywhere.
+
+People see the Markdown they type, and the formatted result beside it. It is not an editor like Word, where the text
+itself turns bold as you type: see [What this is not](#what-this-is-not). For text without formatting, use a
+[Text Area](/components/text-area).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:RichTextEditor Label="Release notes"
@@ -17,32 +22,7 @@ target — desktop, mobile and the browser.
                     HelperText="Markdown. Ctrl+B, Ctrl+I and Ctrl+K." />
 ```
 
-::: warning The document is markdown, and that is a deliberate trade
-A true what-you-see editor needs a document model of formatted runs, text layout across them, and a
-caret that moves through them — and Avalonia has no `RichTextBox` to build that on.
-
-Storing markdown instead means the caret, selection, undo, clipboard, input methods and
-accessibility all come from `TextBox`, which has spent years getting them right on five platforms.
-**What this means in practice:** press **B** and `**asterisks**` appear around your selection in the
-source pane, and the word goes bold in the preview beside it. You never see bold text under your
-caret. If that is not what you want, this is the wrong control, and no amount of polish here will
-change that — see [What this is not](#what-this-is-not).
-
-What you get in exchange is a document that is a `string` — diffable, storable in any column,
-readable by anything, and with the caret, undo, clipboard and input methods handled by code that has
-been right on five platforms for years.
-:::
-
-::: tip Every example on this page is the real control
-The still images are frames rendered by the test suite from the actual controls. Press **Try it** on
-any of them and the same controls start running in place — and the **Desktop / Tablet / Phone**
-switch runs that same example at real device dimensions.
-:::
-
 ### Editing
-
-Select some text and press a toolbar button, or use the shortcut. Press it again to take the
-formatting off — every button is a toggle, not a stamp.
 
 <Example
   example="editor-editing"
@@ -51,29 +31,17 @@ formatting off — every button is a toggle, not a stamp.
   :height="680"
   caption="Select a word, press B, then press it again." />
 
+A button formats the selected text, or the word at the caret when nothing is selected. Pressing it again removes the formatting.
+
 | Shortcut | Does |
 | --- | --- |
 | `Ctrl` + `B` | Bold |
 | `Ctrl` + `I` | Italic |
 | `Ctrl` + `K` | Link, leaving the caret where the URL goes |
 
-The shortcuts are handled by the editor rather than the text box inside it, so they keep working
-with `ShowToolbar="False"` — and keep working if you retemplate the toolbar away entirely.
+The shortcuts also work without the toolbar.
 
-Three behaviors are worth knowing, because they are the ones that make a toolbar feel broken when
-they are missing:
-
-- **An empty selection takes the word under the caret.** Put the caret in the middle of a word,
-  press bold, and the word goes bold — you do not have to select it first.
-- **Markers just outside the selection still count.** Double-clicking the word inside `**bold**`
-  selects only the word; pressing bold again notices the markers anyway and removes them.
-- **A prefix comes off only when every line has it.** Select a mixed block, press the bullet button
-  once and every line becomes a bullet; press again and they all lose it.
-
-All of that lives in `MarkdownSyntax`, which is pure string work with no Avalonia in it, so those
-cases are pinned down by ordinary unit tests rather than by clicking.
-
-### Modes
+### Editor and preview
 
 <Example
   example="editor-modes"
@@ -87,21 +55,9 @@ cases are pinned down by ordinary unit tests rather than by clicking.
 | `Edit` | The source only, for a field where the markdown itself is the point. |
 | `Preview` | The rendered result only — useful with `IsReadOnly` for showing a stored document. |
 
-`Split` is the default deliberately. With the preview off, pressing **B** puts two asterisks on the
-screen and nothing else happens — the rendered half is the only thing that makes this a rich text
-editor rather than a text box with buttons that add punctuation.
+Below 620 pixels, `Split` puts the preview under the editor. The preview follows shortly after people stop typing.
 
-`Split` becomes two **rows** below 620px rather than two half-width columns, because half of not
-enough is nothing. That happens on measured width, so it also covers a desktop window someone has
-dragged narrow — not just phones.
-
-The preview is rebuilt 150ms after typing stops rather than on every keystroke. A preview a few
-frames behind the caret is not something anyone notices; re-parsing a long document sixty times a
-second is.
-
-### Tools
-
-`Tools` is a flags enum, so a toolbar can be cut down to what a given field actually needs.
+### Choosing the tools
 
 <Example
   example="editor-tools"
@@ -118,9 +74,9 @@ second is.
 <kit:RichTextEditor Tools="None" Text="{Binding Comment}" />
 ```
 
-### What the preview renders
+`Tools` lists the buttons to show. A comment box, for example, rarely needs headings.
 
-A deliberate subset, and a small one:
+### What the preview shows
 
 | Supported | Not supported |
 | --- | --- |
@@ -131,20 +87,13 @@ A deliberate subset, and a small one:
 | `- bullets`, `1. numbered` | Images |
 | Fenced code blocks | Reference-style links |
 
-Rendering markdown fully is a library's worth of work, and taking a dependency on one would put a
-parser into a control library that currently has none. If you need the full grammar, bind `Text` to
-your own renderer and use `Mode="Edit"`.
-
-**Links are drawn but not clickable.** Opening a URL is the application's decision, not a preview's,
-and a control library that launches a browser on its own is a surprise nobody asked for.
-
-`FormattingApplied` and `PreviewRebuilt` observe those two pipelines. Derived editors can override
-`OnFormattingApplied` and `OnPreviewRebuilt` without replacing the toolbar or preview scheduler.
+Links are drawn but do not open. To show Markdown that this preview does not support, bind `Text` to a viewer of your own and set
+`Mode="Edit"`.
 
 ### Formatting from your own code
 
-`MarkdownSyntax` is public, so a command outside the toolbar — a slash menu, a paste handler, a
-template inserter — applies formatting the same way the buttons do:
+The editor has a method for each button, such as `ToggleBold()` and `InsertLink()`. `MarkdownSyntax` does the same on a
+plain string, for a text box of your own:
 
 ```csharp
 var edit = MarkdownSyntax.ToggleWrap(text, selectionStart, selectionLength, "**");
@@ -154,18 +103,17 @@ Text = edit.Text;
 
 ## Usage notes
 
+- **To show a stored text without editing**, set `Mode="Preview"`.
+- **To limit the length**, show `WordCount` beside the editor and check it when people save.
+- **To react after formatting**, handle `FormattingApplied`. `PreviewRebuilt` tells you that the preview is up to date.
+
 ### What this is not
 
-It is worth being blunt, because the name invites the wrong expectation.
+It does not hide the Markdown. Pressing **B** puts `**` around the word, and the word turns bold in the preview. An editor where the text
+itself is formatted needs a document model, and its own caret, selection, undo and input methods. This one takes those from
+Avalonia's `TextBox`, so they work the same on every platform.
 
-This is a **markdown editor with a live preview**, not a what-you-see editor. The formatting markers
-stay visible in the pane you type into. A true WYSIWYG control needs three things this does not have:
-a document model of formatted runs, text layout across those runs with a caret that moves through
-them, and editing operations defined over the model rather than over a string.
-
-Avalonia can render styled runs — `TextLayout` takes styled spans — so it is buildable. What it is
-not is a weekend: it means owning caret movement, hit testing, selection across runs, input methods,
-undo, clipboard with format, and accessibility, all of which come free today from `TextBox`.
+If the people who use your app should never see Markdown, this is the wrong control.
 
 ### Platform notes
 
@@ -182,15 +130,13 @@ undo, clipboard with format, and accessibility, all of which come free today fro
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`RichTextEditor`](/csharp/rich-text-editor) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ClearDocument()` | `bool` | `—` | Clears editable source without replacing its binding. |
 | `ErrorText` | `string?` | `null` | Validation message. Non-empty switches the appearance and replaces HelperText. |
-| `FocusEditor()` | `bool` | `—` | Moves keyboard focus to the source editor. |
 | `HelperText` | `string?` | `null` | Guidance below it. |
 | `IsReadOnly` | `bool` | `false` | Stops editing without dimming the text. Formatting commands become no-ops. |
 | `Label` | `string?` | `null` | Caption above the editor. |
@@ -198,8 +144,6 @@ Component members and the commonly used inherited members are listed below. Stan
 | `Mode` | [`RichTextEditorMode`](/csharp/rich-text-editor-mode) | `Split` | Split, Edit or Preview. Split stacks into two rows below 620px. |
 | `Placeholder` | `string?` | `null` | Watermark shown in an empty editor. |
 | `Preview` | `Control?` | `—` | Read-only. The rendered preview, rebuilt shortly after typing stops. |
-| `RefreshPreview()` | `void` | `—` | Immediately rebuilds the rendered preview. |
-| `SetMode(mode)` | `bool` | `—` | Changes the pane mode. |
 | `ShowToolbar` | `bool` | `true` | The toolbar. Shortcuts work without it. |
 | `Text` | `string?` | `null` | The markdown source. Binds two-way. |
 | `Tools` | [`RichTextTools`](/csharp/rich-text-tools) | `All` | Flags — which toolbar buttons to offer. None hides the toolbar and keeps the shortcuts. |
@@ -235,36 +179,44 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|RichTextEditor`. Entries written as `RichTextEditor:state` are selector forms: append the pseudo-class to the type selector, such as `kit|RichTextEditor:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|RichTextEditor`. A name with a colon is a state: add it to the type, as in `kit|RichTextEditor:error`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `RichTextEditor` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitBrushSurfaceSunken` | Surface Sunken brush from the active theme. |
-| `KitEditorToolTheme` | ControlTheme resource used by this component. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitTouchTargetMin` | Touch Target Min theme metric. |
-| `RichTextEditor:error` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:has-helper` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:has-label` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:mode-edit` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:mode-preview` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:mode-split` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:pointer` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:stacked` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:toolbar` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:touch` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:width-compact` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:width-expanded` | State selector maintained by the control; use it in styles to customize that state. |
-| `RichTextEditor:width-medium` | State selector maintained by the control; use it in styles to customize that state. |
+| `KitEditorToolTheme` | A toolbar button. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:error` | `ErrorText` is set. |
+| `:has-helper` | `HelperText` or `ErrorText` is set. |
+| `:has-label` | `Label` is set. |
+| `:mode-edit`, `:mode-preview`, `:mode-split` | `Mode` has this value. |
+| `:pointer` | The last input was a mouse or a pen. |
+| `:stacked` | The editor and the preview are above each other, because there is no room side by side. |
+| `:toolbar` | The toolbar is shown and has tools. |
+| `:touch` | The last input was a finger. |
+| `:width-compact` | The window is 600 wide or less. |
+| `:width-expanded` | The window is wider than 1024. |
+| `:width-medium` | The window is between 600 and 1024 wide. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the frame in `:error`. |
+| `KitBrushDangerText` | Text of the helper in `:error`; text of the label in `:error`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the label. |
+| `KitBrushForegroundSubtle` | Text of the helper. |
+| `KitBrushOutline` | Border; border of the toolbar; background of the divider. |
+| `KitBrushSurfaceRaised` | Background. |
+| `KitBrushSurfaceSunken` | Background of the toolbar. |
+| `KitBorderThin` | Border thickness. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size of the label; text size of the editor; text size of the helper. |
+| `KitRadiusMd` | Corners. |
+| `KitTouchTargetMin` | Width of the bold in `:touch`; height of the bold in `:touch`; width of the italic in `:touch`; height of the italic in `:touch`; and 14 more. |

@@ -3,12 +3,15 @@
 Carries a committed dropdown selection.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [DropdownSelectionEventArgs](/csharp/dropdown-selection-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class DropdownSelectionEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [DropdownSelectionEventArgs](/csharp/dropdown-selection-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,6 +25,18 @@ control.SelectionCommitted += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `DropdownSelectionEventArgs(object?, object?)` | Carries a committed dropdown selection. |
+
+::: details Declarations
+```csharp
+public DropdownSelectionEventArgs(object? previousItem, object? item);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
@@ -29,7 +44,6 @@ control.SelectionCommitted += (sender, e) =>
 | `Item` | `object?` | The item that was committed, or null when selection was cleared. |
 | `PreviousItem` | `object?` | The item selected before the change. |
 
+## See also
 
-## Used by
-
-- [`Dropdown.SelectionCommitted`](/csharp/dropdown)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

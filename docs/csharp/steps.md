@@ -3,16 +3,15 @@
 A task in numbered steps — a checkout, an onboarding, a form too long for one screen — with the progress through them drawn as a row of markers above the current step's content.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl) → [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl) → [TabControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TabControl) → [Steps](/csharp/steps)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class Steps : TabControl
 ```
 
-## Remarks
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl) → [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl) → [TabControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TabControl) → [Steps](/csharp/steps)
 
-Derives from TabControl: a step is a tab with a different header, so items, selection and the content host are the framework's. What is new is the order. With IsLinear a step cannot be reached before the one in front of it. Named Steps to keep it apart from the plus-and-minus buttons of NumericField.
+<!-- inherits Avalonia.Controls.TabControl -->
 
 ## Examples
 
@@ -34,49 +33,69 @@ var steps = new Steps
 steps.NextCommand.Execute(null);
 ```
 
+## Remarks
+
+A step is a tab with another header, so items, selection and the content come from Avalonia's TabControl. With `IsLinear`, people cannot skip a step.
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `Steps()` | Initializes a new instance of the `Steps` class. |
+| `Steps()` | Creates a `Steps`. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `CanMoveToProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `CanMoveTo` property. |
-| `IsLinearProperty` | `StyledProperty<bool>` | Identifies the `IsLinear` property. |
 | `CanGoBackProperty` | `DirectProperty<Steps, bool>` | Identifies the `CanGoBack` property. |
 | `CanGoNextProperty` | `DirectProperty<Steps, bool>` | Identifies the `CanGoNext` property. |
+| `CanMoveToProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `CanMoveTo` property. |
 | `FurthestIndexProperty` | `DirectProperty<Steps, int>` | Identifies the `FurthestIndex` property. |
+| `IsLinearProperty` | `StyledProperty<bool>` | Identifies the `IsLinear` property. |
+| `IsVerticalProperty` | `StyledProperty<bool>` | Identifies the `IsVertical` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `BackCommand` | `ICommand` | Gets a command that moves to the previous step. |
-| `CanGoBack` | `bool` | Gets whether there is a step before the current one. |
-| `CanGoNext` | `bool` | Gets whether there is a step after the current one. |
-| `CanMoveTo` | `Func<int, bool>?` | Gets or sets the composable policy for Next, Back, and direct step selection. The default is `null`. |
-| `FurthestIndex` | `int` | Gets the furthest step reached so far. |
-| `IsLinear` | `bool` | Gets or sets whether steps are taken in order. The default is `true`. |
-| `NextCommand` | `ICommand` | Gets a command that moves to the next step. |
+| `BackCommand` | `ICommand` | Moves to the previous step. |
+| `CanGoBack` | `bool` | Whether there is a step before the current one. Read-only. |
+| `CanGoNext` | `bool` | Whether there is a step after the current one. Read-only. |
+| `CanMoveTo` | `Func<int, bool>?` | Decides whether people can go to a step. |
+| `FurthestIndex` | `int` | The furthest step reached so far. Steps before it show as complete. Read-only. |
+| `IsLinear` | `bool` | Whether steps are taken in order. A step ahead of the furthest one reached cannot be selected by pressing its marker; `Next()` is the way forward. Steps already reached can be revisited. The default is `true`. |
+| `IsVertical` | `bool` | Lists the steps down the side in place of across the top. |
+| `NextCommand` | `ICommand` | Moves to the next step. Bind a Continue button to it. |
 
 ## Methods
 
-| Name | Description |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `Back()` | `bool` | Moves to the previous step, if there is one. |
+| `Next()` | `bool` | Moves to the next step, if there is one. |
+| `OnCanMoveTo(int)` <span class="kit-access">protected</span> | `bool` | Checks the composed navigation policy. Override for reusable validation. |
+| `RefreshNavigation()` | `void` | Refreshes command availability after external validation state changes. |
+| `Reset()` | `void` | Returns to the first step and forgets how far the task had got. |
+
+::: details Declarations
+```csharp
+public bool Back();
+public bool Next();
+protected virtual bool OnCanMoveTo(int index);
+public void RefreshNavigation();
+public void Reset();
+```
+:::
+
+## Notes to inheritors
+
+Override these to change what the control does. Call the base method unless you mean to replace it.
+
+| Member | What the base does |
 | --- | --- |
-| `Back()` | Moves to the previous step, if there is one. |
-| `Next()` | Moves to the next step, if there is one. |
-| `protected virtual OnCanMoveTo(int)` | Checks the composed navigation policy. |
-| `RefreshNavigation()` | Refreshes command availability after external validation state changes. |
-| `Reset()` | Returns to the first step and forgets how far the task had got. |
-
-## Inherited members
-
-From [TabControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TabControl): see the documentation for the members it declares.
+| `bool OnCanMoveTo(int index)` | Checks the composed navigation policy. Override for reusable validation. |
 
 ## See also
 
 - [Steps component](/components/steps)
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

@@ -65,58 +65,64 @@ Use a Data View when each record is a card, a tile or a custom row, and especial
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`DataView`](/csharp/data-view) and [`DataCollectionModel`](/csharp/data-collection-model) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `AutoLoadThreshold` | `double?` | `null` | Distance from the end, in pixels, at which the next page loads. Null loads only on request. |
-| `IncrementalLoading` | `bool` | `false` | Load more and load previous buttons in place of the page footer. |
-| `IsMultiple` | `bool` | `false` | Allows several items to be selected. |
+| `AutoLoadThreshold` | `double?` | `null` | Pixel threshold for automatic forward incremental loading; null selects manual loading. |
+| `DataCollectionModel.DataSource` | `Func<`[`DataGridQuery`](/csharp/data-grid-query)`, CancellationToken, Task<`[`DataGridPage`](/csharp/data-grid-page)`>>?` | `null` | Uses the same query/page contracts as DataGrid. The loader owns remote query semantics. |
+| `DataCollectionModel.Filters` | `ObservableCollection<`[`DataGridQueryFilter`](/csharp/data-grid-query-filter)`>` | `empty` | The filters in use. Changing them loads the first page again. |
+| `DataCollectionModel.HasNextPage` | `bool` | `false` | Whether there are more items after the last one loaded. |
+| `DataCollectionModel.HasPreviousPage` | `bool` | `false` | Whether there are pages before the first one loaded. |
+| `DataCollectionModel.IsExhausted` | `bool` | `false` | Whether everything has been loaded and nothing is left to ask for. |
+| `DataCollectionModel.IsLoading` | `bool` | `false` | Whether a page is being loaded. |
+| `DataCollectionModel.ItemKeySelector` | `Func<object, object>` | `—` | What identifies an item. Used to remember the selection and to drop duplicates between pages. Set before the first load, or call `ReloadAsync()` afterward. |
+| `DataCollectionModel.Items` | `IReadOnlyList<object>` | `empty` | The items loaded so far. |
+| `DataCollectionModel.ItemsSource` | `IEnumerable?` | `null` | Items held in memory. Used when there is no `DataSource`. |
+| `DataCollectionModel.LoadError` | `string?` | `null` | What went wrong with the last load, or null. |
+| `DataCollectionModel.PageIndex` | `int` | `0` | The page to show, starting at 0. |
+| `DataCollectionModel.PageSize` | `int` | `10` | How many items a page holds. Changing it goes back to the first page. |
+| `DataCollectionModel.SearchText` | `string?` | `null` | What to search for. Changing it loads the first page again. |
+| `DataCollectionModel.SearchTextSelector` | `Func<object, string>` | `—` | The text a search looks in, for local items. Set before the first load, or call `ReloadAsync()` afterward. |
+| `DataCollectionModel.SelectedKeys` | `ObservableCollection<object>` | `empty` | The keys of the selected items, including items on pages that are not loaded. |
+| `DataCollectionModel.Sorts` | `ObservableCollection<`[`DataGridQuerySort`](/csharp/data-grid-query-sort)`>` | `empty` | The columns to sort by, in order of priority. Changing them loads the first page again. |
+| `DataCollectionModel.TotalCount` | `int?` | `null` | How many items match, or null when the source does not know. |
+| `DataCollectionModel.ValueSelector` | `Func<object, string, object?>` | `—` | Reads an item's value for a column key, for sorting and filtering local items. Set before the first load, or call `ReloadAsync()` afterward. |
+| `IncrementalLoading` | `bool` | `false` | Adds pages to the list as you go, in place of the page buttons. |
+| `IsMultiple` | `bool` | `false` | Lets several items be selected. |
 | `IsReadOnly` | `bool` | `false` | Shows the selection without letting people change it. |
 | `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. |
-| `Layout` | [`DataViewLayout`](/csharp/data-view-layout) | `List` | A virtualized `List`, or wrapping `Tiles`. |
-| `Model` | `DataCollectionModel` | a private model | The query, the loaded items, the selection and the loading state. |
-| `Model.DataSource` | `Func<DataGridQuery, CancellationToken, Task<DataGridPage>>?` | `null` | Loads a page from a server. |
-| `Model.IsExhausted` | `bool` | `—` | The last page loaded and there is no more. |
-| `Model.IsLoading` | `bool` | `false` | A request is pending. |
-| `Model.ItemKeySelector` | `Func<object, object>` | the item | A stable key for selection and for removing duplicates. |
-| `Model.ItemsSource` | `IEnumerable?` | `null` | A local source, used when there is no `DataSource`. |
-| `Model.LoadError` | `string?` | `null` | The message from a failed or canceled load. |
-| `Model.PageSize` | `int` | `10` | Items per page. |
-| `Model.SearchText` | `string?` | `null` | The current search. Changing it returns to the first page. |
-| `Model.SearchTextSelector` | `Func<object, string>` | `ToString()` | The text a search looks in. |
-| `Model.SelectedKeys` | `ObservableCollection<object>` | empty | The keys of the selected items. |
-| `Model.TotalCount` | `int?` | `null` | The total when known, otherwise null. |
+| `Layout` | [`DataViewLayout`](/csharp/data-view-layout) | `List` | Whether the items are a list or tiles. |
+| `Model` | [`DataCollectionModel`](/csharp/data-collection-model) | `—` | The items, the query, the selection and the loading state. |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
+| `DataCollectionModel.CancelLoad()` | `void` | Stops the load that is running. |
+| `DataCollectionModel.Dispose()` | `void` | Stops loading and lets go of the source. |
+| `DataCollectionModel.LoadNextAsync()` | `Task` | Loads the next page and adds it to the end. |
+| `DataCollectionModel.LoadPreviousAsync()` | `Task` | Loads the previous page and adds it to the start. |
+| `DataCollectionModel.ReloadAsync()` | `Task` | Loads the current page again. |
+| `DataCollectionModel.RetryAsync()` | `Task` | Tries the last load again after it failed. |
 | `LoadPreviousAsync()` | `Task` | Adds the previous page above the list and keeps your place in it. |
-| `Model.CancelLoad()` | `void` | Cancels the pending request. |
-| `Model.Dispose()` | `void` | Cancels loading and stops watching the source. |
-| `Model.LoadNextAsync()` | `Task` | Adds the next page when there is one. |
-| `Model.ReloadAsync()` | `Task` | Replaces the loaded items for the current query and page. |
-| `Model.RetryAsync()` | `Task` | Loads again the page that failed or was canceled. |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `Model.Changed` | `EventArgs` | The results, the loading state or the selection changed. |
+| `DataCollectionModel.Changed` | `EventArgs` | Raised when the items, the selection or the loading state change. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|DataView`. Entries written as `DataView:state` are selector forms: append the pseudo-class to the type selector, such as `kit|DataView:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|DataView`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `DataView` | Apply styles to this control type. The list, search field, page footer and buttons use their own themes. |
 | `KitBrushOutline` | The border around the list. |
 | `KitBrushPrimarySubtle` | A selected item. |
 | `KitBrushSurfaceVariant` | An item under the pointer. |

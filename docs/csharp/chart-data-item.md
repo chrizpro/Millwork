@@ -1,31 +1,45 @@
 # ChartDataItem Record
 
-Provides chart data item.
+One thing a chart shows: a bar, a slice, a point. Tooltips, highlights and events use it.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ChartDataItem](/csharp/chart-data-item)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
-public record ChartDataItem
+public sealed record ChartDataItem
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ChartDataItem](/csharp/chart-data-item)
+
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `ChartDataItem(string, int, string, double, Point)` | One thing a chart shows: a bar, a slice, a point. Tooltips, highlights and events use it. |
+
+::: details Declarations
+```csharp
+public ChartDataItem(string SeriesId, int Index, string Label, double Value, Point Position);
+```
+:::
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Index` | `int` |  |
-| `Item` | `ChartDataItem?` | The data item, or null when the highlight is cleared. |
-| `Label` | `string` |  |
-| `Position` | `Point` |  |
-| `SeriesId` | `string` |  |
-| `Value` | `double` |  |
-
+| `Index` | `int` | The item's position in its series. |
+| `Label` | `string` | The name of the item, usually its category. |
+| `Position` | `Point` | Where the item is drawn, in the chart's coordinates. |
+| `SeriesId` | `string` | Which series the item belongs to. |
+| `Value` | `double` | The item's number. |
 
 ## Used by
 
-- `ChartItemEventArgs.Item`
 - [`ChartBase.TooltipFormatter`](/csharp/chart-base)
 - [`ChartBase.DataItemsProvider`](/csharp/chart-base)
 - [`ChartBase.HighlightedItem`](/csharp/chart-base)
-- [`ChartBase.GetAccessibleData`](/csharp/chart-base)
+- [`ChartItemEventArgs.Item`](/csharp/chart-item-event-args)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

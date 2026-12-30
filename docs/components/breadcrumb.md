@@ -2,24 +2,12 @@
 
 ## Overview
 
-The path from the root to the current page, each step a link back to it. The last crumb is the current page and is not a link.
+The path from the top level to the current page. Each step is a link back, except the last, which is the page the person is
+on. Use it when pages are nested three or more levels deep. For steps in a task, use [Steps](/components/steps).
 
 ## Examples
 
-### Presentation and behavior options
-
-
-<Example example="breadcrumb-options" poster="/snapshots/fig-breadcrumb-options-light.png" posterDark="/snapshots/fig-breadcrumb-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```xml
-<kit:Breadcrumb MaxItems="3" CollapsedLabel="More" Separator="›"
-                ItemsSource="{Binding CurrentPath}" />
-```
-
-`SeparatorTemplate` renders separator data without changing navigation behavior. `CollapsedLabel` replaces the ellipsis affordance and inherits into breadcrumb items. Clicking it still expands the hidden middle; it is not a navigation command. The current-page crumb remains non-navigating. Use `ItemTemplate` to customize the crumb content.
-
-Shows the path from a root to the current page. Earlier crumbs navigate back; the final crumb names
-the current location and is deliberately not interactive.
+### Basic use
 
 ```xml
 <kit:Breadcrumb ItemsSource="{Binding Path}"
@@ -30,29 +18,43 @@ the current location and is deliberately not interactive.
 
 <Example example="breadcrumb" poster="/snapshots/fig-breadcrumb-light.png" posterDark="/snapshots/fig-breadcrumb-dark.png" :height="300" caption="Long paths collapse their middle while preserving the root and recent context." />
 
-When the item count exceeds `MaxItems`, an ellipsis replaces the middle. Pressing it expands the
-path in place. Bind `IsExpanded` if that disclosure state belongs to your view model. `Command`
-receives the item; `ItemInvoked` also provides its original index.
+`Command` receives the item that was pressed. The `ItemInvoked` event has its position in the path as well.
 
-### More options
+### Long paths
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+When there are more items than `MaxItems`, an ellipsis takes the place of the middle ones. Pressing it shows them all.
+`IsExpanded` binds two-way if your view model should know.
+
+### Separator and collapsed text
+
+<Example example="breadcrumb-options" poster="/snapshots/fig-breadcrumb-options-light.png" posterDark="/snapshots/fig-breadcrumb-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```xml
+<kit:Breadcrumb MaxItems="3" CollapsedLabel="More" Separator="›"
+                ItemsSource="{Binding CurrentPath}" />
+```
+
+`Separator` is the character between two steps, and `SeparatorTemplate` draws it from a template. `CollapsedLabel` replaces
+the ellipsis. `ItemTemplate` draws the steps themselves, for example with an icon.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Breadcrumb`](/csharp/breadcrumb) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `CollapsedLabel` | `string` | `…` | Label of the collapsed-middle expansion affordance. |
+| `CollapsedLabel` | `string` | `"…"` | What a screen reader says for the button that shows the hidden middle items. |
 | `Command` | `ICommand?` | `null` | Runs with the invoked ancestor item. |
+| `ExpandLabel` | `string` | `"Show full path"` | What a screen reader calls the button that shows the collapsed items. |
 | `IsExpanded` | `bool` | `false` | Whether a collapsed path has been disclosed. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ItemsAfterCollapse` | `int` | `0` | How many items stay at the end when the trail is too long and the middle collapses. |
+| `ItemsBeforeCollapse` | `int` | `1` | How many items stay at the start when the trail is too long and the middle collapses. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `MaxItems` | `int` | `0` | Visible item budget; zero never collapses. |
-| `Separator` | `object?` | `/` | Content drawn between crumbs. |
+| `Separator` | `object?` | `"/"` | Content drawn between crumbs. |
 | `SeparatorTemplate` | `IDataTemplate?` | `null` | Template used to render the separator. |
 
 ### Methods
@@ -71,11 +73,30 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Breadcrumb`. Entries written as `Breadcrumb:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Breadcrumb:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Breadcrumb`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
-| Token or style target | Purpose |
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
 | --- | --- |
-| `Breadcrumb` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
+| `BreadcrumbItem:collapsed` | It is folded into the button that shows the hidden items. |
+| `BreadcrumbItem:current` | `IsCurrent` is true. |
+| `BreadcrumbItem:ellipsis` | `IsEllipsis` is true. |
+| `BreadcrumbItem:first` | It is the first item. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of `BreadcrumbItem:focus-visible`. |
+| `KitBrushForeground` | Text of `BreadcrumbItem:current`. |
+| `KitBrushForegroundSubtle` | Text of the separator in `BreadcrumbItem`. |
+| `KitBrushHover` | Background of `BreadcrumbItem:pointerover`. |
+| `KitBrushPressed` | Background of `BreadcrumbItem:pressed`. |
+| `KitBrushPrimaryText` | Text of `BreadcrumbItem`. |
+| `KitFontSizeMd` | Text size of `BreadcrumbItem`. |
+| `KitRadiusSm` | Corners of `BreadcrumbItem`. |

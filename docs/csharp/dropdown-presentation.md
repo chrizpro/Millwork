@@ -3,22 +3,24 @@
 How a `Dropdown` presents its list.
 
 **Namespace:** `AvaloniaControls.Kit.Adaptive`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [DropdownPresentation](/csharp/dropdown-presentation)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum DropdownPresentation
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [DropdownPresentation](/csharp/dropdown-presentation)
+
 ## Examples
 
 ```csharp
+using AvaloniaControls.Kit.Adaptive;
 using AvaloniaControls.Kit.Controls;
 
 var control = new Dropdown { Presentation = DropdownPresentation.Auto };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -29,3 +31,7 @@ var control = new Dropdown { Presentation = DropdownPresentation.Auto };
 ## Used by
 
 - [`Dropdown.Presentation`](/csharp/dropdown)
+
+## See also
+
+- [AvaloniaControls.Kit.Adaptive namespace](/csharp/namespaces/adaptive)

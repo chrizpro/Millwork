@@ -1,43 +1,44 @@
 # C# API
 
-Use Kit controls without writing XAML. This reference focuses on constructing controls, binding
-properties, handling events, and using public supporting types from C#.
+Use this section when a component page is not enough: you are building views in code, changing how a control behaves, or
+making something new out of the parts the Kit is built from.
 
-The [component guides](/components/) explain appearance and interactive options. [Recipes](/recipes/)
-combine controls into application features. This section answers a different question: **what can I
-construct, call, bind, or override in code?**
+For everyday use, start at the [component pages](/components/). Each one lists the members you are most likely to need,
+next to examples of them.
 
-## Start here
+## Write views in code
 
-- [Code-first setup](/csharp/code-first): register `KitTheme`, construct a view, and connect a binding.
-- [Class index](/csharp/classes): every public type grouped by namespace, including the helpers and base classes for building custom controls.
+[Code-first setup](/csharp/code-first) registers the theme and builds a view without XAML.
 
-## Control classes
+## Build on the Kit
 
-Every public control class has a reference page, listed by namespace in the [Class index](/csharp/classes);
-most of `AvaloniaControls.Kit.Controls` is in the [Controls namespace](/csharp/namespaces/controls).
+| You want to | Start with |
+| --- | --- |
+| Change one decision a control makes, such as what can be selected | [Derive from a control](/csharp/derive) |
+| Draw a chart the Kit does not have | [Draw your own chart](/csharp/own-chart) |
+| Add a form field with a label, an error and validation | [Make a field of your own](/csharp/own-field) |
+| Reuse paging, trees, drafts or filters behind your own view | [Use the models on their own](/csharp/models) |
+| Edit or preview Markdown | [Markdown helpers](/csharp/markdown) |
+| See everything a subclass can override | [Overridable members](/csharp/overridable-members) |
 
-- [Button](/csharp/button): construction, properties, commands, activation, templates, and inheritance.
-- [Dialog](/csharp/dialog): create an in-tree dialog, control its lifecycle, and apply dismissal policies.
+The code on these pages is part of the Kit's test project, so it compiles and runs against the current version.
 
-The other pages follow the same layout: definition, remarks, examples, constructors, fields, properties,
-methods, events, and inherited members. Only some carry a hand-written example.
+## Look up a class
 
-## Public supporting types
+[All namespaces](/csharp/classes) lists every public type. The class pages follow the layout of the .NET documentation:
 
-- [KitAdaptive](/csharp/kit-adaptive): inherited overrides, resolved values, and width classification.
-- [Chart data types](/csharp/chart-data): `ChartPoint`, `BoxPlotItem`, `HeatMapCell`, and `BubbleMapPoint`.
-- [Markdown helpers](/csharp/markdown): text edits and lightweight preview rendering.
+1. The summary, namespace, assembly and declaration.
+2. The base classes, derived classes and interfaces.
+3. Examples and remarks, where there are any.
+4. One alphabetical table for each kind of member: constructors, fields, properties, methods, events.
 
-These supporting APIs are already public. This section does not make internal gesture trackers,
-adaptive watchers, or template implementation details part of the supported application API.
+Members that come from a base class are in the same table, marked *(Inherited from …)*. Most of a control's members come
+from Avalonia, so each page has a **Show** row above the first table:
 
-## Reading a class page
+| Choice | Shows |
+| --- | --- |
+| All members | Everything, including what Avalonia declares |
+| From the Kit | What the class and its Kit base classes declare |
+| This class only | What the class itself declares |
 
-Each page identifies the namespace and base type, shows a code-first example, and separates Kit
-members from inherited Avalonia members. Styled-property identifiers such as `Button.IsLoadingProperty`
-are available alongside their ordinary C# properties for binding and property-system operations.
-
-Use a C# alias when Kit and Avalonia types share a name. Keep controls on the UI thread and use a
-fresh control instance for each location in the visual tree. Prefer public slots and focused hooks
-to depending on the internals of a default template.
+Turn off **Protected** to hide the members that only a subclass can use. Your choice is remembered on the next page.

@@ -3,12 +3,15 @@
 Arguments raised after an imperative range value commits.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [RangeValueCommittedEventArgs](/csharp/range-value-committed-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class RangeValueCommittedEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [RangeValueCommittedEventArgs](/csharp/range-value-committed-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,17 +25,26 @@ control.ValueCommitted += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `RangeValueCommittedEventArgs(double, double, InputChangeSource)` | Arguments raised after an imperative range value commits. |
+
+::: details Declarations
+```csharp
+public RangeValueCommittedEventArgs(double previousValue, double value, InputChangeSource source = InputChangeSource.Programmatic);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `PreviousValue` | `double` | The previous value. |
-| `Source` | `InputChangeSource` | Origin of the accepted edit. |
+| `Source` | [`InputChangeSource`](/csharp/input-change-source) | Origin of the accepted edit. |
 | `Value` | `double` | The committed value. |
 
+## See also
 
-## Used by
-
-- [`Dial.ValueCommitted`](/csharp/dial)
-- [`Slider.ValueCommitted`](/csharp/slider)
-- [`Slider.PreviewChanged`](/csharp/slider)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

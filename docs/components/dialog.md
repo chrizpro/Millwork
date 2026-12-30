@@ -2,12 +2,15 @@
 
 ## Overview
 
-For code-created dialogs and lifecycle contracts, see the [Dialog C# API](/csharp/dialog).
+A window inside your window, which people must answer or close before they go on. Use it for a short form or a question.
 
-An in-tree modal surface with an explicit lifecycle, cancelable transitions, custom header and
-footer regions, and dismiss reasons. Put it last in a root `Panel` so it renders above the page.
+`AlertDialog` is the same control, styled for a question that must be answered, such as whether to delete something. For a message that needs no answer, use a
+[Toast](/components/toast-host) or an [Alert](/components/alert). On a phone, a [Sheet](/components/sheet) is often easier to
+reach.
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:Dialog x:Name="EditorDialog"
@@ -27,10 +30,10 @@ footer regions, and dismiss reasons. Put it last in a root `Panel` so it renders
 
 <Figure src="/snapshots/fig-dialog-light.png" dark="/snapshots/fig-dialog-dark.png" alt="A rename dialog and a destructive AlertDialog, each over a page behind a scrim" />
 
-### State and intent
+Put the dialog last in the outermost `Panel` of your window, so that it covers everything. The content is the body.
+`Footer` holds the buttons, and `Header` can take the place of the `Title`.
 
-Bind `IsOpen` when dialog visibility is application state. Call `Open()` or `Close()` when handling
-an immediate UI intent. Both routes use the same lifecycle and preserve an existing binding:
+Bind `IsOpen` two-way, or call `Open()` and `Close()`. Both return false when an event handler refused:
 
 ```csharp
 if (!EditorDialog.Open())
@@ -41,9 +44,7 @@ if (!EditorDialog.Open())
 EditorDialog.Close();
 ```
 
-`Opening` and `Closing` happen before state commits and can cancel it. `Opened` and `Closed` happen
-afterward. `Closed` includes a `DialogCloseReason`, so cleanup can distinguish an explicit action
-from Escape, the close button, or the scrim.
+### Keeping it open
 
 ```csharp
 private void OnEditorClosing(object? sender, DialogClosingEventArgs e)
@@ -53,23 +54,15 @@ private void OnEditorClosing(object? sender, DialogClosingEventArgs e)
 }
 ```
 
-`IsDismissible="False"` disables the built-in close button, Escape key, and scrim press. It does
-not prevent application code from calling `Close()`.
+People can close a dialog with the close button, with <kbd>Escape</kbd>, or by pressing beside it. `Closing` is raised first, and
+`Reason` says which it was. `Closed` has the reason too.
 
-You can control those affordances independently. For an editor that permits Escape and an explicit
-close action but should survive accidental outside clicks, set `CloseOnScrim="False"`.
-`CloseOnEscape` and `ShowCloseButton` control the other two routes. `IsDismissible` remains the master
-switch. Hiding the built-in close button leaves `CloseCommand` available to custom affordances.
-`Close(reason)` applies the same dismissal policy, and `Closing` can still cancel an allowed request.
+To turn off all three, set `IsDismissible="False"`. To turn off one, use `ShowCloseButton`, `CloseOnEscape` or `CloseOnScrim`.
+Your own code can always close it.
 
-### Sizing and scrolling
+### Size and position
 
 <Example example="dialog" poster="/snapshots/fig-dialog-layouts-light.png" posterDark="/snapshots/fig-dialog-layouts-dark.png" :height="720" />
-
-`IsFullWidth` stretches the surface within its host, up to `SurfaceMaxWidth` (480 by default).
-`SurfaceMaxHeight` limits height while the body scrolls and the header/footer remain visible.
-`IsFullScreen` fills the dialog's host and removes outer margins, rounded corners, and size caps.
-Place the dialog at the root to fill the window; inside a preview or panel, it fills that region.
 
 ```xml
 <kit:Dialog Title="Edit profile" IsOpen="{Binding IsEditorOpen}"
@@ -79,21 +72,29 @@ Place the dialog at the root to fill the window; inside a preview or panel, it f
 </kit:Dialog>
 ```
 
-Use `SurfacePadding` to tune the inner spacing and `ScrimBrush` to override the theme backdrop.
-Sizes are plain numeric dimensions, so a dialog can be exactly as wide as you need.
+The body scrolls when it is taller than `SurfaceMaxHeight`, and the title and buttons stay in view. `IsFullWidth` makes the dialog as wide
+as `SurfaceMaxWidth` allows, and `IsFullScreen` fills the window.
 
-### Content regions
+For common widths, set `Size`:
 
-The inherited `Content` is the body. `Title` is the concise text heading; `Header` and `Footer` are
-arbitrary objects with matching templates. This makes a small confirmation dialog terse while
-still allowing a product-specific toolbar, validation summary, or button row without replacing the
-whole control template.
+```xml
+<kit:Dialog IsOpen="{Binding ShowTerms}" Size="Large" Placement="Top" Title="Terms">...</kit:Dialog>
+```
 
-### Two extension routes
+| `Size` | Meaning |
+| --- | --- |
+| `Small` | 360 pixels. A short question. |
+| `Medium` | 480 pixels. The default. |
+| `Large` | 680 pixels. A form. |
+| `ExtraLarge` | 880 pixels. A table or a preview. |
+| `Full` | The whole screen, with square corners. |
 
-For local composition, supply content/templates, observe lifecycle events, and bind
-`CloseCommand` from a custom template. For a reusable dialog family, derive from `Dialog` and
-override `OnOpening`, `OnOpened`, `OnClosing`, or `OnClosed`:
+`Placement` is `Center`, `Top` or `Bottom`.
+
+## Usage notes
+
+- **To use the same rules in several dialogs**, derive from `Dialog` and override `OnClosing` or one of the other `On…` methods. Call the base
+  method, so that the event is still raised:
 
 ```csharp
 public class GuardedDialog : Dialog
@@ -108,61 +109,43 @@ public class GuardedDialog : Dialog
 }
 ```
 
-Call the base implementation when consumers should still receive the corresponding event.
-`AlertDialog` derives from `Dialog`, so it receives the same lifecycle and extension points.
-
-### Size and placement
-
-`Size` picks a width for the dialog surface from a short ramp, and `Placement` picks where it sits in the window.
-
-```xml
-<kit:Dialog IsOpen="{Binding ShowTerms}" Size="Large" Placement="Top" Title="Terms">...</kit:Dialog>
-```
-
-| `Size` | Meaning |
-| --- | --- |
-| `Small` | 360 pixels. A short question. |
-| `Medium` | 480 pixels. The default. |
-| `Large` | 680 pixels. A form. |
-| `ExtraLarge` | 880 pixels. A table or a preview. |
-| `Full` | The whole screen, with square corners. |
-
-`Placement` is `Center`, the default, `Top`, against the top edge as a command palette or a search sits, or `Bottom`. A `SurfaceMaxWidth` you set explicitly wins over `Size`.
+- **To create a dialog in code**, see the [Dialog class](/csharp/dialog).
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Dialog`](/csharp/dialog) and [`AlertDialog`](/csharp/alert-dialog) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `AlertDialog.FinalFocusControl` | `Control?` | `null` | Focus target after closing. |
-| `AlertDialog.InitialFocusControl` | `Control?` | `null` | First focus target inside the open surface. |
-| `AlertDialog.RestoreFocus` | `bool` | `true` | Restores focus after closing. |
-| `AlertDialog.TrapFocus` | `bool` | `true` | Cycles keyboard focus within the open surface. |
-| `CloseCommand` | `ICommand` | `—` | Close action for affordances in a custom control template. |
-| `CloseOnEscape` | `bool` | `true` | Independent dismissal affordances, gated by IsDismissible. |
-| `CloseOnScrim` | `bool` | `true` | Independent dismissal affordances, gated by IsDismissible. |
-| `Content` | `object?` | `null` | The dialog body, inherited from ContentControl. |
+| `AlertDialog.FinalFocusControl` | `Control?` | `null` | Focus target after closing. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `AlertDialog.InitialFocusControl` | `Control?` | `null` | First focus target inside the open surface. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `AlertDialog.RestoreFocus` | `bool` | `true` | Restores focus after closing. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `AlertDialog.TrapFocus` | `bool` | `true` | Cycles keyboard focus within the open surface. <span class="kit-from">(Inherited from [Dialog](/csharp/dialog))</span> |
+| `CloseCommand` | `ICommand` | `—` | Closes the dialog. Bind a close button of your own to it. |
+| `CloseOnEscape` | `bool` | `true` | Whether Escape closes the dialog. `IsDismissible` has to be true as well. |
+| `CloseOnScrim` | `bool` | `true` | Whether pressing beside the dialog closes it. `IsDismissible` has to be true as well. |
+| `Content` | `object?` | `null` | The body of the dialog. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `EffectiveSurfaceMaxWidth` | `double` | `480` | The widest the surface can be, from `SurfaceMaxWidth` when it is set and from `Size` when it is not. Read-only. |
 | `FinalFocusControl` | `Control?` | `null` | Optional focus target when the surface closes. |
-| `Footer` | `object?` | `null` | Arbitrary content below the body, commonly an action row. |
-| `FooterTemplate` | `IDataTemplate?` | `null` | Arbitrary content below the body, commonly an action row. |
-| `Header` | `object?` | `null` | Arbitrary content beside the title. |
-| `HeaderTemplate` | `IDataTemplate?` | `null` | Arbitrary content beside the title. |
+| `Footer` | `object?` | `null` | Content rendered below the dialog body. |
+| `FooterTemplate` | `IDataTemplate?` | `null` | The template used to render `Footer`. |
+| `Header` | `object?` | `null` | Content rendered in the header beside the optional title. |
+| `HeaderTemplate` | `IDataTemplate?` | `null` | The template used to render `Header`. |
 | `InitialFocusControl` | `Control?` | `null` | Optional first focus target inside the open surface. |
-| `IsDismissible` | `bool` | `true` | Enables the built-in close button, Escape key, and scrim dismissal. |
-| `IsFullScreen` | `bool` | `false` | Stretch to the width cap or fill the entire host. |
-| `IsFullWidth` | `bool` | `false` | Stretch to the width cap or fill the entire host. |
+| `IsDismissible` | `bool` | `true` | Whether the close button, Escape and the scrim may close the dialog. |
+| `IsFullScreen` | `bool` | `false` | Fills the host, ignoring surface size limits and outside margins. |
+| `IsFullWidth` | `bool` | `false` | Stretches the surface to the available width, capped by SurfaceMaxWidth. |
 | `IsOpen` | `bool` | `false` | Whether the dialog is visible. Binds two-way. |
+| `Padding` | `Thickness` | `24` (theme) | Space between the surface edge and its content. <span class="kit-from kit-from--avalonia">(Inherited from [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl))</span> |
 | `Placement` | [`DialogPlacement`](/csharp/dialog-placement) | `Center` | Where the surface sits in the window. |
 | `RestoreFocus` | `bool` | `true` | Returns focus to the trigger or FinalFocusControl when closed. |
-| `ScrimBrush` | `IBrush?` | `theme token` | Overlay background brush. |
-| `ShowCloseButton` | `bool` | `true` | Independent dismissal affordances, gated by IsDismissible. |
+| `ScrimBrush` | `IBrush?` | `null` | Overlay background brush. |
+| `ShowCloseButton` | `bool` | `true` | Whether the close button is shown. `IsDismissible` has to be true as well. |
 | `Size` | [`DialogSize`](/csharp/dialog-size) | `Medium` | The width of the surface. |
-| `SurfaceMaxHeight` | `double` | `∞` | Size limits for the inner surface. Full screen ignores these limits. |
-| `SurfaceMaxWidth` | `double` | `480` | Size limits for the inner surface. Full screen ignores these limits. |
-| `SurfacePadding` | `Thickness` | `24` | Inner surface padding. |
+| `SurfaceMaxHeight` | `double` | `∞` | Maximum surface height. The body scrolls while the header and footer remain visible. |
+| `SurfaceMaxWidth` | `double` | `480` | Maximum surface width in device-independent pixels, default 480. Positive infinity removes the cap. |
 | `Title` | `string?` | `null` | Optional text heading. |
 | `TrapFocus` | `bool` | `true` | Cycles Tab and Shift+Tab within the open surface. |
 
@@ -177,18 +160,17 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `Opening` | [`DialogOpeningEventArgs`](/csharp/dialog-opening-event-args) | Before and after opening. Opening is cancelable. |
-| `Opened` | `EventArgs` | Before and after opening. Opening is cancelable. |
-| `Closing` | [`DialogClosingEventArgs`](/csharp/dialog-closing-event-args) | Before and after closing. Closing is cancelable; both closing arguments expose the reason. |
-| `Closed` | [`DialogClosedEventArgs`](/csharp/dialog-closed-event-args) | Before and after closing. Closing is cancelable; both closing arguments expose the reason. |
-| `Dismissed` | `RoutedEventArgs` | Compatibility event raised after a built-in dismiss affordance closes the dialog. |
+| `Opening` | [`DialogOpeningEventArgs`](/csharp/dialog-opening-event-args) | Raised before the dialog opens. Set Cancel to keep it closed. |
+| `Opened` | `EventArgs` | Raised after the dialog opens. |
+| `Closing` | [`DialogClosingEventArgs`](/csharp/dialog-closing-event-args) | Raised before the dialog closes. Set Cancel to keep it open. |
+| `Closed` | [`DialogClosedEventArgs`](/csharp/dialog-closed-event-args) | Raised after the dialog closes. |
+| `Dismissed` | `RoutedEventArgs` | Raised after people close the dialog with the close button, Escape or a press beside it. `Closed` also covers your own code. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Dialog`. Entries written as `Dialog:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Dialog:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Dialog`. A name with a colon is a state: add it to the type, as in `kit|Dialog:bottom`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Override `CanClose(reason)` for a reusable dismissal policy, alongside the lifecycle hooks above.
 
@@ -197,17 +179,26 @@ Custom control templates may provide `PART_Scrim` and `PART_CloseButton`. The de
 `CloseCommand` when a close affordance lives outside those conventional parts. The control exposes
 `:open`, `:has-title`, `:has-header`, `:has-footer`, `:dismissible`, `:full-width`, and `:full-screen` pseudo-classes for selectors.
 
-| Token or style target | Purpose |
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
 | --- | --- |
-| `Dialog` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushScrim` | Scrim brush from the active theme. |
-| `KitBrushSurface` | Surface brush from the active theme. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `Dialog:dismissible` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dialog:full-screen` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dialog:full-width` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dialog:has-footer` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dialog:has-header` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dialog:has-title` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dialog:open` | State selector maintained by the control; use it in styles to customize that state. |
+| `Dialog:bottom`, `Dialog:top` | `Placement` has this value. |
+| `Dialog:dismissible` | `IsDismissible` and `ShowCloseButton` are both true. |
+| `Dialog:full-screen` | `IsFullScreen` is true, or `Size` is `Full`. |
+| `Dialog:full-width` | `IsFullWidth` is true. |
+| `Dialog:has-footer` | `Footer` is set. |
+| `Dialog:has-header` | `Header` is set. |
+| `Dialog:has-title` | `Title` is set. |
+| `Dialog:open` | `IsOpen` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushScrim` | Scrim brush of `Dialog`; scrim brush of `AlertDialog`. |
+| `KitBrushSurface` | Background of `Dialog`; background of `AlertDialog`. |
+| `KitFontSizeLg` | Text size of the title in `Dialog`; text size of the title in `AlertDialog`. |
+| `KitRadiusLg` | Corners of `Dialog`; corners of `AlertDialog`. |

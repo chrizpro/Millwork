@@ -2,9 +2,11 @@
 
 ## Overview
 
-`OtpField` takes a one-time code or a PIN into a row of single-character boxes.
+A row of boxes for a one-time code from a text message or an app, or for a PIN.
 
 ## Examples
+
+### Basic use
 
 <Example
   example="otp-field"
@@ -17,33 +19,29 @@
 <kit:OtpField Length="6" Text="{Binding Code}" Completed="OnCodeCompleted" />
 ```
 
-The boxes are a drawing of `Text`, not six separate fields with focus hopping between them.
-`OtpField` derives from `TextBox` and keeps a real, invisible text presenter, which is what makes the
-things that matter on a phone work: the field asks for the numeric soft keyboard, and a pasted code
-lands in every box at once.
+`Completed` is raised when the last box is filled, so you can check the code without a button.
 
-What is typed or pasted is cleaned before it is kept. With `DigitsOnly`, anything that is not a digit
-is dropped, so `123 456` and `123-456` both fill six boxes; whatever is left is cut to `Length`.
-`Completed` is raised when the last box fills — the moment to verify, without a submit button.
+People can paste the code. Spaces and dashes are removed, so `123 456` fills six boxes. Phones show the number keyboard. For
+codes with letters, set `DigitsOnly="False"`.
 
-Set `HasError` when a code is rejected. Clearing `Text` and leaving focus in the field lets the user
-try again straight away.
-
-For intent-driven flows, `SetCode()` routes restored or pasted input through the same sanitizer,
-`ClearCode()` optionally clears the error state, and `TrySubmit()` succeeds only for a complete
-code. Override `OnCompleted` or `OnSubmitted` for reusable verification behavior.
-
-### Field variants
-
-`Variant` styles each digit box as `Outlined`, the default, `Filled`, or `Flushed`, which draws only a line under each digit.
+### Without boxes
 
 ```xml
 <kit:OtpField Length="6" Variant="Flushed" />
 ```
 
+`Variant` is `Outlined`, `Filled`, or `Flushed` with only a line under each digit.
+
+## Usage notes
+
+- **When the code is wrong**, set `HasError="True"` and empty `Text`. Focus stays in the field, so people can try again.
+- **For a PIN**, set `IsMasked="True"` to hide the digits.
+- **To send the code as soon as it is complete**, set `AutoSubmit="True"` and handle `Submitted`.
+- **To close the phone's keyboard** when the code is complete, set `BlurOnComplete="True"`.
+
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`OtpField`](/csharp/otp-field) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -57,7 +55,7 @@ Component members and the commonly used inherited members are listed below. Stan
 | `IsComplete` | `bool` | `—` | Whether every box is filled. |
 | `IsMasked` | `bool` | `false` | Shows a dot in place of each character. |
 | `Length` | `int` | `6` | How many boxes, from 1 to 12. |
-| `Text` | `string?` | `null` | The code. Inherited from TextBox; binds two-way. |
+| `Text` | `string?` | `null` | The code typed so far. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 | `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | The surface of each digit box. |
 
 ### Methods
@@ -74,25 +72,37 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- |
 | `Completed` | `EventArgs` | The last box was filled. |
 | `Submitted` | `EventArgs` | TrySubmit accepted a complete code. |
-| `TextChanged` | `TextChangedEventArgs` | Inherited from TextBox. |
+| `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="kit-from kit-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|OTPField`. Entries written as `OTPField:state` are selector forms: append the pseudo-class to the type selector, such as `kit|OTPField:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|OtpField`. A name with a colon is a state: add it to the type, as in `kit|OtpField:complete`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:field-outlined`, `:field-filled`, `:field-flushed` | Pseudo-classes set from `Variant`. |
-| `OtpField` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitFontSizeXl` | Font Size Xl theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `OtpField:complete` | State selector maintained by the control; use it in styles to customize that state. |
-| `OtpField:error` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:complete` | Every cell is filled. |
+| `:error` | `HasError` is true. |
+| `:field-filled`, `:field-flushed`, `:field-outlined` | `Variant` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the cell. |
+| `KitBrushFocusRing` | Border of the items control. |
+| `KitBrushForeground` | Text. |
+| `KitBrushOutlineStrong` | Border. |
+| `KitBrushSurfaceRaised` | Background. |
+| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
+| `KitFontSizeXl` | Text size. |
+| `KitRadiusMd` | Corners. |

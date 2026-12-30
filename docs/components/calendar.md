@@ -91,32 +91,32 @@ days. For a time of day, pair it with [Time Field](/components/time-field).
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Calendar`](/csharp/calendar) and [`CalendarMarker`](/csharp/calendar-marker) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `SelectionMode` | [`DateSelectionMode`](/csharp/date-selection-mode) | `Single` | `Single`, `Multiple`, `Range` or `None`. |
+| `CalendarMarker.Brush` | `IBrush?` | `null` | The color of the dot. Unset uses the primary color. |
+| `CalendarMarker.Date` | `DateTimeOffset` | — | The day the marker belongs to. |
+| `CalendarMarker.Label` | `string?` | `null` | What is on that day. Read by screen readers. |
+| `DateFilter` | `Func<DateTimeOffset, bool>?` | `null` | A rule for the days that can be chosen. Return false for a day that cannot. |
+| `DisabledDates` | `AvaloniaList<DateTimeOffset>` | empty | Days that cannot be chosen. |
+| `DisplayDate` | `DateTimeOffset?` | `null` | Any date in the month on show. Unset shows the chosen day's month, or this month. Binds two-way. |
+| `FirstDayOfWeek` | `DayOfWeek` | culture | The day each week starts on. |
+| `IsReadOnly` | `bool` | `false` | Ignores the pointer and keyboard. |
+| `Markers` | `AvaloniaList<`[`CalendarMarker`](/csharp/calendar-marker)`>` | empty | Days that have something on them. Each shows up to three dots. |
+| `Maximum` | `DateTimeOffset?` | `null` | The latest day that can be chosen. |
+| `Minimum` | `DateTimeOffset?` | `null` | The earliest day that can be chosen. |
+| `RangeEnd` | `DateTimeOffset?` | `null` | The last day of the range. Empty while only the first is chosen. Binds two-way. |
+| `RangeStart` | `DateTimeOffset?` | `null` | The first day of the range. Binds two-way. |
 | `SelectedDate` | `DateTimeOffset?` | `null` | The chosen day in single mode. Binds two-way. |
 | `SelectedDates` | `AvaloniaList<DateTimeOffset>` | empty | The chosen days in multiple mode. |
-| `RangeStart` | `DateTimeOffset?` | `null` | The first day of the range. Binds two-way. |
-| `RangeEnd` | `DateTimeOffset?` | `null` | The last day of the range. Empty while only the first is chosen. Binds two-way. |
-| `DisplayDate` | `DateTimeOffset?` | `null` | Any date in the month on show. Unset shows the chosen day's month, or this month. Binds two-way. |
-| `Minimum` | `DateTimeOffset?` | `null` | The earliest day that can be chosen. |
-| `Maximum` | `DateTimeOffset?` | `null` | The latest day that can be chosen. |
-| `DisabledDates` | `AvaloniaList<DateTimeOffset>` | empty | Days that cannot be chosen. |
-| `DateFilter` | `Func<DateTimeOffset, bool>?` | `null` | A rule for the days that can be chosen. Return false for a day that cannot. |
-| `Markers` | `AvaloniaList<`[`CalendarMarker`](/csharp/calendar-marker)`>` | empty | Days that have something on them. Each shows up to three dots. |
-| `FirstDayOfWeek` | `DayOfWeek` | culture | The day each week starts on. |
-| `ShowWeekNumbers` | `bool` | `false` | Adds a column of ISO week numbers. |
+| `SelectionMode` | [`DateSelectionMode`](/csharp/date-selection-mode) | `Single` | `Single`, `Multiple`, `Range` or `None`. |
 | `ShowOutsideDays` | `bool` | `true` | Shows the dimmed days of the neighboring months. |
 | `ShowTodayButton` | `bool` | `false` | Adds a Today button below the days. |
-| `IsReadOnly` | `bool` | `false` | Ignores the pointer and keyboard. |
+| `ShowWeekNumbers` | `bool` | `false` | Adds a column of ISO week numbers. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Size of the day cells and their text. |
-| `CalendarMarker.Date` | `DateTimeOffset` | — | The day the marker belongs to. |
-| `CalendarMarker.Brush` | `IBrush?` | `null` | The color of the dot. Unset uses the primary color. |
-| `CalendarMarker.Label` | `string?` | `null` | What is on that day. Read by screen readers. |
 
 ### Methods
 
@@ -136,18 +136,43 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Calendar`. Entries written as `Calendar:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Calendar:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Calendar`. A name with a colon is a state: add it to the type, as in `kit|Calendar:large`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `Calendar` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
 | `KitBrushSurface`, `KitBrushOutline` | The calendar surface and its border. |
 | `KitBrushPrimary` | The chosen day and the ring around today. |
 | `KitBrushPrimarySubtle` | The band behind a range. |
 | `KitBrushHover` | A day under the pointer. |
 | `KitBrushFocusRing` | The focused day, from the keyboard. |
 | `KitBrushForegroundSubtle` | Days of the neighboring months and week numbers. |
-| `Calendar:small`, `Calendar:medium`, `Calendar:large` | State selectors maintained by the control; use them in styles to customize a size. |
-| `Calendar:readonly` | State selector maintained by the control; use it in styles to customize that state. |
 | `Border.cell:selected`, `:today`, `:outside`, `:disabled`, `:in-range`, `:range-start`, `:range-end`, `:focused` | State selectors on each day cell, month cell and year cell. Match them as descendants of the calendar. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:readonly` | `IsReadOnly` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of the disc in `:focused`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the weekday. |
+| `KitBrushForegroundOnAccent` | Text of the number in `:selected`; background of the dot in `:selected`. |
+| `KitBrushForegroundSubtle` | Text of the weeknumber; text of the number in `:outside`. |
+| `KitBrushHover` | Background of the disc in `:pointerover`. |
+| `KitBrushOutline` | Border. |
+| `KitBrushPrimary` | Border of the disc in `:today`; background of the disc in `:selected`. |
+| `KitBrushPrimaryHover` | Background of the disc in `:selected:pointerover`. |
+| `KitBrushPrimarySubtle` | Background in `:in-range`, `:range-start`, `:range-end`. |
+| `KitBrushPrimaryText` | Text of the number in `:today`; text of the today button. |
+| `KitBrushSurface` | Background. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size of the weekday; text size of the weeknumber. |
+| `KitRadiusMd` | Corners. |

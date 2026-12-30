@@ -3,12 +3,13 @@
 Outline shape of an `Avatar`.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [AvatarShape](/csharp/avatar-shape)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum AvatarShape
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [AvatarShape](/csharp/avatar-shape)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new Avatar { Shape = AvatarShape.Circle };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -28,3 +29,7 @@ var control = new Avatar { Shape = AvatarShape.Circle };
 ## Used by
 
 - [`Avatar.Shape`](/csharp/avatar)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

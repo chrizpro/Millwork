@@ -1,14 +1,15 @@
 # DataViewLayout Enum
 
-Provides data view layout.
+How a `DataView` arranges its items.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [DataViewLayout](/csharp/data-view-layout)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum DataViewLayout
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [DataViewLayout](/csharp/data-view-layout)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new DataView { Layout = DataViewLayout.List };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -27,4 +28,8 @@ var control = new DataView { Layout = DataViewLayout.List };
 
 ## Used by
 
-- `DataView.Layout`
+- [`DataView.Layout`](/csharp/data-view)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

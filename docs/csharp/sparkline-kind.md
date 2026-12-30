@@ -3,12 +3,13 @@
 How a compact trend is drawn.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [SparklineKind](/csharp/sparkline-kind)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum SparklineKind
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [SparklineKind](/csharp/sparkline-kind)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new Sparkline { Kind = SparklineKind.Line };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -29,3 +30,7 @@ var control = new Sparkline { Kind = SparklineKind.Line };
 ## Used by
 
 - [`Sparkline.Kind`](/csharp/sparkline)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

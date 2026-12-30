@@ -2,9 +2,14 @@
 
 ## Overview
 
-Use `ScatterPlot` to reveal correlation, clusters, and outliers across paired numeric observations.
+A dot for each pair of numbers. It shows whether two things are related, and which cases stand out.
+
+For a third number, use a [Bubble Map](/components/bubble-map). For values over time, use a
+[Line Chart](/components/line-chart).
 
 ## Examples
+
+### Basic use
 
 <Example example="scatter-plot" poster="/snapshots/fig-scatter-plot-light.png" posterDark="/snapshots/fig-scatter-plot-dark.png" :height="620" />
 
@@ -12,70 +17,95 @@ Use `ScatterPlot` to reveal correlation, clusters, and outliers across paired nu
 <kit:ScatterPlot Points="{Binding ConversionByLatency}" />
 ```
 
-Each item is a `ChartPoint` containing an `X` and `Y` value.
+`Points` is a list of [`ChartPoint`](/csharp/chart-data), each with an `X` and a `Y`.
 
-`MinimumX` and `MaximumX` fix the horizontal domain; inherited `Minimum` and `Maximum` fix the
-vertical domain. `MarkerSize`, `MarkerFill`, `MarkerOutline`, and `MarkerOutlineThickness` control
-point appearance. Grid count, brush, thickness, and plot padding are inherited from `ChartBase`.
-
-### Variations
+### Many points
 
 ```xml
 <kit:ScatterPlot Points="{Binding Samples}" MarkerSize="6" MarkerOutlineThickness="0" />
 ```
 
-Shrink the markers and drop the outline as the number of points grows, or the clusters the plot is
-for become one solid mass.
+With many points, make them small and remove the outline, so that they do not grow into one patch.
 
-### More options
+## Usage notes
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+- **To fix the scale**, set `MinimumX` and `MaximumX` across, and `Minimum` and `Maximum` up.
+- **To write the scale**, set `ShowAxisLabels="True"` and leave room with `PlotPadding`.
+- `MarkerFill` and `MarkerOutline` are the colors of the points.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`ScatterPlot`](/csharp/scatter-plot) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Accent` | `IBrush?` | `null` | Series color. Uses the active theme primary brush when unset. |
-| `GridLineBrush` | `IBrush?` | `null` | Reference-line brush. Uses the active theme outline brush when unset. |
-| `GridLineCount` | `int` | `5` | Number of reference lines, clamped to 2–12. |
-| `GridLineThickness` | `double` | `1` | Reference-line width; zero hides the lines. |
+| `Accent` | `IBrush?` | `null` | Series color. Uses the active theme primary brush when unset. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `CategoryLabels` | `IReadOnlyList<string>` | `empty` | Names of the values, by index. Shown in tooltips, read by assistive technology and, with `ShowAxisLabels`, written along the axis. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `DataItemsProvider` | `Func<IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>>?` | `null` | Supplies the items that tooltips, highlighting and assistive technology describe, in place of the ones the chart works out itself. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `EnableBrushSelection` | `bool` | `false` | Whether holding Shift and dragging selects a region. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `EnableZoom` | `bool` | `false` | Whether the wheel, the keyboard, and Ctrl with a drag zoom and pan along the category axis. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineBrush` | `IBrush?` | `null` | Color of the grid lines. Follows the theme when unset. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineCount` | `int` | `5` | Number of grid lines, from 2 to 12. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineThickness` | `double` | `1` | Thickness of the grid lines. Zero hides them. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `HighlightedItem` | [`ChartDataItem`](/csharp/chart-data-item)`?` | `null` | The value the pointer, the keyboard or `Highlight()` is on. Read-only. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `IsInteractive` | `bool` | `true` | Whether the pointer and the keyboard can highlight and activate values. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 | `MarkerFill` | `IBrush?` | `null` | Marker fill brush; null uses the series accent. |
 | `MarkerOutline` | `IBrush?` | `null` | Marker outline brush. |
 | `MarkerOutlineThickness` | `double` | `3` | Marker outline width; zero omits the outline. |
 | `MarkerSize` | `double` | `10` | Marker diameter in device-independent pixels. |
-| `Maximum` | `double` | `NaN` | Upper Y/value bound. NaN chooses an automatic bound. |
+| `Maximum` | `double` | `NaN` | Upper Y/value bound. NaN chooses an automatic bound. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `MaximumX` | `double` | `NaN` | Upper X bound. NaN chooses an automatic bound. |
-| `Minimum` | `double` | `NaN` | Lower Y/value bound. NaN chooses an automatic bound. |
+| `Minimum` | `double` | `NaN` | Lower Y/value bound. NaN chooses an automatic bound. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `MinimumX` | `double` | `NaN` | Lower X bound. NaN chooses an automatic bound. |
-| `PlotPadding` | `Thickness` | `12,12,12,12` | Insets the plotting area from the control bounds. |
-| `Points` | `IReadOnlyList<ChartPoint>` | `Empty collection` | Typed coordinates plotted by the control. Replace the collection to update. |
-| `ShowGridLines` | `bool` | `true` | Shows reference lines behind the data. |
+| `PlotPadding` | `Thickness` | `12` | Insets the plotting area from the control bounds. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Points` | `IReadOnlyList<ChartPoint>` | `empty` | Typed coordinates plotted by the control. Replace the collection to update. |
+| `ReferenceLines` | `ObservableCollection<`[`ChartReferenceLine`](/csharp/chart-reference-line)`>` | `empty` | Horizontal lines marking values of interest, such as a target. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ShowAxisLabels` | `bool` | `false` | Whether tick and category labels are drawn. Leave room for them with `PlotPadding`. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ShowGridLines` | `bool` | `true` | Shows grid lines behind the data. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `TooltipFormatter` | `Func<`[`ChartDataItem`](/csharp/chart-data-item)`, string>?` | `null` | Writes the tooltip for a value. Unset, it reads `Label: value`. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `TooltipMode` | [`ChartTooltipMode`](/csharp/chart-tooltip-mode) | `Item` | Whether a tooltip describes one value or every value at the same index. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ValueAxis` | [`ChartAxis`](/csharp/chart-axis)`?` | `null` | Ticks, number format and scale of the value axis. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
+| `GetAccessibleData()` | `IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>` | Every item the chart shows, as data. Use it to offer the same figures as a table. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Highlight(string? seriesId, int index = -1)` | `void` | Highlights an item as if the pointer were over it. Pass a null series to clear it. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ResetView()` | `void` | Shows all the data again. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `SetView(double start, double end)` | `void` | Shows part of the data. Both ends are fractions of the whole, from 0 to 1. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `TryHitTest(Point position, out ChartDataItem item)` | `bool` | Finds the item at a position in the chart's coordinates. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Zoom(double factor, double anchor = 0.5)` | `void` | Zooms the view. A factor above 1 zooms in; the anchor, from 0 to 1, is the place along the plot that stays put. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `DataChanged` | `EventArgs` | Raised by the component data-update methods after replacing or clearing data. |
+| `DataChanged` | `EventArgs` | Raised by the component data-update methods after replacing or clearing data. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `HighlightChanged` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when another item is highlighted by the pointer, a key or `Highlight()`. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ItemActivated` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when an item is clicked, tapped, or chosen with Enter. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `RegionSelected` | [`ChartRegionEventArgs`](/csharp/chart-region-event-args) | Raised when someone drags out a region of the plot. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ViewChanged` | `EventArgs` | Raised when the visible part of the category axis changes. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|ScatterPlot`. Entries written as `ScatterPlot:state` are selector forms: append the pseudo-class to the type selector, such as `kit|ScatterPlot:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|ScatterPlot`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `ScatterPlot` | Style the rendered plot through its brush, stroke, padding, and geometry properties above. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForegroundMuted` | Axis labels. |
+| `KitBrushOutline` | Grid lines, unless `GridLineBrush` is set. |
+| `KitBrushPrimary` | The marks, unless `Accent` is set. |
+| `KitBrushPrimarySubtle` | The outline of a marker, unless `MarkerOutline` is set. |

@@ -3,12 +3,15 @@
 Carries the breadcrumb that was pressed.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [BreadcrumbEventArgs](/csharp/breadcrumb-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class BreadcrumbEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [BreadcrumbEventArgs](/csharp/breadcrumb-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,6 +25,18 @@ control.ItemInvoked += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `BreadcrumbEventArgs(object?, int)` | Carries the breadcrumb that was pressed. |
+
+::: details Declarations
+```csharp
+public BreadcrumbEventArgs(object? item, int index);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
@@ -29,7 +44,6 @@ control.ItemInvoked += (sender, e) =>
 | `Index` | `int` | Its position, from the root. |
 | `Item` | `object?` | The item behind the crumb. |
 
+## See also
 
-## Used by
-
-- [`Breadcrumb.ItemInvoked`](/csharp/breadcrumb)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

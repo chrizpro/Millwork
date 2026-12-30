@@ -3,12 +3,15 @@
 Cancelable arguments for sheet closing.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [CancelEventArgs](https://learn.microsoft.com/dotnet/api/system.componentmodel.canceleventargs?view=net-9.0) → [SheetClosingEventArgs](/csharp/sheet-closing-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class SheetClosingEventArgs : CancelEventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [CancelEventArgs](https://learn.microsoft.com/dotnet/api/system.componentmodel.canceleventargs) → [SheetClosingEventArgs](/csharp/sheet-closing-event-args)
+
+<!-- inherits System.ComponentModel.CancelEventArgs -->
 
 ## Examples
 
@@ -22,13 +25,24 @@ control.Closing += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `SheetClosingEventArgs(SheetCloseReason)` | Cancelable arguments for sheet closing. |
+
+::: details Declarations
+```csharp
+public SheetClosingEventArgs(SheetCloseReason reason);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Reason` | `SheetCloseReason` | Why closing was requested. |
+| `Reason` | [`SheetCloseReason`](/csharp/sheet-close-reason) | Why closing was requested. |
 
+## See also
 
-## Used by
-
-- [`Sheet.Closing`](/csharp/sheet)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

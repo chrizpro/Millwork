@@ -24,13 +24,15 @@ The normal playground workflow continues to use a project reference for quick de
 See [the local NuGet guide](docs/guide/local-nuget.md) for Rider installation, `.csproj` references,
 and testing from a separate consumer app.
 
-## Two solutions in this repository
+## Three solutions in this repository
 
 - **`AvaloniaControls.slnx`** (or its legacy `AvaloniaControls.sln`): develop the library, run the
   tests, and use the documentation playground with project references.
 - **`AvaloniaControls.Verification.slnx`**: manually verify the actual NuGet package using a separate
   consumer app with desktop, browser, Android, and iOS hosts. Includes one page per component,
   editable property examples, event logging, and property checklists with results for each platform.
+- **`Fairweather.slnx`**: a showcase app built only from the NuGet package. It uses most of the
+  controls and overrides many of them. See [its README](showcase/README.md).
 
 Run `.\scripts\refresh-verification.ps1 -Run` to build a local package and launch the desktop
 consumer. See [the verification solution guide](verification/README.md) for setup, example files,
@@ -191,7 +193,7 @@ An Avalonia application renders to a `<canvas>`, which means the browser cannot 
 is not selectable, `Ctrl+F` finds nothing, and screen readers get nothing from the DOM. So the prose,
 tables and figures are documents, and only the playgrounds are a canvas.
 
-The site is split into sections, each with its own sidebar: **Guide**, **Components**, **Validation**
+The site is split into sections, each with its own sidebar: **Guide**, **Components**, **Inspector**, **Validation**
 (rules, modes, forms, async, testing and an API reference), **C# API**, **Recipes**, **Release notes**
 (per-version notes, changelog, compatibility, versioning, roadmap) and a **Blog**. A blog post is a
 markdown file in `docs/blog/` with `title`, `date`, `description` and `tags` frontmatter; the index
@@ -223,7 +225,7 @@ npm run docs:playground   # republish the WebAssembly app the site embeds
 ## Repository layout
 
 ```
-AvaloniaControls.Kit/          the library — the only thing that ships
+AvaloniaControls.Kit/          the library
   Adaptive/                    FormFactor, InputMode, the attached properties
   Controls/                    Button, Card, Dropdown, Slider, Sheet, RichTextEditor, DataGrid,
                                and the navigation, list and input controls a phone screen is built from
@@ -239,6 +241,8 @@ AvaloniaControls.Browser/       |  the four heads
 AvaloniaControls.Android/       |
 AvaloniaControls.iOS/          /
 
+AvaloniaControls.Inspector/    the desktop inspector, a package of its own
+
 AvaloniaControls.Kit.Tests/    behavior tests and the figure renderer
 docs/                          the VitePress site
 ```
@@ -252,7 +256,7 @@ reference, so editing a control is immediately visible in it.
 
 ```sh
 dotnet build AvaloniaControls.slnx -c Release
-dotnet test                                        # ~350 tests, and regenerates every figure
+dotnet test                                        # all tests, and regenerates every figure
 dotnet run --project AvaloniaControls.Desktop      # the playground
 dotnet pack AvaloniaControls.Kit -c Release        # the nupkg
 ```
@@ -269,6 +273,9 @@ Not assertions about pixels. They cover the things that break silently:
   inside a card not activating the card, the dropdown opening a sheet instead of a popup below
   600px, the sheet springing back from a short drag and leaving on a long one (driven by synthetic
   mouse input, end to end).
+- **The documentation.** Every type has a page, every documented member exists, and every XAML and C#
+  sample loads or compiles. After changing the public API, run the tests in `Documentation` with
+  `UPDATE_DOCS=1` to rewrite the generated pages and tables.
 - **Regressions with a story.** A vertical slider is asserted to have a track *and* a fill with
   non-zero bounds at all three sizes, because two separate bugs during its build both rendered as
   "a thumb floating in space". The editor's preview is asserted to fit inside its own pane, because
@@ -283,34 +290,30 @@ Not assertions about pixels. They cover the things that break silently:
 
 Stated so they read as decisions rather than oversights:
 
-- **`Dropdown`** has no type-ahead search and no multi-select. Both change the selection model
-  rather than the template.
-- **`Slider`** is single-value. A range slider is a different value model, not a flag on this one.
+- **`Dropdown`** chooses one item and has no search box. `Autocomplete` has both search and several choices.
 - **`Sheet`** has one resting detent, not a set of stops to drag between, and dragging works from
   the handle rather than anywhere in the content — arbitrating "scroll the list" against "close the
   sheet" mid-gesture needs a gesture layer this does not have.
 - **`RichTextEditor`** renders a markdown subset: no tables, nested lists, footnotes or inline HTML.
-- **`DataGrid`** has no in-place edit mode, grouping, frozen columns or column
-  reordering, and pages only the collection it is given. A cell template can hold a two-way bound
-  editor, which covers the common editing case without a commit/cancel cycle.
+- **`DataGrid`** cannot fold groups of rows or reorder columns by dragging. The column chooser reorders
+  them from the keyboard.
 - **The app-structure controls are complete in behavior and plain in motion.** `NavigationStack` has
-  no edge swipe that follows the finger, `Tabs` and `Carousel` commit a swipe on release rather than
-  dragging the page, `NavigationDrawer` cannot be pulled open from the edge, `SectionedList` has no
-  sticky headers or virtualization, and `DateTimeField` / `TimeField` show the application theme's wheels
-  in a popup rather than tokenized ones in a sheet. Each page says so under "Not in this version".
+  no edge swipe that follows the finger, `Tabs`, `Carousel` and `NavigationDrawer` act on a swipe when
+  the finger lifts, and `SectionedList` has no sticky headers or virtualization. Each page says so under
+  "Not in this version".
 - **Safe-area insets.** Nothing yet insets itself for a notch or a home indicator. This is the next
   piece of platform work, and it is the one thing the device frame on the site cannot show the
   absence of.
 
 ---
 
-## Desktop inspector
+## Inspector
 
-`AvaloniaControls.Inspector` is a separate desktop extension for browsing control trees,
-inspecting DataContext state, editing live properties with undo, and recording selected-control
-changes. Run the desktop playground in Debug and press **Ctrl+Shift+F12**.
-See the [inspector guide](docs/guide/desktop-inspector.md) and
-[project README](AvaloniaControls.Inspector/README.md) for integration and limitations.
+`AvaloniaControls.Inspector` opens beside a running desktop app and shows the control tree, every live property and
+what set it, the view model behind it, and a timeline of what happened. It works with any Avalonia app, with or without
+the Kit. Run the desktop playground in Debug and press **Ctrl+Shift+F12**. The
+[documentation](docs/inspector/index.md) has installation and walkthroughs, and the
+[project README](AvaloniaControls.Inspector/README.md) the full detail.
 
 ## License
 

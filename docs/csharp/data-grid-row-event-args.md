@@ -3,12 +3,15 @@
 Carries the row an event on a `DataGrid` is about.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [DataGridRowEventArgs](/csharp/data-grid-row-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class DataGridRowEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [DataGridRowEventArgs](/csharp/data-grid-row-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,13 +25,24 @@ control.RowActivated += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `DataGridRowEventArgs(object)` | Carries the row an event on a `DataGrid` is about. |
+
+::: details Declarations
+```csharp
+public DataGridRowEventArgs(object item);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Item` | `object` | The item behind the row. |
 
+## See also
 
-## Used by
-
-- [`DataGrid.RowActivated`](/csharp/data-grid)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

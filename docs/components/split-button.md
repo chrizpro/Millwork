@@ -2,10 +2,15 @@
 
 ## Overview
 
-A primary action with a chevron that opens related alternatives. Use it when one choice is the
-usual path—Save, for example—but nearby choices such as Save as still matter.
+A button with a second, smaller button beside it that opens related actions. Use it when one action is the usual choice, such as
+Save, and others are close to it, such as Save as.
+
+When no action is the usual one, use a normal [Button](/components/button) that opens a
+[Menu Flyout](/components/context-menu).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:SplitButton Content="Save" Command="{Binding SaveCommand}" Variant="Tonal">
@@ -20,28 +25,32 @@ usual path—Save, for example—but nearby choices such as Save as still matter
 
 <Example example="split-button" poster="/snapshots/fig-split-button-light.png" posterDark="/snapshots/fig-split-button-dark.png" :height="360" caption="Filled, tonal and outlined split buttons in three sizes." />
 
-The main segment uses Avalonia's inherited `Command`, `CommandParameter` and `Click`. The chevron
-opens the inherited `Flyout`; it does not also execute the primary action. `MenuFlyout` and
-`MenuItem` keep popup styling consistent with the kit.
+The left part works like any button, with `Command`, `CommandParameter` and `Click`. The right part only opens the `Flyout`.
+
+### The menu
 
 <Figure src="/snapshots/fig-split-button-menu-light.png" dark="/snapshots/fig-split-button-menu-dark.png" alt="A split button with its menu laid out beneath it" />
 
-The control derives from Avalonia `SplitButton`, so subclasses can use the framework's protected
-input and template hooks. Templates can target `:filled`, `:tonal`, `:outlined`, `:small`,
-`:large` and `:has-icon`.
+The flyout can hold anything. `MenuFlyout` and `MenuItem` give you a menu in the Kit's style, with icons, shortcuts and
+submenus. See [Context Menu](/components/context-menu).
+
+## Usage notes
+
+- `Variant` is `Filled`, `Tonal` or `Outlined`. `Size` is `Small`, `Medium` or `Large`.
+- Do not hide an action in the menu if people need it often. Give it a button.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`SplitButton`](/csharp/split-button) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Command` | `ICommand?` | `null` | Inherited primary action. |
-| `CommandParameter` | `object?` | `null` | Inherited primary action. |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
-| `Flyout` | `FlyoutBase?` | `null` | Inherited popup opened by the secondary segment. |
+| `Command` | `ICommand?` | `null` | Inherited primary action. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.SplitButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_SplitButton))</span> |
+| `CommandParameter` | `object?` | `null` | Inherited primary action. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.SplitButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_SplitButton))</span> |
+| `Content` | `object?` | `null` | The label of the main button. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `Flyout` | `FlyoutBase?` | `null` | Inherited popup opened by the secondary segment. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.SplitButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_SplitButton))</span> |
 | `Icon` | `object?` | `null` | Content before the primary label. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, medium or large density. |
 | `Variant` | [`ButtonVariant`](/csharp/button-variant) | `Filled` | Filled, Tonal or Outlined visual emphasis. |
@@ -56,39 +65,42 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. |
+| `Click` | `RoutedEventArgs` | Raised when the button is activated by pointer, keyboard, or its invocation method. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.SplitButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_SplitButton))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|SplitButton`. Entries written as `SplitButton:state` are selector forms: append the pseudo-class to the type selector, such as `kit|SplitButton:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|SplitButton`. A name with a colon is a state: add it to the type, as in `kit|SplitButton:filled`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `SplitButton` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimaryHover` | Primary Hover brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimarySubtlePressed` | Primary Subtle Pressed brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitSplitButtonPart` | Split Button Part theme metric. |
-| `SplitButton:filled` | State selector maintained by the control; use it in styles to customize that state. |
-| `SplitButton:has-icon` | State selector maintained by the control; use it in styles to customize that state. |
-| `SplitButton:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `SplitButton:outlined` | State selector maintained by the control; use it in styles to customize that state. |
-| `SplitButton:small` | State selector maintained by the control; use it in styles to customize that state. |
-| `SplitButton:tonal` | State selector maintained by the control; use it in styles to customize that state. |
+| `:filled`, `:outlined`, `:tonal` | `Variant` has this value. |
+| `:has-icon` | `Icon` is set. |
+| `:large`, `:small` | `Size` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of the focus ring in `:focus-visible`. |
+| `KitBrushForeground` | Text in `:outlined`. |
+| `KitBrushForegroundOnAccent` | Text. |
+| `KitBrushOutlineStrong` | Border in `:outlined`; background of the separator in `:outlined`. |
+| `KitBrushPrimary` | Background. |
+| `KitBrushPrimaryHover` | Background of the separator. |
+| `KitBrushPrimarySubtle` | Background in `:tonal`. |
+| `KitBrushPrimarySubtlePressed` | Background of the separator in `:tonal`. |
+| `KitBrushPrimaryText` | Text in `:tonal`. |
+| `KitBorderThin` | Border thickness. |
+| `KitControlHeightLg` | Minimum height in `:large`. |
+| `KitControlHeightMd` | Minimum height. |
+| `KitControlHeightSm` | Minimum height in `:small`. |
+| `KitFontSizeLg` | Text size in `:large`. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size in `:small`. |
+| `KitRadiusMd` | Corners. |

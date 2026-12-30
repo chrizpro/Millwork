@@ -94,6 +94,8 @@ For an arbitrary property update, `SetCurrentValue` changes the current value wi
 binding, whereas an ordinary property assignment is a local value assignment:
 
 ```csharp
+using KitButton = AvaloniaControls.Kit.Controls.Button;
+
 saveButton.SetCurrentValue(KitButton.IsLoadingProperty, false);
 ```
 

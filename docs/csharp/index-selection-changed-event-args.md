@@ -3,12 +3,15 @@
 Arguments for an index-based selection commit.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [IndexSelectionChangedEventArgs](/csharp/index-selection-changed-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class IndexSelectionChangedEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [IndexSelectionChangedEventArgs](/csharp/index-selection-changed-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,6 +25,18 @@ control.SelectionCommitted += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `IndexSelectionChangedEventArgs(int, int)` | Arguments for an index-based selection commit. |
+
+::: details Declarations
+```csharp
+public IndexSelectionChangedEventArgs(int previousIndex, int index);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
@@ -29,12 +44,6 @@ control.SelectionCommitted += (sender, e) =>
 | `Index` | `int` | The committed index. |
 | `PreviousIndex` | `int` | The previous index. |
 
+## See also
 
-## Used by
-
-- [`BottomNavigation.SelectionCommitted`](/csharp/bottom-navigation)
-- [`SegmentedControl.SelectionCommitted`](/csharp/segmented-control)
-- [`Tabs.SelectionCommitted`](/csharp/tabs)
-- [`Carousel.PageChanged`](/csharp/carousel)
-- [`PageIndicator.SelectionCommitted`](/csharp/page-indicator)
-- [`Timeline.CurrentChanged`](/csharp/timeline)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

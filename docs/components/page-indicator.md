@@ -2,10 +2,15 @@
 
 ## Overview
 
-A row of dots showing the current position in a short sequence. It is built into [Carousel](/components/carousel)
-and can also be used on its own.
+A row of dots that shows which page people are on. A [Carousel](/components/carousel) already has one. Use it by itself when
+you show the pages in another way.
+
+For steps with names, use [Steps](/components/steps). For the pages of a table, use a
+[Data Paginator](/components/data-paginator).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:PageIndicator Count="5" SelectedIndex="{Binding CurrentPage, Mode=TwoWay}" />
@@ -13,27 +18,29 @@ and can also be used on its own.
 
 <Example example="page-indicator" poster="/snapshots/fig-page-indicator-light.png" posterDark="/snapshots/fig-page-indicator-dark.png" :height="300" caption="Press a dot to select its page." />
 
-The whole dot row takes pointer presses, including the spaces between dots. Bind `SelectedIndex`
-to the page currently shown. `CanSelectIndex` can reject a pointer or method request when some
-pages are locked.
+Pressing a dot selects its page. The arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> work as well.
 
-### More options
+## Usage notes
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+- **With more than about eight pages**, set `Mode` to `Text`, which shows the page and the total, or to `Progress`, which shows
+  a filled track.
+- **To lock some pages**, set `CanSelectIndex`.
+- `DotSize` and `Spacing` change the dots.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`PageIndicator`](/csharp/page-indicator) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `CanSelectIndex` | `Func<int, bool>?` | `null` | Optional selection policy. |
+| `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which pages can be selected. |
 | `Count` | `int` | `0` | Number of pages. |
-| `DotSize` | `double` | `8` | Dot diameter and gap in pixels. |
+| `DotSize` | `double` | `8` | How wide each dot is, in pixels. |
+| `Mode` | [`PageIndicatorMode`](/csharp/page-indicator-mode) | `Dots` | Chooses dots, text, or a progress track. |
 | `SelectedIndex` | `int` | `0` | Two-way current page index. |
-| `Spacing` | `double` | `8` | Dot diameter and gap in pixels. |
+| `Spacing` | `double` | `8` | The gap between dots, in pixels. |
 
 ### Methods
 
@@ -51,11 +58,15 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|PageIndicator`. Entries written as `PageIndicator:state` are selector forms: append the pseudo-class to the type selector, such as `kit|PageIndicator:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|PageIndicator`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
-| Token or style target | Purpose |
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### Theme resources
+
+| Resource | Where it is used |
 | --- | --- |
-| `PageIndicator` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
+| `KitBrushOutlineStrong` | The other pages. |
+| `KitBrushPrimary` | The current page. |

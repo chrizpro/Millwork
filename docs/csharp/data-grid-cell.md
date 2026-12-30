@@ -3,18 +3,21 @@
 One cell of a DataGrid.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [DataGridCell](/csharp/data-grid-cell)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class DataGridCell : ContentControl
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [DataGridCell](/csharp/data-grid-cell)
+
+<!-- inherits Avalonia.Controls.ContentControl -->
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `DataGridCell()` | Initializes a new instance of the `DataGridCell` class. |
+| `DataGridCell()` | Creates a cell that belongs to no column. Exists for the XAML previewer. |
 
 ## Fields
 
@@ -26,13 +29,10 @@ public class DataGridCell : ContentControl
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Column` | `DataGridColumn?` | Gets the column this cell belongs to. |
-| `Value` | `object?` | Gets or sets the value the column produced for this cell's row. |
-
-## Inherited members
-
-From [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl): see the documentation for the members it declares.
+| `Column` | [`DataGridColumn`](/csharp/data-grid-column)`?` | The column this cell belongs to. |
+| `Value` | `object?` | The value the column produced for this cell's row. |
 
 ## See also
 
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [DataGrid component](/components/data-grid)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

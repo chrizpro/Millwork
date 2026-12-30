@@ -2,29 +2,13 @@
 
 ## Overview
 
-A task in numbered steps — a checkout, an onboarding, a form too long for one screen — with the progress through them drawn as a row of markers above the current step's content.
+A task divided into steps, such as a checkout or an onboarding. It shows the progress at the top and the current step's
+content below it. To show progress without content, use a [Timeline as a stepper](/components/timeline#as-a-stepper). For
+pages that people can visit in any order, use [Tabs](/components/tabs).
 
 ## Examples
 
-### Presentation and behavior options
-
-
-<Example example="steps-options" poster="/snapshots/fig-steps-options-light.png" posterDark="/snapshots/fig-steps-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```csharp
-steps.CanMoveTo = index => index != 1 || viewModel.IsDetailsValid;
-// If validation state changes without changing the delegate:
-steps.RefreshNavigation();
-// Next(), Back(), their commands, and direct selection respect the policy.
-steps.Next();
-```
-
-`RefreshNavigation()` recalculates `CanGoNext`, `CanGoBack`, and command availability. `OnCanMoveTo(int index)` is the corresponding protected virtual subclass hook.
-
-`CanMoveTo` is a C# delegate evaluated for method/command requests and direct selection. Keep it pure: it can run when command availability is calculated. Override `OnCanMoveTo(index)` for reusable subclass validation, or assign a delegate for composition. Call `RefreshNavigation()` when external validation state changes. The existing linear-order rule remains in force; the policy cannot bypass an unreached step. `Reset()` also respects the policy if it changes selection.
-
-A multi-stage task with progress markers and one current content page. To show progress without pages of content, use [Timeline](/components/timeline#as-a-stepper) as a stepper. `Steps` derives from
-`TabControl`, but adds ordered progress, completion state and command-friendly movement.
+### Basic use
 
 ```xml
 <kit:Steps x:Name="Checkout" IsLinear="True">
@@ -39,34 +23,58 @@ A multi-stage task with progress markers and one current content page. To show p
 
 <Example example="steps" poster="/snapshots/fig-steps-light.png" posterDark="/snapshots/fig-steps-dark.png" :height="520" caption="A linear wizard; Continue unlocks the next step and completed steps remain revisitable." />
 
-With `IsLinear`, clicking ahead of `FurthestIndex` is refused, but users can revisit reached steps.
-Call `Reset()` when the whole flow is restarted. Set `HasError` on a `StepItem` to make a rejected
-stage discoverable.
+`IsLinear` means that steps are reached in order. People can go back to any step they have reached, up to `FurthestIndex`,
+but cannot skip ahead.
 
-### More options
+`Steps` is a `TabControl`, so `SelectedIndex` is the current step and `ItemsSource` works as it does there.
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+### Decide when a step may be left
+
+<Example example="steps-options" poster="/snapshots/fig-steps-options-light.png" posterDark="/snapshots/fig-steps-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```csharp
+steps.CanMoveTo = index => index != 1 || viewModel.IsDetailsValid;
+// If validation state changes without changing the delegate:
+steps.RefreshNavigation();
+// Next(), Back(), their commands, and direct selection respect the policy.
+steps.Next();
+```
+
+`CanMoveTo` is asked for every move: buttons, commands and a press on a step. It can only refuse moves; it cannot allow a
+step that `IsLinear` has not reached. Keep it quick and without side effects, as it is also asked to work out whether the
+buttons are enabled.
+
+### A step with a problem
+
+`HasError` on a `StepItem` marks it in the danger color, for example when a payment was refused after the person moved on.
+
+## Usage notes
+
+- The control has no buttons of its own. Bind yours to `NextCommand` and `BackCommand`, which disable them when there is
+  nowhere to go.
+- `Reset()` goes back to the first step and forgets which steps were reached.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Steps`](/csharp/steps) and [`StepItem`](/csharp/step-item) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `BackCommand` | `ICommand` | `—` | Actions with automatic CanExecute updates. |
-| `CanGoBack` | `bool` | `—` | Read-only movement state. |
-| `CanGoNext` | `bool` | `—` | Read-only movement state. |
-| `CanMoveTo` | `Func<int, bool>?` | `null` | Composable policy for Next, Back, and direct step selection. |
+| `BackCommand` | `ICommand` | `—` | Moves to the previous step. |
+| `CanGoBack` | `bool` | `—` | Whether there is a step before the current one. Read-only. |
+| `CanGoNext` | `bool` | `—` | Whether there is a step after the current one. Read-only. |
+| `CanMoveTo` | `Func<int, bool>?` | `null` | Decides whether people can go to a step. |
 | `FurthestIndex` | `int` | `—` | Read-only furthest stage reached. |
 | `IsLinear` | `bool` | `true` | Requires steps to be reached in order. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
-| `NextCommand` | `ICommand` | `—` | Actions with automatic CanExecute updates. |
-| `SelectedIndex` | `int` | `—` | Inherited from SelectingItemsControl. |
-| `SelectedItem` | `object?` | `—` | Inherited from SelectingItemsControl. |
-| `StepItem.Content` | `object?` | `null` | Inherited from ContentControl. |
+| `IsVertical` | `bool` | `false` | Lists the steps down the side in place of across the top. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `NextCommand` | `ICommand` | `—` | Moves to the next step. Bind a Continue button to it. |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `StepItem.Content` | `object?` | `null` | The page shown while this is the current step. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `StepItem.Description` | `string?` | `null` | A line under the title: what the step asks for. |
 | `StepItem.HasError` | `bool` | `false` | Marks a step whose input was rejected, so it can be found and fixed. |
 | `StepItem.Number` | `string` | `—` | The step's position, from one, as the marker shows it. |
@@ -75,8 +83,8 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `Back()` | `bool` | Moves one stage and reports whether movement occurred. |
-| `Next()` | `bool` | Moves one stage and reports whether movement occurred. |
+| `Back()` | `bool` | Moves to the previous step, if there is one. |
+| `Next()` | `bool` | Moves to the next step, if there is one. |
 | `RefreshNavigation()` | `void` | Refreshes command availability after external validation state changes. |
 | `Reset()` | `void` | Returns to the first stage and clears reached progress. |
 
@@ -84,39 +92,51 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Steps`. Entries written as `Steps:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Steps:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Steps`. A name with a colon is a state: add it to the type, as in `kit|Steps:first-step`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `Steps`, `StepItem` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerSubtle` | Danger Subtle brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitBrushSurface` | Surface brush from the active theme. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `StepItem:complete` | State selector maintained by the control; use it in styles to customize that state. |
-| `StepItem:current` | State selector maintained by the control; use it in styles to customize that state. |
-| `StepItem:error` | State selector maintained by the control; use it in styles to customize that state. |
-| `StepItem:last` | State selector maintained by the control; use it in styles to customize that state. |
-| `StepItem:locked` | State selector maintained by the control; use it in styles to customize that state. |
-| `StepItem:upcoming` | State selector maintained by the control; use it in styles to customize that state. |
-| `Steps:first-step` | State selector maintained by the control; use it in styles to customize that state. |
-| `Steps:last-step` | State selector maintained by the control; use it in styles to customize that state. |
+| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `Steps:first-step` | The first step is selected. |
+| `Steps:last-step` | The last step is selected. |
+| `StepItem:complete` | The step is done. |
+| `StepItem:current` | It is the selected step. |
+| `StepItem:error` | `HasError` is true. |
+| `StepItem:last` | It is the last step. |
+| `StepItem:locked` | The steps are linear and this one is not reachable yet. |
+| `StepItem:skipped` | `IsSkipped` is true. |
+| `StepItem:upcoming` | It comes after the selected step and has not been reached. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the marker in `StepItem:error`. |
+| `KitBrushDangerSubtle` | Background of the marker in `StepItem:error`. |
+| `KitBrushDangerText` | Text of the number in `StepItem:error`; text of the header in `StepItem:error`. |
+| `KitBrushFocusRing` | Border of the marker in `StepItem:focus-visible`. |
+| `KitBrushForeground` | Text of `StepItem`. |
+| `KitBrushForegroundMuted` | Text of the number in `StepItem`; text of the header in `StepItem`. |
+| `KitBrushForegroundOnAccent` | Line of the check in `StepItem`. |
+| `KitBrushForegroundSubtle` | Background of the dash in `StepItem`; text of the description in `StepItem`; text of the note in `StepItem`. |
+| `KitBrushOutline` | Background of the connector in `StepItem`; border of the marker in `StepItem:skipped`. |
+| `KitBrushOutlineStrong` | Border of the marker in `StepItem`. |
+| `KitBrushPrimary` | Border of the marker in `StepItem:current`, `StepItem:complete`; background of the marker in `StepItem:complete`; background of the connector in `StepItem:complete`. |
+| `KitBrushPrimarySubtle` | Background of the marker in `StepItem:current`. |
+| `KitBrushPrimaryText` | Text of the number in `StepItem:current`. |
+| `KitBrushSurface` | Background of the marker in `StepItem`. |
+| `KitFontSizeMd` | Text size of `StepItem`. |
+| `KitFontSizeSm` | Text size of the number in `StepItem`; text size of the description in `StepItem`; text size of the note in `StepItem`. |

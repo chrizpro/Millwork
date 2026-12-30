@@ -3,12 +3,13 @@
 Which separators a `DataGrid` draws between cells.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [DataGridLines](/csharp/data-grid-lines)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum DataGridLines
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [DataGridLines](/csharp/data-grid-lines)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new DataGrid { GridLines = DataGridLines.None };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -29,3 +30,7 @@ var control = new DataGrid { GridLines = DataGridLines.None };
 ## Used by
 
 - [`DataGrid.GridLines`](/csharp/data-grid)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

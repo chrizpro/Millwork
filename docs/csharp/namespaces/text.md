@@ -4,13 +4,13 @@ Contains helpers for editing Markdown text and rendering a lightweight preview o
 
 ## Classes
 
-| Class | Description |
+| Name | Description |
 | --- | --- |
-| [MarkdownRenderer](/csharp/markdown) |Turns a subset of markdown into Avalonia controls for the editor's preview. |
-| [MarkdownSyntax](/csharp/markdown) |Applies and removes markdown syntax around a selection. |
+| [MarkdownRenderer](/csharp/markdown-renderer) | Turns a subset of markdown into Avalonia controls for the editor's preview. |
+| [MarkdownSyntax](/csharp/markdown-syntax) | Applies and removes markdown syntax around a selection. |
 
 ## Structs
 
-| Struct | Description |
+| Name | Description |
 | --- | --- |
-| [MarkdownEdit](/csharp/markdown) |The result of a formatting command: new text, and where the selection should land. |
+| [MarkdownEdit](/csharp/markdown-edit) | The result of a formatting command: new text, and where the selection should land. |

@@ -3,12 +3,15 @@
 A group of disclosure panels, optionally restricting the group to one open item.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl) → [Accordion](/csharp/accordion)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class Accordion : ItemsControl
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl) → [Accordion](/csharp/accordion)
+
+<!-- inherits Avalonia.Controls.ItemsControl -->
 
 ## Examples
 
@@ -32,40 +35,47 @@ var accordion = new Accordion
 
 | Name | Description |
 | --- | --- |
-| `Accordion()` | Initializes a new instance of the `Accordion` class. |
+| `Accordion()` | Creates an accordion. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `AllowMultipleProperty` | `StyledProperty<bool>` | Identifies the `AllowMultiple` property. |
-| `ItemSpacingProperty` | `StyledProperty<double>` | Identifies the `ItemSpacing` property. |
 | `ExpandedIndexProperty` | `StyledProperty<int>` | Identifies the `ExpandedIndex` property. |
-| `IsCollapsibleProperty` | `StyledProperty<bool>` | Identifies the IsCollapsible property. |
+| `IsCollapsibleProperty` | `StyledProperty<bool>` | Identifies the `IsCollapsible` property. |
+| `ItemSpacingProperty` | `StyledProperty<double>` | Identifies the `ItemSpacing` property. |
+| `VariantProperty` | `StyledProperty<AccordionVariant>` | Identifies the `Variant` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `AllowMultiple` | `bool` | Gets or sets whether more than one item may remain open. |
-| `ExpandedIndex` | `int` | Gets or sets the first open index, or -1. The default is `-1`. |
-| `IsCollapsible` | `bool` | When false, requests to collapse the last open panel are rejected. Switching panels remains allowed. |
-| `ItemSpacing` | `double` | Gets or sets the spacing between panels. The default is `8`. |
+| `AllowMultiple` | `bool` | Whether more than one item may remain open. |
+| `ExpandedIndex` | `int` | The first open index, or -1. Setting an index opens that panel; -1 requests CollapseAll. The default is `-1`. |
+| `IsCollapsible` | `bool` | When false, requests to collapse the last open panel are rejected. Switching panels remains allowed. The default is `true`. |
+| `ItemSpacing` | `double` | Spacing between panels. Zero joins their edges. The default is `8`. |
+| `Variant` | [`AccordionVariant`](/csharp/accordion-variant) | The look of the panels: bordered cards, plain rules, or tinted cards. Handed to each panel. The default is `Outlined`. |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `Collapse(int)` | Closes an item by index. |
-| `CollapseAll()` | Closes all realized panels. |
-| `Expand(int)` | Opens an item by index. |
-| `ExpandAll()` | Opens all panels when AllowMultiple is enabled. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `Collapse(int)` | `bool` | Closes an item by index. Returns false for an invalid index. |
+| `CollapseAll()` | `void` | Closes all realized panels. |
+| `Expand(int)` | `bool` | Opens an item by index. Returns false for an invalid index. |
+| `ExpandAll()` | `void` | Opens all panels when `AllowMultiple` is enabled. |
 
-## Inherited members
-
-From [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl): see the documentation for the members it declares.
+::: details Declarations
+```csharp
+public bool Collapse(int index);
+public void CollapseAll();
+public bool Expand(int index);
+public void ExpandAll();
+```
+:::
 
 ## See also
 
 - [Accordion component](/components/accordion)
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

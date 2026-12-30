@@ -2,13 +2,14 @@
 
 The corners of the bar of a linear `Progress`.
 
-**Namespace:** `AvaloniaControls.Kit.Controls`
-**Assembly:** `AvaloniaControls.Kit`
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [ProgressShape](/csharp/progress-shape)
+**Namespace:** `AvaloniaControls.Kit.Controls`  
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum ProgressShape
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [ProgressShape](/csharp/progress-shape)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new Progress { Value = 65, Shape = ProgressShape.Square };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -29,3 +30,7 @@ var control = new Progress { Value = 65, Shape = ProgressShape.Square };
 ## Used by
 
 - [`Progress.Shape`](/csharp/progress)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

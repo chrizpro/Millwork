@@ -3,12 +3,15 @@
 Value changes caused by selecting or removing a search option.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [AutocompleteSelectionEventArgs](/csharp/autocomplete-selection-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class AutocompleteSelectionEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [AutocompleteSelectionEventArgs](/csharp/autocomplete-selection-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,14 +25,25 @@ control.SelectionCommitted += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `AutocompleteSelectionEventArgs(object?, object?)` | Value changes caused by selecting or removing a search option. |
+
+::: details Declarations
+```csharp
+public AutocompleteSelectionEventArgs(object? previousValue, object? value);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `PreviousValue` | `object?` | Provides previous value. |
-| `Value` | `object?` | Provides value. |
+| `PreviousValue` | `object?` | What was chosen before the change. |
+| `Value` | `object?` | What is chosen now. |
 
+## See also
 
-## Used by
-
-- `Autocomplete.SelectionCommitted`
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

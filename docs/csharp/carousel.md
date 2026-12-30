@@ -3,22 +3,22 @@
 Full-width pages shown one at a time, moved between by swiping, with dots, optional arrows and optional automatic movement.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl) → [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl) → [Avalonia.Controls.Carousel](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Carousel) → [Carousel](/csharp/carousel)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class Carousel : Avalonia.Controls.Carousel
 ```
 
-## Remarks
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl) → [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl) → [Avalonia.Controls.Carousel](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Carousel) → [Carousel](/csharp/carousel)
 
-Derives from Avalonia's Carousel, so items, selection and the transition are the framework's.
+<!-- inherits Avalonia.Controls.Carousel -->
 
 ## Examples
 
 ```csharp
 using Avalonia.Controls;
 using AvaloniaControls.Kit.Controls;
+using Carousel = AvaloniaControls.Kit.Controls.Carousel; // Avalonia has one too.
 
 var carousel = new Carousel
 {
@@ -28,52 +28,79 @@ var carousel = new Carousel
 };
 ```
 
+## Remarks
+
+Items, selection and the transition come from Avalonia's Carousel. The Kit adds dragging, dots, arrows and automatic movement.
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `Carousel()` | Initializes a new instance of the `Carousel` class. |
+| `Carousel()` | Creates a `Carousel`. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `ShowIndicatorProperty` | `StyledProperty<bool>` | Identifies the `ShowIndicator` property. |
-| `IsLoopingProperty` | `StyledProperty<bool>` | Identifies the `IsLooping` property. |
-| `CanSelectIndexProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `CanSelectIndex` property. |
-| `ShowArrowsProperty` | `StyledProperty<bool>` | Identifies the `ShowArrows` property. |
-| `AutoPlayProperty` | `StyledProperty<bool>` | Identifies the `AutoPlay` property. |
 | `AutoPlayIntervalProperty` | `StyledProperty<TimeSpan>` | Identifies the `AutoPlayInterval` property. |
+| `AutoPlayProperty` | `StyledProperty<bool>` | Identifies the `AutoPlay` property. |
+| `CanSelectIndexProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `CanSelectIndex` property. |
+| `IndicatorModeProperty` | `StyledProperty<PageIndicatorMode>` | Identifies the `IndicatorMode` property. |
+| `IsLoopingProperty` | `StyledProperty<bool>` | Identifies the `IsLooping` property. |
 | `IsPausedProperty` | `StyledProperty<bool>` | Identifies the `IsPaused` property. |
+| `IsPlayingProperty` | `DirectProperty<Carousel, bool>` | Identifies the `IsPlaying` property. |
+| `ShowArrowsProperty` | `StyledProperty<bool>` | Identifies the `ShowArrows` property. |
+| `ShowIndicatorProperty` | `StyledProperty<bool>` | Identifies the `ShowIndicator` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `CanSelectIndex` | `Func<int, bool>?` | Gets or sets the optional composable policy for imperative and swipe page selection. |
-| `IsLooping` | `bool` | Gets or sets whether next/previous navigation wraps at either end. |
-| `ShowIndicator` | `bool` | Gets or sets whether the row of dots is shown. The default is `true`. |
+| `AutoPlay` | `bool` | Moves to the next page on a timer, wrapping from the last page to the first. It waits while the pointer is over the carousel, focus is inside it, or a finger is down, and it does not run at all when `KitPreferences.ReduceMotion` is set. |
+| `AutoPlayInterval` | `TimeSpan` | Time each page is shown during `AutoPlay`. At least 200 milliseconds. The default is `5 s`. |
+| `CanSelectIndex` | `Func<int, bool>?` | Decides which pages people can go to. |
+| `IndicatorMode` | [`PageIndicatorMode`](/csharp/page-indicator-mode) | Presentation used by the page indicator. The default is `Dots`. |
+| `IsLooping` | `bool` | Whether next/previous navigation wraps at either end. |
+| `IsPaused` | `bool` | Holds `AutoPlay` still. The pause button in the template toggles it, which keeps an automatically moving carousel stoppable by the people it would otherwise distract. |
+| `IsPlaying` | `bool` | True while the timer is actually advancing pages. Read-only. |
+| `ShowArrows` | `bool` | Shows previous and next buttons over the pages. Swiping and the dots keep working either way; the arrows are for pointer and keyboard users who expect a visible control. |
+| `ShowIndicator` | `bool` | Whether the row of dots is shown. The default is `true`. |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `MoveNext()` | Moves forward, wrapping when IsLooping is true. |
-| `MovePrevious()` | Moves backward, wrapping when IsLooping is true. |
-| `MoveTo(int)` | Moves to a page by index. |
-| `protected virtual OnPageChanged(IndexSelectionChangedEventArgs)` | Raises PageChanged. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `AdvanceAutoPlay()` | `bool` | Advances one page for an autoplay tick, wrapping at the end. |
+| `MoveNext()` | `bool` | Moves forward, wrapping when `IsLooping` is true. |
+| `MovePrevious()` | `bool` | Moves backward, wrapping when `IsLooping` is true. |
+| `MoveTo(int)` | `bool` | Moves to a page by index. Returns false for an invalid or rejected index. |
+| `OnPageChanged(IndexSelectionChangedEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `PageChanged`. |
+
+::: details Declarations
+```csharp
+public bool AdvanceAutoPlay();
+public bool MoveNext();
+public bool MovePrevious();
+public bool MoveTo(int index);
+protected virtual void OnPageChanged(IndexSelectionChangedEventArgs e);
+```
+:::
 
 ## Events
 
 | Name | Event data | Description |
 | --- | --- | --- |
-| `PageChanged` | `IndexSelectionChangedEventArgs` | Occurs after the current page changes. |
+| `PageChanged` | [`IndexSelectionChangedEventArgs`](/csharp/index-selection-changed-event-args) | Raised after the current page changes. |
 
-## Inherited members
+## Notes to inheritors
 
-From [Carousel](/csharp/carousel): see the documentation for the members it declares.
+Override these to change what the control does. Call the base method unless you mean to replace it.
+
+| Member | What the base does |
+| --- | --- |
+| `void OnPageChanged(IndexSelectionChangedEventArgs e)` | Raises `PageChanged`. |
 
 ## See also
 
 - [Carousel component](/components/carousel)
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

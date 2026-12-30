@@ -2,23 +2,13 @@
 
 ## Overview
 
-A shimmering placeholder block, used to sketch the shape of content that has not loaded yet. Card composes several of these to mirror its own slot layout while IsLoading is set.
+A gray shape that holds the place of content while it loads. It keeps the page from jumping when the content arrives. For
+work whose progress you know, use [Progress](/components/progress). A [Card](/components/card) draws its own skeleton while
+`IsLoading` is on.
 
 ## Examples
 
-### Presentation and behavior options
-
-
-<Example example="skeleton-options" poster="/snapshots/fig-skeleton-options-light.png" posterDark="/snapshots/fig-skeleton-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```xml
-<kit:Skeleton Width="64" Height="64" Variant="Circular" IsAnimated="False" />
-```
-
-`Variant` supports Rounded (the existing default), Rectangular (square corners), and Circular. Supply equal width and height for a circle. `IsAnimated=false` keeps the placeholder static, including when the shape changes; bind it to your application’s reduced-motion preference. Skeleton remains decorative and non-focusable.
-
-A decorative placeholder that preserves layout while content is loading. Match each block to the
-shape of the content it replaces; a skeleton should make the eventual page feel stable, not generic.
+### Basic use
 
 ```xml
 <StackPanel Orientation="Horizontal" Spacing="12">
@@ -32,25 +22,37 @@ shape of the content it replaces; a skeleton should make the eventual page feel 
 
 <Example example="skeleton" poster="/snapshots/fig-skeleton-light.png" posterDark="/snapshots/fig-skeleton-dark.png" :height="360" caption="Text lines and a person-shaped loading placeholder." />
 
-Skeletons are not focusable and should not duplicate accessible names from hidden content. Replace
-the whole placeholder group when data arrives. Set `IsAnimated="False"` for dense pages, static
-figures, or when your application exposes a reduced-motion preference.
+Give each block the size of what it stands for, and replace the whole group when the data arrives.
 
-### More options
+### Shape and animation
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+<Example example="skeleton-options" poster="/snapshots/fig-skeleton-options-light.png" posterDark="/snapshots/fig-skeleton-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```xml
+<kit:Skeleton Width="64" Height="64" Variant="Circular" IsAnimated="False" />
+```
+
+`Variant` is `Rounded`, `Rectangular` or `Circular`. A circle needs an equal width and height. `IsAnimated` turns the
+shimmer off.
+
+## Usage notes
+
+- Turn the animation off for people who prefer reduced motion. [`KitPreferences.ReduceMotion`](/guide/advanced-controls#language-and-motion)
+  does that for a whole window.
+- A skeleton cannot be focused and is not read aloud. Say that the page is loading in text if it takes more than a moment.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Skeleton`](/csharp/skeleton) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `CornerRadius` | `CornerRadius` | `—` | Inherited shape; use half the size for circles. |
+| `Animation` | [`SkeletonAnimation`](/csharp/skeleton-animation) | `Wave` | Wave, pulse, or static presentation. Reduced motion disables both animated modes. |
+| `CornerRadius` | `CornerRadius` | `—` | How round the corners are. Half the size makes a circle. <span class="kit-from kit-from--avalonia">(Inherited from [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl))</span> |
 | `IsAnimated` | `bool` | `true` | Runs the shimmer sweep when enabled. |
-| `Variant` | [`SkeletonVariant`](/csharp/skeleton-variant) | `SkeletonVariant.Rounded` | Placeholder shape: Rounded, Rectangular, or Circular. |
+| `Variant` | [`SkeletonVariant`](/csharp/skeleton-variant) | `Rounded` | Placeholder shape: Rounded, Rectangular, or Circular. |
 
 ### Methods
 
@@ -68,14 +70,23 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Skeleton`. Entries written as `Skeleton:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Skeleton:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Skeleton`. A name with a colon is a state: add it to the type, as in `kit|Skeleton:animated`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Use the properties above for presentation options and [theme tokens](/guide/theming) for application-wide appearance.
 
-| Token or style target | Purpose |
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
 | --- | --- |
-| `Skeleton` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `Skeleton:animated` | State selector maintained by the control; use it in styles to customize that state. |
-| `Skeleton:circular` | State selector maintained by the control; use it in styles to customize that state. |
-| `Skeleton:rectangular` | State selector maintained by the control; use it in styles to customize that state. |
+| `:animated` | The wave animation is on and motion is not reduced. |
+| `:circular`, `:rectangular` | `Variant` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushSkeletonBase` | Background. |
+| `KitColorSkeletonHighlight` | Color of the gradient stop. |
+| `KitRadiusSm` | Corners. |

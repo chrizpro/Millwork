@@ -2,13 +2,15 @@
 
 ## Overview
 
-A floating trigger that reveals a small group of closely related actions. It works best for two to
-five creation actions in a canvas or mobile page. It is grouped under **Mobile** because it suits
-floating touch actions, while remaining available on desktop and browser targets. For conventional
-desktop forms and toolbars, consider a [Split Button](/components/split-button) or
-[Context menu](/components/context-menu) when those fit the interaction.
+A round button that opens a few related actions around it. Use it for two to five ways to create something, on a canvas
+or a phone screen.
+
+For a single action, use a [Floating Action Button](/components/floating-action-button). In a desktop form or toolbar, use a
+[Split Button](/components/split-button) or a [Menu Flyout](/components/context-menu).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:SpeedDial IsOpen="{Binding IsCreateOpen, Mode=TwoWay}" Direction="Up">
@@ -19,16 +21,19 @@ desktop forms and toolbars, consider a [Split Button](/components/split-button) 
 
 <Example example="speed-dial" poster="/snapshots/fig-speed-dial-light.png" posterDark="/snapshots/fig-speed-dial-dark.png" :height="520" caption="Open upward with labels, left without labels, or keep the dial closed." />
 
-Vertical dials show `Content` as a visible label; horizontal dials retain it as action content
-without forcing labels into a crowded row. Escape closes an open dial and restores trigger focus.
+`Direction` is `Up`, `Down`, `Left` or `Right`. The labels show when the actions are above each other. In a row there is no
+room for them, so choose icons that people know.
 
-### More options
+## Usage notes
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+- **To keep it open after an action**, set `CloseOnAction="False"`.
+- **To change the icon while it is open**, for example to a cross, set `OpenIcon`.
+- `OpenOnHover` and `OpenOnFocus` open it without a press.
+- The arrow keys move between the actions. <kbd>Escape</kbd> closes it and returns to the button.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`SpeedDial`](/csharp/speed-dial) and [`SpeedDialAction`](/csharp/speed-dial-action) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -36,13 +41,16 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- | --- |
 | `CloseOnAction` | `bool` | `true` | Closes after a SpeedDialAction is invoked. |
 | `Direction` | [`SpeedDialDirection`](/csharp/speed-dial-direction) | `Up` | Up, Down, Left or Right. |
-| `Icon` | `object?` | `+` | Trigger content. |
+| `Icon` | `object?` | `"+"` | Trigger content. |
 | `IsOpen` | `bool` | `false` | Whether actions are revealed; binds two-way. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
-| `SpeedDialAction.Command` | `ICommand?` | `null` | Inherited from Button. |
-| `SpeedDialAction.CommandParameter` | `object?` | `null` | Inherited from Button. |
-| `SpeedDialAction.Content` | `object?` | `null` | Inherited from ContentControl. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `OpenIcon` | `object?` | `null` | The icon on the button while the actions are shown. When null, the icon stays the same. |
+| `OpenOnFocus` | `bool` | `false` | Shows the actions when the button gets the keyboard focus. |
+| `OpenOnHover` | `bool` | `false` | Shows the actions when the pointer is over the button. |
+| `SpeedDialAction.Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `SpeedDialAction.CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `SpeedDialAction.Content` | `object?` | `null` | The label of the action. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `SpeedDialAction.Icon` | `object?` | `null` | The glyph in the round button. |
 
 ### Methods
@@ -56,69 +64,37 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `SpeedDialAction.Click` | `RoutedEventArgs` | Inherited from Button. |
+| `SpeedDialAction.Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|SpeedDial`. Entries written as `SpeedDial:state` are selector forms: append the pseudo-class to the type selector, such as `kit|SpeedDial:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|SpeedDial`. A name with a colon is a state: add it to the type, as in `kit|SpeedDial:down`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `SpeedDial`, `SpeedDialAction` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerHover` | Danger Hover brush from the active theme. |
-| `KitBrushDangerPressed` | Danger Pressed brush from the active theme. |
-| `KitBrushDangerSubtle` | Danger Subtle brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledBackground` | Disabled Background brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushDisabledOutline` | Disabled Outline brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushHover` | Hover brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPressed` | Pressed brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimaryHover` | Primary Hover brush from the active theme. |
-| `KitBrushPrimaryPressed` | Primary Pressed brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimarySubtleHover` | Primary Subtle Hover brush from the active theme. |
-| `KitBrushPrimarySubtlePressed` | Primary Subtle Pressed brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitIconSizeLg` | Icon Size Lg theme metric. |
-| `KitIconSizeMd` | Icon Size Md theme metric. |
-| `KitIconSizeSm` | Icon Size Sm theme metric. |
-| `KitPaddingComfortable` | Padding Comfortable theme metric. |
-| `KitPaddingCompact` | Padding Compact theme metric. |
-| `KitPaddingDefault` | Padding Default theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusNone` | Radius None theme metric. |
-| `KitRadiusPill` | Radius Pill theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `KitShadow0` | Shadow0 theme metric. |
-| `KitShadow1` | Shadow1 theme metric. |
-| `KitShadow2` | Shadow2 theme metric. |
-| `KitShadow3` | Shadow3 theme metric. |
-| `KitShadow4` | Shadow4 theme metric. |
-| `KitSpeedDialTrigger` | Speed Dial Trigger theme metric. |
-| `KitTouchTargetMin` | Touch Target Min theme metric. |
-| `SpeedDial:down` | State selector maintained by the control; use it in styles to customize that state. |
-| `SpeedDial:horizontal` | State selector maintained by the control; use it in styles to customize that state. |
-| `SpeedDial:left` | State selector maintained by the control; use it in styles to customize that state. |
-| `SpeedDial:open` | State selector maintained by the control; use it in styles to customize that state. |
-| `SpeedDial:right` | State selector maintained by the control; use it in styles to customize that state. |
-| `SpeedDial:up` | State selector maintained by the control; use it in styles to customize that state. |
-| `SpeedDialAction:labeled` | State selector maintained by the control; use it in styles to customize that state. |
+| `SpeedDial:down`, `SpeedDial:left`, `SpeedDial:right`, `SpeedDial:up` | `Direction` has this value. |
+| `SpeedDial:horizontal` | `Direction` is `Left` or `Right`. |
+| `SpeedDial:open` | `IsOpen` is true. |
+| `SpeedDialAction:labeled` | It has a label beside it. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of the round in `SpeedDialAction:focus-visible`. |
+| `KitBrushForeground` | Text of `SpeedDialAction`. |
+| `KitBrushHover` | Background of the state in `SpeedDialAction:pointerover`. |
+| `KitBrushPressed` | Background of the state in `SpeedDialAction:pressed`. |
+| `KitBrushPrimary` | Background of `SpeedDial`. |
+| `KitBrushPrimaryText` | Text of the icon in `SpeedDialAction`. |
+| `KitBrushSurfaceRaised` | Background of `SpeedDialAction`; background of the label in `SpeedDialAction`. |
+| `KitFontSizeSm` | Text size of the content in `SpeedDialAction`. |
+| `KitRadiusSm` | Corners of the label in `SpeedDialAction`. |
+| `KitShadow1` | Shadow of the label in `SpeedDialAction`. |
+| `KitShadow2` | Shadow of the round in `SpeedDialAction`. |

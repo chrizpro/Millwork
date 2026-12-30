@@ -90,4 +90,4 @@ Use inheritance for a reusable kind of dialog, not merely to change its padding 
 Use those existing properties and templates directly. Some controls, including the concrete chart
 types, are sealed; a recipe using inheritance is not a promise that every control is subclassable.
 
-Related: [Dialog](/components/dialog), [API design](/guide/api-design).
+Related: [Dialog](/components/dialog), [How the API is organized](/guide/api-design).

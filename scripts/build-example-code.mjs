@@ -45,6 +45,17 @@ for (const file of markdownFiles(docs)) {
 // Hand-written samples fill the routes the documentation has none beside.
 for (const [route, code] of Object.entries(extra)) if (!samples.has(route)) samples.set(route, code)
 
+// This example shows several controls that each have a page of their own, so no single page has a sample for all of it.
+samples.set('composition-examples', `<kit:AvatarGroup MaxVisible="3">
+    <kit:Avatar Initials="AL" />
+    <kit:Avatar Initials="GH" />
+    <kit:Avatar Initials="AT" />
+    <kit:Avatar Initials="BL" />
+</kit:AvatarGroup>
+
+<kit:DataPaginator PageIndex="{Binding PageIndex}"
+                   PageSize="{Binding PageSize}" />`)
+
 const literal = value => JSON.stringify(value).split(String.fromCharCode(0x2028)).join('\u2028').split(String.fromCharCode(0x2029)).join('\u2029')
 const lines = [...samples].sort(([a], [b]) => a.localeCompare(b)).map(([route, code]) => `        [${literal(route)}] = ${literal(code)},`)
 

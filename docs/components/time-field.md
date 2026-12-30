@@ -64,17 +64,13 @@ appointment slots. `HideUnavailableTimes` leaves out the slots that cannot be ch
 
 ### Not in this version
 
-The wheels are drawn by the application theme — `FluentTheme` in the usual setup — rather than by this
-library's tokens, and they open in a popup rather than a sheet on a phone. Wheel mode retains the
-framework choices and rejects unavailable values on confirmation with a message.
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+The wheels are the framework's, in the Kit's colors and type, and they open in a popup on a phone as well, not in a sheet.
+They still show times that cannot be chosen, and explain why when you confirm one. `UseDigitalList` with
+`HideUnavailableTimes` lists only the ones that can.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`TimeField`](/csharp/time-field) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -82,51 +78,84 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- | --- |
 | `ClockIdentifier` | `string` | `—` | What the inner picker is told, derived from Is24Hour. |
 | `DigitalIncrement` | `TimeSpan` | `00:30:00` | Gap between the times in the list. |
-| `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. |
+| `DraftValue` | `TimeSpan?` | `null` | The time being chosen, before it is accepted. Read-only. |
+| `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ExcludedTimes` | `ObservableCollection<TimeSpan>` | empty | Unavailable times of day; collection changes refresh constraints. |
-| `HelperText` | `string?` | `null` | Guidance below the picker. |
+| `HelperText` | `string?` | `null` | Guidance below the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `HideUnavailableTimes` | `bool` | `false` | Leaves unavailable times out of the list. |
 | `Is24Hour` | `bool` | `false` | Uses a 24-hour clock instead of AM and PM. |
 | `IsClearable` | `bool` | `false` | Offers a button to clear the selected time. |
-| `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing valid model updates. |
+| `IsEditing` | `bool` | `false` | Whether a draft is in progress. Read-only. |
+| `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing valid model updates. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IsTimeUnavailable` | `Func<TimeSpan, bool>?` | `null` | Returns true for an unavailable time, such as a booked appointment. |
-| `Label` | `string?` | `null` | Caption above the picker. |
+| `Label` | `string?` | `null` | Caption above the picker. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `MaxTime` | `TimeSpan?` | `null` | Inclusive latest accepted time. |
 | `MinTime` | `TimeSpan?` | `null` | Inclusive earliest accepted time. An earlier maximum makes an overnight interval. |
 | `MinuteIncrement` | `int` | `1` | Step between the minutes offered: 5 or 15 for appointments. |
+| `PreserveInvalidValue` | `bool` | `false` | Keeps a value that breaks a rule and shows the error, rather than going back to the last valid one. |
+| `ReferenceValue` | `TimeSpan?` | `null` | Where the picker starts when nothing is chosen. It is not shown as the value. |
+| `RequireConfirmation` | `bool` | `false` | Keeps a new time as a draft until it is applied, with Apply and Cancel buttons in the picker. |
 | `SelectedTime` | `TimeSpan?` | `null` | The chosen time of day, or null. Binds two-way. |
-| `SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. |
+| `Shortcuts` | `ObservableCollection<`[`PickerShortcut`](/csharp/picker-shortcut)`<TimeSpan>>` | `empty` | One-press choices such as Now or Noon, listed in the picker. |
+| `SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `TimeFormat` | `string?` | `null` | How the time is written, as a .NET format such as `HH:mm`. When null, it follows `Is24Hour`. |
 | `UseDigitalList` | `bool` | `false` | Shows a list of times instead of wheels. |
+| `UseTextEntry` | `bool` | `false` | Lets the time be typed as well as picked. |
+| `ValidationReason` | [`SelectionValidationReason`](/csharp/selection-validation-reason) | `None` | Why the draft cannot be accepted, or `None`. Read-only. |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
+| `Accept()` | `bool` | Takes the draft as the time. Returns false when it breaks a rule. |
+| `ApplyShortcut(PickerShortcut<TimeSpan> shortcut)` | `bool` | Puts a shortcut's time in the draft, and accepts it when the shortcut says so. |
+| `BeginEdit()` | `bool` | Starts a draft from the current time. Returns false when the field is read-only or disabled. |
+| `Cancel()` | `bool` | Abandons the draft. |
 | `ClearTime()` | `bool` | Clears the selected time. |
+| `GetDigitalChoices()` | `IReadOnlyList<`[`TimeChoice`](/csharp/time-choice)`>` | The times the list offers. |
 | `IsTimeSelectable(TimeSpan time)` | `bool` | Checks bounds, overnight ranges and exclusions. |
+| `PreviewValue(TimeSpan? value, InputChangeSource source = InputChangeSource.Programmatic)` | `bool` | Puts a time in the draft. Returns whether it could be accepted. |
 | `RefreshConstraints()` | `void` | Rechecks selection after external rule data changes. |
 | `SetTime(TimeSpan? time)` | `bool` | Sets an available time of day inside the configured interval. |
+| `ValidateTime(TimeSpan time)` | [`SelectionValidationReason`](/csharp/selection-validation-reason) | Checks a time against every limit on the field. |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `TimeCommitted` | `EventArgs` | Raised after an imperative time request commits. |
+| `TimeCommitted` | `EventArgs` | Raised after `SetTime()` or the picker changes the time. |
+| `PreviewChanged` | [`PickerValueEventArgs`](/csharp/picker-value-event-args)`<TimeSpan>` | Raised when the draft changes. |
+| `Accepted` | [`PickerValueEventArgs`](/csharp/picker-value-event-args)`<TimeSpan>` | Raised when a draft becomes the time. |
+| `Canceled` | `EventArgs` | Raised when a draft is abandoned. |
+| `ValidationChanged` | [`SelectionValidationEventArgs`](/csharp/selection-validation-event-args) | Raised when the draft starts or stops breaking a rule. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|TimeField`. Entries written as `TimeField:state` are selector forms: append the pseudo-class to the type selector, such as `kit|TimeField:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|TimeField`. A name with a colon is a state: add it to the type, as in `kit|TimeField:error`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `TimeField` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitTouchTargetMin` | Touch Target Min theme metric. |
+| `:error` | `ErrorText` is set. |
+| `:has-helper` | `HelperText` or `ErrorText` is set. |
+| `:has-label` | `Label` is set. |
+| `:readonly` | `IsReadOnly` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the picker in `:error`. |
+| `KitBrushDangerText` | Text of the helper in `:error`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the label. |
+| `KitBrushForegroundSubtle` | Text of the helper. |
+| `KitBrushOutline` | Border of the picker. |
+| `KitFontSizeSm` | Text size of the label; text size of the helper. |
+| `KitRadiusMd` | Corners of the picker. |
+| `KitTouchTargetMin` | Minimum height of the picker. |

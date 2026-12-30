@@ -3,12 +3,13 @@
 The edge at which a column remains during horizontal scrolling.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [DataGridFrozenPosition](/csharp/data-grid-frozen-position)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum DataGridFrozenPosition
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [DataGridFrozenPosition](/csharp/data-grid-frozen-position)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new DataGridColumn { FrozenPosition = DataGridFrozenPosition.None };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -29,3 +30,8 @@ var control = new DataGridColumn { FrozenPosition = DataGridFrozenPosition.None 
 ## Used by
 
 - [`DataGridColumn.FrozenPosition`](/csharp/data-grid-column)
+- [`DataGridColumnState.FrozenPosition`](/csharp/data-grid-column-state)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

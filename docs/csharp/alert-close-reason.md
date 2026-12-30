@@ -3,22 +3,26 @@
 Why an alert was asked to close.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [AlertCloseReason](/csharp/alert-close-reason)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum AlertCloseReason
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [AlertCloseReason](/csharp/alert-close-reason)
 
 ## Examples
 
 ```csharp
 using AvaloniaControls.Kit.Controls;
 
-var control = new AlertClosingEventArgs { Reason = AlertCloseReason.Programmatic };
+var alert = new Alert { Title = "Unsaved changes", IsClosable = true };
+
+// Keep the message until someone closes it on purpose.
+alert.Closing += (_, e) => e.Cancel = e.Reason == AlertCloseReason.Timeout;
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -30,5 +34,9 @@ var control = new AlertClosingEventArgs { Reason = AlertCloseReason.Programmatic
 
 ## Used by
 
-- `AlertClosingEventArgs.Reason`
 - [`Alert.LastCloseReason`](/csharp/alert)
+- [`AlertClosingEventArgs.Reason`](/csharp/alert-closing-event-args)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

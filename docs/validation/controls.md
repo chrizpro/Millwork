@@ -58,6 +58,10 @@ A control with no `ErrorText` shows its problem through the `invalid` class and 
 — [Messages and styling](/validation/messages#styling-an-invalid-control) shows how to put it on
 screen.
 
+A field of your own can show the message itself. Give it an `ErrorText` that adopts the Kit's shared
+definition, `FieldProperties.ErrorTextProperty.AddOwner<YourField>()`; a separate property that only
+has the same name is not used. See [FieldProperties](/csharp/field-properties).
+
 ## Rules and meaning
 
 A few combinations are worth knowing, because they are what people reach for:

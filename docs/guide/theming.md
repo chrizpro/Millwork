@@ -47,6 +47,7 @@ the library's own resource dictionaries. Toggle the site theme and watch them ch
   { name: 'kit-brush-danger-text', desc: 'Error messages' },
   { name: 'kit-brush-success', desc: 'Confirmation' },
   { name: 'kit-brush-warning', desc: 'Caution' },
+  { name: 'kit-brush-info', desc: 'Neutral status, and the fifth series of a chart' },
 ]" />
 
 ## States

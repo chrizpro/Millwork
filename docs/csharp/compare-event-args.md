@@ -3,12 +3,15 @@
 Carries where the divider of a `Compare` came to rest.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [CompareEventArgs](/csharp/compare-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class CompareEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [CompareEventArgs](/csharp/compare-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,13 +25,24 @@ control.PositionCommitted += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `CompareEventArgs(double)` | Carries where the divider of a `Compare` came to rest. |
+
+::: details Declarations
+```csharp
+public CompareEventArgs(double position);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Position` | `double` | The position, from 0 to 1. |
 
+## See also
 
-## Used by
-
-- [`Compare.PositionCommitted`](/csharp/compare)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

@@ -2,9 +2,15 @@
 
 ## Overview
 
-Compare distributions with `BoxPlot`. Each `BoxPlotItem` contains the minimum, first quartile, median, third quartile, and maximum, in that order.
+Shows how values are spread: the middle half as a box, the median as a line in it, and the lowest and highest at the ends. Use it to compare
+the spread of several groups.
+
+Many people do not know how to read one. For a general audience, a [Bar Chart](/components/bar-chart) of the medians is clearer.
+For the shape of one group, use a [Histogram](/components/histogram).
 
 ## Examples
+
+### Basic use
 
 <Example example="box-plot" poster="/snapshots/fig-box-plot-light.png" posterDark="/snapshots/fig-box-plot-dark.png" :height="620" />
 
@@ -12,54 +18,80 @@ Compare distributions with `BoxPlot`. Each `BoxPlotItem` contains the minimum, f
 <kit:BoxPlot Boxes="{Binding QuarterlyDistributions}" />
 ```
 
-`Boxes` is an `IReadOnlyList<BoxPlotItem>`. Use `SetBoxes(IEnumerable<BoxPlotItem>)` and `ClearBoxes()` for code-driven updates; those methods raise the inherited `DataChanged` event. Invalid or unordered five-number summaries are skipped. `Minimum` and `Maximum` pin the vertical scale; otherwise the valid data determines it. `BoxWidthRatio`, `StrokeThickness`, and `BoxFill` customize the mark. Inherited grid, padding, and `Accent` properties work as on the other charts.
+`Boxes` is a list of [`BoxPlotItem`](/csharp/chart-data). Each has five numbers, from low to high: minimum, first quartile, median, third quartile and
+maximum.
 
-This control expects computed quartiles; it does not calculate them from raw observations.
+## Usage notes
+
+- The chart does not work out these numbers from your data. An item whose numbers are not in order is left out.
+- **To fix the scale**, set `Minimum` and `Maximum`.
+- `BoxWidthRatio`, `BoxFill` and `StrokeThickness` change the boxes.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`BoxPlot`](/csharp/box-plot) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Accent` | `IBrush?` | `null` | Series color. Uses the active theme primary brush when unset. |
-| `Boxes` | `IReadOnlyList<BoxPlotItem>` | `Empty collection` | Five-number summaries: minimum, first quartile, median, third quartile, maximum. |
+| `Accent` | `IBrush?` | `null` | Series color. Uses the active theme primary brush when unset. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Boxes` | `IReadOnlyList<BoxPlotItem>` | `empty` | Five-number summaries: minimum, first quartile, median, third quartile, maximum. |
 | `BoxFill` | `IBrush?` | `null` | Fill brush for each quartile box. |
 | `BoxWidthRatio` | `double` | `0.48` | Fraction of a category slot occupied by its box. |
-| `GridLineBrush` | `IBrush?` | `null` | Reference-line brush. Uses the active theme outline brush when unset. |
-| `GridLineCount` | `int` | `5` | Number of reference lines, clamped to 2–12. |
-| `GridLineThickness` | `double` | `1` | Reference-line width; zero hides the lines. |
-| `Maximum` | `double` | `NaN` | Upper Y/value bound. NaN chooses an automatic bound. |
-| `Minimum` | `double` | `NaN` | Lower Y/value bound. NaN chooses an automatic bound. |
-| `PlotPadding` | `Thickness` | `12,12,12,12` | Insets the plotting area from the control bounds. |
-| `ShowGridLines` | `bool` | `true` | Shows reference lines behind the data. |
+| `CategoryLabels` | `IReadOnlyList<string>` | `empty` | Names of the values, by index. Shown in tooltips, read by assistive technology and, with `ShowAxisLabels`, written along the axis. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `DataItemsProvider` | `Func<IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>>?` | `null` | Supplies the items that tooltips, highlighting and assistive technology describe, in place of the ones the chart works out itself. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `GridLineBrush` | `IBrush?` | `null` | Color of the grid lines. Follows the theme when unset. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineCount` | `int` | `5` | Number of grid lines, from 2 to 12. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `GridLineThickness` | `double` | `1` | Thickness of the grid lines. Zero hides them. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `HighlightedItem` | [`ChartDataItem`](/csharp/chart-data-item)`?` | `null` | The value the pointer, the keyboard or `Highlight()` is on. Read-only. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `IsInteractive` | `bool` | `true` | Whether the pointer and the keyboard can highlight and activate values. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Maximum` | `double` | `NaN` | Upper Y/value bound. NaN chooses an automatic bound. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `Minimum` | `double` | `NaN` | Lower Y/value bound. NaN chooses an automatic bound. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `PlotPadding` | `Thickness` | `12` | Insets the plotting area from the control bounds. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ReferenceLines` | `ObservableCollection<`[`ChartReferenceLine`](/csharp/chart-reference-line)`>` | `empty` | Horizontal lines marking values of interest, such as a target. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ShowAxisLabels` | `bool` | `false` | Whether tick and category labels are drawn. Leave room for them with `PlotPadding`. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ShowGridLines` | `bool` | `true` | Shows grid lines behind the data. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `StrokeThickness` | `double` | `2` | Width of the series stroke. |
+| `TooltipFormatter` | `Func<`[`ChartDataItem`](/csharp/chart-data-item)`, string>?` | `null` | Writes the tooltip for a value. Unset, it reads `Label: value`. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `TooltipMode` | [`ChartTooltipMode`](/csharp/chart-tooltip-mode) | `Item` | Whether a tooltip describes one value or every value at the same index. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ValueAxis` | [`ChartAxis`](/csharp/chart-axis)`?` | `null` | Ticks, number format and scale of the value axis. <span class="kit-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
 | `ClearBoxes()` | `void` | Clears box summaries and raises DataChanged. |
+| `GetAccessibleData()` | `IReadOnlyList<`[`ChartDataItem`](/csharp/chart-data-item)`>` | Every item the chart shows, as data. Use it to offer the same figures as a table. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `Highlight(string? seriesId, int index = -1)` | `void` | Highlights an item as if the pointer were over it. Pass a null series to clear it. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 | `SetBoxes(IEnumerable<BoxPlotItem>? boxes)` | `void` | Replaces box summaries and raises DataChanged. |
+| `TryHitTest(Point position, out ChartDataItem item)` | `bool` | Finds the item at a position in the chart's coordinates. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `DataChanged` | `EventArgs` | Raised by the component data-update methods after replacing or clearing data. |
+| `DataChanged` | `EventArgs` | Raised by the component data-update methods after replacing or clearing data. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `HighlightChanged` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when another item is highlighted by the pointer, a key or `Highlight()`. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `ItemActivated` | [`ChartItemEventArgs`](/csharp/chart-item-event-args) | Raised when an item is clicked, tapped, or chosen with Enter. <span class="kit-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|BoxPlot`. Entries written as `BoxPlot:state` are selector forms: append the pseudo-class to the type selector, such as `kit|BoxPlot:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|BoxPlot`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `BoxPlot` | Style the rendered plot through its brush, stroke, padding, and geometry properties above. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForegroundMuted` | Axis labels. |
+| `KitBrushOutline` | Grid lines, unless `GridLineBrush` is set. |
+| `KitBrushPrimary` | The marks, unless `Accent` is set. |
+| `KitBrushPrimarySubtle` | The soft fill, when none is set. |

@@ -1,63 +1,28 @@
 # Advanced controls
 
-This page covers the richer inputs, selection controls, data features and chart interactions in the
-kit. Each one is built for Avalonia and uses ordinary properties, events and templates.
+Drafts that wait for approval, search against a server, tables that load page by page, charts people can explore: this
+page shows how the larger controls work together, and what they leave to you.
 
 ## Try them
 
-These examples run the real controls. Pick one, press **Try it**, and interact with it.
+These run the real controls. Pick one, press **Try it**, and use it.
 
 | Example | What to try |
 | --- | --- |
-| [Inputs](/playground/index.html?control=input-depth) | Date shortcuts, typed drafts, Apply/Cancel, unavailable time choices, adornments, automatic textarea sizing, fractional ratings and slider marks. |
-| [Ranges](/playground/index.html?control=range-examples) | Two-thumb and logarithmic sliders, date ranges, date-and-time values, overnight time ranges and timestamp ranges. |
-| [Autocomplete](/playground/index.html?control=autocomplete-examples) | Asynchronous search, duplicate labels with distinct keys, multiple selection, collapsed tokens and free text tags. |
-| [Data Grid](/playground/index.html?control=remote-grid) | Remote pages, selection across pages, asynchronous editing, cell selection/copy, CSV, column chooser and saved layouts. |
-| [Tree](/playground/index.html?control=tree-examples) | Lazy children, propagated checks, indeterminate parents and F2 label editing. |
-| [Charts](/playground/index.html?control=chart-interaction) | Tooltips, keyboard highlights, legend toggles, wheel zoom, Ctrl+drag pan, Shift+drag region selection, reference labels and composed bars/lines. |
-| [Composition](/playground/index.html?control=composition-examples) | Avatar overflow, badge placement, button groups, step states, focus tooltips, reduced motion, data pagination and searchable transfer lists. |
+| [Inputs](/playground/index.html?control=input-depth) | Date shortcuts, typed dates, Apply and Cancel, unavailable times, text areas that grow, half stars and slider marks |
+| [Ranges](/playground/index.html?control=range-examples) | Two-thumb and logarithmic sliders, date ranges, and time ranges that cross midnight |
+| [Autocomplete](/playground/index.html?control=autocomplete-examples) | Asynchronous search, people with the same name, several choices, and free text tags |
+| [Data Grid](/playground/index.html?control=remote-grid) | Remote pages, selection across pages, asynchronous editing, copying cells, CSV and saved layouts |
+| [Tree](/playground/index.html?control=tree-examples) | Children that load on demand, check boxes that follow their parents, and renaming with F2 |
+| [Charts](/playground/index.html?control=chart-interaction) | Tooltips, keyboard highlights, the legend, zoom, pan and selecting a region |
+| [Composition](/playground/index.html?control=composition-examples) | Avatar groups, badges, button groups, steps, tooltips, pagination and transfer lists |
 
-<Example example="input-depth" poster="/images/advanced-examples.svg" :height="760" caption="Drafts, validation and richer field presentations." />
+<Example example="input-depth" poster="/snapshots/fig-input-depth-light.png" posterDark="/snapshots/fig-input-depth-dark.png" :height="760" caption="Drafts, validation and richer fields." />
 
-## What each control offers
+## Pickers that wait for approval
 
-| Component | New behavior and APIs |
-| --- | --- |
-| `DateTimeField` | `IncludeTime` (a time picker under the date, so one value carries both), `Is24Hour`, `MinuteIncrement`, `UseTextEntry`, `RequireConfirmation`, `PreserveInvalidValue`, `ReferenceValue`, `DraftValue`, `ValidationReason`, `Shortcuts`, `PreviewChanged`, `Accepted`, `Canceled`, `ValidationChanged`; past/future and year/month exclusions. Up/Down changes the date section under the caret. Calendar exclusions are evaluated around the displayed month. |
-| `TimeField` | The same draft/accept/cancel lifecycle, text entry and shortcuts; `UseDigitalList`, `DigitalIncrement`, `HideUnavailableTimes`. Disabled choices enforce existing bounds/exclusions. Overnight minimum/maximum intervals are supported. |
-| `DateRangeField`, `TimeRangeField`, `DateTimeRangeField` | Atomic endpoint pairs, read-only state, duration bounds and acceptance/cancellation. Date ranges allow configurable open endpoints; time ranges optionally cross midnight. Timestamp duration measures elapsed time across DST. Configure endpoint fields through `Start` and `End`. |
-| `ColorField` | `RequireConfirmation`, `DraftColor`, `CanSelectColor`, preview/accept/cancel events and Apply/Cancel actions. Live selection remains the default. |
-| `TextField` | Leading/trailing content and templates, `IsRequired`, `RequiredMarker`, `ReserveHelperSpace`. The required marker describes the field; attach a validation rule to enforce required input. |
-| `TextArea` | `AutoSize`, `MinRows`, `MaxRows`; wrapped text grows the editor within its bounds. |
-| `Rating` | Fractional `Precision`, hover value/event, empty geometry, selected-symbol-only emphasis and value formatting. A native range-value automation provider exposes the value. |
-| `Slider` | Named marks, marks-only snapping, label presentation modes, track presentation modes and display formatting/scaling. Native gestures produce previews and one completion event with a source; Escape cancels an active gesture. |
-| `Slider` (range) | `IsRange` adds a second thumb: `UpperValue`, `MinimumDistance`, `AllowThumbSwap`, a logarithmic `Mapping`, atomic preview, commit and cancel events, and a separate automation value for each thumb. F6 switches the keyboard thumb. |
-| `Autocomplete`, `TagsInput` | Separate query/highlight/selection, stable item keys, asynchronous loading with cancellation/debounce/stale-response protection, loading/error/retry, option templates, group label prefixes, custom values, disabled-option policies, multiple selection and removable tokens. `MaximumSelections` limits values; `TokenLimit` controls collapsed display. Focus, Escape, Tab and popup policies are configurable. |
-| `Tabs` | Overflow scroll buttons and header scrollbar policy; selected tabs are brought into view. |
-| `Progress` | Four variants (`Linear`, `Circular`, `Gauge`, `Segmented`), `BufferValue` and `BufferBrush` on a bar, and `Minimum`/`Maximum` normalization through `Fraction`. |
-| `Skeleton` | `Animation` (wave, pulse, none) and size inference from control content without rendering that content. |
-| `Alert` | The snackbar presentation, with `AutoHideDuration`, pausing while the pointer, focus or the window is away, and an action. |
-| `Breadcrumb` | Configurable items before/after the collapsed segment and an accessible expand label. |
-| `Steps`, `StepItem` | Explicit completed, skipped and optional states, plus vertical presentation. |
-| `NavigationDrawer` | Four edges; overlay, persistent, permanent and rail modes; rail content, responsive breakpoint and optional edge swipe. Focus trapping applies to overlay mode. |
-| `TopAppBar` | Optional elevation/hiding driven by a `ScrollSource`. |
-| `BottomNav` | Always, selected-only or hidden labels while retaining accessible names. |
-| `SpeedDial` | Open icon, focus/hover opening options and arrow/Home/End navigation between actions. |
-| `Tooltip` | Focus opening, delayed leaving, recent-open timing, touch hold/leave delays, pointer access to the tooltip, accessible description and Escape dismissal. |
-| `AvatarGroup`, `BadgeDecorator`, `ButtonGroup` | Avatar overlap/surplus counts, a content badge anchored to a corner, and shared button size/variant/orientation with joined corners. |
-| `Popover` | A Kit entry point over Avalonia's native `Flyout`, with `OpenFor`, lifecycle events, placement and cancelable closing. |
-| `DataPaginator` | Rows per page, first/previous/next/last, row-count summaries and unknown-total support. Separate from page-content navigation. |
-| `Carousel`, `PageIndicator` | Dot, text and progress presentations; keyboard index selection on the indicator. |
-| `PickList` | Search fields, selected/visible counts and select-all-visible actions. Move-all acts on visible filtered items. |
-| `Timeline` | Left, right and alternating alignment, with opposite content/template. |
-| `DataGrid` | Remote query/page loading, cache/reload, loading failures, stable include/exclude row selection, asynchronous save, cell-range selection/copy/paste, CSV, column chooser, keyboard column reordering, view-state persistence and row-specific heights. |
-| `TreeNode` | Checkboxes with partial parent state and loaded-child propagation, lazy child loading with cancellation/error state, validated asynchronous renaming and guarded moves of mutable node collections. |
-| Charts | Shared axis/category labels and formatting, logarithmic value normalization, reference lines/labels, stable series IDs, hit tooltips, axis tooltips, keyboard highlight/activation, accessible data text, legend visibility, linked highlights, zoom/pan and rectangular region selection. `ComposedChart` combines bar, line and area series. |
-| Shared preferences | Inherited `KitPreferences.ReduceMotion` for loading animations and `KitPreferences.Strings` for selected default action/status labels. |
-
-## Using the new contracts
-
-### Picker drafts and acceptance
+`RequireConfirmation` keeps a choice as a draft until someone presses **Apply**. `DateTimeField`, `TimeField` and
+`ColorField` have it, and the [range fields](/components/temporal-ranges) always work that way.
 
 ```csharp
 var date = new DateTimeField
@@ -74,20 +39,19 @@ date.Accepted += (_, change) => SaveDate(change.Value);
 date.ValidationChanged += (_, validation) => ShowReason(validation.Reason);
 ```
 
-`PreviewValue`, `Accept` and `Cancel` also support application-owned actions. Draft events include
-the change source; shortcuts include their label. `Accepted` describes an acceptance action,
-which can accept an unchanged value. Existing `SetDate`/`SetTime` and committed events remain
-available for imperative changes. Binding updates are not user acceptance events.
+- **`Accepted`** reports a person's decision, even when the value stays the same. A binding that updates the field does
+  not raise it.
+- **`DraftValue`** holds the choice so far. `PreviewValue`, `Accept` and `Cancel` let your own buttons do what the
+  built-in ones do.
+- **`UseTextEntry`** adds typing beside the picker. It reads the field's `DateFormat` or `TimeFormat` in the current
+  culture, and `ValidationReason` says what is wrong with what was typed.
+- **`PreserveInvalidValue`** keeps a value from your data on screen when it breaks a rule, with the reason, so it can be
+  corrected rather than lost.
 
-Text entry is an additional editor beside the native picker. Parsing follows `DateFormat` or
-`TimeFormat` and the current culture. Incomplete or malformed input reports a structured reason.
-`PreserveInvalidValue` allows a bound invalid value to remain visible with validation feedback.
+A range field commits when both ends and the distance between them are valid. Dates are calendar dates. Timestamps use
+the time zone you configure, and their length is real elapsed time across a clock change.
 
-Range fields commit their parent value after both endpoints and the interval pass validation.
-Their child fields can have independent drafts and actions; those child actions do not commit the
-parent range. Date-only fields use calendar dates; timestamps use the configured timezone.
-
-### Search and tags
+## Search and tags
 
 ```csharp
 var people = new Autocomplete
@@ -102,81 +66,88 @@ people.LoadItemsAsync = async (query, cancellation) =>
     (await repository.SearchPeople(query, cancellation)).Cast<object>().ToArray();
 ```
 
-Return stable keys, including for objects recreated by each request. Set `OptionTemplate` for richer
-result rows. `TagsInput` enables multiple selection and custom text by default. Plain callback
-settings should be assigned before use; call `RefreshResults` after changing filtering callbacks.
-The query is independent of a programmatically assigned selected item.
+Return a stable key from `ItemKeySelector`. It is how the control recognizes a chosen person when the next search
+returns a new object for them.
 
-### Remote grid and persistence
+An older search that finishes late is ignored, and one that fails offers a retry. Set `OptionTemplate` for richer rows,
+and call `RefreshResults` after changing a filter callback. `TagsInput` is the same control set up for several values
+and free text.
 
-Give every column a stable, unique `Key` and supply a `RowKeySelector` for persistent selection.
-`DataSource` receives page, size, search, sort keys and column text filters and returns a
-`DataGridPage`. A null total uses `HasNextPage` instead. The server owns sorting/filtering/paging;
-the loaded page is not paged a second time. Arbitrary predicate filters and grouping callbacks
-are not serialized into remote queries.
+## Remote tables
 
-`SaveEditAsync` returns null on success or an error message. The callback owns persistence **and
-updating the row model**. Rejected saves retain the edit draft. Refresh or call
-`ReloadAsync(invalidateCache: true)` after changes that invalidate cached remote pages.
+Give the grid a `DataSource` and it asks for one page at a time, with the search, sorting and filters to apply. See
+[Data Grid](/components/data-grid) for the full contract. These are the points that catch people:
 
-`SelectedRowKeys` represents included keys. `SelectAllMatchingRows` switches to an include-all
-model with `ExcludedRowKeys`; the application should use the same query when applying bulk
-actions and reset selection when switching datasets.
+- **Give every column a `Key` and the grid a `RowKeySelector`.** Selection and saved layouts depend on them.
+- **The server sorts, filters and pages.** The grid does not do it again. `Filter` callbacks and groups are code, so
+  they are not part of the request.
+- **Without a total**, return `null` for it and set `HasNextPage`.
+- **`SaveEditAsync` returns `null` when it worked**, and otherwise the message to show. It also has to update the row's
+  object. A refused save keeps what was typed.
+- **After a change on the server**, call `ReloadAsync(invalidateCache: true)`. Pages are kept until you do.
+- **"Select all" may cover rows that are not loaded.** With `SelectAllMatchingRows`, act on everything that matches the
+  query except `ExcludedRowKeys`.
+- **Pasting checks the whole block first, then saves cell by cell.** If one save fails, the earlier ones stay. For all
+  or nothing, send the block to the server as one operation.
+- **`ExportCsv` exports the loaded page** of remote data. It neutralizes values that a spreadsheet would run as a
+  formula.
 
-`CopySelectedCells` produces tab-separated text. Supply a column `PasteParser`, `ValueSetter` and
-`EditValidator` for writable cells. Paste validates the complete block before writes;
-`PasteCellsAsync` uses asynchronous save callbacks. Writes are sequential, **not a transaction**:
-an exception, cancellation or rejected server save can leave earlier cells saved. Implement a
-server batch transaction outside the grid if atomic persistence is required.
+`SaveViewState` and `RestoreViewState` remember widths, order, sorting and filters.
+`CreateColumnChooser` gives people a list to show, hide and reorder columns.
 
-`ExportCsv` protects formula-like values by default. Client data exports filtered rows; remote
-data exports the **loaded page**, not the entire remote dataset. `SaveViewState`/`RestoreViewState`
-and their JSON helpers preserve column layout, sorting, filters and paging by column key.
-`CreateColumnChooser` supplies keyboard-accessible visibility and reorder actions.
+## Charts
 
-### Charts and accessibility
+- **Labels.** `ShowAxisLabels`, `CategoryLabels` and `ValueAxis` name the axes. Leave room with `PlotPadding`. When
+  category labels would run into each other, the chart draws every second one, or every third.
+- **Units.** `ChartAxis.LabelFormatter` turns numbers into prices, percentages or dates.
+- **Large differences.** A logarithmic axis needs values above zero.
+- **Two scales.** In a [Composed Chart](/components/composed-chart#a-scale-of-its-own) a series can have its own axis,
+  written on the right.
+- **Exploring.** Wheel, <kbd>+</kbd> and <kbd>-</kbd> zoom, <kbd>Ctrl</kbd> and drag pans, <kbd>Esc</kbd> resets.
+  With `EnableBrushSelection`, <kbd>Shift</kbd> and drag selects a region.
+- **Linking.** Give each `ChartSeries` an `Id`, and pass one chart's `HighlightChanged` to another's `Highlight`.
+- **For everyone.** A chart is a picture to a screen reader. `GetAccessibleData()` returns its values with their labels
+  for a table beside it.
 
-Set `ShowAxisLabels`, `CategoryLabels` and `ValueAxis`; reserve room with `PlotPadding`.
-Use `ChartAxis.LabelFormatter` for units or dates represented by numeric values. Positive values
-and positive bounds are required for logarithmic axes. `ComposedChart` shares category positions;
-a series may use a separate value scale, but secondary axis furniture is not generated.
+## Language and motion
 
-Use stable `ChartSeries.Id` values for linked highlights. A `ChartLegend` toggles series visibility.
-`HighlightChanged` and `ItemActivated` support application actions; `Highlight(seriesId, index)`
-links other charts. `GetAccessibleData` supplies values and labels for a text alternative. Keep a visible table or
-text summary beside the chart when values are central to the task, as the playground does.
+Both settings are inherited, so set them once on the window:
 
-Wheel or +/- zooms, Ctrl+drag pans, Escape resets, and Shift+drag selects a region when
-`EnableBrushSelection` is enabled. Region X values are normalized category coordinates;
-value bounds follow the value scale. This is a Cartesian interaction foundation, not a full
-touch gesture or navigator subsystem.
+```csharp
+KitPreferences.SetReduceMotion(window, true);
+KitPreferences.SetStrings(window, new KitStrings(
+    Apply: "Anwenden", Cancel: "Abbrechen", Retry: "Erneut versuchen", Loading: "Wird geladen…",
+    NoResults: "Keine Treffer", Remove: "Entfernen", ExpandPath: "Ganzen Pfad zeigen",
+    Optional: "Optional", Skipped: "Übersprungen", Completed: "Abgeschlossen"));
+```
+
+`KitStrings` covers the words that controls bring themselves. The operating system's reduced motion setting is not read
+for you, so pass it on. It affects loading animations, the carousel and `SlideToConfirm`.
 
 ## Limits
 
-These are things the controls do not do today. They are listed here so you can plan around them.
+What the controls do not do, so you can plan for it.
 
-| Component | Remaining gap / reason |
+| Control | Limit |
 | --- | --- |
-| Date/time fields | No full masked section editor, section-selection API, linked multi-month range calendar, week-number/day slots, alternate calendar engine or separate hour/minute/second digital columns. Text/caret editing and the native picker cover the first implementation. |
-| Range fields | Independent endpoint surfaces rather than a single drag-to-select calendar. No timezone conversion for date-only ranges. |
-| Text fields | No automatic form-wide required validation or full label-notching variant system. Required enforcement stays in the validation layer. |
-| Rating | Value provider added, but no new live-region announcement subsystem or verified screen-reader interaction. |
-| Slider | `Scale` on the existing slider transforms displayed values only. Use `Mapping` on a range slider for actual nonlinear mapping. Named-mark labels on the existing slider are horizontal; no vertical mark-label layout. |
-| Search selection | Groups are label prefixes, not sticky group headings. No inline completion, drag-reordered tokens or custom token template. No claim of browser/native combobox automation parity. |
-| Tabs | Scroll buttons and native scrolling; no overflow dropdown or custom animated indicator geometry. |
-| Progress | Buffered loading added; no separate reverse-query progress animation. |
-| Skeleton | Infers control size, not text/font/image semantics from arbitrary data objects. |
-| Alert as a snackbar | Window-inactivity pausing applies to native windows. Browser document visibility is not wired into it. |
-| Breadcrumb | Configurable collapse retained; no separate breadcrumb popup menu. |
-| Steps | State/orientation added; application logic owns optional/skipped workflow and content panels. |
-| Drawer | Basic edge press/release swipe, not velocity physics, swipe discovery or nested scroll gesture arbitration. |
-| App bars / bottom navigation / speed dial | Scroll and navigation behavior added; no platform safe-area service or sophisticated scroll-hysteresis controller. |
-| Tooltip | No pointer-following placement mode. |
-| Avatar / badge / button grouping | No shape-specific circular badge offsets or automatic preservation/restoration of every local button style when grouping. |
-| Popover / menus / dialog | Native flyout/menu behavior and the existing dialog focus/close policies remain the basis; no parallel positioning engine or web-style slot APIs. |
-| Pagination / transfer list | No arbitrary pagination token renderer; transfer lists load their data locally rather than through a remote loader. |
-| Segmented controls | Existing native `ListBox.SelectionMode`/`SelectedItems` already supplies multiple selection. No duplicate selection API was added. |
-| Grid | No row/column spans, pointer-drag column reordering, spreadsheet formulas, XLSX or print exporter. The chooser supports keyboard reordering; CSV is the implemented export. Remote caches have explicit invalidation, not eviction/TTL policy. Clipboard batches are not transactional. |
-| Tree | No model-wide checkbox aggregation across unloaded/unrealized children, drag-and-drop or keyboard structural reordering. `MoveTo` applies to mutable node collections; bound hierarchies must move through their model. Failed lazy loads expose `LoadError` and retry by collapse/re-expand, not a built-in retry row. |
-| Charts | No dedicated time-axis engine, percent-stack layout, pie gap/label layout, multiple scatter-series model, secondary-axis rendering, touch pinch or navigator strip. Specialized/custom axes can use formatting/provider APIs but are not a full axis engine. Keyboard/text alternatives are added; a complete point-by-point automation tree is deferred. |
-| Motion / localization | Applications forward platform motion settings. Reduce motion currently covers loading animations, not every transition. Default strings cover picker/color actions and search statuses, not all component messages or range action labels. |
+| `Alert` as a snackbar | It pauses while the window is inactive. In a browser it does not know that the tab is hidden. |
+| App bars, bottom navigation, sheets, toasts | They do not keep clear of a notch or a home indicator. Give them a margin on such phones. |
+| `Autocomplete` | A group name appears before each label, not as a heading. Chosen values cannot be reordered by dragging. |
+| `Breadcrumb` | Collapsed levels expand in place. There is no menu of them. |
+| `ButtonGroup`, `BadgeDecorator` | A group sets the size and variant of its buttons. A badge sits at the corner of a rectangle, also on a round avatar. |
+| Charts | No time axis, percent stacking, pinch zoom or overview strip. `ScatterPlot` draws one series. |
+| `DataGrid` | No spanning cells, formulas, Excel export, printing, or columns dragged with the pointer. |
+| Date and time fields | No week numbers, other calendars or separate seconds. |
+| `NavigationDrawer` | It opens at the end of a swipe and does not follow the finger. |
+| `PickList` | Items have to be in memory. It does not load them page by page. |
+| Range fields | Each end has its own picker. You cannot drag across one calendar to choose both, except with [`Calendar`](/components/calendar) on the page. |
+| `Rating` | Screen readers get the value, but no announcement as it changes. |
+| `Skeleton` | It takes the size of its content, and does not imitate its text and pictures. |
+| `Slider` | `Scale` changes what is shown, not the value. For uneven steps, use `Mapping`. |
+| `Steps` | Your app decides when a step is done, and shows the content for it. |
+| `Tabs` | Hidden tabs are reached by scrolling. There is no menu of them. |
+| `TextField` | The required marker is only a marker. A [validation rule](/validation/) makes the field required. |
+| `Tooltip` | It stays at its control and does not follow the pointer. |
+| `TreeNode` | A check box counts loaded children only. Nodes cannot be dragged. `MoveTo` works on a node's own items, so with bound data, move the item in your model. |
+
+The [roadmap](/releases/roadmap) says which of these are planned.

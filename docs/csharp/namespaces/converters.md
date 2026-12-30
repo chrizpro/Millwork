@@ -4,6 +4,6 @@ Contains value converters used by the control themes.
 
 ## Classes
 
-| Class | Description |
+| Name | Description |
 | --- | --- |
-| [KitConverters](/csharp/kit-converters) |Small converters used by the control themes. |
+| [KitConverters](/csharp/kit-converters) | Small converters used by the control themes. |

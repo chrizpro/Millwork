@@ -2,10 +2,14 @@
 
 ## Overview
 
-A hierarchical selection control styled for files, categories and nested navigation. It derives
-from Avalonia `TreeView`, so data templates, selection and keyboard behavior remain familiar.
+Items inside items, which people open and close: files and folders, categories, or an outline.
+
+When each row also has columns, use a [Tree Grid](/components/tree-grid). To pick from a tree in a form, use
+[Tree Select](/components/tree-select).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:Tree x:Name="Files" SelectedItem="{Binding SelectedNode}">
@@ -20,29 +24,45 @@ from Avalonia `TreeView`, so data templates, selection and keyboard behavior rem
 
 <Example example="tree" poster="/snapshots/fig-tree-light.png" posterDark="/snapshots/fig-tree-dark.png" :height="480" caption="Nested nodes plus explicit Expand all and Collapse all behavior." />
 
-For view-model data, set `ItemsSource` and use a hierarchical tree data template. Use `TreeNode`
-when declaring a small static hierarchy directly in XAML.
+`SelectedItem` binds two-way. `Icon` takes a character or a control.
 
-### More options
+### From your own data
 
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+For a hierarchy that comes from a view model, set `ItemsSource` and a `TreeDataTemplate`, which says where the children of an
+item are:
+
+```xml
+<kit:Tree ItemsSource="{Binding Folders}">
+  <kit:Tree.ItemTemplate>
+    <TreeDataTemplate ItemsSource="{Binding Children}">
+      <TextBlock Text="{Binding Name}" />
+    </TreeDataTemplate>
+  </kit:Tree.ItemTemplate>
+</kit:Tree>
+```
+
+## Usage notes
+
+- **To open or close everything**, call `ExpandAll()` or `CollapseAll()`. `ExpandAll()` opens the nodes that exist on screen,
+  so it takes a moment on a large tree.
+- <kbd>→</kbd> opens a node and <kbd>←</kbd> closes it. <kbd>↑</kbd> and <kbd>↓</kbd> move the selection.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Tree`](/csharp/tree) and [`TreeNode`](/csharp/tree-node) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
-| `SelectedItem` | `object?` | `—` | Inherited from TreeView. |
-| `SelectedItems` | `IList` | `—` | Inherited from TreeView. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [TreeView](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TreeView))</span> |
+| `SelectedItems` | `IList` | `—` | Every selected item, when more than one can be. <span class="kit-from kit-from--avalonia">(Inherited from [TreeView](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TreeView))</span> |
 | `TreeNode.Icon` | `object?` | `null` | A glyph before the header. |
 | `TreeNode.Indent` | `Thickness` | `—` | The indent for this node's depth in the tree. |
-| `TreeNode.ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `TreeNode.ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `TreeNode.ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `TreeNode.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 
 ### Methods
 
@@ -55,26 +75,32 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Inherited from TreeView. |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [TreeView](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TreeView))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Tree`. Entries written as `Tree:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Tree:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|Tree`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `Tree`, `TreeNode` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushHover` | Hover brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `KitTreeChevron` | Tree Chevron theme metric. |
-| `TreeNode:has-icon` | State selector maintained by the control; use it in styles to customize that state. |
+| `TreeNode:has-icon` | `Icon` is set. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDisabledForeground` | Text of `TreeNode:disabled`. |
+| `KitBrushFocusRing` | Border of the layout root in `TreeNode:focus-visible`. |
+| `KitBrushForeground` | Text of `TreeNode`. |
+| `KitBrushForegroundMuted` | Text of the icon in `TreeNode`. |
+| `KitBrushHover` | Background of the layout root in `TreeNode:pointerover`. |
+| `KitBrushPrimarySubtle` | Background of the layout root in `TreeNode:selected`. |
+| `KitBrushPrimaryText` | Text of the header presenter in `TreeNode:selected`. |
+| `KitFontSizeMd` | Text size of `TreeNode`. |
+| `KitRadiusSm` | Corners of `TreeNode`. |

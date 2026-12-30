@@ -1,47 +1,41 @@
-# API design
+# How the API is organized
 
-Kit controls follow Avalonia's model without treating a control as a bag of properties. Bindable
-state belongs in Avalonia properties; immediate work belongs in methods; observable lifecycle
-belongs in events. Templates shape what is rendered, and focused extension points let an application
-change one rule without taking ownership of the whole control.
+The controls follow the same conventions, so what you learn from one applies to the next. They are ordinary Avalonia
+controls: everything you know about binding, styles and templates works here.
 
-<div class="kit-api-path" role="list" aria-label="The five parts of a Kit control API">
-  <div class="kit-api-path__item" role="listitem"><strong>Properties</strong><span>durable, bindable state</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Methods</strong><span>immediate actions</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Events</strong><span>observable lifecycle</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Templates</strong><span>replaceable presentation</span></div>
-  <div class="kit-api-path__item" role="listitem"><strong>Hooks</strong><span>specialized behavior</span></div>
+<div class="kit-api-path" role="list" aria-label="The five parts of a control's API">
+  <div class="kit-api-path__item" role="listitem"><strong>Properties</strong><span>what a control is or has</span></div>
+  <div class="kit-api-path__item" role="listitem"><strong>Methods</strong><span>do something now</span></div>
+  <div class="kit-api-path__item" role="listitem"><strong>Events</strong><span>what happened, or is about to</span></div>
+  <div class="kit-api-path__item" role="listitem"><strong>Templates</strong><span>what is drawn</span></div>
+  <div class="kit-api-path__item" role="listitem"><strong>Overrides</strong><span>how a subclass decides</span></div>
 </div>
 
-<p class="kit-principle">Properties are nouns and adjectives. Methods are verbs. Events say what
-happened. Templates say what is rendered. Virtual methods define where behavior may change.</p>
+## Properties
 
-This is a direction for the library as well as a description of its strongest controls today. Not
-every control exposes every layer yet. A small value object may need only properties; a grid or
-navigation stack needs considerably more.
-
-## Properties describe state
-
-Use an Avalonia property when a value can be bound, styled, animated, inherited, or restored. A
-property answers what the control *is* or *has* at this moment.
+State that lasts is a property, so it can be bound, styled and animated:
 
 ```xml
-<kit:Sheet IsOpen="{Binding IsFiltersOpen}"
-           Detent="Half"
-           IsDismissable="True" />
+<kit:Sheet IsOpen="{Binding IsFiltersOpen}" Detent="Half" IsDismissable="True" />
 ```
 
-`IsOpen`, `Detent`, and `IsDismissable` remain useful after the initial assignment. They belong to
-the state of the sheet, so properties are the natural API.
+A property that a person can change through the control, such as a selection, a value or `IsOpen`, binds two-way unless you
+say otherwise. The others bind one-way.
 
-Two-way properties are reserved for state the control can change itself: selection, an open state,
-an edited value, or the current page. Configuration such as a size or a template is normally
-one-way.
+### Names that repeat
 
-## Methods perform actions
+| Property | Meaning | On |
+| --- | --- | --- |
+| `Variant` | How much a control stands out, or how it is drawn | Buttons, chips, cards, badges |
+| `Size` | `Small`, `Medium` or `Large` | Most controls |
+| `Label`, `HelperText`, `ErrorText` | The text around a field | Every field |
+| `IsReadOnly` | The value can be read and copied, not changed | Every field |
+| `IsLoading` | Work is in progress | Buttons, cards, dropdowns, grids |
+| `Header`, `Footer`, `Icon` and the same name with `Template` | A region you can fill | Containers and items |
 
-Use a method when code asks the control to do something now. The action can change several pieces of
-state, coordinate focus, run a transition, or return a useful result.
+## Methods
+
+A method does something at once, and is for code in a view or a test:
 
 ```csharp
 grid.Refresh();
@@ -50,74 +44,39 @@ navigation.Push(new OrderDetailViewModel(order));
 toasts.Show("Order saved.", AlertSeverity.Success);
 ```
 
-Methods are not an escape from binding. They are the direct API for view orchestration, tests, and
-controls that collaborate with one another. A method that changes a bindable property uses
-`SetCurrentValue`, preserving any binding already on it.
+- A method that can be refused returns whether it worked: `bool closed = dialog.Close();`
+- A method that waits for something returns a `Task`, such as `grid.ReloadAsync()`.
+- Methods change properties without replacing a binding on them. After `dialog.Close()`, a two-way binding on `IsOpen` is
+  still there and has been updated.
 
-```csharp
-public void Open() => SetCurrentValue(IsOpenProperty, true);
-```
+Opening a dialog with `IsOpen`, with `Open()` or with a command gives the same result: the same focus, animation and
+events.
 
-Setting `IsOpen`, calling `Open()`, pressing a template button, and executing a command should all
-enter the same internal state machine. They must not have subtly different focus, animation, or
-event behavior.
+## Commands
 
-### When a method belongs
-
-<dl class="kit-decision">
-  <div><dt>Use a property</dt><dd>The value is durable state: selection, loading, placement, size, open state.</dd></div>
-  <div><dt>Use a method</dt><dd>The caller requests work: refresh, clear, scroll, navigate, commit, dismiss.</dd></div>
-  <div><dt>Return a value</dt><dd>The outcome matters immediately: whether a page popped or an edit committed.</dd></div>
-  <div><dt>Return a task</dt><dd>The caller needs the end of a real asynchronous lifetime, not merely an animation delay.</dd></div>
-</dl>
-
-A dialog is a useful boundary. An in-tree `Dialog` can reasonably provide `Open()` and `Close()` as
-conveniences over `IsOpen`. A result-producing modal operation belongs to a host that knows where the
-dialog is rendered:
-
-```csharp
-DialogResult result = await dialogHost.ShowAsync(editorDialog, cancellationToken);
-```
-
-The dialog owns interaction and validation. The host owns placement, stacking, focus restoration,
-and the asynchronous lifetime.
-
-## Commands connect actions to XAML
-
-A command is useful when an action is naturally bound or a replacement template must invoke it.
-Commands do not need to mirror every public method.
+Controls publish a command where a button in your view would need one. It disables that button by itself:
 
 ```xml
 <kit:Button Content="Back" Command="{Binding #Stack.BackCommand}" />
 ```
 
-Good command candidates have a meaningful `CanExecute` state: going back, committing an edit,
-increasing a bounded value, or closing a dialog that is allowed to close. A highly specific method
-such as `ScrollIntoView(item)` usually remains a method.
+## Events
 
-## Events expose lifecycle and decisions
+| Name | Raised | Can be stopped |
+| --- | --- | --- |
+| `Opening`, `Closing`, `Expanding` | Before the change | Yes, with `e.Cancel = true` |
+| `Opened`, `Closed`, `Expanded` | After the change | No |
+| `…Committed`, `Accepted` | When a person has decided on a value | No |
 
-Events report outcomes without making the control depend on application code. Use routed events
-when a parent should be able to handle the same action for several descendants. Use an ordinary
-event for a private, instance-level conversation.
+A closing event has a `Reason`, such as `EscapeKey` or `ScrimPressed`, so you can ask about unsaved changes without
+handling keys yourself.
 
-Lifecycle events should distinguish observation from interception:
+`…Changed` and `…Committed` are different. A slider raises its value change for every step of a drag, and
+`ValueCommitted` once, at the end. Save or search on the second.
 
-```text
-Opening  -> cancel or prepare
-Opened   -> observe completion
-Closing  -> cancel and inspect the reason
-Closed   -> observe completion
-```
+## Templates
 
-A closing event should carry a semantic reason such as `EscapeKey`, `ScrimPressed`,
-`PrimaryAction`, or `Programmatic`. Consumers can then protect unsaved work without replacing raw
-keyboard and pointer handling.
-
-## Composition shapes content
-
-Avalonia content properties and data templates fill the role that render fragments fill in component
-frameworks. A plain content slot accepts an existing control or a value:
+A region takes a control, or data with a template for it:
 
 ```xml
 <kit:Card>
@@ -127,90 +86,25 @@ frameworks. A plain content slot accepts an existing control or a value:
 </kit:Card>
 ```
 
-A data template is a contextual content factory:
+The controls have no fixed look. Behavior is in C#, and the look is in a `ControlTheme` that you can adjust or replace. The
+two are connected by named parts and by states such as `:loading`, which are listed on each page.
 
-```xml
-<kit:Dropdown ItemsSource="{Binding People}">
-    <kit:Dropdown.ItemTemplate>
-        <DataTemplate DataType="vm:Person">
-            <StackPanel>
-                <TextBlock Text="{Binding Name}" />
-                <TextBlock Text="{Binding Email}" />
-            </StackPanel>
-        </DataTemplate>
-    </kit:Dropdown.ItemTemplate>
-</kit:Dropdown>
-```
+## Overrides
 
-Public content regions use a consistent pair when the context may be data:
+A subclass can take over a decision (`CanCommitSelection`) or a moment (`OnClosing`) without handling input. See
+[Extending controls](/guide/extending-controls) for the alternatives, and [Derive from a control](/csharp/derive) for how.
 
-```csharp
-public object? Header { get; set; }
-public IDataTemplate? HeaderTemplate { get; set; }
-```
+## Base classes
 
-This keeps the API natural in XAML, code, compiled bindings, and AOT builds.
+Controls derive from the Avalonia control they specialize: `TextField` is a `TextBox`, `Dropdown` is a `ComboBox`, and
+`Tabs` is a `TabControl`. Code that works with the Avalonia control also works with the Kit's.
 
-## Base classes model real families
+This is why there is no `Field` base class. The fields share their properties instead: `TextField.LabelProperty` and
+`Dropdown.LabelProperty` are the same property, defined by [`FieldProperties`](/csharp/field-properties). The charts, and
+the date and time fields, do have base classes: [`ChartBase`](/csharp/chart-base) and
+[`PickerField`](/csharp/picker-field).
 
-A public base class earns its place when derived controls share a semantic identity and a behavioral
-lifecycle—not merely a few property declarations.
+## Where to look things up
 
-`PickerField`, for example, gives date and time fields the same supporting-text lifecycle. A future
-overlay base could coordinate opening, closing, focus, and dismissal for dialogs, sheets, and
-drawers. Those are behavioral families.
-
-Cross-cutting features use composition when inheritance would discard a valuable framework base.
-`TextField`, `Dropdown`, and `Slider` cannot all inherit a common field class while also remaining a
-`TextBox`, `ComboBox`, and `Slider`. Shared Avalonia properties, an interface, and an internal helper
-can give them one field contract without fighting single inheritance.
-
-## Behavior is replaceable at the decision point
-
-An override should operate on the smallest semantic decision that remains coherent across mouse,
-keyboard, touch, automation, and programmatic use.
-
-```csharp
-public sealed class CustomerPicker : AutoComplete
-{
-    protected override bool CanCommitSuggestion(object suggestion) =>
-        suggestion is Customer { IsArchived: false };
-}
-```
-
-Overriding `CanCommitSuggestion` is safer than overriding `OnKeyDown`: the selection rule now applies
-to every way a suggestion can be committed. Applications that prefer composition can supply the same
-rule as a delegate or policy object. See [Extending controls](/guide/extending-controls) for both
-routes.
-
-## Appearance remains lookless
-
-Control behavior lives in C#. Default visual structure lives in a `ControlTheme`. Visual states are
-published as pseudo-classes, and the smallest necessary set of named template parts connects the
-two.
-
-A consumer can therefore change a token, replace one content template, assign another control
-theme, or replace the complete control template without copying the control's interaction logic.
-Required parts are kept few because every required part constrains a replacement template.
-
-## Declarative primitives stay declarative
-
-API depth does not mean every control receives an `Open`, `Close`, or `Commit` method. `Badge`,
-`Avatar`, `Divider`, `Tooltip`, `TopAppBar`, and `EmptyState` describe content or appearance; their
-useful extension surface is properties, content slots, themes, templates, and pseudo-classes.
-Likewise `CheckBox`, `RadioButton` and `Switch` deliberately retain Avalonia's
-native toggle, command, automation, and routed-event contracts instead of wrapping them in a second
-parallel lifecycle.
-
-Methods are added when the control owns a semantic operation: a sheet dismisses, a picker commits,
-a list loads more, or a range control steps. This keeps the method section meaningful rather than
-measuring API quality by member count.
-
-## The contract in one paragraph
-
-Kit controls are native Avalonia controls. Bindable state is expressed through Avalonia properties;
-immediate actions through methods; bindable user actions through commands; and observable or
-interceptable lifecycle through events. Controls are visually lookless and expose content regions,
-data templates, control themes, documented template parts, and pseudo-classes. Public base classes
-model genuine behavioral families, while optional capabilities are composed through templates,
-delegates, and strategy interfaces.
+- A **component page** has the members you are most likely to need, next to examples.
+- The **[C# API](/csharp/)** has every member of every class, including the ones that come from Avalonia.

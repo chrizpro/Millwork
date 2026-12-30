@@ -59,7 +59,7 @@ bool touched = Validation.GetIsTouched(field);
 // A form
 bool submitted = await form.SubmitAsync();
 IReadOnlyList<Control> fields = form.Fields;
-ObservableCollection<ValidationError> errors = form.Errors;
+bool wrong = form.Errors.Count > 0;
 form.Reset();
 ```
 

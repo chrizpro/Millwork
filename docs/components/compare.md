@@ -56,7 +56,7 @@ drag over interactive content, such as buttons inside `First`, set `IsReadOnly` 
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Compare`](/csharp/compare) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -88,17 +88,37 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Compare`. Entries written as `Compare:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Compare:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Compare`. A name with a colon is a state: add it to the type, as in `kit|Compare:dragging`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `Compare` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
 | `KitBrushOutline` | The border around the comparison. |
 | `KitBrushForegroundOnAccent` | The divider line. |
 | `KitBrushSurfaceRaised` | The round grip. |
 | `KitBrushFocusRing` | The border and grip when focused from the keyboard. |
-| `Compare:vertical` | State selector maintained by the control; use it in styles to customize a stacked comparison. |
-| `Compare:dragging` | State selector maintained by the control; use it in styles to customize that state. |
-| `Compare:readonly` | State selector maintained by the control; use it in styles to customize that state. |
-| `Compare:no-handle` | State selector maintained by the control; use it in styles to customize a comparison without the grip. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:dragging` | Someone is dragging it. |
+| `:no-handle` | `ShowHandle` is false. |
+| `:readonly` | `IsReadOnly` is true. |
+| `:vertical` | `Orientation` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border in `:focus-visible`; border of the handle in `:focus-visible`. |
+| `KitBrushForeground` | Text of the grip. |
+| `KitBrushForegroundOnAccent` | Background of the line. |
+| `KitBrushOutline` | Border. |
+| `KitBrushOutlineStrong` | Border of the handle. |
+| `KitBrushPrimarySubtle` | Background of the handle in `:dragging`. |
+| `KitBrushSurfaceRaised` | Background of the handle. |
+| `KitBrushSurfaceVariant` | Background. |
+| `KitFontSizeSm` | Text size of the text. |
+| `KitRadiusMd` | Corners. |

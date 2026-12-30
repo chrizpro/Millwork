@@ -2,10 +2,15 @@
 
 ## Overview
 
-`SectionedList` is a scrolling list of captioned groups that asks for more as its end comes into view
-and says so when it has nothing to show. Settings, contacts and feeds are all built from it.
+A scrolling list of groups, each with a header. It can ask for more when people reach the end, and show something when it is
+empty. Use it for settings, or for a feed grouped by day.
+
+It creates every row at once, so it is not for thousands of rows. For a long list, use a [List](/components/list) or a
+[Data Grid](/components/data-grid).
 
 ## Examples
+
+### Basic use
 
 <Example
   example="sectioned-list"
@@ -28,24 +33,22 @@ and says so when it has nothing to show. Settings, contacts and feeds are all bu
 </kit:SectionedList>
 ```
 
-### ListSection
-
-A `ListSection` is a header, a group of rows on one raised surface, and an optional footer line. It
-derives from `HeaderedItemsControl`, so it takes `ItemsSource` and `ItemTemplate` as well as rows
-written inline.
+A `ListSection` has a `Header`, its rows and an optional `Footer`. Write the rows in XAML, or set `ItemsSource` and
+`ItemTemplate` on the section.
 
 ### Loading more
 
-`LoadMoreCommand` runs, and `LoadMoreRequested` is raised, when the list is scrolled to within
-`LoadMoreThreshold` pixels of its end. Set `IsLoadingMore` while the request is out: it shows a
-progress ring under the last section and holds further requests until it clears. A list whose content
-does not fill the viewport has no end to scroll to and never asks.
+`LoadMoreCommand` runs when people scroll near the end. `LoadMoreThreshold` is how near, in pixels.
 
-### EmptyState
+Set `IsLoadingMore` to true while you load. The list then shows a progress ring and does not ask again. Set it to false when you are
+done.
 
-`EmptyState` is what a screen shows in place of content it does not have: an icon, a title, a line of
-explanation, and — as its content — a way forward. It is the intended `EmptyContent`, and it is
-useful on its own for a failed load or a search with no results.
+When the content is shorter than the list there is nothing to scroll, so it does not ask. Load enough to fill the
+screen at the start.
+
+### Nothing to show
+
+<Figure src="/snapshots/fig-empty-state-light.png" dark="/snapshots/fig-empty-state-dark.png" alt="Two empty states: offline, and no search results with a Clear search action" />
 
 ```xml
 <kit:EmptyState Icon="☁" Title="You are offline" Description="Check the connection and try again.">
@@ -53,45 +56,40 @@ useful on its own for a failed load or a search with no results.
 </kit:EmptyState>
 ```
 
-<Figure src="/snapshots/fig-empty-state-light.png" dark="/snapshots/fig-empty-state-dark.png" alt="Two empty states: offline, and no search results with a Clear search action" />
-
 ```xml
 <kit:EmptyState Icon="⌕" Title="No results" Description="Nothing matched “borealis”.">
     <kit:Button Content="Clear search" Variant="Tonal" Command="{Binding ClearSearchCommand}" />
 </kit:EmptyState>
 ```
 
-`RequestLoadMore()` begins a load from scroll or code and suppresses duplicates until
-`CompleteLoadMore()` is called. Both preserve bindings and return whether state changed.
+`EmptyContent` shows when there are no sections. An [Empty State](/components/empty-state) fits well: it says what is
+missing and what people can do about it.
 
 ## Usage notes
 
-### Not in this version
-
-Section headers that stick to the top while their section scrolls, and virtualization. Every row is
-realized, which is right for settings and wrong for ten thousand contacts; for a long flat list use a
-`ListBox`, or the [Data Grid](/components/data-grid).
+- **To load more from code**, call `RequestLoadMore()`, and `CompleteLoadMore()` when you are done.
+- Section headers scroll with their rows. They do not stick to the top.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`SectionedList`](/csharp/sectioned-list), [`EmptyState`](/csharp/empty-state) and [`ListSection`](/csharp/list-section) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `EmptyContent` | `object?` | `null` | Shown when there are no sections. |
-| `EmptyState.Content` | `object?` | `null` | An action, usually a button. |
+| `EmptyState.Content` | `object?` | `null` | An action, usually a button. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `EmptyState.Description` | `string?` | `null` | Why, and what to do about it. |
 | `EmptyState.Icon` | `object?` | `null` | A glyph or image above the title. |
 | `EmptyState.Title` | `string?` | `null` | What is missing, in a few words. |
 | `IsLoadingMore` | `bool` | `false` | Shows a progress ring and holds further requests. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ListSection.Footer` | `string?` | `null` | Explanatory text under the group. |
-| `ListSection.Header` | `object?` | `null` | Caption above the group. |
-| `ListSection.ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ListSection.ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ListSection.Header` | `object?` | `null` | Caption above the group. <span class="kit-from kit-from--avalonia">(Inherited from [HeaderedItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_HeaderedItemsControl))</span> |
+| `ListSection.ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ListSection.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `LoadMoreCommand` | `ICommand?` | `null` | Run when the list is scrolled near its end. |
 | `LoadMoreCommandParameter` | `object?` | `null` | Passed to LoadMoreCommand. |
 | `LoadMoreThreshold` | `double` | `120` | How close to the end, in pixels, counts as reaching it. |
@@ -114,15 +112,22 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|SectionedList`. Entries written as `SectionedList:state` are selector forms: append the pseudo-class to the type selector, such as `kit|SectionedList:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|SectionedList`. A name with a colon is a state: add it to the type, as in `kit|SectionedList:loading-more`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `SectionedList`, `ListSection` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `SectionedList:loading-more` | State selector maintained by the control; use it in styles to customize that state. |
+| `SectionedList:loading-more` | `IsLoadingMore` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForegroundMuted` | Text of the header presenter in `ListSection`. |
+| `KitBrushForegroundSubtle` | Text of the footer in `ListSection`. |
+| `KitBrushSurfaceRaised` | Background of `ListSection`. |
+| `KitFontSizeSm` | Text size of the header presenter in `ListSection`; text size of the footer in `ListSection`. |
+| `KitRadiusLg` | Corners of `ListSection`. |

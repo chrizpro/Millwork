@@ -3,12 +3,13 @@
 How rows in a `DataGrid` respond to selection input.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [DataGridSelectionMode](/csharp/data-grid-selection-mode)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum DataGridSelectionMode
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [DataGridSelectionMode](/csharp/data-grid-selection-mode)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new DataGrid { SelectionMode = DataGridSelectionMode.None };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -30,3 +31,7 @@ var control = new DataGrid { SelectionMode = DataGridSelectionMode.None };
 ## Used by
 
 - [`DataGrid.SelectionMode`](/csharp/data-grid)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

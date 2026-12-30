@@ -3,12 +3,13 @@
 Field treatment for a `TextField`, `Dropdown` and the controls built on them.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [FieldVariant](/csharp/field-variant)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum FieldVariant
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [FieldVariant](/csharp/field-variant)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new Dropdown { Variant = FieldVariant.Outlined };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -28,7 +29,11 @@ var control = new Dropdown { Variant = FieldVariant.Outlined };
 
 ## Used by
 
+- [`Autocomplete.Variant`](/csharp/autocomplete)
 - [`Dropdown.Variant`](/csharp/dropdown)
-- [`TextField.Variant`](/csharp/text-field)
-- [`Autocomplete.Variant`](/components/autocomplete)
 - [`OtpField.Variant`](/csharp/otp-field)
+- [`TextField.Variant`](/csharp/text-field)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

@@ -2,9 +2,12 @@
 
 ## Overview
 
-Use a switch for a setting that applies immediately; use a checkbox when a form requires explicit submission.
+Turns a setting on or off, at once. If the change only takes effect after pressing *Save*, use a
+[Checkbox](/components/checkbox).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:Switch IsChecked="{Binding Notifications}" />
@@ -12,12 +15,7 @@ Use a switch for a setting that applies immediately; use a checkbox when a form 
 
 <Example example="switch" poster="/snapshots/fig-switch-states-light.png" posterDark="/snapshots/fig-switch-states-dark.png" :height="360" />
 
-`Switch` derives from Avalonia's `ToggleSwitch`, retaining its nullable checked state, commands, automation, keyboard behavior, and two-way `IsChecked` binding. `Size` uses the shared `ControlSize` ramp.
-
 ### With a label
-
-Set `Content` and the switch becomes the whole row: the name of the setting on the left, the track
-on the right. Stretch it across a settings screen and every track lines up at the same edge.
 
 <Figure src="/snapshots/fig-switch-labeled-light.png" dark="/snapshots/fig-switch-labeled-dark.png" alt="Three labeled switches stacked, their tracks aligned on the right" />
 
@@ -26,14 +24,15 @@ on the right. Stretch it across a settings screen and every track lines up at th
 <kit:Switch Content="Sync over mobile data" IsChecked="{Binding SyncOnCellular}" HorizontalAlignment="Stretch" />
 ```
 
-The track keeps its size whether or not there is a label, so a bare switch and a labeled one sit at
-the same height in a form.
+`Content` puts the name of the setting on the left and the track on the right. Stretch several and their tracks line up.
 
-### Sizes
+### Size
 
 <Figure src="/snapshots/fig-switch-sizes-light.png" dark="/snapshots/fig-switch-sizes-dark.png" alt="Small, medium and large switches, all on" />
 
-### Raised
+`Size` is `Small`, `Medium` or `Large`.
+
+### Raised thumb
 
 <Figure src="/snapshots/fig-switch-raised-light.png" dark="/snapshots/fig-switch-raised-dark.png" alt="A switch with a flat thumb next to a switch with a raised thumb that casts a soft shadow, on and off" />
 
@@ -41,20 +40,25 @@ the same height in a form.
 <kit:Switch IsRaised="True" Content="Notifications" />
 ```
 
-`IsRaised` gives the thumb a soft drop shadow, so it reads as a physical knob sitting on the track. Leave it off for a flat, minimal switch.
+`IsRaised` gives the thumb a soft shadow. The default is flat.
+
+## Usage notes
+
+- It is an Avalonia `ToggleSwitch`, so `IsChecked` binds two-way and `Command` runs with each change.
+- A switch without `Content` needs an `AutomationProperties.Name`.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Switch`](/csharp/switch) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Command` | `ICommand?` | `null` | Inherited. Runs when the switch is toggled. |
-| `CommandParameter` | `object?` | `null` | Inherited from Button. |
-| `Content` | `object?` | `null` | The name of the setting, shown to the left of the track. |
-| `IsChecked` | `bool?` | `false` | Inherited from ToggleSwitch. Binds two-way. |
+| `Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Content` | `object?` | `null` | The name of the setting, shown to the left of the track. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `IsChecked` | `bool?` | `false` | Whether the switch is on. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
 | `IsRaised` | `bool` | `false` | Draws a soft shadow under the thumb. |
 | `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium or Large track. |
@@ -69,67 +73,37 @@ Component members and the commonly used inherited members are listed below. Stan
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `Checked` | `RoutedEventArgs` | Inherited from ToggleButton. |
-| `Unchecked` | `RoutedEventArgs` | Inherited from ToggleButton. |
-| `Click` | `RoutedEventArgs` | Inherited from Button. |
+| `Checked` | `RoutedEventArgs` | Raised when it is switched on. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Unchecked` | `RoutedEventArgs` | Raised when it is switched off. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Switch`. Entries written as `Switch:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Switch:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Switch`. A name with a colon is a state: add it to the type, as in `kit|Switch:large`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:raised` | Pseudo-class set from `IsRaised`. |
-| `Switch` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerHover` | Danger Hover brush from the active theme. |
-| `KitBrushDangerPressed` | Danger Pressed brush from the active theme. |
-| `KitBrushDangerSubtle` | Danger Subtle brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledBackground` | Disabled Background brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushDisabledOutline` | Disabled Outline brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushHover` | Hover brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPressed` | Pressed brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimaryHover` | Primary Hover brush from the active theme. |
-| `KitBrushPrimaryPressed` | Primary Pressed brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimarySubtleHover` | Primary Subtle Hover brush from the active theme. |
-| `KitBrushPrimarySubtlePressed` | Primary Subtle Pressed brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitIconSizeLg` | Icon Size Lg theme metric. |
-| `KitIconSizeMd` | Icon Size Md theme metric. |
-| `KitIconSizeSm` | Icon Size Sm theme metric. |
-| `KitPaddingComfortable` | Padding Comfortable theme metric. |
-| `KitPaddingCompact` | Padding Compact theme metric. |
-| `KitPaddingDefault` | Padding Default theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusNone` | Radius None theme metric. |
-| `KitRadiusPill` | Radius Pill theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `KitShadow0` | Shadow0 theme metric. |
-| `KitShadow1` | Shadow1 theme metric. |
-| `KitShadow2` | Shadow2 theme metric. |
-| `KitShadow3` | Shadow3 theme metric. |
-| `KitShadow4` | Shadow4 theme metric. |
-| `KitTouchTargetMin` | Touch Target Min theme metric. |
-| `Switch:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `Switch:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `Switch:small` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:raised` | `IsRaised` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the track. |
+| `KitBrushFocusRing` | Border of the track in `:focus-visible`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushOutlineStrong` | Background. |
+| `KitBrushPrimary` | Background of the track in `:checked`. |
+| `KitBrushSurfaceRaised` | Fill of the thumb. |
+| `KitRadiusPill` | Corners. |

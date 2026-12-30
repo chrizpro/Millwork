@@ -2,13 +2,14 @@
 
 How a `CompareRule` compares a field with another.
 
-**Namespace:** `AvaloniaControls.Kit.Validation`
-**Assembly:** `AvaloniaControls.Kit`
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [ComparisonOperator](/csharp/comparison-operator)
+**Namespace:** `AvaloniaControls.Kit.Validation`  
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum ComparisonOperator
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [ComparisonOperator](/csharp/comparison-operator)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Validation;
 var rule = new CompareRule { Other = "Min", Operator = ComparisonOperator.GreaterOrEqual };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -32,3 +33,7 @@ var rule = new CompareRule { Other = "Min", Operator = ComparisonOperator.Greate
 ## Used by
 
 - [`CompareRule.Operator`](/csharp/compare-rule)
+
+## See also
+
+- [AvaloniaControls.Kit.Validation namespace](/csharp/namespaces/validation)

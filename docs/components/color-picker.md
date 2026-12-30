@@ -2,10 +2,15 @@
 
 ## Overview
 
-`ColorPicker` chooses a color three ways at once: a saturation and brightness square with a hue
-strip, a hex field, and a palette of swatches. All of them edit the one `Color`.
+Lets people choose a color in a square, with a hue strip, as a hex value, or from a row of swatches. `ColorPicker` stands on the page. `ColorField` is a form
+field that opens it. `ColorPalette` is only the swatches.
+
+When people choose from a few fixed colors, use `ColorPalette`. It is quicker, and they cannot choose a color that does not
+fit.
 
 ## Examples
+
+### Basic use
 
 <Example
   example="color-picker"
@@ -18,14 +23,9 @@ strip, a hex field, and a palette of swatches. All of them edit the one `Color`.
 <kit:ColorPicker Color="{Binding Accent}" IsAlphaEnabled="True" />
 ```
 
-Avalonia has a color picker of its own, but it ships in a separate package. This library references
-only the core one, so this picker is built from the core's `HsvColor` and nothing else — the same
-reason the [Data Grid](/components/data-grid) is not a wrapper.
+`Color` binds two-way. `IsAlphaEnabled` adds a strip for the opacity. Without it, a color is always opaque.
 
-### The parts
-
-`ShowSpectrum`, `ShowHex` and `ShowPalette` turn each part off. A palette on its own is often the
-whole of what a phone screen wants: a label color, a calendar color, a theme.
+### Only some of the parts
 
 ```xml
 <!-- Swatches only. -->
@@ -33,31 +33,9 @@ whole of what a phone screen wants: a label color, a calendar color, a theme.
                  Palette="{Binding BrandColors}" />
 ```
 
-`Palette` is any sequence of `Color`. A color that is not among the swatches selects none of them,
-rather than the nearest.
+`ShowSpectrum`, `ShowHex` and `ShowPalette` turn the parts on and off. `Palette` is the list of swatches.
 
-**The hex field** accepts `RGB`, `RRGGBB` and — with alpha enabled — `AARRGGBB`, with or without the
-hash. Half-typed text is waited on rather than rejected, and text that does parse is left as it was
-typed: rewriting `#1e8` to `#11EE88` under the caret would fight the person typing it.
-
-**Opacity** is off by default. With `IsAlphaEnabled` a second strip appears and the hex field gains
-two digits. Without it the color is always opaque: a color set with an alpha channel has it
-removed, rather than carrying a value nothing on screen can edit.
-
-### Grays keep their hue
-
-A gray has no hue, and black has no saturation, so converting either back from RGB gives zero. If the
-picker took that at face value, dragging the thumb to the gray edge of a blue square and back would
-come out red.
-
-It does not. The square and the strips are the source of truth while they are what is being dragged,
-and an incoming color only moves them when they do not already describe it. `Hue`, `Saturation`,
-`Brightness` and `Alpha` are there to read, or to bind to controls of your own.
-
-### ColorField
-
-`ColorField` is the form-sized version: a field showing the color and its hex value, which opens the
-picker when pressed. It has the same `Label`, `HelperText` and `ErrorText` as every other field.
+### In a form
 
 <Example
   example="color-field"
@@ -70,27 +48,25 @@ picker when pressed. It has the same `Label`, `HelperText` and `ErrorText` as ev
 <kit:ColorField Label="Accent" Color="{Binding Accent}" HelperText="Used for buttons and links." />
 ```
 
-The picker opens in a popup under the field, or in a [Sheet](/components/sheet) when the window is
-compact — the same switch [`Dropdown`](/components/dropdown#choosing-on-a-phone) makes, for the same
-reason. The color is applied as it changes; there is no confirm step to forget.
+`ColorField` shows the color and its hex value. The picker opens in a popup, or in a [Sheet](/components/sheet) on a narrow
+window. The color changes while people choose, so there is nothing to confirm.
 
-### ColorPalette
-
-The swatches are a control of their own. `ColorPalette` derives from `ListBox`, takes `Color` values
-as its items, and exposes the choice as a two-way `SelectedColor`.
+### Only swatches
 
 ```xml
 <kit:ColorPalette ItemsSource="{Binding BrandColors}" SelectedColor="{Binding LabelColor}" />
 ```
 
-`ColorField.Open()` / `Close()` control the adaptive popup or sheet, `ClearColor()` selects
-transparent, and `Opened` / `Closed` observe presentation state.
-
 ## Usage notes
+
+- `Color` changes all the time during a drag. If saving takes effort, wait until people press a button of yours.
+- The hex field takes `RGB`, `RRGGBB` and, with opacity, `AARRGGBB`.
+- The picker remembers the hue of a gray. Dragging a blue to gray and back gives blue again.
+- `Hue`, `Saturation`, `Brightness` and `Alpha` can be bound to controls of your own.
 
 ### Not in this version
 
-RGB and HSL number fields, an eyedropper, recent colors, and named colors in the hex field.
+Number fields for RGB and HSL, an eyedropper, recent colors, and color names in the hex field.
 
 ### Platform notes
 
@@ -105,49 +81,45 @@ RGB and HSL number fields, an eyedropper, recent colors, and named colors in the
   </div>
 </div>
 
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
-
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`ColorPicker`](/csharp/color-picker), [`ColorField`](/csharp/color-field) and [`ColorPalette`](/csharp/color-palette) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Alpha` | `double` | `1` | Each 0 to 1. |
-| `Brightness` | `double` | `From Color` | Brightness, 0–1. Initially derived from the default Color. |
-| `CanSelectColor` | `Func<Color, bool>?` | `null` | Composable policy for imperative color requests. |
+| `Brightness` | `double` | from `Color` | Brightness, 0–1. Initially derived from the default Color. |
+| `CanSelectColor` | `Func<Color, bool>?` | `null` | Decides whether a color can be chosen in the hex field, or set with `SetColor()`. |
 | `Color` | `Color` | `#5B4BD6` | The chosen color. Binds two-way. |
 | `ColorField.Color` | `Color` | `#5B4BD6` | The chosen color. Binds two-way. |
-| `ColorField.ErrorText` | `string?` | `null` | As on every other field. |
-| `ColorField.HelperText` | `string?` | `null` | As on every other field. |
+| `ColorField.ErrorText` | `string?` | `null` | As on every other field. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ColorField.HelperText` | `string?` | `null` | As on every other field. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ColorField.HexText` | `string` | `—` | The current color as the field writes it. |
 | `ColorField.IsAlphaEnabled` | `bool` | `false` | Offers opacity in the picker. |
 | `ColorField.IsOpen` | `bool` | `false` | Whether the picker is showing. Binds two-way. |
-| `ColorField.IsReadOnly` | `bool` | `false` | Prevents user editing, opening, and clearing. |
-| `ColorField.Label` | `string?` | `null` | As on every other field. |
+| `ColorField.IsReadOnly` | `bool` | `false` | Prevents user editing, opening, and clearing. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ColorField.Label` | `string?` | `null` | As on every other field. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ColorField.Palette` | `IEnumerable<Color>` | `16 colors` | The swatches offered in the picker. |
 | `ColorField.PreviewBrush` | `IBrush` | `—` | A brush of the current color, for the swatch in the field. |
-| `ColorField.SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. |
+| `ColorField.SupportingText` | `string?` | `—` | The line under the picker: the error if there is one, the helper text otherwise. <span class="kit-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `ColorField.UsesSheet` | `bool` | `—` | Whether the picker would open in a sheet right now. |
 | `ColorPalette.DefaultColors` | `IReadOnlyList<Color>` | `—` | Static. The default sixteen. |
-| `ColorPalette.ItemsSource` | `IEnumerable?` | `16 items` | The swatches, as Color values. |
-| `ColorPalette.ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ColorPalette.ItemsSource` | `IEnumerable?` | `16 items` | The swatches, as Color values. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ColorPalette.ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ColorPalette.SelectedColor` | `Color?` | `null` | The chosen swatch. Binds two-way. |
-| `ColorPalette.SelectedIndex` | `int` | `—` | Inherited from SelectingItemsControl. |
-| `ColorPalette.SelectedItem` | `object?` | `—` | Inherited from SelectingItemsControl. |
-| `ColorPalette.SelectedItems` | `IList?` | `—` | Inherited from ListBox. |
-| `HexText` | `string?` | `#5B4BD6` | The color as hex. Editing it edits the color. |
-| `Hue` | `double` | `From Color` | Hue in degrees, 0–360. Initially derived from the default Color. |
+| `ColorPalette.SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `ColorPalette.SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `ColorPalette.SelectedItems` | `IList?` | `—` | Every selected item, when more than one can be. <span class="kit-from kit-from--avalonia">(Inherited from [ListBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ListBox))</span> |
+| `HexText` | `string?` | `"#5B4BD6"` | The color as hex. Editing it edits the color. |
+| `Hue` | `double` | from `Color` | Hue in degrees, 0–360. Initially derived from the default Color. |
 | `IsAlphaEnabled` | `bool` | `false` | Adds an opacity strip and keeps the alpha channel. |
 | `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. |
 | `OpaqueColor` | `Color` | `—` | The current color at full opacity: what the opacity strip fades from. |
 | `Palette` | `IEnumerable<Color>` | `16 colors` | The swatches offered. |
 | `PreviewBrush` | `IBrush` | `—` | A brush of the current color, for the preview. |
-| `Saturation` | `double` | `From Color` | Saturation, 0–1. Initially derived from the default Color. |
+| `Saturation` | `double` | from `Color` | Saturation, 0–1. Initially derived from the default Color. |
 | `ShowHex` | `bool` | `true` | Whether the hex field is shown. |
 | `ShowPalette` | `bool` | `true` | Whether the swatches are shown. |
 | `ShowSpectrum` | `bool` | `true` | Whether the square and the strips are shown. |
@@ -169,30 +141,45 @@ Component members and the commonly used inherited members are listed below. Stan
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `ColorChanged` | `EventArgs` | The color changed, whichever part changed it. |
-| `ColorCommitted` | `EventArgs` | An imperative color request committed. |
+| `ColorCommitted` | `EventArgs` | Raised when `SetColor()` or `CommitHex()` changes the color. `ColorChanged` is raised for every change. |
 | `ColorField.Opened` | `EventArgs` | Raised after the picker opens. |
 | `ColorField.Closed` | `EventArgs` | Raised after the picker closes. |
-| `ColorPalette.SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
+| `ColorPalette.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|ColorPicker`. Entries written as `ColorPicker:state` are selector forms: append the pseudo-class to the type selector, such as `kit|ColorPicker:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|ColorPicker`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `ColorPicker`, `ColorField`, `ColorPalette` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPopupBackground` | Popup Background brush from the active theme. |
-| `KitBrushPopupBorder` | Popup Border brush from the active theme. |
-| `KitColorFieldButton` | Color Field Button theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
+| `ColorField:error` | `ErrorText` is set. |
+| `ColorField:has-helper` | `HelperText` or `ErrorText` is set. |
+| `ColorField:has-label` | `Label` is set. |
+| `ColorField:readonly` | `IsReadOnly` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the button in `ColorField:error`. |
+| `KitBrushDangerText` | Text of the helper in `ColorField:error`. |
+| `KitBrushFocusRing` | Line of the ring in `ColorSwatch:focus-visible`. |
+| `KitBrushForeground` | Text of `ColorField`. |
+| `KitBrushForegroundMuted` | Text of the label in `ColorField`; line of the icon in `ColorField`. |
+| `KitBrushForegroundSubtle` | Text of the helper in `ColorField`. |
+| `KitBrushOutline` | Border of `ColorField`. |
+| `KitBrushOutlineStrong` | Border of the frame in `ColorPicker`; line of the ellipse in `ColorField`; line of the ellipse in `ColorSwatch`. |
+| `KitBrushPopupBackground` | Background of the frame in `ColorField`. |
+| `KitBrushPopupBorder` | Border of the frame in `ColorField`. |
+| `KitBrushPrimary` | Line of the ring in `ColorSwatch:selected`. |
+| `KitBorderThin` | Border thickness of `ColorField`; border thickness of the frame in `ColorField`. |
+| `KitFontSizeMd` | Text size of `ColorField`. |
+| `KitFontSizeSm` | Text size of the label in `ColorField`; text size of the helper in `ColorField`. |
+| `KitRadiusLg` | Corners of the frame in `ColorField`. |
+| `KitRadiusMd` | Corners of `ColorField`. |

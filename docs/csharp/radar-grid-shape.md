@@ -3,12 +3,13 @@
 The shape of a radar chart's concentric grid.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [RadarGridShape](/csharp/radar-grid-shape)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum RadarGridShape
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [RadarGridShape](/csharp/radar-grid-shape)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new RadarChart { GridShape = RadarGridShape.Polygon };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -28,3 +29,7 @@ var control = new RadarChart { GridShape = RadarGridShape.Polygon };
 ## Used by
 
 - [`RadarChart.GridShape`](/csharp/radar-chart)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

@@ -85,7 +85,7 @@ as soon as the list opens. `KeepOpenOnSelection` leaves a single-choice list ope
 `Variant` takes the same `Outlined`, `Filled` and `Flushed` values as [`TextField`](/components/text-field) and passes them to the inner text box, so a search box can match the rest of a form.
 
 ```xml
-<kit:Autocomplete Label="City" Variant="Flushed" ItemsSource="{Binding Cities}" />
+<kit:Autocomplete Placeholder="City" Variant="Flushed" ItemsSource="{Binding Cities}" />
 ```
 
 ## Usage notes
@@ -95,6 +95,8 @@ label selector afterwards. Assigning `SelectedItem` from code or a binding fills
 field, as picking it from the list does; turn `ClearQueryOnSelection` off to keep the typing separate. `ErrorText` shows a validation message under the field.
 
 ## API
+
+What the control adds, with the inherited members you are most likely to use. The class page for [`Autocomplete`](/csharp/autocomplete) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -106,22 +108,22 @@ field, as picking it from the list does; turn `ClearQueryOnSelection` off to kee
 | `ClearOnEscape` | `bool` | `false` | Escape clears the typing. |
 | `ClearQueryOnSelection` | `bool` | `true` | Clear the typing after a choice. |
 | `CustomItemFactory` | `Func<string, object>?` | `null` | Builds an item from typed text. |
-| `DebounceDelay` | `TimeSpan` | `200ms` | Wait after typing before loading. |
-| `EmptyText` | `string` | `No results` | Shown when nothing matches. |
+| `DebounceDelay` | `TimeSpan` | `200 ms` | Wait after typing before loading. |
+| `EmptyText` | `string` | `"No results"` | Shown when nothing matches. |
 | `ErrorText` | `string?` | `null` | Validation message under the field. |
 | `HideSelectedItems` | `bool` | `true` | Leave chosen items out of the list. |
 | `HighlightedItem` | `object?` | `—` | The match the keyboard is on. Read-only. |
 | `IsLoading` | `bool` | `—` | True while a request is running. Read-only. |
 | `IsMultiple` | `bool` | `false` | Choose several values. |
 | `IsReadOnly` | `bool` | `false` | Prevent user changes. |
-| `ItemFilter` | `Func<object, string, bool>?` | contains | Whether an item matches the typing. |
+| `ItemFilter` | `Func<object, string, bool>?` | contains | Whether an item matches the typing. Unset, its text must contain it. |
 | `ItemGroupSelector` | `Func<object, string?>?` | `null` | A group name for an item. |
 | `ItemKeySelector` | `Func<object, object>?` | identity | Which items are the same one. |
-| `ItemLabelSelector` | `Func<object, string>?` | `ToString` | The text of an item. |
+| `ItemLabelSelector` | `Func<object, string>?` | `null` | The text of an item. Unset, its `ToString()`. |
 | `ItemsSource` | `IEnumerable?` | `null` | The items to suggest from. |
 | `KeepOpenOnSelection` | `bool` | `false` | Keep a single-choice list open after a pick. |
 | `LoadError` | `string?` | `—` | The message of a failed request. Read-only. |
-| `LoadingText` | `string` | `Loading…` | Shown while loading. |
+| `LoadingText` | `string` | `"Loading…"` | Shown while loading. |
 | `LoadItemsAsync` | `Func<string, CancellationToken, Task<IReadOnlyList<object>>>?` | `null` | Loads suggestions for the typing. |
 | `MaximumSelections` | `int` | `0` | Most values accepted. Zero is unlimited. |
 | `OpenOnFocus` | `bool` | `true` | Open the list when the field gains focus. |
@@ -141,6 +143,7 @@ field, as picking it from the list does; turn `ClearQueryOnSelection` off to kee
 | --- | --- | --- |
 | `RefreshAsync()` | `Task` | Loads results for the current typing. |
 | `RefreshResults()` | `void` | Applies local filtering again. |
+| `Remove(object item)` | `bool` | Removes a chosen value. Returns false when it was not chosen or the field is read-only. |
 | `Select(object item)` | `bool` | Chooses an available item. |
 
 ### Events
@@ -154,9 +157,14 @@ field, as picking it from the list does; turn `ClearQueryOnSelection` off to kee
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Autocomplete`. Entries written as `Autocomplete:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Autocomplete:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|Autocomplete`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### Theme resources
+
+| Resource | Where it is used |
 | --- | --- |
-| `Autocomplete`, `TagsInput` | Apply styles to this control type. |
+| `KitBrushDangerText` | The error message under the field. |
+| `KitBrushOutline` | Border of the popup. |
+| `KitBrushSurfaceRaised` | Background of the popup. |

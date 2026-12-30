@@ -2,18 +2,15 @@
 
 ## Overview
 
-`Accordion` is a group of collapsible sections that keeps one open at a time, or several if you allow it. Each section is an `AccordionItem`, which also works on its own as a single collapsible section.
+Sections that open and close under their headers. `Accordion` is a group that keeps one section open at a time, or several
+if you allow it. Each section is an `AccordionItem`, which also works by itself.
+
+Use it for content that most people can skip, such as an FAQ or advanced settings. When people need to compare the
+sections, show them all, or use [Tabs](/components/tabs).
 
 ## Examples
 
-### Group layout and controlled expansion
-
-The group also coordinates its individual panels.
-
-An item's `Expanding` and `Collapsing` events can cancel a transition. In single-open mode, if the old panel refuses to collapse, the new panel stays closed and `ExpandedIndex` reflects the actual state. If switching off `AllowMultiple` cannot close other panels, it remains enabled. Each item has the appearance and content slots described under [A single panel](#a-single-panel) below.
-
-A set of related disclosures. It keeps one panel open at a time by default, which suits FAQs and
-compact settings groups. Set `AllowMultiple="True"` when answers should stay open independently.
+### Basic use
 
 ```xml
 <kit:Accordion>
@@ -28,15 +25,9 @@ compact settings groups. Set `AllowMultiple="True"` when answers should stay ope
 
 <Example example="accordion" poster="/snapshots/fig-accordion-light.png" posterDark="/snapshots/fig-accordion-dark.png" :height="460" caption="Opening one item closes the previous item." />
 
-Each `AccordionItem` supports a subtitle, arbitrary body content, two-way `IsExpanded`, and its own
-expand/collapse methods and events. The accordion coordinates its items; it does not own their
-content.
+Opening a section closes the one that was open. Set `AllowMultiple="True"` to let several stay open.
 
-### A single panel
-
-An `AccordionItem` does not need an `Accordion` around it. On its own it is one collapsible section
-with a header and arbitrary content, which suits a single optional part of a form or detail view.
-For coordinated sections, put the items in an `Accordion`.
+### A single section
 
 ```xml
 <kit:AccordionItem Header="Advanced settings" Subtitle="Optional controls"
@@ -47,15 +38,20 @@ For coordinated sections, put the items in an `Accordion`.
 
 <Example example="accordion-item" poster="/snapshots/fig-accordion-item-light.png" posterDark="/snapshots/fig-accordion-item-dark.png" :height="380" caption="An open panel and a closed panel share the same header treatment." />
 
-The header is a button, so pointer and keyboard activation use the same path. `Header` and
-`HeaderTemplate` come from Avalonia's `HeaderedContentControl`; `Content` and `ContentTemplate`
-allow any body. The default template exposes `PART_HeaderButton`.
+`IsExpanded` binds two-way. `Subtitle` is a second line under the header, and the content can be anything.
 
-### Layout and transition policies
+### Border and background
 
-Expansion and appearance can be configured independently.
+<Figure src="/snapshots/fig-accordion-variants-light.png" dark="/snapshots/fig-accordion-variants-dark.png" alt="Accordions in the outlined, plain and filled variants" />
 
-`HeaderPadding` defaults to `16,12`; `ContentPadding` defaults to `16,4,16,16`. `ShowExpandIcon` and `ShowDivider` default to true. `ExpandIcon` and `CollapseIcon` accept arbitrary content, rendered through optional `IndicatorTemplate`.
+```xml
+<kit:Accordion Variant="Plain">...</kit:Accordion>
+```
+
+`Variant` is `Outlined`, with a border around each section, `Plain`, with a line between them, or `Filled`, with a tinted
+surface. Set it on the accordion and all of its sections follow.
+
+### Icon and spacing
 
 ```xml
 <kit:AccordionItem Header="Advanced" HeaderPadding="12,6"
@@ -65,30 +61,28 @@ Expansion and appearance can be configured independently.
 </kit:AccordionItem>
 ```
 
-`IsHeaderEnabled="False"` prevents header activation without disabling body controls or programmatic expansion. `Expanding` and `Collapsing` expose `CancelEventArgs`, including for bound state changes. Compose behavior with event handlers or override `OnExpanding` / `OnCollapsing` in a reusable subclass. `Expanded` and `Collapsed` only observe committed transitions.
+`ExpandIcon` and `CollapseIcon` take text or a control. `ShowExpandIcon="False"` removes the icon, and `ShowDivider` the line
+under an open header.
 
-### Variants
+## Usage notes
 
-<Figure src="/snapshots/fig-accordion-variants-light.png" dark="/snapshots/fig-accordion-variants-dark.png" alt="Accordions in the outlined, plain and filled variants" />
-
-```xml
-<kit:Accordion Variant="Plain">...</kit:Accordion>
-```
-
-`Variant` is `Outlined`, the default, with a border around each item, `Plain`, with only a rule between items, or `Filled`, with a tinted surface and no border. Each item inherits it.
+- **To stop a section from opening or closing**, handle `Expanding` or `Collapsing` and set `e.Cancel`. If the open section
+  refuses to close, the new one stays closed.
+- **To keep a section as it is** but leave its content usable, set `IsHeaderEnabled="False"`. Your code can still open it.
+- The header is a button, so <kbd>Tab</kbd>, <kbd>Enter</kbd> and <kbd>Space</kbd> work.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`Accordion`](/csharp/accordion) and [`AccordionItem`](/csharp/accordion-item) list everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `AccordionItem.CollapseIcon` | `object?` | `⌃` | Indicator content when expanded. |
-| `AccordionItem.Content` | `object?` | `null` | Body content and its template. |
+| `AccordionItem.CollapseIcon` | `object?` | `null` | Indicator content when expanded, used together with `ExpandIcon`. |
+| `AccordionItem.Content` | `object?` | `null` | Body content and its template. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `AccordionItem.ContentPadding` | `Thickness` | `16,4,16,16` | Padding around the disclosed content. |
-| `AccordionItem.ExpandIcon` | `object?` | `⌄` | Indicator content when collapsed. |
+| `AccordionItem.ExpandIcon` | `object?` | `null` | Indicator content when collapsed. Unset, an arrow is drawn that turns over when the panel opens. |
 | `AccordionItem.HeaderPadding` | `Thickness` | `16,12,16,12` | Padding around the header. |
 | `AccordionItem.IndicatorTemplate` | `IDataTemplate?` | `null` | Template for the expansion indicator. |
 | `AccordionItem.IsExpanded` | `bool` | `false` | Two-way disclosure state. |
@@ -99,22 +93,22 @@ Component members and the commonly used inherited members are listed below. Stan
 | `AllowMultiple` | `bool` | `false` | Allows several panels to remain open. |
 | `ExpandedIndex` | `int` | `-1` | Two-way index of the first open panel. Set -1 to collapse all; in multiple mode selecting another index leaves existing panels open. |
 | `IsCollapsible` | `bool` | `true` | When false, requests to collapse the last open panel are rejected. Switching panels remains allowed. |
-| `Items` | `collection` | `—` | AccordionItem controls in disclosure order. |
+| `Items` | `ItemCollection` | `empty` | AccordionItem controls in disclosure order. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ItemSpacing` | `double` | `8` | Nonnegative gap between panels; zero creates a joined group. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ItemsControl. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `Variant` | [`AccordionVariant`](/csharp/accordion-variant) | `Outlined` | Outlined, Plain or Filled items. |
 
 ### Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `AccordionItem.Collapse()` | `void` | Changes state while preserving its binding. |
-| `AccordionItem.Expand()` | `void` | Changes state while preserving its binding. |
-| `AccordionItem.Toggle()` | `void` | Changes state while preserving its binding. |
-| `Collapse(int index)` | `bool` | Opens or closes the item at an index. |
+| `AccordionItem.Collapse()` | `void` | Closes the body while preserving an existing binding. |
+| `AccordionItem.Expand()` | `void` | Opens the body while preserving an existing binding. |
+| `AccordionItem.Toggle()` | `void` | Changes the disclosure state. |
+| `Collapse(int index)` | `bool` | Closes an item by index. Returns false for an invalid index. |
 | `CollapseAll()` | `void` | Closes every realized item. |
-| `Expand(int index)` | `bool` | Opens or closes the item at an index. |
+| `Expand(int index)` | `bool` | Opens an item by index. Returns false for an invalid index. |
 | `ExpandAll()` | `void` | Opens every item when AllowMultiple is true. |
 
 ### Events
@@ -123,26 +117,39 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- |
 | `AccordionItem.Expanding` | `CancelEventArgs` | Raised before opening. Set Cancel to keep the panel closed. |
 | `AccordionItem.Collapsing` | `CancelEventArgs` | Raised before closing. Set Cancel to keep the panel open. |
-| `AccordionItem.Expanded` | `EventArgs` | Reports a committed state change; subclasses can override OnExpanded or OnCollapsed. |
-| `AccordionItem.Collapsed` | `EventArgs` | Reports a committed state change; subclasses can override OnExpanded or OnCollapsed. |
+| `AccordionItem.Expanded` | `EventArgs` | Raised after the body opens. |
+| `AccordionItem.Collapsed` | `EventArgs` | Raised after the body closes. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Accordion`. Entries written as `:state` or `Accordion:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Accordion:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|Accordion`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:plain`, `:filled` | Pseudo-classes on `AccordionItem`, set from `Variant`. |
-| `Accordion` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitExpansionHeader` | Expansion Header theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `AccordionItem:expanded` | State selector maintained by the control; use it in styles to customize that state. |
-| `AccordionItem:has-subtitle` | State selector maintained by the control; use it in styles to customize that state. |
-| `AccordionItem:no-divider` | State selector maintained by the control; use it in styles to customize that state. |
-| `AccordionItem:no-indicator` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `AccordionItem:expanded` | `IsExpanded` is true. |
+| `AccordionItem:filled`, `AccordionItem:plain` | `Variant` has this value. |
+| `AccordionItem:has-subtitle` | `Subtitle` is set. |
+| `AccordionItem:no-divider` | `ShowDivider` is false. |
+| `AccordionItem:no-indicator` | `ShowExpandIcon` is false. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushForeground` | Text of `AccordionItem`. |
+| `KitBrushForegroundMuted` | Text of the subtitle in `AccordionItem`; text of the chevron in `AccordionItem`; line of the arrow in `AccordionItem`. |
+| `KitBrushOutline` | Border of `AccordionItem`. |
+| `KitBrushSurfaceRaised` | Background of `AccordionItem`. |
+| `KitBrushSurfaceVariant` | Background of `AccordionItem:filled`. |
+| `KitFontSizeSm` | Text size of the subtitle in `AccordionItem`. |
+| `KitRadiusMd` | Corners of `AccordionItem`. |

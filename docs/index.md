@@ -16,8 +16,8 @@ Turn those controls into application features with [Recipes](/recipes/): validat
 MVVM dialogs, loading and recovery states, custom item templates, behavior overrides, reusable
 control themes, and touch-friendly layouts.
 
-Prefer code to XAML? The [C# API](/csharp/) covers code-first setup, control class contracts,
-and useful public supporting types, starting with Button and Dialog.
+Each component page lists the members of that control. To write your UI in code, or to build controls of your own from the
+Kit's classes, use the [C# API](/csharp/).
 
 <div class="kit-api-path" role="list" aria-label="The five parts of a Kit control API">
   <div class="kit-api-path__item" role="listitem"><strong>Properties</strong><span>describe state</span></div>
@@ -27,8 +27,7 @@ and useful public supporting types, starting with Button and Dialog.
   <div class="kit-api-path__item" role="listitem"><strong>Hooks</strong><span>specialize behavior</span></div>
 </div>
 
-[Read the API design philosophy](/guide/api-design), then see [how to extend a control without
-forking it](/guide/extending-controls).
+See [How the API is organized](/guide/api-design), and [Extending controls](/guide/extending-controls).
 
 ## Every figure is a real frame
 
@@ -53,10 +52,16 @@ reloads the same build with the mobile code path forced, rather than showing you
 </kit:Card>
 ```
 
-## Desktop inspection
+## See inside your running app
 
-Inspect the running desktop app with the separate [Desktop inspector](/guide/desktop-inspector):
-control trees, live properties, DataContext state, and a change timeline.
+When a style is ignored or a button stays gray, you should not have to guess. The [Inspector](/inspector/) opens beside
+your desktop app and shows every control, what set each value, the view model behind it, and what happened when you
+clicked. It works with any Avalonia app, with or without the Kit.
+
+<Figure src="/snapshots/inspector-timeline-light.png" dark="/snapshots/inspector-timeline-dark.png"
+        alt="The Inspector after ticking a check box: the timeline shows the press, the view model changing and the button becoming enabled" />
+
+[Add it to your app](/inspector/), or read how it finds [the usual problems](/inspector/problems).
 
 ## Latest from the blog
 

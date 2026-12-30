@@ -48,7 +48,7 @@ for (const file of filesIn(docs)) {
     const rows = []
     let end = table + 2
     while (end < lines.length && isTableStart(lines[end])) rows.push(lines[end++])
-    if (rows.length < 2 || rows.some(row => row.includes('| — |'))) continue
+    if (rows.length < 2) continue
 
     const sorted = [...rows].sort((left, right) => memberName(left).localeCompare(memberName(right), undefined, { sensitivity: 'base' }))
     if (rows.some((row, rowIndex) => row !== sorted[rowIndex])) {

@@ -3,12 +3,15 @@
 Arguments raised after a sheet closes.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [SheetClosedEventArgs](/csharp/sheet-closed-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class SheetClosedEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [SheetClosedEventArgs](/csharp/sheet-closed-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,13 +25,24 @@ control.ClosedDetailed += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `SheetClosedEventArgs(SheetCloseReason)` | Arguments raised after a sheet closes. |
+
+::: details Declarations
+```csharp
+public SheetClosedEventArgs(SheetCloseReason reason);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Reason` | `SheetCloseReason` | Why the sheet closed. |
+| `Reason` | [`SheetCloseReason`](/csharp/sheet-close-reason) | Why the sheet closed. |
 
+## See also
 
-## Used by
-
-- [`Sheet.ClosedDetailed`](/csharp/sheet)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

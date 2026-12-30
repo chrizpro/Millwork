@@ -2,10 +2,16 @@
 
 ## Overview
 
-A single-select field with a label, helper and error text, two field treatments, a leading icon, a
-clear button and a loading state.
+Picks one item from a list that opens under the field. On a phone the list opens as a sheet instead.
+
+- For two to five short options, a [Segmented Control](/components/segmented-control) or
+  [Radio Buttons](/components/radio-button) show them all at once.
+- To search, to choose several, or to load results from a server, use [Autocomplete](/components/autocomplete).
+- For nested choices, use [Tree Select](/components/tree-select).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:Dropdown Label="Environment"
@@ -15,21 +21,10 @@ clear button and a loading state.
               IsClearable="True" />
 ```
 
-`Dropdown` derives from Avalonia's `ComboBox`, so item binding, selection, popup placement, keyboard
-navigation and virtualization are the framework's rather than a reimplementation. Only the template
-and the field furniture around it are new.
-
-::: tip Every example on this page is the real control
-The still images are frames rendered by the test suite from the actual controls. Press **Try it** on
-any of them and the same controls start running in place, compiled to WebAssembly — and the
-**Desktop / Tablet / Phone** switch runs that same example at real device dimensions with the touch
-code path forced. One example runs at a time, so the page stays light.
-:::
+It is an Avalonia `ComboBox`, so `ItemsSource`, `ItemTemplate`, `SelectedItem` and `DisplayMemberBinding` work as they do
+there. Typing jumps to an item that starts with those letters.
 
 ### The field
-
-`Variant` picks the treatment, `Size` the density, and `Icon` adds a leading adornment inside the
-field. `Label` and `PlaceholderText` are the two pieces of text always worth setting.
 
 <Example
   example="dropdown-field"
@@ -37,13 +32,9 @@ field. `Label` and `PlaceholderText` are the two pieces of text always worth set
   posterDark="/snapshots/dropdown-field-dark.png"
   :height="600" />
 
-The label and the helper text are deliberately not hit-testable. The base `ComboBox` opens its list
-on a press anywhere in the control, and clicking a caption should not open a list.
+`Variant` is the look of the field, `Size` its height, and `Icon` is shown at the start of it.
 
 ### Validation
-
-`ErrorText` is the switch. Setting it to a non-empty value puts the field into its error appearance
-and takes the place of `HelperText`, so you do not have to clear one to show the other.
 
 <Example
   example="dropdown-validation"
@@ -60,6 +51,9 @@ and takes the place of `HelperText`, so you do not have to clear one to show the
               SelectedItem="{Binding Environment}" />
 ```
 
+`ErrorText` takes the place of `HelperText` and gives the field its error look. Clear it and the helper text returns.
+[Validation](/validation/) can fill it in from rules.
+
 ### Clearing, loading and disabled
 
 <Example
@@ -68,23 +62,10 @@ and takes the place of `HelperText`, so you do not have to clear one to show the
   posterDark="/snapshots/dropdown-states-dark.png"
   :height="520" />
 
-`IsClearable` shows a clear button whenever something is selected. It resets `SelectedItem` and
-`SelectedIndex`, and marks the click handled so the popup does not open on the way out — which is
-the opposite of what someone pressing "clear" wants. `ClearSelection()` does the same from code.
-
-`IsLoading` swaps the chevron for a progress ring and stops the field taking input, so nobody opens
-an empty list while the items are still being fetched. It deliberately does **not** touch
-`IsEnabled` — that stays yours to control, which is why both switches are in the example above.
+- `IsClearable` adds a button that clears the selection.
+- `IsLoading` shows a spinner and keeps the list closed while your items are being fetched.
 
 ### Choosing on a phone
-
-A popup anchored under a 38px field is a fine way to choose from a list with a mouse and a hostile
-one with a thumb. The rows are small, they open under the hand that is pointing at them, and a long
-list runs off the bottom of the screen.
-
-So in a **compact** window the popup is replaced by a sheet: full-width rows sized for a finger,
-near the bottom where the thumb already is, scrolling in its own right, over a scrim that dismisses
-it.
 
 <Example
   example="dropdown-presentation"
@@ -93,12 +74,8 @@ it.
   device="phone"
   caption="This one starts on Phone. Open the list to see the sheet, then switch to Desktop and open it again." />
 
-Nothing in your markup changes. The same `Dropdown`, the same `ItemsSource`, the same
-`SelectedItem` — the presentation is chosen from the window, not from the call site.
-
-The switch is on **width alone**, not on touch. A touchscreen laptop at full width has plenty of
-room for a popup, and pushing a sheet up over a desktop window because someone tapped rather than
-clicked would be a worse answer than the one it replaced.
+In a compact window the list opens as a sheet, with rows that are easy to press. Your XAML stays the same. It depends on the
+width of the window and not on touch, so a laptop with a touch screen keeps the popup.
 
 | `Presentation` | Behavior |
 | --- | --- |
@@ -106,80 +83,50 @@ clicked would be a worse answer than the one it replaced.
 | `Popup` | Always the anchored popup. |
 | `Sheet` | Always the sheet — for a list long enough that a popup is the wrong shape. |
 
-`SheetTitle` captions the sheet, falling back to `Label` and then `PlaceholderText`. A sheet covers
-the field that explained itself, so it has to say what is being chosen.
+The sheet is titled with `SheetTitle`, or else with the `Label`.
 
-The sheet is `SelectionSheet`, a primitive in the library. It lives in the window's overlay layer
-rather than in a `Popup`, which is what lets it cover the whole window on every target including
-WebAssembly — where a popup is clipped to the application canvas.
-
-### Controlling selection behavior
-
-Sometimes every part of a dropdown is right except which items may be committed. Set
-`CanSelectItem` for a local rule; a rejected candidate returns to the last committed item without
-replacing the `SelectedItem` binding:
+### Refuse an item
 
 ```csharp
 environmentDropdown.CanSelectItem = item => ((Environment)item).IsAvailable;
 environmentDropdown.SelectionCommitted += (_, e) => Save(e.Item);
 ```
 
-For a reusable control family, derive from `Dropdown` and override `CanCommitSelection`. The
-`OnSelectionCommitted`, `OnOpened`, and `OnClosed` hooks are available when the specialization also
-needs its own lifecycle behavior. This is the same capability through two idioms: a composable
-delegate for a screen-specific rule, or an override for a stable component policy.
-
-Use `Open()` and `Close()` for imperative UI flows. They select the adaptive popup or sheet through
-the same path as user input and return whether that presentation is open. `Opened` and `Closed`
-observe either presentation.
+`CanSelectItem` is asked for every choice, and the field goes back to the last allowed item when it says no. To use the same
+rule in several places, [derive a control](/csharp/derive).
 
 ## Usage notes
 
-### Not in this version
-
-Type-ahead search and multi-select are the two obvious gaps. Both change the control's selection
-model rather than just its template, so they are deliberately left out of the first release rather
-than half-built.
-
-### Platform notes
-
-<div class="kit-platforms">
-  <div class="kit-platform">
-    <span class="kit-platform__name">Desktop</span>
-    <span>Full keyboard navigation from the base <code>ComboBox</code>: arrow keys, Home/End, type-to-select, Escape to dismiss.</span>
-  </div>
-  <div class="kit-platform">
-    <span class="kit-platform__name">Mobile</span>
-    <span>The popup is replaced by a sheet, the field stretches to the available width, and the 44px touch floor applies whatever <code>Size</code> says. See <a href="#choosing-on-a-phone">Choosing on a phone</a>.</span>
-  </div>
-</div>
+- `SelectionCommitted` is raised after a choice was accepted, with the old and the new item.
+- `Open()` and `Close()` work for the popup and the sheet.
+- Pressing the label or the helper text does not open the list.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Dropdown`](/csharp/dropdown) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `CanSelectItem` | `Func<object, bool>?` | `null` | Composable policy invoked before a candidate selection is committed. |
+| `CanSelectItem` | `Func<object, bool>?` | `null` | An optional per-instance rule that decides whether an item can be committed. |
 | `ErrorText` | `string?` | `null` | Validation message. Non-empty switches the field to its error appearance and replaces HelperText. |
 | `HelperText` | `string?` | `null` | Guidance below the field. |
-| `Icon` | `object?` | `null` | Leading adornment inside the field. |
-| `IconTemplate` | `IDataTemplate?` | `null` | Leading adornment inside the field. |
+| `Icon` | `object?` | `null` | A glyph, an image or any control at the start of the field. |
+| `IconTemplate` | `IDataTemplate?` | `null` | Template used to render `Icon`. |
 | `IsClearable` | `bool` | `false` | Shows a clear button while something is selected. |
 | `IsLoading` | `bool` | `false` | Progress ring in place of the chevron; stops taking input without touching IsEnabled. |
 | `IsReadOnly` | `bool` | `false` | Prevents user edits while allowing application bindings to update the displayed value. |
-| `ItemsSource` | `IEnumerable?` | `null` | Inherited from ComboBox, along with PlaceholderText, ItemTemplate, IsDropDownOpen and MaxDropDownHeight. |
-| `ItemTemplate` | `IDataTemplate?` | `null` | Inherited from ItemsControl. |
+| `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="kit-from kit-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `Label` | `string?` | `null` | Caption above the field. |
-| `PlaceholderText` | `string?` | `null` | Inherited from ComboBox. |
+| `PlaceholderText` | `string?` | `null` | Shown in the field while nothing is selected. <span class="kit-from kit-from--avalonia">(Inherited from [ComboBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ComboBox))</span> |
 | `Presentation` | [`DropdownPresentation`](/csharp/dropdown-presentation) | `Auto` | Auto, Popup or Sheet. Auto uses a sheet in a compact window and a popup everywhere else. |
-| `SelectedIndex` | `int` | `—` | Inherited from SelectingItemsControl. |
-| `SelectedItem` | `object?` | `—` | Inherited from ComboBox, along with PlaceholderText, ItemTemplate, IsDropDownOpen and MaxDropDownHeight. |
+| `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
+| `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `SheetTitle` | `string?` | `null` | Caption at the top of the sheet. Falls back to Label, then PlaceholderText. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium or Large. Raised to the 44px floor on touch. |
-| `Text` | `string?` | `Empty` | Inherited from ComboBox. |
+| `Text` | `string?` | `empty` | The text of the selected item. <span class="kit-from kit-from--avalonia">(Inherited from [ComboBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ComboBox))</span> |
 | `UsesSheet` | `bool` | `—` | Whether this dropdown would open a sheet rather than a popup right now. |
 | `Variant` | [`FieldVariant`](/csharp/field-variant) | `Outlined` | Outlined, filled, or flushed: a line under the text and nothing else. |
 
@@ -188,74 +135,81 @@ Component members and the commonly used inherited members are listed below. Stan
 | Method | Returns | Description |
 | --- | --- | --- |
 | `ClearSelection()` | `void` | Resets SelectedItem and SelectedIndex without replacing their bindings. |
-| `Close()` | `bool` | Opens or closes the current popup/sheet presentation and reports its resulting state. |
-| `Open()` | `bool` | Opens or closes the current popup/sheet presentation and reports its resulting state. |
+| `Close()` | `bool` | Closes the popup or compact sheet. Returns whether a presentation was open. |
+| `Open()` | `bool` | Opens the popup or compact sheet. Returns false while loading or when no presenter can open. |
 
 ### Events
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `Opened` | `EventArgs` | The popup or adaptive sheet opened or closed. |
-| `Closed` | `EventArgs` | The popup or adaptive sheet opened or closed. |
+| `Opened` | `EventArgs` | Raised when either popup or sheet presentation opens. |
+| `Closed` | `EventArgs` | Raised when either popup or sheet presentation closes. |
 | `SelectionCommitted` | [`DropdownSelectionEventArgs`](/csharp/dropdown-selection-event-args) | An allowed selection was committed; exposes the previous and current items. |
-| `SelectionChanged` | `SelectionChangedEventArgs` | Inherited from SelectingItemsControl. |
+| `SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="kit-from kit-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Dropdown`. Entries written as `Dropdown:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Dropdown:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Dropdown`. A name with a colon is a state: add it to the type, as in `kit|Dropdown:clearable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `Dropdown` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledBackground` | Disabled Background brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushDisabledOutline` | Disabled Outline brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPopupBackground` | Popup Background brush from the active theme. |
-| `KitBrushPopupBorder` | Popup Border brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitBrushSurfaceSunken` | Surface Sunken brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitDropdownClearTheme` | ControlTheme resource used by this component. |
-| `KitDropdownItemTheme` | ControlTheme resource used by this component. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `KitShadow3` | Shadow3 theme metric. |
-| `KitTouchTargetMin` | Touch Target Min theme metric. |
-| `Dropdown:clearable` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:error` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:field-filled` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:field-outlined` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:has-helper` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:has-icon` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:has-label` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:has-value` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:loading` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:pointer` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:sheet` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:small` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:touch` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:width-compact` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:width-expanded` | State selector maintained by the control; use it in styles to customize that state. |
-| `Dropdown:width-medium` | State selector maintained by the control; use it in styles to customize that state. |
+| `KitDropdownClearTheme` | The clear button. |
+| `KitDropdownItemTheme` | A row in the list. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:clearable` | `IsClearable` is true and there is something to clear. |
+| `:error` | `ErrorText` is set. |
+| `:field-filled`, `:field-flushed`, `:field-outlined` | `Variant` has this value. |
+| `:has-helper` | `HelperText` or `ErrorText` is set. |
+| `:has-icon` | `Icon` is set. |
+| `:has-label` | `Label` is set. |
+| `:has-value` | Something is selected. |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:loading` | `IsLoading` is true. |
+| `:pointer` | The last input was a mouse or a pen. |
+| `:sheet` | `Presentation` has this value. |
+| `:touch` | The last input was a finger. |
+| `:width-compact` | The window is 600 wide or less. |
+| `:width-expanded` | The window is wider than 1024. |
+| `:width-medium` | The window is between 600 and 1024 wide. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Border of the field in `:error`. |
+| `KitBrushDangerText` | Text of the helper in `:error`; text of the label in `:error`. |
+| `KitBrushDisabledBackground` | Background of the field in `:disabled`. |
+| `KitBrushDisabledForeground` | Text of the selection box in `:disabled`; text of the placeholder in `:disabled`. |
+| `KitBrushDisabledOutline` | Border of the field in `:disabled`. |
+| `KitBrushFocusRing` | Border of the focus ring in `:focus-visible`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | Text of the label; line of the chevron. |
+| `KitBrushForegroundSubtle` | Text of the placeholder; text of the helper; border of the field in `:pointer:field-flushed:pointerover`. |
+| `KitBrushOutline` | Border. |
+| `KitBrushOutlineStrong` | Border of the field in `:pointer:field-outlined:pointerover`; border in `:field-flushed`. |
+| `KitBrushPopupBackground` | Background of the frame. |
+| `KitBrushPopupBorder` | Border of the frame. |
+| `KitBrushPrimary` | Border of the field in `:dropdownopen`. |
+| `KitBrushSurfaceRaised` | Background. |
+| `KitBrushSurfaceSunken` | Background of the field in `:pointer:field-filled:pointerover`. |
+| `KitBrushSurfaceVariant` | Background in `:field-filled`. |
+| `KitBorderThin` | Border thickness. |
+| `KitControlHeightLg` | Minimum height in `:large`. |
+| `KitControlHeightMd` | Minimum height. |
+| `KitControlHeightSm` | Minimum height in `:small`. |
+| `KitFontSizeLg` | Text size in `:large`. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size of the label; text size of the helper; text size in `:small`. |
+| `KitRadiusLg` | Corners in `:large`. |
+| `KitRadiusMd` | Corners; corners of the frame. |
+| `KitRadiusSm` | Corners in `:small`. |
+| `KitShadow3` | Shadow of the frame. |
+| `KitTouchTargetMin` | Minimum height in `:touch`. |

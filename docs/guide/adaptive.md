@@ -90,13 +90,19 @@ part of it.
 
 Setting the property to `null` returns that value to being measured.
 
-## What adapts today
+## What adapts
 
-| Control | Compact | Touch |
+| Control | In a compact window | With touch |
 | --- | --- | --- |
-| `Button` | Roomier padding, since vertical space is what a single column has | 44px floor; hover styles off |
-| `Card` | `KitCardPaddingCompact` and a smaller radius | Border carries the interactive affordance hover can't |
-| `Dropdown` | Stretches to the available width; opens a [Sheet](/components/dropdown#choosing-on-a-phone) instead of a popup | 44px floor; hover styles off |
+| `Button` | Roomier padding | At least 44px tall; no hover style |
+| `Card` | Less padding and a smaller radius | A card that can be pressed shows its border, since it cannot show hover |
+| `CheckBox`, `RadioButton`, `Chip` | | At least 44px tall |
+| `ColorField` | Opens in a sheet | |
+| `DataGrid` | | Rows at least 44px tall; no hover style |
+| `Dropdown` | Fills the width and opens in a [sheet](/components/dropdown#choosing-on-a-phone) | At least 44px tall; no hover style |
+| `ListItem` | | A dense row is at least 44px tall |
+| `RichTextEditor` | | Toolbar buttons of 44px |
+| `Slider` | | A larger thumb and a 44px track to grab |
 
 ## Building your own on top
 

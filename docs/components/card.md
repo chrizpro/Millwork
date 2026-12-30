@@ -2,11 +2,14 @@
 
 ## Overview
 
-A surface that groups related content. Header, media, body, expandable region, footer and action
-slots; three surface treatments with an elevation ramp; and click, selection, loading, busy and
-empty states.
+A surface that groups related content. It has places for a header, media, a body, a footer and actions, and all are optional.
+It can also be pressed, selected or expanded, and show that it is loading or empty.
+
+For many cards that load from a server, put them in a [Data View](/components/data-view).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:Card Title="Quarterly report" Subtitle="Updated 2 minutes ago">
@@ -14,17 +17,7 @@ empty states.
 </kit:Card>
 ```
 
-Every slot is optional and the layout closes up around whatever is left, so the same control covers
-a plain padded surface at one end and a media-and-actions tile at the other.
-
-::: tip Every example on this page is the real control
-The still images are frames rendered by the test suite from the actual controls. Press **Try it** on
-any of them and the same controls start running in place, compiled to WebAssembly — and the
-**Desktop / Tablet / Phone** switch runs that same example at real device dimensions with the touch
-code path forced. One example runs at a time, so the page stays light.
-:::
-
-### Surfaces
+### Surface
 
 <Example
   example="card-surfaces"
@@ -38,15 +31,9 @@ code path forced. One example runs at a time, so the page stays light.
 | `Outlined` | Flat surface with a hairline border and no shadow. |
 | `Filled` | Tinted surface with neither border nor shadow. |
 
-In dark mode the raised surface is *lighter* than the page rather than relying on the shadow, which
-is nearly invisible against a near-black background. Switch the site to dark and watch what the
-elevation ramp actually moves.
+In the dark theme a raised card is lighter than the page, because a shadow is hard to see on a dark background.
 
-### Structure
-
-`Title`, `Subtitle` and `Icon` are shorthand for the header; set `Header` instead when you need
-arbitrary content there. `Footer` sits below the body under a divider, and `Actions` is the strip at
-the bottom.
+### Header, footer and actions
 
 <Example
   example="card-structure"
@@ -72,14 +59,10 @@ the bottom.
 </kit:Card>
 ```
 
-`ActionsAlignment` moves the strip: `Start`, `Center`, `End` (the default, matching platform dialog
-convention) or `Stretch`.
+`Title`, `Subtitle` and `Icon` fill the header. Set `Header` instead for content of your own. `ActionsAlignment` places the
+actions at the `Start`, `Center` or `End`, or stretches them.
 
 ### Media
-
-Media bleeds to the card's edges rather than sitting inside the padding, and docks on any side.
-`MediaSize` sets the height for `Top` and `Bottom`, and the width for `Left` and `Right`; leave it
-unset to let the media size itself.
 
 <Example
   example="card-media"
@@ -97,12 +80,10 @@ unset to let the media size itself.
 </kit:Card>
 ```
 
-### Interaction
+Media reaches the edges of the card. `MediaPlacement` puts it on any side. `MediaSize` is its height at the top or bottom, and
+its width at the left or right.
 
-`IsClickable` makes the whole surface activatable: it becomes a tab stop, responds to Enter and
-Space, raises `Click` and runs `Command`. `IsSelectable` makes activation toggle `IsSelected`, which
-draws a selection ring. The two combine. A card that is neither is not a tab stop and shows no
-interactive affordance, which is the default.
+### Press or select
 
 <Example
   example="card-interaction"
@@ -111,13 +92,6 @@ interactive affordance, which is the default.
   :height="560"
   caption="Run it, press the card, then turn the action strip on and press Open instead — the count does not move." />
 
-Two details usually go wrong, and the example above demonstrates both rather than asserting them:
-
-- A press that lands on a `Button`, `TextBox`, `ComboBox` or slider **inside** the card does not
-  also activate the card. Buttons in your action strip behave normally.
-- On a card that is both clickable and expandable, the chevron toggles expansion **without** running
-  the card's command.
-
 ```xml
 <kit:Card Title="Deployment"
           IsClickable="True"
@@ -125,10 +99,13 @@ Two details usually go wrong, and the example above demonstrates both rather tha
           CommandParameter="{Binding Deployment}" />
 ```
 
-### Expanding
+- `IsClickable` makes the whole card work like a button: it can be focused, responds to <kbd>Enter</kbd> and
+  <kbd>Space</kbd>, raises `Click` and runs `Command`.
+- `IsSelectable` switches `IsSelected` with each press and draws a ring around the card.
 
-`IsExpandable` puts a chevron in the header that reveals `ExpandedContent` over
-`KitDurationNormal`. `IsExpanded` binds two-way and raises `Expanded` and `Collapsed`.
+You can use both. A button or field inside the card works on its own, and pressing it does not press the card.
+
+### Expand
 
 <Example
   example="card-expanding"
@@ -137,27 +114,16 @@ Two details usually go wrong, and the example above demonstrates both rather tha
   :height="500"
   caption="The transition is real — the still frames above are only its two ends." />
 
-The region is measured and animated to its content height, then released back to auto so it keeps
-tracking content that changes size afterwards.
+`IsExpandable` adds an arrow to the header that shows and hides `ExpandedContent`. `IsExpanded` binds two-way. On a card that
+can also be pressed, the arrow only expands.
 
 ### Loading, busy and empty
-
-These three look similar and mean different things.
 
 <Example
   example="card-states"
   poster="/snapshots/card-states-section-light.png"
   posterDark="/snapshots/card-states-section-dark.png"
   :height="520" />
-
-**`IsLoading`** is for a first load, when there is nothing worth showing yet. The card replaces its
-slots with a skeleton shaped like them, so it does not visibly jump when the content arrives.
-
-**`IsBusy`** is for a refresh, when the stale content is still useful. It stays on screen behind a
-scrim with a progress ring, and activation is blocked while it is set.
-
-**`EmptyContent`** shows when `Content` is null and the card is not loading — the place for "no
-results" and a way out of it.
 
 ```xml
 <kit:Card Title="Results" IsLoading="{Binding IsFirstLoad}" IsBusy="{Binding IsRefreshing}">
@@ -170,12 +136,13 @@ results" and a way out of it.
 </kit:Card>
 ```
 
-The same interaction path is available from code: `Activate()` mirrors pointer/keyboard
-activation, while `Expand()`, `Collapse()`, and `ToggleExpansion()` preserve bindings and honor the
-cancelable `Expanding` / `Collapsing` lifecycle. Derived card families can override the matching
-protected hooks.
+| Property | Use it | Shows |
+| --- | --- | --- |
+| `IsLoading` | The first time, when there is nothing to show yet | A skeleton in the shape of the card |
+| `IsBusy` | For a refresh, when the old content is still useful | The content behind a veil, with a spinner |
+| `EmptyContent` | When there is no content | What you put there, such as *No results* |
 
-### Size
+### Padding
 
 <Figure src="/snapshots/fig-card-sizes-light.png" dark="/snapshots/fig-card-sizes-dark.png" alt="Three cards with small, medium and large inner padding" />
 
@@ -183,26 +150,18 @@ protected hooks.
 <kit:Card Size="Large" Title="Plan">...</kit:Card>
 ```
 
-`Size` sets the room inside the card: 12 pixels for `Small`, the standard padding for `Medium`, and 28 pixels for `Large`.
+`Size` sets the room inside the card: 12 pixels for `Small` and 28 for `Large`. In a compact window a card has less padding
+by itself.
 
 ## Usage notes
 
-### Platform notes
-
-<div class="kit-platforms">
-  <div class="kit-platform">
-    <span class="kit-platform__name">Desktop</span>
-    <span>A clickable elevated card lifts a shadow step on hover and settles on press. The focus ring and selection ring are drawn outside the surface so they read on every variant.</span>
-  </div>
-  <div class="kit-platform">
-    <span class="kit-platform__name">Mobile</span>
-    <span>The hover lift does not exist on touch, so a clickable card picks up a border instead — the affordance has to survive the loss of hover, not merely degrade. In a compact window the padding drops to <code>KitCardPaddingCompact</code> and the radius to <code>KitRadiusMd</code>. Switch any example above to <strong>Phone</strong> to see it. See <a href="/guide/adaptive">the adaptive axis</a>.</span>
-  </div>
-</div>
+- With touch, a card that can be pressed gets a border, because it cannot show a hover effect.
+- `Activate()`, `Expand()` and `Collapse()` do from code what a person does. `Expanding` and `Collapsing` can be canceled.
+- Do not make a card pressable if its only job is to hold a button.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Card`](/csharp/card) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -210,34 +169,34 @@ Component members and the commonly used inherited members are listed below. Stan
 | --- | --- | --- | --- |
 | `Actions` | `object?` | `null` | The action strip. |
 | `ActionsAlignment` | [`CardActionsAlignment`](/csharp/card-actions-alignment) | `End` | Start, Center, End or Stretch. |
-| `BusyContent` | `object?` | `null` | Scrim and progress ring over live content; blocks activation. |
-| `Command` | `ICommand?` | `null` | Run on activation when IsClickable is set. |
-| `CommandParameter` | `object?` | `null` | Run on activation when IsClickable is set. |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
+| `BusyContent` | `object?` | `null` | Optional message shown beside the progress ring while `IsBusy` is set. |
+| `Command` | `ICommand?` | `null` | Command run when a clickable card is activated. |
+| `CommandParameter` | `object?` | `null` | Parameter passed to `Command`. |
+| `Content` | `object?` | `null` | The body of the card. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Elevation` | `int` | `1` | Shadow depth 0-4, clamped. Elevated variant only. |
 | `EmptyContent` | `object?` | `null` | Shown when Content is null and the card is not loading. |
 | `ExpandedContent` | `object?` | `null` | Content revealed when expanded. |
 | `ExpandedContentTemplate` | `IDataTemplate?` | `null` | Template used to render ExpandedContent. |
-| `Footer` | `object?` | `null` | Content below the body, under a divider. |
-| `FooterTemplate` | `IDataTemplate?` | `null` | Content below the body, under a divider. |
-| `Header` | `object?` | `null` | Arbitrary header content, replacing the title and subtitle shorthand. |
-| `HeaderTemplate` | `IDataTemplate?` | `null` | Arbitrary header content, replacing the title and subtitle shorthand. |
-| `Icon` | `object?` | `null` | Leading header adornment. |
-| `IconTemplate` | `IDataTemplate?` | `null` | Leading header adornment. |
-| `IsBusy` | `bool` | `false` | Scrim and progress ring over live content; blocks activation. |
+| `Footer` | `object?` | `null` | Content below the body, separated by a divider. |
+| `FooterTemplate` | `IDataTemplate?` | `null` | Template used to render `Footer`. |
+| `Header` | `object?` | `null` | Arbitrary header content. Takes the place of `Title`, `Subtitle` and `Icon` when set, for cases the shorthand does not cover. |
+| `HeaderTemplate` | `IDataTemplate?` | `null` | Template used to render `Header`. |
+| `Icon` | `object?` | `null` | A glyph, an image or any control at the start of the header. |
+| `IconTemplate` | `IDataTemplate?` | `null` | Template used to render `Icon`. |
+| `IsBusy` | `bool` | `false` | Dims the card and puts a progress ring over it while leaving the content in place. Use this for a refresh, where the stale content is still worth showing. Interaction is blocked while it is set. |
 | `IsClickable` | `bool` | `false` | Makes the surface activatable and a tab stop; raises Click and runs Command. |
 | `IsExpandable` | `bool` | `false` | Adds a chevron to the header. |
 | `IsExpanded` | `bool` | `false` | Whether the expandable region is open. Binds two-way; raises Expanded and Collapsed. |
 | `IsLoading` | `bool` | `false` | Replaces the slots with a skeleton shaped like them. |
 | `IsSelectable` | `bool` | `false` | Activation toggles IsSelected. |
 | `IsSelected` | `bool` | `false` | Draws a selection ring. Binds two-way. |
-| `Media` | `object?` | `null` | Edge-to-edge media slot. |
+| `Media` | `object?` | `null` | Media content - typically an `Image`. Bleeds to the card edges rather than sitting inside the padding. |
 | `MediaPlacement` | [`CardMediaPlacement`](/csharp/card-media-placement) | `Top` | Top, Left, Right or Bottom. |
 | `MediaSize` | `double` | `NaN` | Height for top/bottom media, width for left/right. Unset lets the media size itself. |
-| `MediaTemplate` | `IDataTemplate?` | `null` | Edge-to-edge media slot. |
+| `MediaTemplate` | `IDataTemplate?` | `null` | Template used to render `Media`. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | The padding inside the card. |
-| `Subtitle` | `string?` | `null` | Header shorthand. Ignored when Header is set. |
-| `Title` | `string?` | `null` | Header shorthand. Ignored when Header is set. |
+| `Subtitle` | `string?` | `null` | Secondary header line, rendered muted beneath the title. |
+| `Title` | `string?` | `null` | Primary header line. |
 | `Variant` | [`CardVariant`](/csharp/card-variant) | `Elevated` | Elevated, Outlined or Filled. |
 
 ### Methods
@@ -245,8 +204,8 @@ Component members and the commonly used inherited members are listed below. Stan
 | Method | Returns | Description |
 | --- | --- | --- |
 | `Activate()` | `bool` | Runs selection, Click, and Command exactly as user activation would. |
-| `Collapse()` | `bool` | Requests an expansion transition and reports whether it committed. |
-| `Expand()` | `bool` | Requests an expansion transition and reports whether it committed. |
+| `Collapse()` | `bool` | Closes the expandable region. |
+| `Expand()` | `bool` | Opens the expandable region. |
 | `ToggleExpansion()` | `bool` | Opens or closes the expandable region. |
 
 ### Events
@@ -254,75 +213,77 @@ Component members and the commonly used inherited members are listed below. Stan
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `Click` | `RoutedEventArgs` | A clickable card was activated. |
-| `Expanded` | `RoutedEventArgs` | The expandable state changed. |
-| `Collapsed` | `RoutedEventArgs` | The expandable state changed. |
-| `Expanding` | `CancelEventArgs` | Cancelable events before the expandable state changes. |
-| `Collapsing` | `CancelEventArgs` | Cancelable events before the expandable state changes. |
+| `Expanded` | `RoutedEventArgs` | Raised after the expandable region has been opened. |
+| `Collapsed` | `RoutedEventArgs` | Raised after the expandable region has been closed. |
+| `Expanding` | `CancelEventArgs` | Raised before the expandable region opens. Set Cancel to reject the transition. |
+| `Collapsing` | `CancelEventArgs` | Raised before the expandable region closes. Set Cancel to reject the transition. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Card`. Entries written as `Card:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Card:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Card`. A name with a colon is a state: add it to the type, as in `kit|Card:busy`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `Card` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushForegroundSubtle` | Foreground Subtle brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushScrim` | Scrim brush from the active theme. |
-| `KitBrushSelectionRing` | Selection Ring brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitBrushSurfaceSunken` | Surface Sunken brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitCardChevronTheme` | ControlTheme resource used by this component. |
-| `KitCardPadding` | Card Padding theme metric. |
-| `KitCardPaddingCompact` | Card Padding Compact theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusPill` | Radius Pill theme metric. |
-| `KitShadow0` | Shadow0 theme metric. |
-| `KitShadow1` | Shadow1 theme metric. |
-| `KitShadow2` | Shadow2 theme metric. |
-| `KitShadow3` | Shadow3 theme metric. |
-| `KitShadow4` | Shadow4 theme metric. |
-| `Card:busy` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:clickable` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:elev-0` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:elev-1` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:elev-2` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:elev-3` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:elev-4` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:elevated` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:empty` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:expandable` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:expanded` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:filled` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:has-actions` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:has-footer` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:has-header` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:has-icon` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:has-media` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:loading` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:media-bottom` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:media-left` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:media-right` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:media-top` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:outlined` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:pointer` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:selectable` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:selected` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:touch` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:width-compact` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:width-expanded` | State selector maintained by the control; use it in styles to customize that state. |
-| `Card:width-medium` | State selector maintained by the control; use it in styles to customize that state. |
+| `KitCardChevronTheme` | The expand button in the header. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:busy` | `IsBusy` is true. |
+| `:clickable` | `IsClickable` is true. |
+| `:elev-0`, `:elev-1`, `:elev-2`, `:elev-3`, `:elev-4` | `Elevation` has this value. |
+| `:elevated`, `:filled`, `:outlined` | `Variant` has this value. |
+| `:empty` | There is no content and it is not loading. |
+| `:expandable` | `IsExpandable` is true. |
+| `:expanded` | `IsExpanded` is true. |
+| `:has-actions` | `Actions` is set. |
+| `:has-footer` | `Footer` is set. |
+| `:has-header` | `Header`, `Title`, `Subtitle` or `Icon` is set. |
+| `:has-icon` | `Icon` is set. |
+| `:has-media` | `Media` is set. |
+| `:large`, `:small` | `Size` has this value. |
+| `:loading` | `IsLoading` is true. |
+| `:media-bottom`, `:media-left`, `:media-right`, `:media-top` | `MediaPlacement` has this value. |
+| `:pointer` | The last input was a mouse or a pen. |
+| `:selectable` | `IsSelectable` is true. |
+| `:selected` | `IsSelected` is true. |
+| `:touch` | The last input was a finger. |
+| `:width-compact` | The window is 600 wide or less. |
+| `:width-expanded` | The window is wider than 1024. |
+| `:width-medium` | The window is between 600 and 1024 wide. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of the ring in `:focus-visible`. |
+| `KitBrushForeground` | Text; text of the title. |
+| `KitBrushForegroundMuted` | Text of the subtitle; text of the busy content. |
+| `KitBrushForegroundSubtle` | Text of the empty in `:empty`. |
+| `KitBrushOutline` | Background of the frame; border in `:outlined`, `:touch:clickable`. |
+| `KitBrushOutlineStrong` | Border in `:pointer:outlined:clickable:pointerover`. |
+| `KitBrushPrimarySubtle` | Background in `:selected`. |
+| `KitBrushScrim` | Background of the busy overlay. |
+| `KitBrushSelectionRing` | Border of the ring in `:selected`. |
+| `KitBrushSurfaceRaised` | Background; background of the frame. |
+| `KitBrushSurfaceSunken` | Background in `:pointer:clickable:pointerover`, `:pointer:selectable:pointerover`. |
+| `KitBrushSurfaceVariant` | Background in `:filled`. |
+| `KitBorderThin` | Border thickness. |
+| `KitCardPadding` | Padding. |
+| `KitCardPaddingCompact` | Padding in `:width-compact`. |
+| `KitFontSizeLg` | Text size of the title. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size of the subtitle. |
+| `KitRadiusLg` | Corners. |
+| `KitRadiusMd` | Corners in `:width-compact`. |
+| `KitRadiusPill` | Corners of the frame. |
+| `KitShadow0` | Shadow in `:elev-0`, `:outlined`, `:filled`. |
+| `KitShadow1` | Shadow in `:elev-1`, `:elevated:clickable:pressed`. |
+| `KitShadow2` | Shadow of the frame; shadow in `:elev-2`. |
+| `KitShadow3` | Shadow in `:elev-3`, `:pointer:elevated:clickable:pointerover`. |
+| `KitShadow4` | Shadow in `:elev-4`. |

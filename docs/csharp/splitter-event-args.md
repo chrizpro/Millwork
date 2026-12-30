@@ -3,12 +3,15 @@
 Carries where the divider of a `Splitter` came to rest.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [SplitterEventArgs](/csharp/splitter-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class SplitterEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [SplitterEventArgs](/csharp/splitter-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,6 +25,18 @@ control.ResizeCompleted += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `SplitterEventArgs(double, bool)` | Carries where the divider of a `Splitter` came to rest. |
+
+::: details Declarations
+```csharp
+public SplitterEventArgs(double firstSize, bool isFirstCollapsed);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
@@ -29,7 +44,6 @@ control.ResizeCompleted += (sender, e) =>
 | `FirstSize` | `double` | The size of the first pane, in pixels. Zero when collapsed. |
 | `IsFirstCollapsed` | `bool` | Whether the first pane is collapsed. |
 
+## See also
 
-## Used by
-
-- [`Splitter.ResizeCompleted`](/csharp/splitter)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

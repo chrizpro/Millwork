@@ -57,7 +57,7 @@ leave the legend on unless the bar sits beside text that names them. For one val
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`MeterGroup`](/csharp/meter-group) and [`MeterItem`](/csharp/meter-item) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -74,7 +74,7 @@ Component members and the commonly used inherited members are listed below. Stan
 | `ShowValues` | `bool` | `true` | Shows each value next to its label in the legend. |
 | `Thickness` | `double` | `10` | How thick the bar is, in pixels. |
 | `Total` | `double` | `—` | The total of all item values. Negative values count as zero. Read-only. |
-| `ValueFormat` | `string` | `0.##` | Standard .NET numeric format for the values in the legend. |
+| `ValueFormat` | `string` | `"0.##"` | Standard .NET numeric format for the values in the legend. |
 | `ValueSuffix` | `string?` | `null` | Text after each value, such as " GB" or "%". |
 
 ### Methods
@@ -93,13 +93,32 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|MeterGroup`. Entries written as `MeterGroup:state` are selector forms: append the pseudo-class to the type selector, such as `kit|MeterGroup:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|MeterGroup`. A name with a colon is a state: add it to the type, as in `kit|MeterGroup:vertical`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `MeterGroup` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
 | `KitBrushSurfaceVariant` | The empty part of the bar. |
 | `KitBrushPrimary`, `KitBrushSuccess`, `KitBrushWarning`, `KitBrushDanger`, `KitBrushInfo` | The default segment colors, in that order. |
 | `KitBrushForegroundMuted` | The values in the legend. |
-| `MeterGroup:vertical` | State selector maintained by the control; use it in styles to customize a vertical bar. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:vertical` | `Orientation` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | The fourth item. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundMuted` | The values in the legend. |
+| `KitBrushInfo` | The fifth item. |
+| `KitBrushPrimary` | The first item, unless it has a `Brush`. |
+| `KitBrushSuccess` | The second item. |
+| `KitBrushSurfaceVariant` | The empty part of the bar. |
+| `KitBrushWarning` | The third item. |
+| `KitFontSizeMd` | Text size. |

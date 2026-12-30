@@ -2,10 +2,14 @@
 
 ## Overview
 
-`SwipeActionRow` reveals contextual actions with a horizontal drag. `RevealSide` is two-way, so a
-view model can open or close either edge as well.
+A row that people drag sideways to reveal actions behind it, such as Archive and Delete in a list of messages.
+
+People cannot see that a row can be swiped, so offer the same actions somewhere else too, such as in a
+[Context Menu](/components/context-menu).
 
 ## Examples
+
+### Basic use
 
 <Example example="swipe-action-row" poster="/snapshots/fig-swipe-action-row-light.png" posterDark="/snapshots/fig-swipe-action-row-dark.png" :height="560" phoneOnly />
 
@@ -13,13 +17,7 @@ view model can open or close either edge as well.
 <kit:SwipeActionRow RevealSide="Trailing" TrailingActions="Delete">Message preview</kit:SwipeActionRow>
 ```
 
-Use `RevealLeading()`, `RevealTrailing()`, or `CloseActions()` from code. `CanRevealSide` can reject
-an edge—for example, suppressing Delete for a protected row—and `RevealChanged` plus
-`OnRevealChanged` expose the committed state.
-
-The figure shows a row at rest and with each edge revealed. Leading actions are for the gentle
-action (mark as read, pin); trailing actions for the destructive one, so that the direction that is
-easiest to swipe by accident is the one that asks before it deletes.
+### Actions on both sides
 
 ```xml
 <kit:SwipeActionRow RevealSide="{Binding RevealSide}">
@@ -33,16 +31,28 @@ easiest to swipe by accident is the one that asks before it deletes.
 </kit:SwipeActionRow>
 ```
 
+`LeadingActions` appear when people drag to the right, and `TrailingActions` when they drag to the left. Put a harmless action,
+such as Mark as read, on the leading side, and Delete on the trailing side, where people expect it.
+
+`RevealSide` binds two-way, so your view model can open a side, or close the row again after an action.
+
+## Usage notes
+
+- **To protect a row**, for example one that cannot be deleted, set `CanRevealSide`.
+- **From code**, use `RevealLeading()`, `RevealTrailing()` and `CloseActions()`.
+- Opening one row does not close another. To allow one at a time, keep the open item in your view model and handle
+  `RevealChanged`.
+
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`SwipeActionRow`](/csharp/swipe-action-row) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `CanRevealSide` | `Func<`[`SwipeRevealSide`](/csharp/swipe-reveal-side)`, bool>?` | `null` | Optional policy consulted before an action region is revealed or closed. |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
+| `Content` | `object?` | `null` | The row itself, which slides aside to show the actions. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `LeadingActions` | `object?` | `null` | Content revealed at the leading edge of the row. |
 | `RevealSide` | [`SwipeRevealSide`](/csharp/swipe-reveal-side) | `None` | Two-way state: None, Leading, or Trailing. |
 | `TrailingActions` | `object?` | `null` | Content revealed at the trailing edge of the row. |
@@ -66,14 +76,20 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|SwipeActionRow`. Entries written as `SwipeActionRow:state` are selector forms: append the pseudo-class to the type selector, such as `kit|SwipeActionRow:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|SwipeActionRow`. A name with a colon is a state: add it to the type, as in `kit|SwipeActionRow:leading`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `SwipeActionRow` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDangerSubtle` | Danger Subtle brush from the active theme. |
-| `KitBrushSuccessSubtle` | Success Subtle brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `SwipeActionRow:leading` | State selector maintained by the control; use it in styles to customize that state. |
-| `SwipeActionRow:trailing` | State selector maintained by the control; use it in styles to customize that state. |
+| `:leading`, `:trailing` | `RevealSide` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDangerSubtle` | Background of the trailing. |
+| `KitBrushSuccessSubtle` | Background of the leading. |
+| `KitBrushSurfaceRaised` | Background. |

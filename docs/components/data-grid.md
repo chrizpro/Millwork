@@ -2,11 +2,15 @@
 
 ## Overview
 
-A table with sorting, filtering, paging, selection, pinned/hidden columns, grouped headers and rows,
-expandable row details, draft cell editors, aggregation, and summary rows. Headers stay fixed during
-vertical scrolling. Cell, header, group, and summary templates compose other controls into it.
+A table for rows with the same columns. People can sort, search, filter, page, select and edit, and you can group rows and add
+totals.
+
+For one line of text per row, use a [List](/components/list). For cards or tiles, use a [Data View](/components/data-view). For
+rows that contain rows, use a [Tree Grid](/components/tree-grid).
 
 ## Examples
+
+### Basic use
 
 ```xml
 <kit:DataGrid ItemsSource="{Binding Orders}"
@@ -21,24 +25,16 @@ vertical scrolling. Cell, header, group, and summary templates compose other con
 </kit:DataGrid>
 ```
 
-The rows are a `ListBox`, so selection, keyboard navigation and virtualization are the framework's
-rather than a reimplementation. What is new is everything a list does not have: the columns, the
-header, and the view — filter, then sort, then page — that sits between your collection and the rows.
+Add a `DataGridColumn` for each column. `Binding` says which property it shows, and `Format` how to write it. You do not need
+`x:DataType` on a column, because the grid takes the type from `ItemsSource`.
 
-It is not a wrapper around `Avalonia.Controls.DataGrid`. That control ships in its own package, and
-this library references only the core `Avalonia` package so that one assembly loads on every target.
+`Size` is how tall the rows are, `IsStriped` tints every other row, and `GridLines` draws no lines, a line under each row, or
+lines on all sides.
 
-::: tip Every example on this page is the real control
-The still images are frames rendered by the test suite from the actual controls. Press **Try it** on
-any of them and the same grid starts running in place, compiled to WebAssembly.
-:::
+Rows are created as they scroll into view, so a long list stays fast. For that, the grid needs a limited height. Put it in a
+`Grid` or `DockPanel`, or set `Height`. In a `StackPanel` or `ScrollViewer` it grows to show every row.
 
 ### Sorting and search
-
-Press a header to sort by it: ascending, then descending, then back to the order of the source. Hold
-Ctrl (Command on macOS) while pressing another header to append it to the ordered sort. Text is
-compared ignoring case, everything else by its natural order, and rows that compare equal keep the
-order they arrived in.
 
 <Example
   example="data-grid-basics"
@@ -47,18 +43,18 @@ order they arrived in.
   :height="620"
   caption="Sorted by Total, descending. Type in the search field to filter across every column." />
 
-`FilterText` is the quick search. A row is kept when **every** whitespace-separated term appears in
-the text of **at least one** column, so `oslo paid` finds rows that are both. It searches what the
-cell shows — a date column formatted `d MMM yyyy` matches `mar`, not `03`.
+Pressing a header sorts by it, pressing again turns the order around, and a third press removes the sort. Holding
+<kbd>Ctrl</kbd> (Command on macOS) adds a second column to the sort. Set `CanUserMultiSort="False"` to allow only one.
 
 ```xml
 <kit:SearchBar Text="{Binding Search, Mode=TwoWay}" />
 <kit:DataGrid ItemsSource="{Binding Orders}" FilterText="{Binding Search}" />
 ```
 
-`Filter` is a predicate for anything a text box cannot express, and the two compose: the predicate
-runs first. Sorting from code is `Sort(column, direction)` and `ClearSort()`. Pass `append: true` to
-add a secondary sort, or replace the full ordered set with `ApplySorts()`.
+`FilterText` is a quick search. A row stays when each word is found in at least one of its columns, so `oslo paid` finds rows
+with both. It searches the text that people see: a date shown as `3 Mar 2026` is found with `mar`, not with `03`.
+
+In code, `Filter` takes any condition, and `Sort()` sorts:
 
 ```csharp
 grid.Filter = item => ((Order)item).Total > 1000;
@@ -66,17 +62,7 @@ grid.Sort(grid.Columns[3], DataGridSortDirection.Descending);
 grid.Sort(grid.Columns[1], DataGridSortDirection.Ascending, append: true);
 ```
 
-`SortDescriptions` exposes the active descriptors in priority order and `SortChanged` observes
-changes. Set `CanUserMultiSort="False"` to make modifier-click replace the current sort while
-leaving programmatic multi-sort available.
-
-`Size` sets the row density, `IsStriped` tints every other row, and `GridLines` chooses between no
-separators, a rule under each row, or a full lattice.
-
 ### Columns
-
-A column is not a control. It describes cells and the grid builds them, which is why a column has no
-`DataContext` of its own.
 
 <Example
   example="data-grid-columns"
@@ -85,18 +71,10 @@ A column is not a control. It describes cells and the grid builds them, which is
   :height="620"
   caption="Drag the edge of a header to resize. Status uses a cell template and is not resizable." />
 
-**Where the value comes from.** `Binding` in XAML, or `ValueSelector` in code. Inside a `DataGrid`
-the binding is compiled against the item type of `ItemsSource`, so there is no `x:DataType` to repeat
-on every column and nothing reflects over your rows at runtime — which matters on a trimmed
-WebAssembly build.
+**Width.** A column with a `Width` keeps it. The others share the rest of the room by their `Flex`, between `MinWidth` and
+`MaxWidth`. People can drag the edge of a header to change a width. When the columns do not fit, the grid scrolls sideways.
 
-```csharp
-new DataGridColumn { Header = "Total", ValueSelector = item => ((Order)item).Total, Format = "C2" }
-```
-
-**How it is shown.** `Format` takes either a format specifier (`C2`, `N0`, `d MMM yyyy`) or a whole
-composite string (`{0:N0} units`). `Alignment` moves the header and the cells together; numbers read
-best on the right. For anything that is not text, give the column a `CellTemplate`:
+**Content.** For anything other than text, set a `CellTemplate`:
 
 ```xml
 <kit:DataGridColumn Header="Status" Binding="{Binding Status}" Width="108">
@@ -108,18 +86,15 @@ best on the right. For anything that is not text, give the column a `CellTemplat
 </kit:DataGridColumn>
 ```
 
-The `Binding` is still worth setting on a templated column. The template decides what the cell looks
-like; the binding is what sorting compares and quick search reads.
+Keep the `Binding` on such a column. Sorting and search use it.
 
-**How wide it is.** A column with a `Width` is that wide. The rest share what is left by `Flex`, each
-inside its own `MinWidth` and `MaxWidth` — a column pinned at its limit gives the room back to the
-others. Dragging a header's edge sets `Width`, so a resized column stops flexing. When the columns
-cannot fit, the grid scrolls sideways with the header moving in step.
+**Columns in code.** Use `ValueSelector` in place of a binding:
+
+```csharp
+new DataGridColumn { Header = "Total", ValueSelector = item => ((Order)item).Total, Format = "C2" }
+```
 
 ### Selection
-
-`SelectedItem` binds two-way. `SelectedItems` holds every selected row, and `SelectionChanged` is
-raised when either moves.
 
 <Example
   example="data-grid-selection"
@@ -128,6 +103,8 @@ raised when either moves.
   :height="620"
   caption="Double-click a row, or select one and press Enter, to raise RowActivated." />
 
+`SelectedItem` binds two-way, and `SelectedItems` has all selected rows.
+
 | `SelectionMode` | Behavior |
 | --- | --- |
 | `None` | Rows cannot be selected. |
@@ -135,17 +112,26 @@ raised when either moves.
 | `Multiple` | Several rows, extended with Ctrl and Shift. |
 | `Toggle` | Several rows, each press toggling one. The mode that works with a finger. |
 
-Selection follows the item, not the position: sort the grid and the same row is still selected.
-Filter that row out, or page away from it, and the selection is released rather than kept for a row
-nobody can see.
+The selection stays with the item when people sort. When a row is filtered out or is on another page, it is deselected. To keep the
+selection on all pages, set `RowKeySelector`, which says what identifies a row, and read `SelectedRowKeys`.
 
-`RowActivated` is the "open this" gesture — a double-click, or Enter on the selected row — kept
-separate from selection so that arrowing through a list does not open everything it passes.
+To open a row, handle `RowActivated`. It is raised by a double-click, or by <kbd>Enter</kbd> on the selected row.
 
-### Paging, loading and empty
+### Checkboxes and radio buttons
 
-`PageSize` turns paging on and adds the footer. `PageIndex` binds two-way, and `PageCount`,
-`ItemCount` and `PageSummary` are there to build a pager of your own from.
+<Example example="data-grid-controls" poster="/snapshots/fig-data-grid-controls-light.png" posterDark="/snapshots/fig-data-grid-controls-dark.png" :height="590" caption="Switch between checkbox and radio selection without other grid features getting in the way." />
+
+```xml
+<kit:DataGridColumn Header="Select" Width="58" MinWidth="40"
+                    SelectionControl="CheckBox" IsSortable="False" />
+```
+
+A column with a `SelectionControl` shows a checkbox or a radio button that selects the row. Set `SelectionMode` to `Multiple` or `Toggle` for checkboxes. The
+checkbox in the header then selects every row on the page.
+
+This is for selecting rows. For a yes-or-no value in your data, put a [Checkbox](/components/checkbox) in a `CellTemplate`.
+
+### Pages, loading and no rows
 
 <Example
   example="data-grid-paging"
@@ -154,27 +140,27 @@ separate from selection so that arrowing through a list does not open everything
   :height="620"
   caption="Set rows per page to 0 to turn paging off. Search for something absent to see the empty state." />
 
-Paging is the last step of the view, so it pages what the filter left and in the order the sort put
-it. Changing the filter, the sort or the page size returns to the first page, because "page 4" of a
-different result set is not a place anyone meant to be.
+`PageSize` turns on paging and shows a footer. Sorting, or a new filter, goes back to the first page. To build your own footer,
+use `PageIndex`, `PageCount` and `ItemCount`, or a [Data Paginator](/components/data-paginator).
 
 <Figure src="/snapshots/fig-data-grid-states-light.png" dark="/snapshots/fig-data-grid-states-dark.png" alt="A grid showing its empty content after a search that matches nothing, beside a grid covered by its loading scrim" />
 
-`IsLoading` covers the rows with a scrim and a progress ring. `EmptyContent` is shown when there are
-no rows — including when a filter matches nothing, which is the case worth wording specifically.
+`IsLoading` covers the rows with a progress ring. `EmptyContent` shows when there are no rows, also when a search finds nothing.
 
-### Live data
+To load one page at a time from a server, set `DataSource`. [Data workflows](/guide/data-workflows#load-from-a-server) shows
+how.
 
-If `ItemsSource` raises `INotifyCollectionChanged`, the grid follows it, keeping the sort, the filter
-and the selection. The grid listens only while it is on screen, so a long-lived collection does not
-keep a closed view alive.
+### When your data changes
 
-A bound text cell follows `INotifyPropertyChanged` on its item. The row's *position* does not: if a
-change should re-sort or re-filter, call `Refresh()`.
+The grid follows an `ObservableCollection`: rows appear and disappear as you add and remove items. A cell follows its property
+if the item implements `INotifyPropertyChanged`. Sorting and filtering are not repeated for such a change, so call `Refresh()`
+when a row may belong somewhere else.
 
-### Independent column filters
+### Filters on a column
 
 <Example example="data-grid" poster="/snapshots/fig-data-grid-basics-light.png" posterDark="/snapshots/fig-data-grid-basics-dark.png" :height="840" caption="All options: combine column filters, sorting, paging, visibility, and selection." />
+
+A column has a filter of its own. `FilterText` searches the text of its cells, and `Filter` gets the value:
 
 ```csharp
 grid.Columns[2].FilterText = "Nordics";
@@ -182,21 +168,14 @@ grid.Columns[4].Filter = value => value is decimal total && total >= 1000m;
 grid.ClearFilters();
 ```
 
-Column `FilterText` matches a case-insensitive substring of the formatted cell. Column `Filter`
-receives the raw cell value, including null. Global filters and every column filter combine with
-AND before sorting and paging. Hidden columns retain their active filters; `IsSearchable` applies
-only to global quick search. Changing a column filter returns to page zero.
+A row must pass the filters of all columns, and those of the grid. A hidden column still filters. `ClearFilters()` removes them
+all.
 
-Compose filter editors with fields, selection controls, or custom templates. A column has no inherited
-DataContext; set its filter from application code or bind with an explicit source. Call `Refresh()`
-when captured predicate state changes. `ClearFilters()` clears all global and column filters while
-preserving sort and selection; `column.ClearFilter()` clears just one column.
+### A filter people build themselves
 
-### Typed filters
+<Example example="grid-filters" poster="/snapshots/fig-filter-editor-light.png" posterDark="/snapshots/fig-filter-editor-dark.png" :height="800" caption="A filter on the Budget column: choose AND or OR, a comparison and its values, then apply. Save the layout, change the filter, and restore it." />
 
-<Example example="grid-filters" poster="/snapshots/fig-data-grid-basics-light.png" posterDark="/snapshots/fig-data-grid-basics-dark.png" :height="800" caption="A filter on the Budget column: choose AND or OR, a comparison and its values, then apply. Save the layout, change the filter, and restore it." />
-
-The text and predicate filters above cover a search box. For a filter people build themselves, the grid has a **column filter editor**: typed, staged constraints for a column, joined with AND or OR.
+`CreateFilterEditor()` gives you an editor for a column, with comparisons such as Between, joined by AND or OR:
 
 ```csharp
 var amount = new DataGridColumn
@@ -214,9 +193,11 @@ grid.Columns.Add(amount);
 var editor = grid.CreateFilterEditor(amount);   // a ColumnFilterEditor for this column
 ```
 
-`FilterValueKind` says what the column holds: text, number, boolean, date, timestamp or time. The editor offers the comparisons that make sense for that kind, such as Between for numbers and dates, and shows the right input for each. A column with `FilterChoices` offers labeled choices instead of free input.
+`FilterValueKind` says what the column holds, which decides the comparisons and the input that people get. Set `FilterChoices` to offer a
+list of values.
 
-Edits are staged in a draft. **Apply** checks the draft and, if it is valid, replaces the column's `FilterCriteria`. **Clear** removes the criteria and resets the editor. Accepted criteria are part of the grid's query, so a remote `DataSource` receives them, and they are saved and restored with the layout:
+Nothing changes until people press **Apply**. The filter is then in the column's `FilterCriteria`. It is also sent to a
+`DataSource`, and saved with the layout:
 
 ```csharp
 string saved = grid.ExportViewStateJson();   // the layout and every filter
@@ -224,15 +205,9 @@ grid.ImportViewStateJson(saved);             // and bring them back
 grid.ClearFilters();
 ```
 
-See the [Data workflows guide](/guide/data-workflows) for the selection and query contracts and what your application is responsible for.
-
-### Pinning and column visibility
+### Pinning and hiding columns
 
 <Example example="data-grid-pinning" poster="/snapshots/fig-data-grid-pinning-light.png" posterDark="/snapshots/fig-data-grid-pinning-dark.png" :height="580" caption="Choose one column to pin, unpin, show, or hide, then scroll sideways." />
-
-Pinning uses `FrozenPosition`: `Left`, `Right`, or `None`. `IsVisible` controls whether the column
-is shown. The example's toolbar uses `PinColumn()` and `SetColumnVisibility()`; hiding a column keeps
-its filters, group membership, aggregate settings, and pin position.
 
 ```csharp
 grid.PinColumn(totalColumn, DataGridFrozenPosition.Right);
@@ -240,7 +215,12 @@ grid.SetColumnVisibility(customerColumn, false);
 grid.PinColumn(totalColumn, DataGridFrozenPosition.None); // Unpin.
 ```
 
-### Column header groups
+A pinned column stays in place while the others scroll sideways. In XAML, set `FrozenPosition` and `IsVisible` on the column. A hidden
+column keeps its filter, group and pin.
+
+`CreateColumnChooser()` gives you a ready-made list in which people show, hide and reorder the columns.
+
+### Headers over several columns
 
 <Example example="data-grid-headers" poster="/snapshots/fig-data-grid-headers-light.png" posterDark="/snapshots/fig-data-grid-headers-dark.png" :height="600" caption="Nested spanning headers adjust when you resize or hide their columns." />
 
@@ -259,22 +239,10 @@ grid.HeaderGroups.Add(new DataGridColumnGroup
 });
 ```
 
-Frozen columns move to their chosen edge, retaining order within the left, scrolling, and right
-regions. Header and body positions stay aligned during scrolling, resizing, and hiding columns.
-Scrolling cells are clipped out of the frozen regions. If frozen widths exceed the viewport,
-the left region takes priority and the remaining right region is clipped.
+A group lists the columns it covers, and it can hold other groups. When its columns are pinned to different sides or are not next to each other, the
+label appears once over each part. Set `HeaderTemplate` for a header that is not text.
 
-Groups reference the actual columns; they do not create new data columns. Nested groups produce
-multiple header rows. Their widths follow visible descendants, and shorter or ungrouped header
-paths span the remaining rows. Sorting and resize grips stay on leaf headers. A group crossing a
-frozen boundary or separated by other columns is rendered as separate labeled spans.
-
-Use `HeaderTemplate` on columns or groups for custom header content. Group templates instantiate
-independently for each span; use reusable header data/templates rather than sharing a Control
-instance across spans. Columns belong to the first group path referencing them; repeated/cyclic
-group references are ignored. This is **column-header grouping**, separate from grouping data rows.
-
-### Expandable row details
+### Details under a row
 
 <Example example="data-grid-details" poster="/snapshots/fig-data-grid-details-light.png" posterDark="/snapshots/fig-data-grid-details-dark.png" :height="660" caption="Open an order's details and change its notification setting." />
 
@@ -282,13 +250,12 @@ group references are ignored. This is **column-header grouping**, separate from 
 <kit:DataGridColumn Header="" Width="48" MinWidth="40" IsRowExpander="True" />
 ```
 
-Set `RowDetailsTemplate` on the grid to a `DataTemplate` whose DataContext is the row item.
-The expander uses `ExpandedItems`; application code can also call `ExpandRow()`, `CollapseRow()`,
-or `ToggleRowExpansion()`. Details are built lazily for realized expanded rows, wrap to the visible
-viewport, and remain anchored during horizontal scrolling. Expansion follows item identity across
-sorting, filtering, and paging; removing an item from the source removes its expansion state.
+Add a column with `IsRowExpander="True"` and set `RowDetailsTemplate` on the grid. The template gets the item of the row, and is
+created when someone opens it.
 
-### Cell editing and validation
+From code, use `ExpandRow()`, `CollapseRow()` and `ToggleRowExpansion()`. An open row stays open when people sort, filter or change the page.
+
+### Editing a cell
 
 <Example example="data-grid-editing" poster="/snapshots/fig-data-grid-editing-light.png" posterDark="/snapshots/fig-data-grid-editing-dark.png" :height="630" caption="Text, numeric, and dropdown editors with commit, cancel, and validation." />
 
@@ -300,14 +267,11 @@ customer.EditValidator = (_, draft) =>
     string.IsNullOrWhiteSpace(draft as string) ? "Customer is required" : null;
 ```
 
-Double-click a writable cell or press F2 to begin an edit. Enter commits and Escape cancels.
-F2 on a selected row begins its first writable cell. Starting a different edit first attempts to
-commit the active one. An invalid draft remains open with `ErrorText`; a successful commit calls
-`ValueSetter` and refreshes sorting/filtering. Paging or filtering an edited row out, hiding its
-column, disabling editing, or detaching the grid cancels its draft.
+People double-click a cell or press <kbd>F2</kbd>. <kbd>Enter</kbd> saves and <kbd>Escape</kbd> cancels. `ValueSetter`
+writes the new value to your item, and `EditValidator` returns an error message, or null when the value is fine. With an error, the editor stays open and shows
+it.
 
-The default editor is a text field. For numeric fields, checkboxes, dropdowns, dates, or other controls,
-set `EditTemplate` with `DataGridEditContext` as its DataContext:
+A text field is the default editor. For another one, set `EditTemplate`, and bind to `Value` and `ErrorText`:
 
 ```xml
 <kit:DataGridColumn.EditTemplate>
@@ -318,26 +282,19 @@ set `EditTemplate` with `DataGridEditContext` as its DataContext:
 </kit:DataGridColumn.EditTemplate>
 ```
 
-Bind draft editors to `Value`, rather than writing `Item` directly, to preserve cancellation.
-Drafts stage replacement values; custom editors for mutable complex objects must copy those objects
-before mutating them. `ValueSetter` performs application-specific conversion/writing without
-reflection and should validate before mutating the model. `EditValidator` and the cancelable
-`CellEditCommitting` event can reject a commit. Numeric input is parsed before committing, and
-binding/attached validation errors or pending validation block the write.
+- To save when people leave the cell, set `CommitEditOnLostFocus="True"`. Leave it off for editors that open a popup.
+- To save to a server, set `SaveEditAsync`. The editor stays open until the server has answered.
+- To refuse an edit, handle `CellEditStarting` or `CellEditCommitting` and set `e.Cancel`.
+- Filtering the row out, or changing the page, cancels the edit.
 
-`CommitEditOnLostFocus` is opt-in; leaving it false suits compound or popup editors. Enter in a
-multiline text editor keeps its normal behavior, and an open dropdown gets its own Enter/Escape
-keys. Editors can call `DataGridEditContext.Commit()` or `Cancel()` for explicit action buttons.
+A control in a `CellTemplate`, such as a switch, changes your item directly, without these steps.
 
-Always-visible controls belong in `CellTemplate`, with the row as DataContext. A two-way-bound
-checkbox there edits a boolean directly; it does not create a draft. Bind such a control's enabled
-or read-only state explicitly when it should follow `CanUserEdit`.
-
-### Whole-row editing
+### Editing a whole row
 
 <Example example="record-editing" poster="/snapshots/fig-record-editor-light.png" posterDark="/snapshots/fig-record-editor-dark.png" :height="800" caption="Edit the record and Save, tick the failing save to keep your draft, or Cancel to restore it. Below it, a grid row edited the same way." />
 
-Cell editing saves one cell at a time. To save a whole record in one step, with several fields checked together, the grid edits a **draft** of the row. Nothing is written to your data until the draft is saved.
+Use this when the fields of a row belong together and must be checked and saved at once. Nothing changes in your data until
+the save succeeds.
 
 ```csharp
 grid.CanUserEdit = true;
@@ -350,11 +307,12 @@ grid.SaveRowAsync = async (draft, token) =>
 var editor = grid.CreateRowEditor(selectedPerson);   // fields for the writable columns
 ```
 
-`CreateRowEditor(item)` builds the editor from the grid's writable columns, honoring each column's `EditTemplate`, parsing and `EditValidator`. `EditValueCopy` on a column isolates cell values that are mutable objects. Save checks the draft, calls `SaveRowAsync`, and only then accepts the values. If the callback returns a message, the draft stays open with the message shown, so nothing is lost. Cancel restores the accepted values. Remote grids need `SaveRowAsync`, because the callback is what updates your model.
+`CreateRowEditor()` builds a form from the columns that can be edited, with their editors and checks. When `SaveRowAsync` returns a message, the
+form shows it and keeps what people typed. With a `DataSource`, `SaveRowAsync` is required.
 
-#### The same editor outside a grid
+#### The same form without a grid
 
-The editor is not tied to a grid. `EditSession<T>` holds the accepted value and the draft, and a `RecordEditor` shows any fields you give it with Save and Cancel:
+A `RecordEditor` works with any object. `EditSession<T>` holds the saved value and the draft:
 
 ```csharp
 var session = new EditSession<Person>(person, draft => new(draft.Name, draft.Age))
@@ -366,31 +324,13 @@ var session = new EditSession<Person>(person, draft => new(draft.Name, draft.Age
 var editor = new RecordEditor { Session = session, EditorTemplate = personTemplate };
 ```
 
-The copy you supply must isolate mutable members as deeply as you need. A draft that implements `INotifyPropertyChanged` updates its dirty state on its own; call `MarkChanged()` for any other model. Validation runs before saving, a second save while one is running is ignored, and a draft changed while saving is not accepted over the newer edits. Supply `AreEqual` to detect a return to the original values.
+The second argument copies the object, so that the draft can change without changing the original. Copy the lists and objects
+inside it too, if people can edit them. If your class does not implement `INotifyPropertyChanged`, call `MarkChanged()` after a
+change.
 
-### Checkbox and radio selection
-
-<Example example="data-grid-controls" poster="/snapshots/fig-data-grid-controls-light.png" posterDark="/snapshots/fig-data-grid-controls-dark.png" :height="590" caption="Switch between checkbox and radio selection without other grid features getting in the way." />
-
-```xml
-<kit:DataGridColumn Header="Select" Width="58" MinWidth="40"
-                    SelectionControl="CheckBox" IsSortable="False" />
-```
-
-`SelectionControl` provides checkboxes or radio buttons connected to grid selection. Checkbox
-headers select/clear the current page and show partial selection; select-all is enabled in Multiple
-or Toggle mode. Radio buttons keep one selected row. These differ from boolean model checkboxes
-and compose with editable cells without row activation. Selection keeps the grid's existing rule:
-rows filtered or paged out are deselected.
-
-### Row grouping, aggregation, and summary rows
+### Groups and totals
 
 <Example example="data-grid-grouping" poster="/snapshots/fig-data-grid-groups-focused-light.png" posterDark="/snapshots/fig-data-grid-groups-focused-dark.png" :height="860" caption="Status groups and subtotals, with matching-data and selected-row totals below a scrolling body." />
-
-Grouping data rows is independent of spanning column headers. Add one or more `GroupDescriptions`:
-each callback reads a stable key from the original row. Keys use value equality, including null.
-Filtering runs first, then column sorting, grouping, and paging. Group order can follow first
-occurrence or explicitly sort the group keys. Column sorts continue to order rows inside groups.
 
 ```csharp
 grid.GroupDescriptions.Add(new DataGridGroupDescriptor
@@ -415,23 +355,13 @@ grid.SummaryRows.Add(new DataGridSummaryRow
 });
 ```
 
-Group headers repeat at the start of a page's group segment. Subtotals include **all matching rows
-in that group before paging**, so a group spanning pages has the same subtotal on each page.
-`ItemCount`, `PageSize`, selection, and keyboard navigation count data rows; group headers and
-subtotals are presentation attached to those rows. `RowGroups` exposes the complete filtered group
-tree, each group's key, nesting level, data items, children, and calculated `Summary`.
+Each `GroupDescriptions` entry is a level of groups. `ShowGroupFooters` adds a total under each group, and `SummaryRows` adds
+totals below the table that stay in place while the rows scroll.
 
-The fixed table summary area appears below the body, above the pager. Each declaration explicitly
-chooses `FilteredRows` (the default), `CurrentPage`, or `SelectedRows`. Selection retains the grid's
-current-page rule. A selection summary updates immediately when selection changes, including when
-filtering or paging removes selected items.
+A summary row counts all rows that pass the filters, the current page, or the selected rows, depending on its `Scope`. The
+total of a group always covers the whole group, also when it continues on the next page.
 
-Supported aggregates are `Count`, `Sum`, `Average`, `Minimum`, `Maximum`, and `Custom`. Count counts
-non-null cell values. Sum/average ignore null, nonnumeric, and nonfinite values; decimal/integral-only
-inputs retain decimal arithmetic, while floating inputs use double arithmetic. An empty sum is zero;
-an empty average/minimum/maximum is null. Min/max use the column comparer. `AggregateCalculator`
-receives original data rows for custom calculations; `DataGridSummaryRow.ValueSelector` can override
-the calculation per column for a particular summary row. `AggregateFormat` overrides regular `Format`.
+`Aggregate` on a column is `Count`, `Sum`, `Average`, `Minimum`, `Maximum` or `Custom`:
 
 ```csharp
 approvedColumn.Aggregate = DataGridAggregate.Custom;
@@ -439,41 +369,19 @@ approvedColumn.AggregateCalculator = items => items.Count(item => ((Order)item).
 approvedColumn.AggregateFormat = "{0} approved";
 ```
 
-`GroupHeaderTemplate` and `GroupFooterTemplate` receive `DataGridRowGroup`; `SummaryTemplate` receives
-`DataGridSummaryContext`. Default summary cells follow column widths, pinning, visibility, and alignment.
-All column aggregate values remain available through `GetValue(column)`, including hidden columns.
-Observable source changes and committed edits recalculate the results. While grouping or summaries are
-enabled, rows implementing `INotifyPropertyChanged` also refresh the view and calculations automatically.
-For other row models or changed callback captures, call `Refresh()`.
-
-#### Pinning, visibility, and sticky headers
-
-Pinning uses the existing `DataGridColumn.FrozenPosition` property: `Left`, `Right`, or `None`.
-Use `PinColumn(column, position)` and `SetColumnVisibility(column, visible)` to build application
-toolbars or column choosers; the live example includes controls for any column. Hiding keeps filters,
-group membership, aggregate results, and pin position. Showing restores the column in its original
-region order. These methods preserve existing property bindings and return false for foreign columns.
-
-```csharp
-grid.PinColumn(totalColumn, DataGridFrozenPosition.Right);
-grid.SetColumnVisibility(customerColumn, false);
-grid.PinColumn(totalColumn, DataGridFrozenPosition.None); // Unpin.
-```
-
-Headers, including every level of column groups, stay fixed while the grid body scrolls vertically.
-Give the grid a bounded height to create a body viewport. `ShowHeader` controls visibility. Table
-summaries stay fixed too; data-row group headers and group subtotals scroll with their adjoining rows.
+Empty cells are not counted. For another look, set `GroupHeaderTemplate`, `GroupFooterTemplate` or `SummaryTemplate`.
 
 ## Usage notes
 
+- **To save how people arranged the grid**, call `ExportViewStateJson()`, and `ImportViewStateJson()` to put it back.
+- **To export the rows**, call `ExportCsv()`. `CopySelectedCells()` gives you text that can be pasted into a spreadsheet.
+- **With a server, a filter editor or a shared tree**, see [Data workflows](/guide/data-workflows).
 
 ### Not in this version
 
-Stated so they read as decisions rather than oversights:
-
-- **Column reordering and collapsible data-row groups.** Nested row subheaders and subtotals are supported; drag ordering, merged group cells, and group collapse are follow-on work.
-- **Server-side paging.** The view is built from the collection it is given. For a remote source,
-  leave `PageSize` at zero and hand the grid one page at a time.
+- **Dragging columns.** People reorder columns in the column chooser, and your code with `MoveColumn()`.
+- **Folding groups of rows.** For rows with children that open and close, use the [Tree Grid](/components/tree-grid).
+- **Cells across several rows or columns, formulas, and export to Excel or a printer.**
 
 ### Platform notes
 
@@ -488,18 +396,18 @@ Stated so they read as decisions rather than oversights:
   </div>
 </div>
 
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
-
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class pages for [`DataGrid`](/csharp/data-grid), [`ColumnFilterEditor`](/csharp/column-filter-editor), [`DataGridColumn`](/csharp/data-grid-column), [`DataGridColumnGroup`](/csharp/data-grid-column-group), [`DataGridEditContext`](/csharp/data-grid-edit-context), [`DataGridGroupDescriptor`](/csharp/data-grid-group-descriptor), [`DataGridRowGroup`](/csharp/data-grid-row-group), [`DataGridSummaryContext`](/csharp/data-grid-summary-context), [`DataGridSummaryRow`](/csharp/data-grid-summary-row) and [`RecordEditor`](/csharp/record-editor) list everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
+| `ActiveCell` | [`DataGridCellAddress`](/csharp/data-grid-cell-address)`?` | `null` | The cell the keyboard is on, or null before one is chosen. Read-only. |
+| `AreAllMatchingRowsSelected` | `bool` | `false` | Whether every row that passes the filters is selected, including rows on pages that are not loaded. Read-only. |
+| `CacheRemotePages` | `bool` | `true` | Whether pages already loaded from `DataSource` are kept, so that going back to one does not load it again. |
+| `CanSelectRow` | `Func<object, bool>?` | `null` | Decides whether a row can be selected. |
 | `CanUserEdit` | `bool` | `true` | Allows cell draft editing in writable columns. |
 | `CanUserMultiSort` | `bool` | `true` | Whether Ctrl/Command plus a header press appends a sort. |
 | `CanUserResizeColumns` | `bool` | `true` | Whether header edges can be dragged. |
@@ -535,15 +443,15 @@ Component members and the commonly used inherited members are listed below. Stan
 | `DataGridColumn.IsSearchable` | `bool` | `true` | Whether FilterText looks in this column. |
 | `DataGridColumn.IsSortable` | `bool` | `true` | Whether pressing the header sorts by this column. |
 | `DataGridColumn.IsVisible` | `bool` | `true` | Whether the column is shown. |
-| `DataGridColumn.MaxWidth` | `double` | `∞` | Limits for layout and for dragging. |
-| `DataGridColumn.MinWidth` | `double` | `64` | Limits for layout and for dragging. |
+| `DataGridColumn.MaxWidth` | `double` | `∞` | The widest the column gets. |
+| `DataGridColumn.MinWidth` | `double` | `64` | The narrowest the column gets, by layout or by dragging. |
 | `DataGridColumn.SelectionControl` | [`DataGridSelectionControl`](/csharp/data-grid-selection-control) | `None` | Checkbox or radio selection controls; checkbox headers select the current page. |
 | `DataGridColumn.SortDirection` | [`DataGridSortDirection`](/csharp/data-grid-sort-direction) | `—` | None, Ascending or Descending. Set through DataGrid.Sort. |
 | `DataGridColumn.ValueSelector` | `Func<object, object?>?` | `null` | The code-side alternative to Binding. Wins when both are set. |
 | `DataGridColumn.ValueSetter` | `Action<object, object?>?` | `null` | Explicit callback writing a validated draft to the model. |
 | `DataGridColumn.Width` | `double` | `NaN` | Fixed width. NaN shares the leftover room by Flex. |
-| `DataGridColumnGroup.Columns` | `AvaloniaList<`[`DataGridColumn`](/csharp/data-grid-column)`>` | `Empty collection` | References to columns immediately below this group. |
-| `DataGridColumnGroup.Groups` | `AvaloniaList<`[`DataGridColumnGroup`](/csharp/data-grid-column-group)`>` | `Empty collection` | Nested groups. |
+| `DataGridColumnGroup.Columns` | `AvaloniaList<`[`DataGridColumn`](/csharp/data-grid-column)`>` | `empty` | References to columns immediately below this group. |
+| `DataGridColumnGroup.Groups` | `AvaloniaList<`[`DataGridColumnGroup`](/csharp/data-grid-column-group)`>` | `empty` | Nested header groups. |
 | `DataGridColumnGroup.Header` | `object?` | `null` | Group caption or header data. |
 | `DataGridColumnGroup.HeaderTemplate` | `IDataTemplate?` | `null` | Builds custom controls separately for each group span. |
 | `DataGridEditContext.Column` | [`DataGridColumn`](/csharp/data-grid-column) | `—` | Edited column. |
@@ -555,34 +463,47 @@ Component members and the commonly used inherited members are listed below. Stan
 | `DataGridGroupDescriptor.Header` | `string?` | `null` | Group caption prefix. |
 | `DataGridGroupDescriptor.KeySelector` | `Func<object, object?>?` | `null` | Stable row key; null disables this level. |
 | `DataGridGroupDescriptor.SortDirection` | [`DataGridSortDirection`](/csharp/data-grid-sort-direction) | `None` | First occurrence, ascending, or descending group-key ordering. |
-| `DataGridRowGroup.Items / Groups / Summary` | `IReadOnlyList<object> / IReadOnlyList<`[`DataGridRowGroup`](/csharp/data-grid-row-group)`> / `[`DataGridSummaryContext`](/csharp/data-grid-summary-context) | `—` | Full matching group rows, nested groups, and subtotal before paging. |
-| `DataGridRowGroup.Key / Header / Level` | `object? / string / int` | `—` | Key, formatted caption, and zero-based nesting level. |
-| `DataGridSummaryContext.Header / Items / Values` | `string? / IReadOnlyList<object> / IReadOnlyDictionary<`[`DataGridColumn`](/csharp/data-grid-column)`, object?>` | `—` | Caption, included data rows, and calculated values including hidden columns. |
-| `DataGridSummaryRow.Header` | `string?` | `Total` | Caption above the aligned aggregate cells. |
+| `DataGridRowGroup.Groups` | `IReadOnlyList<`[`DataGridRowGroup`](/csharp/data-grid-row-group)`>` | `—` | Nested groups. |
+| `DataGridRowGroup.Header` | `string` | `—` | The formatted descriptor/key caption. |
+| `DataGridRowGroup.Items` | `IReadOnlyList<object>` | `—` | All matching group rows before paging, in display order. |
+| `DataGridRowGroup.Key` | `object?` | `—` | The grouping key, possibly null. |
+| `DataGridRowGroup.Level` | `int` | `—` | Zero-based nesting level. |
+| `DataGridRowGroup.Summary` | [`DataGridSummaryContext`](/csharp/data-grid-summary-context) | `—` | Column aggregates across all matching group rows before paging. |
+| `DataGridSummaryContext.Header` | `string?` | `—` | The summary caption. |
+| `DataGridSummaryContext.Items` | `IReadOnlyList<object>` | `—` | The data rows included in this calculation. |
+| `DataGridSummaryContext.Values` | `IReadOnlyDictionary<`[`DataGridColumn`](/csharp/data-grid-column)`, object?>` | `—` | Results keyed by actual column instances, including hidden columns. |
+| `DataGridSummaryRow.Header` | `string?` | `"Total"` | Caption above the aligned aggregate cells. |
 | `DataGridSummaryRow.Scope` | [`DataGridSummaryScope`](/csharp/data-grid-summary-scope) | `FilteredRows` | FilteredRows, CurrentPage, or SelectedRows. |
 | `DataGridSummaryRow.ValueSelector` | `Func<`[`DataGridColumn`](/csharp/data-grid-column)`, IReadOnlyList<object>, object?>?` | `null` | Per-summary calculation override; null uses each column's aggregate. |
+| `DataSource` | `Func<`[`DataGridQuery`](/csharp/data-grid-query)`, CancellationToken, Task<`[`DataGridPage`](/csharp/data-grid-page)`>>?` | `null` | Loads one page of rows at a time. The grid calls it with the page, search, sorts and filters to use. |
 | `EditContext` | [`DataGridEditContext`](/csharp/data-grid-edit-context)`?` | `null` | Active staged cell value and validation feedback. |
 | `EditSession<T>.AreEqual` | `Func<T, T, bool>?` | `null` | Detects a return to the original values. |
 | `EditSession<T>.Draft` | `T` | a copy of the input | The isolated, editable draft. |
 | `EditSession<T>.Error` | `string?` | `null` | The validation or save failure. |
-| `EditSession<T>.IsEditing`, `IsDirty`, `IsSaving` | `bool` | `true`, `false`, `false` | Where the draft is in its life. |
+| `EditSession<T>.IsDirty` | `bool` | `—` | Whether the draft differs from the accepted value. |
+| `EditSession<T>.IsEditing` | `bool` | `—` | Whether the draft is being edited. |
+| `EditSession<T>.IsReadOnly` | `bool` | `—` | Stops the draft from being edited or saved. |
+| `EditSession<T>.IsSaving` | `bool` | `—` | Whether the draft is being saved. |
 | `EditSession<T>.SaveDraftAsync` | `Func<T, CancellationToken, Task<string?>>?` | `null` | Saves the draft. A returned message keeps the draft. |
 | `EditSession<T>.ValidateAsync` | `Func<T, CancellationToken, Task<string?>>?` | `null` | Returns an error before anything is saved. |
 | `EditSession<T>.Value` | `T` | the copied input | The last accepted record. |
-| `EmptyContent` | `object?` | `No rows to show` | Shown when there are no rows. |
-| `ExpandedItems` | `AvaloniaList<object>` | `Empty collection` | Expanded row identities; retained across sort/filter/page changes. |
+| `EmptyContent` | `object?` | `"No rows to show"` | Shown when there are no rows. |
+| `ExcludedRowKeys` | `ObservableCollection<object>` | `empty` | The keys of the rows left out after `SelectAllMatchingRows()`. |
+| `ExpandedItems` | `AvaloniaList<object>` | `empty` | Expanded row identities; retained across sort/filter/page changes. |
 | `Filter` | `Func<object, bool>?` | `null` | Predicate applied before FilterText. |
 | `FilterText` | `string?` | `null` | Quick search. Every term must appear in some searchable column. |
 | `GridLines` | [`DataGridLines`](/csharp/data-grid-lines) | `Horizontal` | None, Horizontal or All. |
-| `GroupDescriptions` | `AvaloniaList<`[`DataGridGroupDescriptor`](/csharp/data-grid-group-descriptor)`>` | `Empty collection` | Ordered data-row grouping levels, after filtering/sorting and before paging. |
+| `GroupDescriptions` | `AvaloniaList<`[`DataGridGroupDescriptor`](/csharp/data-grid-group-descriptor)`>` | `empty` | Ordered data-row grouping levels, after filtering/sorting and before paging. |
 | `GroupFooterTemplate` | `IDataTemplate?` | `null` | Custom subtotal with DataGridRowGroup as context. |
 | `GroupHeaderTemplate` | `IDataTemplate?` | `null` | Custom subheader with DataGridRowGroup as context. |
-| `HeaderGroups` | `AvaloniaList<`[`DataGridColumnGroup`](/csharp/data-grid-column-group)`>` | `Empty collection` | Nested spanning headers referencing columns. |
+| `HeaderGroups` | `AvaloniaList<`[`DataGridColumnGroup`](/csharp/data-grid-column-group)`>` | `empty` | Nested spanning headers referencing columns. |
 | `IsLoading` | `bool` | `false` | Scrim and progress ring over the rows. |
 | `IsStriped` | `bool` | `false` | Tints every other row. |
-| `ItemCount` | `int` | `—` | Pages, and rows after filtering. |
+| `ItemCount` | `int` | `—` | How many rows pass the filters, on all pages. |
 | `ItemsSource` | `IEnumerable?` | `null` | The rows. Followed live if it raises INotifyCollectionChanged. |
-| `PageCount` | `int` | `—` | Pages, and rows after filtering. |
+| `LastClipboardError` | `string?` | `null` | Feedback from clipboard reads or rejected pasted cells. Read-only. |
+| `LoadError` | `string?` | `null` | What went wrong with the last load, or null. Read-only. |
+| `PageCount` | `int` | `—` | How many pages there are. |
 | `PageIndex` | `int` | `0` | The zero-based page shown. Two-way, clamped to the last page. |
 | `PageSize` | `int` | `0` | Rows per page. Zero turns paging off. |
 | `PageSummary` | `string` | `—` | The range on the current page, as the footer words it. |
@@ -590,18 +511,25 @@ Component members and the commonly used inherited members are listed below. Stan
 | `RecordEditor.Session` | `IEditSession?` | `null` | The draft the editor shows. |
 | `RowDetailsTemplate` | `IDataTemplate?` | `null` | Lazy expanded content with the row item as DataContext. |
 | `RowGroups` | `IReadOnlyList<`[`DataGridRowGroup`](/csharp/data-grid-row-group)`>` | `—` | Complete filtered group tree before paging. |
+| `RowHeightSelector` | `Func<object, double>?` | `null` | Optional row height in device independent units; NaN retains automatic measurement. |
+| `RowKeySelector` | `Func<object, object>?` | `null` | What identifies a row, such as its id. Selection by key survives paging, sorting and reloading. |
+| `SaveEditAsync` | `Func<`[`DataGridEditContext`](/csharp/data-grid-edit-context)`, CancellationToken, Task<string?>>?` | `null` | Saves one edited cell. Return an error message to keep the editor open, or null when the value was saved. |
 | `SelectedItem` | `object?` | `null` | The item of the selected row. Binds two-way. |
 | `SelectedItems` | `IList` | `—` | The item of every selected row. |
+| `SelectedRowKeys` | `ObservableCollection<object>` | `empty` | The keys of the selected rows on every page. Needs `RowKeySelector`. |
+| `SelectionAnchor` | [`DataGridCellAddress`](/csharp/data-grid-cell-address)`?` | `null` | Where a Shift selection started, or null. Read-only. |
 | `SelectionMode` | [`DataGridSelectionMode`](/csharp/data-grid-selection-mode) | `Single` | None, Single, Multiple or Toggle. |
 | `ShowGroupFooters` | `bool` | `false` | Subtotals at each current-page group segment's end, calculated across the full matching group. |
 | `ShowHeader` | `bool` | `true` | Whether the header row is shown. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Row density. Raised to the 44px floor on touch. |
-| `SortColumn` | [`DataGridColumn`](/csharp/data-grid-column)`?` | `—` | The most recently added active sort. |
+| `SortColumn` | [`DataGridColumn`](/csharp/data-grid-column)`?` | `—` | The column sorted last, or null. |
 | `SortDescriptions` | `IReadOnlyList<`[`DataGridSortDescriptor`](/csharp/data-grid-sort-descriptor)`>` | `—` | Active sorts in priority order. |
-| `SortDirection` | [`DataGridSortDirection`](/csharp/data-grid-sort-direction) | `—` | The most recently added active sort. |
+| `SortDirection` | [`DataGridSortDirection`](/csharp/data-grid-sort-direction) | `—` | The direction of the column sorted last. |
 | `Summaries` | `IReadOnlyList<`[`DataGridSummaryContext`](/csharp/data-grid-summary-context)`>` | `—` | Calculated table summaries in declaration order. |
-| `SummaryRows` | `AvaloniaList<`[`DataGridSummaryRow`](/csharp/data-grid-summary-row)`>` | `Empty collection` | Fixed table summary declarations above the pager. |
+| `SummaryRows` | `AvaloniaList<`[`DataGridSummaryRow`](/csharp/data-grid-summary-row)`>` | `empty` | Fixed table summary declarations above the pager. |
 | `SummaryTemplate` | `IDataTemplate?` | `null` | Custom fixed summary with DataGridSummaryContext as context. |
+| `UseExternalFiltering` | `bool` | `false` | Leaves filtering to you. The filter settings are still kept and reported. |
+| `UseExternalSorting` | `bool` | `false` | Leaves sorting to you. The headers still show and report the sort. |
 | `View` | `IReadOnlyList<object>` | `—` | The rows currently shown: filtered, sorted and paged. |
 
 ### Methods
@@ -619,6 +547,9 @@ Component members and the commonly used inherited members are listed below. Stan
 | `ColumnFilterEditor.Apply()` | `bool` | Checks the draft and, if it is valid, replaces the column's accepted criteria. |
 | `ColumnFilterEditor.Clear()` | `void` | Removes the structured criteria and resets the editor. |
 | `CommitEdit()` | `bool` | Flushes input, validates, writes via ValueSetter, and refreshes the view. Rejection keeps the draft open. |
+| `CommitEditAsync(CancellationToken cancellationToken = default)` | `Task<bool>` | Saves the cell being edited, waiting for `SaveEditAsync`. Returns false when it is refused or fails. |
+| `CopySelectedCells()` | `string` | The selected cells as tab-separated text, ready for a spreadsheet. |
+| `CreateColumnChooser()` | `Control` | Builds an end-user column chooser with visibility and keyboard-operable reorder actions. |
 | `DataGrid.CreateFilterEditor(DataGridColumn column)` | `ColumnFilterEditor` | Builds a typed filter editor for a column. |
 | `DataGrid.CreateRowEditor(object item)` | `RecordEditor` | Builds an editor for a row from the writable columns. |
 | `DataGrid.ExportViewStateJson()` | `string` | The layout and every filter, as JSON. |
@@ -638,13 +569,23 @@ Component members and the commonly used inherited members are listed below. Stan
 | `EditSession<T>.ResetValue(T value)` | `void` | Replaces the accepted value, for example after a reload. |
 | `EditSession<T>.SaveAsync(CancellationToken token)` | `Task<bool>` | Validates, saves, and accepts the draft on success. |
 | `ExpandRow(object item)` | `bool` | Expands a source row when a details template exists. |
+| `ExportCsv(bool selectedOnly = false, bool includeHeaders = true, bool protectFormulas = true)` | `string` | Writes the rows as comma-separated text. By default, cells that a spreadsheet would run as a formula are made safe. |
+| `InvalidateRemoteCache()` | `void` | Forgets the pages already loaded, so they are fetched again when they are next needed. |
 | `IsRowExpanded(object item)` | `bool` | Whether a row item is expanded. |
-| `NextPage()` | `void` | Moves one page, stopping at either end. |
+| `MoveColumn(DataGridColumn column, int index)` | `bool` | Moves a column to another position. |
+| `NextPage()` | `void` | Goes to the next page, if there is one. |
+| `PasteCells(string text)` | `string?` | Writes tab-separated text into the cells from the active cell on. Returns why it was refused, which `LastClipboardError` then also reports, or null when every cell was written. |
+| `PasteCellsAsync(string text, CancellationToken cancellationToken = default)` | `Task<string?>` | Validates the entire block before saving cells. Saves are sequential and are not a server transaction. |
 | `PinColumn(DataGridColumn column, DataGridFrozenPosition position)` | `bool` | Pins/unpins an owned column and preserves its binding. |
-| `PreviousPage()` | `void` | Moves one page, stopping at either end. |
+| `PreviousPage()` | `void` | Goes to the previous page, if there is one. |
 | `Refresh()` | `void` | Rebuilds the view. Needed only when state captured by Filter, or the sort key of a row, changes. |
+| `ReloadAsync(bool invalidateCache = false)` | `Task` | Loads the current page from `DataSource` again, optionally forgetting the pages already loaded. |
+| `RestoreViewState(DataGridViewState state)` | `void` | Puts back a view captured by `SaveViewState()`. |
+| `SaveViewState()` | [`DataGridViewState`](/csharp/data-grid-view-state) | Captures the columns, sorts, filters and page, so you can store them. |
 | `ScrollIntoView(object item)` | `void` | Scrolls a row on the current page into view. |
+| `SelectAllMatchingRows()` | `bool` | Selects every row that matches the current filters, on every page. Needs `RowKeySelector`. |
 | `SelectAllRows()` | `bool` | Selects the current page in Multiple or Toggle mode. |
+| `SetActiveCell(int row, int column, bool extendSelection = false)` | `bool` | Moves the active cell, optionally selecting every cell from the anchor to it. |
 | `SetColumnVisibility(DataGridColumn column, bool visible)` | `bool` | Shows/hides an owned column without discarding its configuration. |
 | `SetRowSelected(object item, bool selected = true)` | `bool` | Changes current-page row selection, respecting SelectionMode. |
 | `Sort(DataGridColumn? column, DataGridSortDirection direction = Ascending, bool append = false)` | `void` | Sorts from code; append adds a secondary sort. ClearSort() restores source order. |
@@ -669,13 +610,13 @@ Component members and the commonly used inherited members are listed below. Stan
 | `ColumnFilterEditor.Cleared` | `EventArgs` | Structured criteria were removed. |
 | `EditSession<T>.Accepted` | `EventArgs` | A saved draft became the accepted value. |
 | `EditSession<T>.Canceled` | `EventArgs` | The draft was canceled. |
+| `PersistentSelectionChanged` | `EventArgs` | Raised when `SelectedRowKeys` or `ExcludedRowKeys` change. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|DataGrid`. Entries written as `DataGrid:state` are selector forms: append the pseudo-class to the type selector, such as `kit|DataGrid:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|DataGrid`. A name with a colon is a state: add it to the type, as in `kit|DataGrid:empty`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
@@ -691,17 +632,47 @@ This table is a styling reference, not a list of properties to set on the contro
 | `PART_Summaries` | Grid template part below the body and above the pager. |
 | `PART_HorizontalScroll` | Grid template part used to coordinate sticky cells and header spans. |
 | `PART_Details` | Row template part presenting lazy details below its cells. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundMuted` | Foreground Muted brush from the active theme. |
-| `KitBrushOutline` | Outline brush from the active theme. |
-| `KitBrushScrim` | Scrim brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitBrushSurfaceSunken` | Surface Sunken brush from the active theme. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `DataGrid:empty` | State selector maintained by the control; use it in styles to customize that state. |
-| `DataGrid:loading` | State selector maintained by the control; use it in styles to customize that state. |
-| `DataGrid:no-header` | State selector maintained by the control; use it in styles to customize that state. |
-| `DataGrid:paged` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `DataGrid:empty` | There are no rows to show. |
+| `DataGrid:loading` | `IsLoading` is true. |
+| `DataGrid:no-header` | `ShowHeader` is false. |
+| `DataGrid:paged` | `PageSize` is more than zero. |
+| `DataGridCell:active-cell` | It is the cell the keyboard is on. |
+| `DataGridCell:cell-selected` | It is in the selected range of cells. |
+| `DataGridCell:divided` | The grid draws lines between columns. |
+| `DataGridColumnHeader:asc`, `DataGridColumnHeader:desc` | The rows are sorted by this column. |
+| `DataGridColumnHeader:divided` | The grid draws lines between columns. |
+| `DataGridColumnHeader:resizable` | The column can be resized. |
+| `DataGridColumnHeader:sortable` | The column can be sorted. |
+| `DataGridColumnHeader:touch` | The last input was a finger. |
+| `DataGridRow:alt` | It is every other row, when the grid shades them. |
+| `DataGridRow:large`, `DataGridRow:small` | The grid's `Size` has this value. |
+| `DataGridRow:lines` | The grid draws lines between rows. |
+| `DataGridRow:touch` | The last input was a finger. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of `DataGridCell:active-cell`; border of the focus ring in `DataGridColumnHeader:focus-visible`; border of the state in `DataGridRow:focus-visible`. |
+| `KitBrushForeground` | Text of `DataGrid`; text of `DataGridColumnHeader:asc`, `DataGridColumnHeader:desc`. |
+| `KitBrushForegroundMuted` | Text of the empty in `DataGrid`; text of the page summary in `DataGrid`; text of `DataGridColumnHeader`. |
+| `KitBrushHover` | Background of `DataGridColumnHeader:sortable:pointerover`; background of the state in `DataGridRow:pointerover`. |
+| `KitBrushOutline` | Border of `DataGrid`; border of the header row in `DataGrid`; border of the footer in `DataGrid`; border of `DataGridCell`; and 2 more. |
+| `KitBrushOutlineStrong` | Background of the frame in `DataGridColumnHeader`. |
+| `KitBrushPrimary` | Fill of the sort glyph in `DataGridColumnHeader`. |
+| `KitBrushPrimarySubtle` | Background of `DataGridCell:cell-selected`; background of the state in `DataGridRow:selected`. |
+| `KitBrushScrim` | Background of the busy in `DataGrid`. |
+| `KitBrushSurfaceRaised` | Background of `DataGrid`. |
+| `KitBrushSurfaceSunken` | Background of the header row in `DataGrid`; background of `DataGridRow:alt`; background of the summary rows. |
+| `KitBorderThin` | Border thickness of `DataGrid`. |
+| `KitFontSizeMd` | Text size of `DataGrid`. |
+| `KitFontSizeSm` | Text size of the page summary in `DataGrid`; text size of `DataGridColumnHeader`. |
+| `KitRadiusLg` | Corners of `DataGrid`. |
+| `KitTouchTargetMin` | Minimum height of `DataGridColumnHeader:touch`; minimum height of `DataGridRow:touch`. |

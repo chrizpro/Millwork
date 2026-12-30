@@ -2,22 +2,13 @@
 
 ## Overview
 
-A compact pill for a filter, a choice or an entered value. Toggles like a filter chip by default; turn IsSelectable off and IsRemovable on for an input chip.
+A small pill for a filter, a choice or an entered value. It can be switched on and off, removed, or both. To choose exactly
+one of a few options, use a [Segmented Control](/components/segmented-control). To mark something without interaction, use a
+[Badge](/components/badge).
 
 ## Examples
 
-### Surface and interaction options
-
-Chips separate appearance, activation, and removal.
-
-```xml
-<kit:Chip Content="Recipient" Variant="Filled" Size="Small"
-          IsSelectable="False" IsRemovable="True" RemoveIcon="−" />
-```
-
-Call `Invoke()` to activate programmatically; it checks enabled state, clickability, and command availability. A focused removable chip supports Delete and Backspace through `RequestRemove()`. Removal never toggles `IsChecked`; the application still owns removal from the collection.
-
-A `Chip` is a compact pill for a filter, a choice, or an entered value.
+### Basic use
 
 <Example
   example="chip"
@@ -35,46 +26,61 @@ A `Chip` is a compact pill for a filter, a choice, or an entered value.
           RemoveCommand="{Binding RemoveRecipientCommand}" RemoveCommandParameter="{Binding}" />
 ```
 
-`Chip` derives from `ToggleButton`, so `IsChecked`, `Command` and `Click` are the framework's. Lay a
-set of them out in a `WrapPanel`.
+A chip is a `ToggleButton`, so `IsChecked`, `Command` and `Click` work as they do there. Put several in a `WrapPanel`.
 
-The remove button raises `Removed` and runs `RemoveCommand`. The chip does not remove itself: it does
-not own the collection it is in. A press on the remove button is not a press on the chip, so removing
-never toggles.
+### Remove a chip
 
-`RequestRemove()` checks removability, enabled state, and command executability before running the
-same command/event path as the template button. Override `OnRemoved` for a reusable chip family.
+`IsRemovable` adds a remove button. Pressing it, or <kbd>Delete</kbd> or <kbd>Backspace</kbd> while the chip has focus, runs
+`RemoveCommand` and raises `Removed`. The chip stays until you take its item out of your collection. Removing never
+switches the chip on or off.
 
-### Tonal and solid
+### Surface, size and icon
 
-`ChipVariant` gained two stronger surfaces. `Tonal` is a soft primary tint with the text in the primary color. `Solid` is a primary fill, the strongest chip, and it darkens when checked. See the figure on the [`Badge`](/components/badge) page for both next to the other appearances.
+```xml
+<kit:Chip Content="Recipient" Variant="Filled" Size="Small"
+          IsSelectable="False" IsRemovable="True" RemoveIcon="−" />
+```
+
+`RemoveIcon` changes the character on the remove button, and `Size` the height. With touch the chip is always at least 44
+pixels tall.
+
+### Stronger surfaces
 
 ```xml
 <kit:Chip Content="Design" Variant="Tonal" />
 <kit:Chip Content="Design" Variant="Solid" IsChecked="True" />
 ```
 
+From weakest to strongest: `Outlined`, `Filled`, `Tonal`, `Solid`. The [Badge](/components/badge#color-and-emphasis) page
+has a picture of them next to each other.
+
+## Usage notes
+
+- For a value that is only shown and removed, set `IsSelectable="False"`, or pressing it will switch it on.
+- `Invoke()` and `RequestRemove()` do from code what a press does, and return false when the chip or its command is
+  disabled.
+
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Chip`](/csharp/chip) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Command` | `ICommand?` | `null` | Inherited from Button. |
-| `CommandParameter` | `object?` | `null` | Inherited from Button. |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
+| `Command` | `ICommand?` | `null` | Runs when the control is pressed. The control is disabled while the command cannot run. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `CommandParameter` | `object?` | `null` | Passed to `Command`. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
+| `Content` | `object?` | `null` | The text of the chip. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Icon` | `object?` | `null` | Content shown before the label. |
 | `IconTemplate` | `IDataTemplate?` | `null` | Custom rendering for Icon. |
-| `IsChecked` | `bool?` | `false` | Inherited from ToggleButton, along with Command and Click. |
+| `IsChecked` | `bool?` | `false` | Whether the chip is on. Binds two-way. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
 | `IsClickable` | `bool` | `true` | Allows body activation; removal remains independently available. |
 | `IsRemovable` | `bool` | `false` | Shows a remove button after the label. |
 | `IsSelectable` | `bool` | `true` | Whether a press toggles IsChecked. |
 | `RemoveCommand` | `ICommand?` | `null` | Run when the remove button is pressed. |
 | `RemoveCommandParameter` | `object?` | `null` | Passed to RemoveCommand. |
-| `RemoveIcon` | `object?` | `×` | Customize the removal affordance; default icon is ×. |
-| `RemoveIconTemplate` | `IDataTemplate?` | `null` | Customize the removal affordance; default icon is ×. |
+| `RemoveIcon` | `object?` | `"×"` | What the remove button shows, × unless you change it. |
+| `RemoveIconTemplate` | `IDataTemplate?` | `null` | Template used to render `RemoveIcon`. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium, or Large. Touch mode preserves a 44px minimum hit target. |
 | `Variant` | [`ChipVariant`](/csharp/chip-variant) | `Outlined` | Outlined or Filled surface. |
 
@@ -90,71 +96,52 @@ Component members and the commonly used inherited members are listed below. Stan
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `Removed` | `RoutedEventArgs` | The remove button was pressed. |
-| `Checked` | `RoutedEventArgs` | Inherited from ToggleButton. |
-| `Unchecked` | `RoutedEventArgs` | Inherited from ToggleButton. |
-| `Click` | `RoutedEventArgs` | Inherited from Button. |
+| `Checked` | `RoutedEventArgs` | Raised when it is switched on. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Unchecked` | `RoutedEventArgs` | Raised when it is switched off. <span class="kit-from kit-from--avalonia">(Inherited from [ToggleButton](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_ToggleButton))</span> |
+| `Click` | `RoutedEventArgs` | Raised when the control is pressed, by pointer or keyboard. <span class="kit-from kit-from--avalonia">(Inherited from [Avalonia.Controls.Button](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Button))</span> |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Chip`. Entries written as `:state` or `Chip:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Chip:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Chip`. A name with a colon is a state: add it to the type, as in `kit|Chip:clickable`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:tonal`, `:solid` | Pseudo-classes set from `Variant`. |
-| `Chip` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBorderThin` | Border Thin theme metric. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushDangerHover` | Danger Hover brush from the active theme. |
-| `KitBrushDangerPressed` | Danger Pressed brush from the active theme. |
-| `KitBrushDangerSubtle` | Danger Subtle brush from the active theme. |
-| `KitBrushDangerText` | Danger Text brush from the active theme. |
-| `KitBrushDisabledBackground` | Disabled Background brush from the active theme. |
-| `KitBrushDisabledForeground` | Disabled Foreground brush from the active theme. |
-| `KitBrushDisabledOutline` | Disabled Outline brush from the active theme. |
-| `KitBrushFocusRing` | Focus Ring brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushHover` | Hover brush from the active theme. |
-| `KitBrushOutlineStrong` | Outline Strong brush from the active theme. |
-| `KitBrushPressed` | Pressed brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushPrimaryHover` | Primary Hover brush from the active theme. |
-| `KitBrushPrimaryPressed` | Primary Pressed brush from the active theme. |
-| `KitBrushPrimarySubtle` | Primary Subtle brush from the active theme. |
-| `KitBrushPrimarySubtleHover` | Primary Subtle Hover brush from the active theme. |
-| `KitBrushPrimarySubtlePressed` | Primary Subtle Pressed brush from the active theme. |
-| `KitBrushPrimaryText` | Primary Text brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitFontSizeLg` | Font Size Lg theme metric. |
-| `KitFontSizeMd` | Font Size Md theme metric. |
-| `KitFontSizeSm` | Font Size Sm theme metric. |
-| `KitIconSizeLg` | Icon Size Lg theme metric. |
-| `KitIconSizeMd` | Icon Size Md theme metric. |
-| `KitIconSizeSm` | Icon Size Sm theme metric. |
-| `KitPaddingComfortable` | Padding Comfortable theme metric. |
-| `KitPaddingCompact` | Padding Compact theme metric. |
-| `KitPaddingDefault` | Padding Default theme metric. |
-| `KitRadiusLg` | Radius Lg theme metric. |
-| `KitRadiusMd` | Radius Md theme metric. |
-| `KitRadiusNone` | Radius None theme metric. |
-| `KitRadiusPill` | Radius Pill theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `KitShadow0` | Shadow0 theme metric. |
-| `KitShadow1` | Shadow1 theme metric. |
-| `KitShadow2` | Shadow2 theme metric. |
-| `KitShadow3` | Shadow3 theme metric. |
-| `KitShadow4` | Shadow4 theme metric. |
-| `KitTouchTargetMin` | Touch Target Min theme metric. |
-| `Chip:clickable` | State selector maintained by the control; use it in styles to customize that state. |
-| `Chip:filled` | State selector maintained by the control; use it in styles to customize that state. |
-| `Chip:has-icon` | State selector maintained by the control; use it in styles to customize that state. |
-| `Chip:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `Chip:removable` | State selector maintained by the control; use it in styles to customize that state. |
-| `Chip:small` | State selector maintained by the control; use it in styles to customize that state. |
-| `Chip:touch` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:clickable` | `IsClickable` is true. |
+| `:filled`, `:solid`, `:tonal` | `Variant` has this value. |
+| `:has-icon` | `Icon` is set. |
+| `:large`, `:small` | `Size` has this value. |
+| `:removable` | `IsRemovable` is true. |
+| `:touch` | The last input was a finger. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDisabledForeground` | Text in `:disabled`. |
+| `KitBrushDisabledOutline` | Border in `:disabled`. |
+| `KitBrushFocusRing` | Border in `:focus-visible`. |
+| `KitBrushForeground` | Text. |
+| `KitBrushForegroundOnAccent` | Text in `:solid`, `:solid:checked`. |
+| `KitBrushHover` | Background of the frame. |
+| `KitBrushOutlineStrong` | Border. |
+| `KitBrushPressed` | Background in `:clickable:pressed`. |
+| `KitBrushPrimary` | Background in `:solid`; border in `:checked`. |
+| `KitBrushPrimaryPressed` | Background in `:solid:checked`. |
+| `KitBrushPrimarySubtle` | Background in `:tonal`, `:checked`. |
+| `KitBrushPrimaryText` | Text in `:tonal`, `:checked`. |
+| `KitBrushSurfaceVariant` | Background in `:filled`. |
+| `KitBorderThin` | Border thickness. |
+| `KitFontSizeMd` | Text size. |
+| `KitFontSizeSm` | Text size in `:small`. |
+| `KitRadiusPill` | Corners. |
+| `KitTouchTargetMin` | Minimum height in `:touch`; minimum height of the remove button in `:touch`. |

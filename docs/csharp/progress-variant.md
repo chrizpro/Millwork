@@ -3,12 +3,13 @@
 How a `Progress` is drawn.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [ProgressVariant](/csharp/progress-variant)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum ProgressVariant
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [ProgressVariant](/csharp/progress-variant)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new DataGridProgressColumn { Variant = ProgressVariant.Linear };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -31,3 +32,7 @@ var control = new DataGridProgressColumn { Variant = ProgressVariant.Linear };
 
 - [`DataGridProgressColumn.Variant`](/csharp/data-grid-progress-column)
 - [`Progress.Variant`](/csharp/progress)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

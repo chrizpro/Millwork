@@ -3,12 +3,15 @@
 Cancelable arguments for a requested numeric value.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [CancelEventArgs](https://learn.microsoft.com/dotnet/api/system.componentmodel.canceleventargs?view=net-9.0) → [NumericValueChangingEventArgs](/csharp/numeric-value-changing-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class NumericValueChangingEventArgs : CancelEventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [CancelEventArgs](https://learn.microsoft.com/dotnet/api/system.componentmodel.canceleventargs) → [NumericValueChangingEventArgs](/csharp/numeric-value-changing-event-args)
+
+<!-- inherits System.ComponentModel.CancelEventArgs -->
 
 ## Examples
 
@@ -22,6 +25,18 @@ control.ValueChanging += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `NumericValueChangingEventArgs(double, double)` | Cancelable arguments for a requested numeric value. |
+
+::: details Declarations
+```csharp
+public NumericValueChangingEventArgs(double oldValue, double newValue);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
@@ -29,7 +44,6 @@ control.ValueChanging += (sender, e) =>
 | `NewValue` | `double` | The requested value, already clamped to the range. |
 | `OldValue` | `double` | The value before the request. |
 
+## See also
 
-## Used by
-
-- [`NumericField.ValueChanging`](/csharp/numeric-field)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

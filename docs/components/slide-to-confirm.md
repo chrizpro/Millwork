@@ -63,7 +63,7 @@ keep it for the one action on a screen that deserves the friction. For a reversi
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`SlideToConfirm`](/csharp/slide-to-confirm) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -73,8 +73,8 @@ Component members and the commonly used inherited members are listed below. Stan
 | `Command` | `ICommand?` | `null` | Executed when the action is confirmed. |
 | `CommandParameter` | `object?` | `null` | Passed to `Command`. |
 | `ConfirmedContent` | `object?` | `null` | What the track says once confirmed. Unset keeps showing `Content`. |
-| `Content` | `object?` | `null` | What the track says before it is confirmed, such as "Slide to pay". |
-| `HoldDuration` | `TimeSpan` | `00:00:00.6000000` | How long the circle must be held at the end before the action fires. Zero fires on arrival. |
+| `Content` | `object?` | `null` | What the track says before it is confirmed, such as "Slide to pay". <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
+| `HoldDuration` | `TimeSpan` | `600 ms` | How long the circle must be held at the end before the action fires. Zero fires on arrival. |
 | `IsConfirmed` | `bool` | `false` | True once confirmed, with the circle at the end. Binds two-way. |
 | `IsReadOnly` | `bool` | `false` | Prevents dragging and keyboard confirmation. |
 | `Progress` | `double` | `—` | How far the circle is along the track, from 0 to 1. Read-only. |
@@ -98,19 +98,39 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|SlidetoConfirm`. Entries written as `SlidetoConfirm:state` are selector forms: append the pseudo-class to the type selector, such as `kit|SlidetoConfirm:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|SlideToConfirm`. A name with a colon is a state: add it to the type, as in `kit|SlideToConfirm:confirmed`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
-| `SlideToConfirm` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
 | `KitBrushSurfaceVariant` | The track. |
 | `KitBrushPrimary` | The circle. |
 | `KitBrushPrimarySubtle` | The fill behind the circle. |
 | `KitBrushSuccess` | The circle once confirmed. |
 | `KitBrushSuccessSubtle` | The fill once confirmed. |
 | `KitBrushFocusRing` | The track's outline when focused from the keyboard. |
-| `SlideToConfirm:dragging` | State selector maintained by the control; use it in styles to customize that state. |
-| `SlideToConfirm:holding` | State selector maintained by the control; use it in styles to customize that state. |
-| `SlideToConfirm:confirmed` | State selector maintained by the control; use it in styles to customize that state. |
-| `SlideToConfirm:readonly` | State selector maintained by the control; use it in styles to customize that state. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:confirmed` | `IsConfirmed` is true. |
+| `:dragging` | Someone is dragging it. |
+| `:holding` | The handle is held at the end until `HoldDuration` has passed. |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:readonly` | `IsReadOnly` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushFocusRing` | Border of the track in `:focus-visible`. |
+| `KitBrushForegroundMuted` | Text. |
+| `KitBrushForegroundOnAccent` | Text of the glyph. |
+| `KitBrushPrimary` | Background of the thumb. |
+| `KitBrushPrimaryPressed` | Background of the thumb in `:holding`. |
+| `KitBrushPrimarySubtle` | Background of the fill. |
+| `KitBrushSuccess` | Background of the thumb in `:confirmed`. |
+| `KitBrushSuccessSubtle` | Background of the fill in `:confirmed`. |
+| `KitBrushSurfaceVariant` | Background. |

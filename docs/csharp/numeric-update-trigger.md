@@ -3,12 +3,13 @@
 When editable text updates the numeric value.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [NumericUpdateTrigger](/csharp/numeric-update-trigger)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum NumericUpdateTrigger
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [NumericUpdateTrigger](/csharp/numeric-update-trigger)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new NumericField { UpdateTrigger = NumericUpdateTrigger.PropertyChanged };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -29,3 +30,7 @@ var control = new NumericField { UpdateTrigger = NumericUpdateTrigger.PropertyCh
 ## Used by
 
 - [`NumericField.UpdateTrigger`](/csharp/numeric-field)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

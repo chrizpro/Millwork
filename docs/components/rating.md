@@ -2,12 +2,34 @@
 
 ## Overview
 
-An accessible, keyboard-operable rating selector rendered as a row of stars.
+A row of stars for giving or showing a score. For a number on a longer scale, use a [Slider](/components/slider).
 
 ## Examples
 
-### Presentation and behavior options
+### Basic use
 
+```xml
+<kit:Rating Value="{Binding Score}" Maximum="5" />
+```
+
+<Example example="rating"
+  poster="/snapshots/fig-rating-light.png"
+  posterDark="/snapshots/fig-rating-dark.png"
+  :height="520"
+  caption="Try pointer and keyboard selection, then switch it to display-only." />
+
+`Value` is a `double`, binds two-way, and stays between zero and `Maximum`. People can press a star, use the arrow keys, or
+press <kbd>Home</kbd> for none and <kbd>End</kbd> for the most.
+
+### Half stars
+
+```xml
+<kit:Rating Value="3.5" AllowHalf="True" />
+```
+
+With `AllowHalf`, the left half of a star is worth half. When it is off, the value is rounded to a whole star.
+
+### Clearing and colors
 
 <Example example="rating-options" poster="/snapshots/fig-rating-options-light.png" posterDark="/snapshots/fig-rating-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
 
@@ -16,45 +38,18 @@ An accessible, keyboard-operable rating selector rendered as a row of stars.
             ActiveBrush="DeepPink" InactiveBrush="LightGray" />
 ```
 
-`AllowClear=false` rejects zero through pointer, keyboard, and imperative rating requests; it does not reject an externally bound zero used to represent missing data. `ToggleOnClick=true` clears a repeated pointer selection only when clearing is allowed. `ActiveBrush`, `InactiveBrush`, and `SymbolGeometry` replace the star appearance without replacing keyboard handling. Null brushes keep theme-resource colors; null geometry uses the default star. Set `AllowHalf=true` to enable half values, half symbols and half-step keyboard selection.
+- `AllowClear="False"` stops people from going back to no stars. A binding can still set zero, for *not rated yet*.
+- `ToggleOnClick` clears the rating when the same star is pressed again.
+- `ActiveBrush`, `InactiveBrush` and `SymbolGeometry` change the colors and the shape.
 
-A keyboard-operable, bounded star rating.
+## Usage notes
 
-```xml
-<kit:Rating Value="{Binding Score}" Maximum="5" />
-```
-
-`Value` is two-way and always constrained from zero through `Maximum`. Click a star or use arrow keys; Home clears and End selects the maximum.
-
-<Example example="rating"
-  poster="/snapshots/fig-rating-light.png"
-  posterDark="/snapshots/fig-rating-dark.png"
-  :height="520"
-  caption="Try pointer and keyboard selection, then switch it to display-only." />
-
-`SetRating()` and `ClearRating()` preserve the binding and report whether a request committed.
-`RatingCommitted` observes successful requests; derived ratings can override `OnRatingCommitted`.
-
-### Half ratings
-
-<Example example="rating" poster="/snapshots/fig-rating-half-light.png"
-  posterDark="/snapshots/fig-rating-half-dark.png" :height="520"
-  caption="Enable half values and choose a fraction of a star." />
-
-```xml
-<kit:Rating Value="3.5" AllowHalf="True" />
-```
-
-`Value` and `CanRate` use `double`. Existing integer ratings still work, but models that need
-half values should also use `double`. Turning `AllowHalf` off rounds to a whole star.
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+- `RatingCommitted` is raised once for each choice a person makes. Save on that.
+- `SetRating()` and `ClearRating()` change the value from code and return whether they could.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Rating`](/csharp/rating) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
@@ -63,14 +58,20 @@ Component members and the commonly used inherited members are listed below. Stan
 | `ActiveBrush` | `IBrush?` | `null` | Custom brush for selected symbols. |
 | `AllowClear` | `bool` | `true` | Allows interaction to clear the rating to zero. |
 | `AllowHalf` | `bool` | `false` | Enables half-star values and half-step keyboard changes. |
-| `CanRate` | `Func<double, bool>?` | `null` | Policy shared by pointer, keyboard, and imperative rating requests. |
+| `CanRate` | `Func<double, bool>?` | `null` | Decides whether a rating can be given. |
+| `EmptySymbolGeometry` | `Geometry?` | `null` | The shape of an empty star. When null, the same shape as a filled one. |
+| `HighlightSelectedOnly` | `bool` | `false` | Fills only the chosen star, not the ones before it. |
+| `HoverValue` | `double?` | `null` | The score under the pointer, or null. Read-only. |
 | `InactiveBrush` | `IBrush?` | `null` | Custom brush for unselected symbols. |
 | `IsReadOnly` | `bool` | `false` | Keeps the current value visible while disabling pointer and keyboard changes. |
 | `Maximum` | `int` | `5` | Number of rating steps; coerced to at least one. |
+| `Precision` | `double` | `1` | Smallest rating step, between zero and one. AllowHalf remains a compatibility shortcut when Precision is one. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium or Large star scale. |
 | `SymbolGeometry` | `Geometry?` | `null` | Custom vector geometry replacing the star. |
 | `ToggleOnClick` | `bool` | `false` | Clicking the selected rating clears it when AllowClear is enabled. |
 | `Value` | `double` | `0` | Two-way selected value, clamped to zero through Maximum. |
+| `ValueText` | `string` | `"0 of 5"` | The score as text, such as "4 of 5". |
+| `ValueTextFormatter` | `Func<double, string>?` | `null` | Writes the score as words, such as "Good", for the label and for screen readers. |
 
 ### Methods
 
@@ -84,26 +85,35 @@ Component members and the commonly used inherited members are listed below. Stan
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `RatingCommitted` | `EventArgs` | Raised after a rating request commits. |
+| `HoverChanged` | `EventArgs` | Raised when the pointer moves to another score. |
 
 ### Styling
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Rating`. Entries written as `Rating:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Rating:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Rating`. A name with a colon is a state: add it to the type, as in `kit|Rating:large`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Filled stars use `KitBrushPrimary`; empty stars use `KitBrushOutlineStrong`. Hover and focus resolve through the same semantic interaction tokens as the rest of the Kit.
 
-| Token or style target | Purpose |
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
 | --- | --- |
-| `Rating` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushHover` | Hover brush from the active theme. |
-| `KitBrushPrimarySubtleHover` | Primary Subtle Hover brush from the active theme. |
-| `KitControlHeightLg` | Control Height Lg theme metric. |
-| `KitControlHeightMd` | Control Height Md theme metric. |
-| `KitControlHeightSm` | Control Height Sm theme metric. |
-| `KitRadiusSm` | Radius Sm theme metric. |
-| `Rating:large` | State selector maintained by the control; use it in styles to customize that state. |
-| `Rating:medium` | State selector maintained by the control; use it in styles to customize that state. |
-| `Rating:readonly` | State selector maintained by the control; use it in styles to customize that state. |
-| `Rating:small` | State selector maintained by the control; use it in styles to customize that state. |
+| `:large`, `:medium`, `:small` | `Size` has this value. |
+| `:pointer` | The last input was a mouse or a pen. |
+| `:readonly` | `IsReadOnly` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushHover` | Background in `:pointer:pointerover`. |
+| `KitBrushOutlineStrong` | Empty stars. |
+| `KitBrushPrimary` | Filled stars. |
+| `KitBrushPrimarySubtleHover` | Background in `:focus-visible`. |
+| `KitControlHeightLg` | Minimum height in `:large`. |
+| `KitControlHeightMd` | Minimum height. |
+| `KitControlHeightSm` | Minimum height in `:small`. |
+| `KitRadiusSm` | Corners. |

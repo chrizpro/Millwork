@@ -3,12 +3,13 @@
 Color of a `TimelineItem`'s marker.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype?view=net-9.0) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum?view=net-9.0) → [TimelineVariant](/csharp/timeline-variant)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public enum TimelineVariant
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [ValueType](https://learn.microsoft.com/dotnet/api/system.valuetype) → [Enum](https://learn.microsoft.com/dotnet/api/system.enum) → [TimelineVariant](/csharp/timeline-variant)
 
 ## Examples
 
@@ -18,7 +19,7 @@ using AvaloniaControls.Kit.Controls;
 var control = new TimelineItem { Variant = TimelineVariant.Primary };
 ```
 
-## Members
+## Fields
 
 | Name | Value | Description |
 | --- | --- | --- |
@@ -31,3 +32,7 @@ var control = new TimelineItem { Variant = TimelineVariant.Primary };
 ## Used by
 
 - [`TimelineItem.Variant`](/csharp/timeline-item)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

@@ -3,32 +3,36 @@
 Applies and removes markdown syntax around a selection.
 
 **Namespace:** `AvaloniaControls.Kit.Text`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [MarkdownSyntax](/csharp/markdown-syntax)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public static class MarkdownSyntax
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [MarkdownSyntax](/csharp/markdown-syntax)
+
 ## Remarks
 
-Pure string work, deliberately kept away from the control. Every formatting command in the editor is one call into here, so the behavior that is easy to get wrong — toggling a marker back off, expanding an empty selection to the word under the caret, prefixing several lines at once — can be tested without a UI. Every method is total: an out-of-range selection is clamped rather than throwing, because the caller is a text box whose selection moves independently of the text it is handed.
-
-## Constructors
-
-| Name | Description |
-| --- | --- |
-| `MarkdownSyntax()` | Initializes a new instance of the `MarkdownSyntax` class. |
+The methods work on a string and a selection, and need no control. They return the new text and where the selection should be. A selection outside the text is moved inside it, so the methods do not throw for one.
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `InsertLink(string?, int, int, string?)` | Turns the selection into a link. |
-| `ToggleOrderedList(string?, int, int)` | Numbers every line the selection touches, or removes the numbering when it is already there. |
-| `TogglePrefix(string?, int, int, string)` | Puts prefix at the start of every line the selection touches, or removes it from all of them when every line already has it. |
-| `ToggleWrap(string?, int, int, string)` | Wraps the selection in marker, or unwraps it if it is already wrapped. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `InsertLink(string?, int, int, string?)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Turns the selection into a link. The selected text becomes the label, and with no URL yet the caret lands inside the empty parentheses, which is where the next thing typed belongs. |
+| `ToggleOrderedList(string?, int, int)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Numbers every line the selection touches, or removes the numbering when it is already there. |
+| `TogglePrefix(string?, int, int, string)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Puts `prefix` at the start of every line the selection touches, or removes it from all of them when every line already has it. |
+| `ToggleWrap(string?, int, int, string)` <span class="kit-access">static</span> | [`MarkdownEdit`](/csharp/markdown-edit) | Wraps the selection in `marker`, or unwraps it if it is already wrapped. |
+
+::: details Declarations
+```csharp
+public static MarkdownEdit InsertLink(string? text, int start, int length, string? url = null);
+public static MarkdownEdit ToggleOrderedList(string? text, int start, int length);
+public static MarkdownEdit TogglePrefix(string? text, int start, int length, string prefix);
+public static MarkdownEdit ToggleWrap(string? text, int start, int length, string marker);
+```
+:::
 
 ## See also
 
--[AvaloniaControls.Kit.Text namespace](/csharp/namespaces/text)
+- [AvaloniaControls.Kit.Text namespace](/csharp/namespaces/text)

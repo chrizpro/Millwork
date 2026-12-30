@@ -3,29 +3,38 @@
 The header cells of a DataGrid.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [Panel](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Panel) → [DataGridCellsPanel](/csharp/data-grid-cells-panel) → [DataGridHeadersPresenter](/csharp/data-grid-headers-presenter)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class DataGridHeadersPresenter : DataGridCellsPanel
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [Panel](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Panel) → [DataGridCellsPanel](/csharp/data-grid-cells-panel) → [DataGridHeadersPresenter](/csharp/data-grid-headers-presenter)
+
+<!-- inherits Avalonia.Controls.Panel -->
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `DataGridHeadersPresenter()` | Initializes a new instance of the `DataGridHeadersPresenter` class. |
+| `DataGridHeadersPresenter()` | Creates a `DataGridHeadersPresenter`. |
+
+## Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `Owner` <span class="kit-access">protected</span> | [`DataGrid`](/csharp/data-grid)`?` | The grid this panel belongs to, while it is in one. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `VisibleColumns` <span class="kit-access">protected</span> | `IReadOnlyList<DataGridColumn>` | The visible columns in left, scrolling, right display order. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-
-
-## Inherited members
-
-From [DataGridCellsPanel](/csharp/data-grid-cells-panel): see the documentation for the members it declares.
+| Name | Returns | Description |
+| --- | --- | --- |
+| `ArrangeCell(Control, DataGridColumn, Rect)` <span class="kit-access">protected</span> | `void` | Arranges and clips a cell to its frozen or scrolling region. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `CreateCell(DataGridColumn)` <span class="kit-access">protected</span> | `Control` | Builds the child for a column. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `GetColumnSlots(double, double)` <span class="kit-access">protected</span> | `IReadOnlyDictionary<DataGridColumn, Rect>` | Column rectangles in content coordinates, compensating frozen positions for scrolling. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
+| `SyncCell(Control, DataGrid, bool)` <span class="kit-access">protected</span> | `void` | Pushes grid-wide appearance to one child. <span class="kit-from">(Inherited from [DataGridCellsPanel](/csharp/data-grid-cells-panel))</span> |
 
 ## See also
 
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

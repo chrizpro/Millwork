@@ -1,14 +1,17 @@
 # Card Class
 
-
+A surface that groups related content. Beyond the usual content slot it offers a header with title/subtitle/icon, a media slot, a footer, an action strip, three surface variants with an elevation ramp, optional click and selection behavior, an expandable region, and loading, busy and empty states.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [Card](/csharp/card)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class Card : ContentControl
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [Card](/csharp/card)
+
+<!-- inherits Avalonia.Controls.ContentControl -->
 
 ## Examples
 
@@ -28,110 +31,134 @@ var card = new Card
 card.Click += (_, _) => System.Diagnostics.Debug.WriteLine("Card activated");
 ```
 
+## Remarks
+
+Every part is optional, and a part that is not set takes no room.
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `Card()` | Initializes a new instance of the `Card` class. |
+| `Card()` | Creates a `Card`. |
 
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `VariantProperty` | `StyledProperty<CardVariant>` | Identifies the `Variant` property. |
-| `ElevationProperty` | `StyledProperty<int>` | Identifies the `Elevation` property. |
-| `HeaderProperty` | `StyledProperty<object?>` | Identifies the `Header` property. |
-| `HeaderTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `HeaderTemplate` property. |
-| `TitleProperty` | `StyledProperty<string?>` | Identifies the `Title` property. |
-| `SubtitleProperty` | `StyledProperty<string?>` | Identifies the `Subtitle` property. |
-| `IconProperty` | `StyledProperty<object?>` | Identifies the `Icon` property. |
-| `IconTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `IconTemplate` property. |
-| `MediaProperty` | `StyledProperty<object?>` | Identifies the `Media` property. |
-| `MediaTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `MediaTemplate` property. |
-| `MediaPlacementProperty` | `StyledProperty<CardMediaPlacement>` | Identifies the `MediaPlacement` property. |
-| `MediaSizeProperty` | `StyledProperty<double>` | Identifies the `MediaSize` property. |
-| `FooterProperty` | `StyledProperty<object?>` | Identifies the `Footer` property. |
-| `FooterTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `FooterTemplate` property. |
-| `ActionsProperty` | `StyledProperty<object?>` | Identifies the `Actions` property. |
 | `ActionsAlignmentProperty` | `StyledProperty<CardActionsAlignment>` | Identifies the `ActionsAlignment` property. |
-| `IsClickableProperty` | `StyledProperty<bool>` | Identifies the `IsClickable` property. |
-| `CommandProperty` | `StyledProperty<ICommand?>` | Identifies the `Command` property. |
+| `ActionsProperty` | `StyledProperty<object?>` | Identifies the `Actions` property. |
+| `BusyContentProperty` | `StyledProperty<object?>` | Identifies the `BusyContent` property. |
+| `ClickEvent` | `RoutedEvent<RoutedEventArgs>` | Raised when a clickable card is activated by pointer, Enter or Space. |
+| `CollapsedEvent` | `RoutedEvent<RoutedEventArgs>` | Raised after the expandable region has been closed. |
 | `CommandParameterProperty` | `StyledProperty<object?>` | Identifies the `CommandParameter` property. |
-| `IsSelectableProperty` | `StyledProperty<bool>` | Identifies the `IsSelectable` property. |
-| `IsSelectedProperty` | `StyledProperty<bool>` | Identifies the `IsSelected` property. |
-| `ClickEvent` | `RoutedEvent<RoutedEventArgs>` | Identifies the `Click` routed event. |
-| `IsExpandableProperty` | `StyledProperty<bool>` | Identifies the `IsExpandable` property. |
-| `IsExpandedProperty` | `StyledProperty<bool>` | Identifies the `IsExpanded` property. |
+| `CommandProperty` | `StyledProperty<ICommand?>` | Identifies the `Command` property. |
+| `ElevationProperty` | `StyledProperty<int>` | Identifies the `Elevation` property. |
+| `EmptyContentProperty` | `StyledProperty<object?>` | Identifies the `EmptyContent` property. |
 | `ExpandedContentProperty` | `StyledProperty<object?>` | Identifies the `ExpandedContent` property. |
 | `ExpandedContentTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `ExpandedContentTemplate` property. |
-| `ExpandedEvent` | `RoutedEvent<RoutedEventArgs>` | Identifies the `Expanded` routed event. |
-| `CollapsedEvent` | `RoutedEvent<RoutedEventArgs>` | Identifies the `Collapsed` routed event. |
-| `IsLoadingProperty` | `StyledProperty<bool>` | Identifies the `IsLoading` property. |
+| `ExpandedEvent` | `RoutedEvent<RoutedEventArgs>` | Raised after the expandable region has been opened. |
+| `FooterProperty` | `StyledProperty<object?>` | Identifies the `Footer` property. |
+| `FooterTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `FooterTemplate` property. |
+| `HeaderProperty` | `StyledProperty<object?>` | Identifies the `Header` property. |
+| `HeaderTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `HeaderTemplate` property. |
+| `IconProperty` | `StyledProperty<object?>` | Identifies the `Icon` property. |
+| `IconTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `IconTemplate` property. |
 | `IsBusyProperty` | `StyledProperty<bool>` | Identifies the `IsBusy` property. |
-| `BusyContentProperty` | `StyledProperty<object?>` | Identifies the `BusyContent` property. |
-| `EmptyContentProperty` | `StyledProperty<object?>` | Identifies the `EmptyContent` property. |
+| `IsClickableProperty` | `StyledProperty<bool>` | Identifies the `IsClickable` property. |
+| `IsExpandableProperty` | `StyledProperty<bool>` | Identifies the `IsExpandable` property. |
+| `IsExpandedProperty` | `StyledProperty<bool>` | Identifies the `IsExpanded` property. |
+| `IsLoadingProperty` | `StyledProperty<bool>` | Identifies the `IsLoading` property. |
+| `IsSelectableProperty` | `StyledProperty<bool>` | Identifies the `IsSelectable` property. |
+| `IsSelectedProperty` | `StyledProperty<bool>` | Identifies the `IsSelected` property. |
+| `MediaPlacementProperty` | `StyledProperty<CardMediaPlacement>` | Identifies the `MediaPlacement` property. |
+| `MediaProperty` | `StyledProperty<object?>` | Identifies the `Media` property. |
+| `MediaSizeProperty` | `StyledProperty<double>` | Identifies the `MediaSize` property. |
+| `MediaTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `MediaTemplate` property. |
+| `SizeProperty` | `StyledProperty<ControlSize>` | Identifies the `Size` property. |
+| `SubtitleProperty` | `StyledProperty<string?>` | Identifies the `Subtitle` property. |
+| `TitleProperty` | `StyledProperty<string?>` | Identifies the `Title` property. |
+| `VariantProperty` | `StyledProperty<CardVariant>` | Identifies the `Variant` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Actions` | `object?` | Gets or sets the action strip at the bottom of the card. |
-| `ActionsAlignment` | `CardActionsAlignment` | Gets or sets the horizontal arrangement of Actions. The default is `CardActionsAlignment.End`. |
-| `BusyContent` | `object?` | Gets or sets the optional message shown beside the progress ring while IsBusy is set. |
-| `Command` | `ICommand?` | Gets or sets the command run when a clickable card is activated. |
-| `CommandParameter` | `object?` | Gets or sets the parameter passed to Command. |
-| `Elevation` | `int` | Gets or sets the shadow depth from 0 (flat) to 4, coerced into that range. The default is `1`. |
-| `EmptyContent` | `object?` | Gets or sets the content shown in place of the body when Content is null and the card is not loading. |
-| `ExpandedContent` | `object?` | Gets or sets the content revealed when the card is expanded. |
-| `ExpandedContentTemplate` | `IDataTemplate?` | Gets or sets the template used to render ExpandedContent. |
-| `Footer` | `object?` | Gets or sets the content below the body, separated by a divider. |
-| `FooterTemplate` | `IDataTemplate?` | Gets or sets the template used to render Footer. |
-| `Header` | `object?` | Gets or sets the arbitrary header content. |
-| `HeaderTemplate` | `IDataTemplate?` | Gets or sets the template used to render Header. |
-| `Icon` | `object?` | Gets or sets the leading header adornment - a glyph, image or any control. |
-| `IconTemplate` | `IDataTemplate?` | Gets or sets the template used to render Icon. |
-| `IsBusy` | `bool` | Gets or sets whether the card is dimmed and covered by a progress ring while its content stays in place. |
-| `IsClickable` | `bool` | Gets or sets whether the whole card can be activated. A clickable card takes focus, responds to hover, and raises Click and runs Command on pointer, Enter or Space. |
-| `IsExpandable` | `bool` | Gets or sets whether the header shows a chevron that opens and closes ExpandedContent. |
-| `IsExpanded` | `bool` | Gets or sets whether the expandable region is open. |
-| `IsLoading` | `bool` | Gets or sets whether the card's slots are replaced by shimmering placeholders shaped like them. |
-| `IsSelectable` | `bool` | Gets or sets whether the card can be selected. |
-| `IsSelected` | `bool` | Gets or sets whether the card is currently selected. |
-| `Media` | `object?` | Gets or sets the media content - typically an Image. |
-| `MediaPlacement` | `CardMediaPlacement` | Gets or sets where the media sits relative to the body. |
-| `MediaSize` | `double` | Gets or sets the height of top/bottom media, or width of left/right media. The default is `double.NaN`. |
-| `MediaTemplate` | `IDataTemplate?` | Gets or sets the template used to render Media. |
-| `Subtitle` | `string?` | Gets or sets the secondary header line, rendered muted beneath the title. |
-| `Title` | `string?` | Gets or sets the primary header line. |
-| `Variant` | `CardVariant` | Gets or sets the surface treatment. |
+| `Actions` | `object?` | The action strip at the bottom of the card. Usually a horizontal `StackPanel` of buttons. |
+| `ActionsAlignment` | [`CardActionsAlignment`](/csharp/card-actions-alignment) | Horizontal arrangement of `Actions`. Defaults to `End`. |
+| `BusyContent` | `object?` | Optional message shown beside the progress ring while `IsBusy` is set. |
+| `Command` | `ICommand?` | Command run when a clickable card is activated. |
+| `CommandParameter` | `object?` | Parameter passed to `Command`. |
+| `Elevation` | `int` | Shadow depth from 0 (flat) to 4, coerced into that range. Only meaningful for `Elevated`; the other variants ignore it. The default is `1`. |
+| `EmptyContent` | `object?` | Shown in place of the body when `Content` is null and the card is not loading. |
+| `ExpandedContent` | `object?` | Content revealed when the card is expanded. |
+| `ExpandedContentTemplate` | `IDataTemplate?` | Template used to render `ExpandedContent`. |
+| `Footer` | `object?` | Content below the body, separated by a divider. |
+| `FooterTemplate` | `IDataTemplate?` | Template used to render `Footer`. |
+| `Header` | `object?` | Arbitrary header content. Takes the place of `Title`, `Subtitle` and `Icon` when set, for cases the shorthand does not cover. |
+| `HeaderTemplate` | `IDataTemplate?` | Template used to render `Header`. |
+| `Icon` | `object?` | A glyph, an image or any control at the start of the header. |
+| `IconTemplate` | `IDataTemplate?` | Template used to render `Icon`. |
+| `IsBusy` | `bool` | Dims the card and puts a progress ring over it while leaving the content in place. Use this for a refresh, where the stale content is still worth showing. Interaction is blocked while it is set. |
+| `IsClickable` | `bool` | Makes the whole card activatable: it takes focus, responds to hover, and raises `Click` and runs `Command` on pointer, Enter or Space. A card that is not clickable is not a tab stop and shows no interactive affordance. |
+| `IsExpandable` | `bool` | Shows a chevron in the header that opens and closes `ExpandedContent`. |
+| `IsExpanded` | `bool` | Whether the expandable region is open. Two-way by default. |
+| `IsLoading` | `bool` | Replaces the card's own slots with shimmering placeholders shaped like them. Use this for a first load, where there is no content to show yet. |
+| `IsSelectable` | `bool` | Makes the card selectable. Activating it toggles `IsSelected`, which draws a selection ring. Combine with `IsClickable` for a card that both selects and runs a command. |
+| `IsSelected` | `bool` | Whether the card is currently selected. Two-way by default. |
+| `Media` | `object?` | Media content - typically an `Image`. Bleeds to the card edges rather than sitting inside the padding. |
+| `MediaPlacement` | [`CardMediaPlacement`](/csharp/card-media-placement) | Where the media sits relative to the body. Defaults to `Top`. |
+| `MediaSize` | `double` | Height of top/bottom media, or width of left/right media. Leave unset to let the media size itself. |
+| `MediaTemplate` | `IDataTemplate?` | Template used to render `Media`. |
+| `Size` | [`ControlSize`](/csharp/control-size) | How much room there is inside the card: tight for a dense list of cards, roomy for a hero. Medium is the default. |
+| `Subtitle` | `string?` | Secondary header line, rendered muted beneath the title. |
+| `Title` | `string?` | Primary header line. |
+| `Variant` | [`CardVariant`](/csharp/card-variant) | Surface treatment. Defaults to `Elevated`. |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `Activate()` | Activates the card exactly as pointer or keyboard input would. |
-| `Collapse()` | Closes the expandable region. |
-| `Expand()` | Opens the expandable region. |
-| `protected virtual OnActivated()` | Raises the clickable card event. |
-| `protected virtual OnCollapsing(CancelEventArgs)` | Raises Collapsing. |
-| `protected virtual OnExpanding(CancelEventArgs)` | Raises Expanding. |
-| `ToggleExpansion()` | Toggles the expandable region. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `Activate()` | `bool` | Activates the card exactly as pointer or keyboard input would. |
+| `Collapse()` | `bool` | Closes the expandable region. |
+| `Expand()` | `bool` | Opens the expandable region. |
+| `OnActivated()` <span class="kit-access">protected</span> | `void` | Raises the clickable card event. Override to add reusable activation behavior. |
+| `OnCollapsing(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Collapsing`. |
+| `OnExpanding(CancelEventArgs)` <span class="kit-access">protected</span> | `void` | Raises `Expanding`. |
+| `ToggleExpansion()` | `bool` | Toggles the expandable region. |
+
+::: details Declarations
+```csharp
+public bool Activate();
+public bool Collapse();
+public bool Expand();
+protected virtual void OnActivated();
+protected virtual void OnCollapsing(CancelEventArgs e);
+protected virtual void OnExpanding(CancelEventArgs e);
+public bool ToggleExpansion();
+```
+:::
 
 ## Events
 
 | Name | Event data | Description |
 | --- | --- | --- |
-| `Click` | `RoutedEventArgs` | Occurs when a clickable card is activated. |
-| `Collapsed` | `RoutedEventArgs` | Occurs after the expandable region has been closed. |
-| `Collapsing` | `CancelEventArgs` | Occurs before the expandable region closes. |
-| `Expanded` | `RoutedEventArgs` | Occurs after the expandable region has been opened. |
-| `Expanding` | `CancelEventArgs` | Occurs before the expandable region opens. |
+| `Click` | `RoutedEventArgs` | Raised when a clickable card is activated. |
+| `Collapsed` | `RoutedEventArgs` | Raised after the expandable region has been closed. |
+| `Collapsing` | `CancelEventArgs` | Raised before the expandable region closes. Set Cancel to reject the transition. |
+| `Expanded` | `RoutedEventArgs` | Raised after the expandable region has been opened. |
+| `Expanding` | `CancelEventArgs` | Raised before the expandable region opens. Set Cancel to reject the transition. |
 
-## Inherited members
+## Notes to inheritors
 
-From [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl): see the documentation for the members it declares.
+Override these to change what the control does. Call the base method unless you mean to replace it.
+
+| Member | What the base does |
+| --- | --- |
+| `void OnActivated()` | Raises the clickable card event. Override to add reusable activation behavior. |
+| `void OnCollapsing(CancelEventArgs e)` | Raises `Collapsing`. |
+| `void OnExpanding(CancelEventArgs e)` | Raises `Expanding`. |
 
 ## See also
 
 - [Card component](/components/card)
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

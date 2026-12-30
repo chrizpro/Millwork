@@ -3,12 +3,15 @@
 Arguments for navigation policy and lifecycle events.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [CancelEventArgs](https://learn.microsoft.com/dotnet/api/system.componentmodel.canceleventargs?view=net-9.0) → [NavigationStackEventArgs](/csharp/navigation-stack-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class NavigationStackEventArgs : CancelEventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [CancelEventArgs](https://learn.microsoft.com/dotnet/api/system.componentmodel.canceleventargs) → [NavigationStackEventArgs](/csharp/navigation-stack-event-args)
+
+<!-- inherits System.ComponentModel.CancelEventArgs -->
 
 ## Examples
 
@@ -22,18 +25,31 @@ control.Navigating += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `NavigationStackEventArgs(NavigationOperation, object?, object?, int)` | Arguments for navigation policy and lifecycle events. |
+
+::: details Declarations
+```csharp
+public NavigationStackEventArgs(NavigationOperation operation, object? fromPage, object? toPage, int depth);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Depth` | `int` | The depth before the mutation. |
 | `FromPage` | `object?` | The page being left. |
-| `Operation` | `NavigationOperation` | The kind of stack mutation. |
+| `Operation` | [`NavigationOperation`](/csharp/navigation-operation) | The kind of stack mutation. |
 | `ToPage` | `object?` | The page that would become current. |
-
 
 ## Used by
 
-- [`NavigationStack.Navigating`](/csharp/navigation-stack)
-- [`NavigationStack.NavigationCompleted`](/csharp/navigation-stack)
 - [`NavigationStack.NavigationGuard`](/csharp/navigation-stack)
+
+## See also
+
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

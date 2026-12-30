@@ -3,12 +3,15 @@
 Carries a file a `FileUpload` turned away, and why.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs?view=net-9.0) → [FileRejectedEventArgs](/csharp/file-rejected-event-args)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public sealed class FileRejectedEventArgs : EventArgs
 ```
+
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [EventArgs](https://learn.microsoft.com/dotnet/api/system.eventargs) → [FileRejectedEventArgs](/csharp/file-rejected-event-args)
+
+<!-- inherits System.EventArgs -->
 
 ## Examples
 
@@ -22,14 +25,25 @@ control.FileRejected += (sender, e) =>
 };
 ```
 
+## Constructors
+
+| Name | Description |
+| --- | --- |
+| `FileRejectedEventArgs(string, FileRejectionReason)` | Carries a file a `FileUpload` turned away, and why. |
+
+::: details Declarations
+```csharp
+public FileRejectedEventArgs(string name, FileRejectionReason reason);
+```
+:::
+
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
 | `Name` | `string` | The file's name. |
-| `Reason` | `FileRejectionReason` | Why it was refused. |
+| `Reason` | [`FileRejectionReason`](/csharp/file-rejection-reason) | Why it was refused. |
 
+## See also
 
-## Used by
-
-- [`FileUpload.FileRejected`](/csharp/file-upload)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

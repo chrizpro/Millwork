@@ -1,21 +1,52 @@
 # Data workflows
 
-This page covers six features for working with data: structured filters, hierarchical selection,
-data views, a command palette, record editing and a tree grid. Each has a live example. They reuse
-the grid's columns, its query and paging contracts, the validation rules and the dialog.
+Which control to use for a set of records, how to load them from a server, and how to let people filter and edit them.
 
-## At a glance
+## Choose a control
 
-| Addition | Implementation | Live example |
-| --- | --- | --- |
-| Structured filters | Typed operands, comparison operators, inclusive ranges, boolean/enum choices, AND/OR constraints, staged Apply/Clear, remote descriptors and persisted view state. | [Grid filters](/playground/index.html?control=grid-filters) |
-| Hierarchical selection | Shared hierarchy model, stable selected/excluded/expanded keys, ancestor-preserving search, single/independent/leaf/subtree selection and lazy loading with errors/retry/cancellation. | [Hierarchy](/playground/index.html?control=hierarchy-examples) |
-| Data views | Shared query/page contracts for cards and lists; search/sort/filter, paging, append/prepend, stable selection, unknown counts, loading/cancel/error/retry/end states. | [Cards and lists](/playground/index.html?control=data-view-examples) |
-| Command palette | Grouped actions, keyword search, accent folding, fuzzy ranking, custom scoring, keyboard activation, command policies and asynchronous execution. Composes with the existing dialog. | [Commands](/playground/index.html?control=command-palette-examples) |
-| Record editing | Isolated drafts, change tracking, validation, asynchronous persistence, retained failures, save/cancel/restore, read-only policy and whole-row grid editors. | [Record and row editing](/playground/index.html?control=record-editing) |
-| Tree grid | The same hierarchy model rendered through native grid columns, lazy expansion, sibling sorting and filters that retain ancestor paths. | [Tree grid](/playground/index.html?control=hierarchy-examples) |
+| Your data | Control |
+| --- | --- |
+| Rows and columns to compare, sort or edit | [Data Grid](/components/data-grid) |
+| Cards, tiles or rows with a layout of your own | [Data View](/components/data-view) |
+| A tree to choose from | [Tree Select](/components/tree-select) |
+| A tree with columns | [Tree Grid](/components/tree-grid) |
+| A short list that is already in memory | [List](/components/list) |
+| Actions, not records | [Command Palette](/components/command-palette) |
 
-## Structured grid filters
+## Load from a server
+
+The data grid and the data view ask for data in the same way, so one loader can serve both. They call it with a
+[`DataGridQuery`](/csharp/data-grid-query), and it returns a [`DataGridPage`](/csharp/data-grid-page):
+
+```csharp
+grid.RowKeySelector = item => ((Order)item).Id;
+grid.DataSource = async (query, cancellation) =>
+{
+    var result = await api.FindOrdersAsync(
+        query.Search, query.Sorts, query.Filters, query.PageIndex, query.PageSize, cancellation);
+    return new DataGridPage(result.Orders, result.Total);
+};
+await grid.ReloadAsync();
+```
+
+What your loader is responsible for:
+
+- **Search, sort and filter before paging.** The control shows the page as it arrives and does not sort it again.
+- **Return a total, or `null` when you do not know it.** With `null`, also set `HasNextPage`.
+- **Throw when it fails.** The control keeps the rows it has and puts the message in `LoadError`. A data view shows it with
+  a **Retry** button. For a grid, show it yourself and call `ReloadAsync()` to try again.
+
+What the control is responsible for:
+
+- It cancels a request that is no longer needed, and ignores an answer that arrives too late.
+- It remembers the selection by key, so rows stay selected when their page is not loaded. This is why the key matters: it
+  must be the same each time a record is loaded.
+
+<Example example="remote-grid" poster="/snapshots/fig-data-grid-paging-light.png" posterDark="/snapshots/fig-data-grid-paging-dark.png" :height="800" caption="A grid that loads one page at a time from a pretend server." />
+
+## Let people filter
+
+A column filter is a list of rules, such as "between 100 and 500", joined by *and* or *or*:
 
 ```csharp
 var budget = new DataGridColumn
@@ -27,118 +58,30 @@ var budget = new DataGridColumn
     FilterCriteria = new ColumnFilter(FilterJoin.And,
     [
         new FilterRule(FilterOperator.Between,
-            new FilterValue(FilterValueKind.Number, Number: 100),
-            new FilterValue(FilterValueKind.Number, Number: 500)),
+            FilterValue.Parse(FilterValueKind.Number, "100"),
+            FilterValue.Parse(FilterValueKind.Number, "500")),
     ]),
 };
 grid.Columns.Add(budget);
-var editor = grid.CreateFilterEditor(budget);
+
+var editor = grid.CreateFilterEditor(budget);   // put this in a popover
 ```
 
-`FilterChoices` supplies labeled typed values for enum-like fields; booleans get True/False
-choices automatically. Text, finite numbers, calendar dates, UTC instants and time spans have
-explicit comparison semantics. Empty means null or an empty string. `Between` includes both
-bounds. Columns combine with AND; rules within a column use its `FilterJoin`.
+The editor offers the comparisons that suit `FilterValueKind`, and applies nothing until someone presses **Apply**. All
+columns have to match; the join applies to the rules within one column.
 
-Editors stage changes until Apply. Invalid values or reversed bounds display an error.
-`ClearFilters()` removes text, predicate and structured filters. `ExportViewStateJson()` and
-`ImportViewStateJson()` include structured criteria and use source-generated JSON metadata.
-Older view-state JSON without criteria remains valid.
+For a remote grid the same rules arrive in `query.Filters`, in the `Criteria` of each. Translate them for your server, or
+call `Criteria.Matches(value)` if the loader filters in memory. A `Filter` callback is code and cannot be sent, so it only
+works on local data.
 
-For remote grids, `DataGridQueryFilter.Criteria` carries the same model as local evaluation.
-The application loader must apply those criteria **before paging**. It can use `Matches`
-in memory or translate the operators to its service query. Local delegates are not serialized.
-Use invariant input (`yyyy-MM-dd`, decimal point `.` and timestamps with an explicit offset).
+`ExportViewStateJson()` saves the filters with the column widths, order and sorting. `ImportViewStateJson()` brings them
+back.
 
-## One hierarchy model, several views
+<Example example="grid-filters" poster="/snapshots/fig-filter-editor-light.png" posterDark="/snapshots/fig-filter-editor-dark.png" :height="800" caption="A filter editor for each kind of column." />
 
-```csharp
-var model = new HierarchyModel { SelectionMode = HierarchySelectionMode.Subtree };
-var department = new HierarchyNode("engineering", "Engineering");
-department.Children.Add(new HierarchyNode("platform", "Platform"));
-model.Roots.Add(department);
+## Edit a record
 
-var selector = new TreeSelect { Model = model, SelectionMode = model.SelectionMode };
-var tree = new HierarchicalTree { Model = model };
-var grid = new TreeGrid { Model = model };
-grid.Columns.Add(new DataGridColumn
-{
-    Key = "detail", Header = "Detail",
-    ValueSelector = item => ((HierarchyNode)item).Data,
-});
-```
-
-Keys must be unique and stable. Cycles and reused nodes are rejected. Children and labels
-are observed. Single selects one node; Independent selects nodes separately; Leaf allows
-loaded leaves only. Subtree stores included roots and excluded branches, so selecting a
-parent also includes children loaded later. Partial checks summarize **loaded** selectable
-nodes; they do not claim knowledge of unseen server data.
-
-Search and filters retain ancestor paths and temporarily expand them. Clearing the query
-restores the saved expansion keys. Search covers loaded nodes and does not fetch every branch.
-Set `HasUnloadedChildren` and `LoadChildrenAsync` for lazy nodes. Errors retain the branch and
-offer Retry; `CancelLoads()` cancels pending requests. A host owns the shared model's lifetime.
-
-In `HierarchicalTree`, native Up/Down moves the active row; Right expands or enters children,
-Left collapses or moves to the parent, and Space/Enter changes selection. TreeGrid uses
-native grid cell navigation; its expansion buttons support native keyboard activation.
-Sorts apply among siblings. TreeGrid selectors/templates receive `HierarchyNode`, not its
-`Data` payload. The underlying `Grid` is exposed for column and view-state features.
-Share a model when selection, expansion and the query should be shared between views.
-
-## Data views and loading
-
-```csharp
-var model = new DataCollectionModel
-{
-    ItemKeySelector = item => ((Project)item).Id,
-    SearchTextSelector = item => ((Project)item).Name,
-    ValueSelector = (item, key) => key == "budget" ? ((Project)item).Budget : null,
-    ItemsSource = projects,
-};
-var view = new DataView { Model = model, IncrementalLoading = true };
-```
-
-Local collections use `Sorts` and `Filters`. Remote loaders use the same `DataGridQuery` and
-`DataGridPage` contracts as DataGrid. Set the loader and selectors before calling
-`ReloadAsync()`. An unknown total is null, accompanied by `HasNextPage` in the returned page.
-Search/filter/sort changes reset loading to the first page. Stable keys deduplicate appended
-pages and retain selection independently of realized controls.
-
-Manual Load more and Load previous are available in incremental mode. An optional pixel
-`AutoLoadThreshold` enables forward scroll loading. Errors preserve loaded records and expose
-Retry; cancellation also allows Retry. Request versions discard stale responses even when
-a loader ignores cancellation. `CancelLoad()` and `Dispose()` belong to the host lifecycle.
-
-List mode uses Avalonia's native vertical virtualization. Tiles use a wrapping panel and
-are **not virtualized**. Prepending attempts to retain the list's previous scroll position;
-variable-height content needs testing in your own app. Grid and DataView share query/page
-contracts, not a shared remote cache. Remote sorting/filtering remains application-owned.
-
-## Commands
-
-```csharp
-var palette = new CommandPalette();
-palette.Commands.Add(new CommandEntry("export", "Export records",
-    Group: "Actions", Keywords: "download csv",
-    ExecuteAsync: async (_, token) => await ExportAsync(token)));
-var dialog = palette.CreateDialog("Quick commands");
-host.Children.Add(dialog);
-dialog.IsOpen = true;
-```
-
-Search ranks label/keyword prefixes, substrings and fuzzy matches, with accent-insensitive
-matching. `Score` can replace ranking; call `RefreshResults()` after changing its policy.
-`ICommand.CanExecute` and optional `CanExecute` prevent unavailable actions. Command policy
-changes refresh results. Up/Down chooses an enabled command, Enter runs it, double-click
-activates it and Escape cancels/closes. Home/End retain caret behavior in the query field.
-
-`CreateDialog` reuses modal focus trapping/restoration; add the returned dialog to the host.
-The host chooses a global shortcut. For awaited completion, error reporting and cancellation,
-supply `ExecuteAsync`; a plain `ICommand.Execute` has no awaitable completion contract.
-Cancellation is cooperative and cannot undo an already-completed external side effect.
-
-## Record and whole-row editing
+Editing happens on a copy, called the draft. The record itself changes only after the save has succeeded:
 
 ```csharp
 var session = new EditSession<Settings>(settings, value => value.DeepCopy())
@@ -149,39 +92,35 @@ var session = new EditSession<Settings>(settings, value => value.DeepCopy())
 var editor = new RecordEditor { Session = session, EditorTemplate = settingsTemplate };
 ```
 
-The copy strategy must isolate mutable members as deeply as the application needs.
-Observable drafts update dirty state automatically; call `MarkChanged()` for other models.
-Validation precedes persistence. Duplicate saves are prevented, failures retain the draft,
-and accepted values change after success. Cancel restores accepted state and invalidates
-pending acceptance; callbacks must respect cancellation. A draft changed while saving is
-not accepted over the newer draft. Supply `AreEqual` to detect returning to original values.
+`ValidateAsync` and `SaveDraftAsync` return a message when something is wrong, or `null`. After a failure the draft is
+still there to correct.
 
-`grid.CreateRowEditor(item)` builds a RecordEditor from writable columns, with custom
-`EditTemplate`, parsing and `EditValidator` support. `EditValueCopy` isolates mutable cells.
-Configure `PasteParser` for custom types or null cells whose type cannot be inferred.
-Malformed default-editor text prevents saving.
+For a row of a grid, `grid.CreateRowEditor(row)` makes a form from the columns that can be edited. Set the grid's
+`SaveRowAsync` to save the row in one step; a remote grid requires it. Without it, the editor sets the columns one after
+another, and an error halfway leaves the earlier ones changed.
 
-Set `SaveRowAsync` to validate/persist the whole record in one application transaction;
-the callback owns updating the row model. Remote grids require it. The convenience local
-fallback calls each column setter and is not a rollback transaction. Configure the callback
-when dependent setters, exceptions or concurrent changes require atomicity. The host decides
-where to show the row editor; no extra edit column is inserted into every grid.
+You decide where the editor appears: in a [Dialog](/components/dialog), a [Sheet](/components/sheet), or beside the grid.
 
-## Validation integration
+<Example example="record-editing" poster="/snapshots/fig-record-editor-light.png" posterDark="/snapshots/fig-record-editor-dark.png" :height="800" caption="Edit a record, let the save fail, and try again." />
 
-Default value resolution now covers Autocomplete (including collection changes), TreeSelect,
-range sliders and temporal range fields. Explicit `Validation.ValueProperty`
-overrides take precedence. A range with both endpoints absent is empty for `required`.
-Rules apply to accepted values; draft/domain errors remain the component's responsibility.
-Autocomplete and temporal composites now expose a visible `ErrorText` slot, alongside
-the existing attached errors and form summaries. A range slider remains a nonempty numeric pair;
-use a custom rule for bounds or a required choice.
+## Share a tree
 
-## Limits
+The tree controls draw a [`HierarchyModel`](/csharp/hierarchy-model). Give two of them the same model and they share what is
+expanded, selected and searched for:
 
-There is no linked two-month calendar, month/year value contract, masked-field adapter, upload
-transport adapter or persisted splitter. Small cosmetic variants and
-specialist schedulers/Gantt/gallery controls are not included.
+```csharp
+var model = new HierarchyModel { SelectionMode = HierarchySelectionMode.Subtree };
+var department = new HierarchyNode("engineering", "Engineering");
+department.Children.Add(new HierarchyNode("platform", "Platform"));
+model.Roots.Add(department);
 
-Hierarchy presentation uses native list/grid containers with labeled expand/check controls;
-it does not introduce a full tree-specific automation peer. Test screen-reader, touch and keyboard behavior in your own app.
+var tree = new HierarchicalTree { Model = model };
+var grid = new TreeGrid { Model = model };
+```
+
+[Tree Select](/components/tree-select) explains the selection modes and how to load branches when they are opened.
+
+## See also
+
+- [Use the models on their own](/csharp/models): the same paging, trees and drafts behind a view of your own.
+- [Advanced controls](/guide/advanced-controls): what each control does not do.

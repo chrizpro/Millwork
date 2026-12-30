@@ -2,11 +2,15 @@
 
 ## Overview
 
-`NavigationDrawer` slides a panel in from the leading edge, over a scrim, for the top-level
-destinations in desktop, mobile, and browser layouts. It provides overlay navigation that opens
-from a menu button; it can also complement `BottomNavigation` in compact layouts.
+A panel at the edge of the window that holds the main destinations of the app. It can slide over the page, push the page aside,
+stay open, or shrink to a strip of icons.
+
+On a phone with three to five destinations, use [Bottom Navigation](/components/bottom-navigation). For a panel with details
+or a form, use a [Sheet](/components/sheet).
 
 ## Examples
+
+### Basic use
 
 <Example
   example="navigation-drawer"
@@ -29,48 +33,72 @@ from a menu button; it can also complement `BottomNavigation` in compact layouts
 </kit:NavigationDrawer>
 ```
 
-The content of the control is the page; `Drawer` is what slides over it. `IsOpen` binds two-way, so
-the view model that opens the drawer also hears when a press on the scrim closed it.
+The content is your page, and `Drawer` is the panel. Put the control at the root of the window, so that the panel can cover all
+of it.
 
-Like `Sheet` and `Dialog`, the drawer is in the tree rather than in a popup, which is what lets it
-cover its whole host on every target including WebAssembly. Wrap the root of a screen in it.
+`IsOpen` binds two-way, so your view model also knows when someone closed the drawer by pressing beside it. For a menu
+button, bind its command to the drawer's `OpenCommand`.
 
-`Open()` and `Close()` preserve the `IsOpen` binding. `Opening` and `Closing` are cancelable;
-`Opened` and `Closed` observe committed state. Override the corresponding `On…` methods for a
-reusable drawer family.
+### Beside the page on a wide window
 
-`Toggle()` switches between open and closed, while `OpenCommand` and `CloseCommand` provide actions
-whose `CanExecute` follows the drawer state. Bind a menu button to `OpenCommand` when the drawer
-itself owns that interaction.
+```xml
+<kit:NavigationDrawer Mode="Rail" ResponsiveBreakpoint="800" IsOpen="{Binding IsMenuOpen}">
+    <kit:NavigationDrawer.RailContent>
+        <views:MenuIcons />
+    </kit:NavigationDrawer.RailContent>
+    <kit:NavigationDrawer.Drawer>
+        <views:Menu />
+    </kit:NavigationDrawer.Drawer>
+    <views:HomeView />
+</kit:NavigationDrawer>
+```
+
+`Mode` decides how the drawer shares the window with the page:
+
+| `Mode` | What it does |
+| --- | --- |
+| `Overlay` | Slides over the page and dims it. The default. |
+| `Persistent` | Opens beside the page, which moves over. |
+| `Permanent` | Stays open beside the page. |
+| `Rail` | Shrinks to a narrow strip, `RailContent`, when it is closed. |
+
+Below the width in `ResponsiveBreakpoint`, the drawer slides over the page whatever `Mode` says. One drawer then works on a
+desktop and on a phone.
 
 ## Usage notes
 
-### Not in this version
-
-Dragging the drawer open from the edge, and a permanently docked rail at desktop widths.
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
+- **To open it with a swipe**, set `EnableSwipe="True"`. The drawer opens when the finger lifts. It does not follow the
+  finger.
+- **To keep it open until people choose**, set `IsDismissable="False"`. Pressing beside it and <kbd>Escape</kbd> then do
+  nothing.
+- **To refuse opening or closing**, handle `Opening` or `Closing` and set `e.Cancel`.
+- `Placement` puts it at another side, and `DrawerWidth` and `DrawerHeight` set its size.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`NavigationDrawer`](/csharp/navigation-drawer) lists everything, and what you can override. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `CloseCommand` | `ICommand` | `—` | Closes the drawer from an MVVM command. |
-| `Content` | `object?` | `null` | Inherited from ContentControl. |
+| `Content` | `object?` | `null` | The page the drawer slides over. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Drawer` | `object?` | `null` | What the drawer holds. |
+| `DrawerHeight` | `double` | `280` | How tall the drawer is when it opens from the top or the bottom. |
 | `DrawerTemplate` | `IDataTemplate?` | `null` | Builds the drawer when Drawer is not a control. |
 | `DrawerWidth` | `double` | `288` | Width of the panel. |
+| `EnableSwipe` | `bool` | `false` | Whether a swipe from the edge opens the drawer and a swipe back closes it. |
 | `FinalFocusControl` | `Control?` | `null` | Optional focus target when the surface closes. |
 | `InitialFocusControl` | `Control?` | `null` | Optional first focus target inside the open surface. |
 | `IsDismissable` | `bool` | `true` | Whether a press on the scrim, or Escape, closes it. |
 | `IsOpen` | `bool` | `false` | Whether the drawer is showing. Binds two-way. |
+| `Mode` | [`NavigationDrawerMode`](/csharp/navigation-drawer-mode) | `Overlay` | Whether the drawer covers the page, pushes it aside, stays open, or shrinks to a rail. |
 | `OpenCommand` | `ICommand` | `—` | Opens the drawer from an MVVM command. |
+| `Placement` | `Dock` | `Left` | Which side of the window the drawer opens from. |
+| `RailContent` | `object?` | `null` | What the rail shows while the drawer is closed, usually icons. |
+| `RailSize` | `double` | `64` | How wide the rail is, or how tall at the top or the bottom. |
+| `ResponsiveBreakpoint` | `double?` | `null` | Below this control width the drawer slides over the page, whatever `Mode` says. Null, the default, always uses `Mode`. |
 | `RestoreFocus` | `bool` | `true` | Returns focus to the trigger or FinalFocusControl when closed. |
 | `TrapFocus` | `bool` | `true` | Cycles Tab and Shift+Tab within the open surface. |
 
@@ -95,13 +123,20 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|NavigationDrawer`. Entries written as `NavigationDrawer:state` are selector forms: append the pseudo-class to the type selector, such as `kit|NavigationDrawer:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
+Style the control through its type, `kit|NavigationDrawer`. A name with a colon is a state: add it to the type, as in `kit|NavigationDrawer:open`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
-| Token or style target | Purpose |
+#### States
+
+| State | When |
 | --- | --- |
-| `NavigationDrawer` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushScrim` | Scrim brush from the active theme. |
-| `KitBrushSurfaceRaised` | Surface Raised brush from the active theme. |
-| `KitShadow4` | Shadow4 theme metric. |
-| `NavigationDrawer:open` | State selector maintained by the control; use it in styles to customize that state. |
+| `:open` | `IsOpen` is true. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushScrim` | Background of the scrim. |
+| `KitBrushSurfaceRaised` | Background. |
+| `KitShadow4` | Shadow of the drawer. |

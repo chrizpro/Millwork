@@ -3,23 +3,35 @@
 One tab of a Tabs: a header in the strip and the content it selects.
 
 **Namespace:** `AvaloniaControls.Kit.Controls`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layoutable) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [HeaderedContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_HeaderedContentControl) → [TabItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TabItem) → [Tab](/csharp/tab)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public class Tab : TabItem
 ```
 
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [AvaloniaObject](https://api-docs.avaloniaui.net/docs/T_Avalonia_AvaloniaObject) → [Animatable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Animation_Animatable) → [StyledElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_StyledElement) → [Visual](https://api-docs.avaloniaui.net/docs/T_Avalonia_Visual) → [Layoutable](https://api-docs.avaloniaui.net/docs/T_Avalonia_Layout_Layoutable) → [Interactive](https://api-docs.avaloniaui.net/docs/T_Avalonia_Interactivity_Interactive) → [InputElement](https://api-docs.avaloniaui.net/docs/T_Avalonia_Input_InputElement) → [Control](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Control) → [TemplatedControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_TemplatedControl) → [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl) → [HeaderedContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_HeaderedContentControl) → [TabItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TabItem) → [Tab](/csharp/tab)
+
+<!-- inherits Avalonia.Controls.TabItem -->
+
 ## Constructors
 
 | Name | Description |
 | --- | --- |
-| `Tab()` | Initializes a new instance of the `Tab` class. |
+| `Tab()` | Creates a tab. |
 
-## Inherited members
+## Fields
 
-From [TabItem](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TabItem): see the documentation for the members it declares.
+| Name | Type | Description |
+| --- | --- | --- |
+| `VariantProperty` | `StyledProperty<TabsVariant>` | Identifies the `Variant` property. |
+
+## Properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `Variant` | [`TabsVariant`](/csharp/tabs-variant) | The variant of the tabs that hold this one, unless set here. The default is `Line`. |
 
 ## See also
 
--[AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)
+- [Tabs component](/components/tabs)
+- [AvaloniaControls.Kit.Controls namespace](/csharp/namespaces/controls)

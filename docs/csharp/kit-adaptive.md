@@ -4,22 +4,13 @@ Provides attached properties and helpers that configure inherited adaptive overr
 report which values a control currently resolves.
 
 **Namespace:** `AvaloniaControls.Kit.Adaptive`  
-**Assembly:** `AvaloniaControls.Kit`  
-**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object?view=net-9.0) → [KitAdaptive](/csharp/kit-adaptive)
+**Assembly:** `AvaloniaControls.Kit.dll`
 
 ```csharp
 public static class KitAdaptive
 ```
 
-## Remarks
-
-An override changes adaptive behavior, not the actual window size or your application's layout. Widths
-at a boundary belong to the smaller category.
-
-`CompactMaxWidth` and `MediumMaxWidth` are static. Configure them at application startup; changing them
-is not itself a notification that refreshes existing controls.
-
-`FormFactor` has the values `Compact`, `Medium` and `Expanded`. `InputMode` has `Pointer` and `Touch`.
+**Inheritance:** [Object](https://learn.microsoft.com/dotnet/api/system.object) → [KitAdaptive](/csharp/kit-adaptive)
 
 ## Examples
 
@@ -39,34 +30,64 @@ KitAdaptive.SetFormFactor(root, null);
 KitAdaptive.SetInputMode(root, null);
 ```
 
+## Remarks
+
+An override changes adaptive behavior, not the actual window size or your application's layout. Widths
+at a boundary belong to the smaller category.
+
+`CompactMaxWidth` and `MediumMaxWidth` are static. Configure them at application startup; changing them
+is not itself a notification that refreshes existing controls.
+
+`FormFactor` has the values `Compact`, `Medium` and `Expanded`. `InputMode` has `Pointer` and `Touch`.
+
 ## Fields
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `FormFactorProperty` | `AttachedProperty<FormFactor?>` | Identifies the `FormFactor` attached property. It is inherited by descendants. |
-| `InputModeProperty` | `AttachedProperty<InputMode?>` | Identifies the `InputMode` attached property. It is inherited by descendants. |
+| `FormFactorProperty` | `AttachedProperty<FormFactor?>` | Identifies the `FormFactor` property. |
+| `InputModeProperty` | `AttachedProperty<InputMode?>` | Identifies the `InputMode` property. |
 
 ## Properties
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `CompactMaxWidth` | `double` | Gets or sets the widest window that counts as `Compact`. The default is 600. |
-| `MediumMaxWidth` | `double` | Gets or sets the widest window that counts as `Medium`. The default is 1024. |
+| `CompactMaxWidth` <span class="kit-access">static</span> | `double` | Widest window still treated as `Compact`, in device-independent pixels. Set it before the first control is created; changing it later does not re-notify. |
+| `MediumMaxWidth` <span class="kit-access">static</span> | `double` | Widest window still treated as `Medium`, in device-independent pixels. |
+
+## Attached properties
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `FormFactor` | [`FormFactor`](/csharp/form-factor)`?` | Forces the form factor for a subtree, overriding the measured window width. Inherited. |
+| `InputMode` | [`InputMode`](/csharp/input-mode)`?` | Forces the input mode for a subtree, overriding what the last pointer event reported. Inherited. |
 
 ## Methods
 
-| Name | Description |
-| --- | --- |
-| `FromWidth(double)` | Classifies a width as a `FormFactor` using the configured breakpoints. |
-| `GetFormFactor(StyledElement)` | Gets the nullable width-category override on an element. |
-| `GetInputMode(StyledElement)` | Gets the nullable input-mode override on an element. |
-| `ResolveFormFactor(StyledElement)` | Returns the override, or classifies the containing window's width. Without a usable window, returns `Expanded`. |
-| `ResolveInputMode(StyledElement)` | Returns the override, or the input mode detected for the containing window. |
-| `SetFormFactor(StyledElement, FormFactor?)` | Sets the width-category override on an element. Pass `null` to return to automatic detection. |
-| `SetInputMode(StyledElement, InputMode?)` | Sets the input-mode override on an element. Pass `null` to return to automatic detection. |
+| Name | Returns | Description |
+| --- | --- | --- |
+| `FromWidth(double)` <span class="kit-access">static</span> | [`FormFactor`](/csharp/form-factor) | Classifies a window width against the breakpoints. |
+| `GetFormFactor(StyledElement)` <span class="kit-access">static</span> | [`FormFactor`](/csharp/form-factor)`?` | Reads the `FormFactorProperty` override. Null means "measure instead". |
+| `GetInputMode(StyledElement)` <span class="kit-access">static</span> | [`InputMode`](/csharp/input-mode)`?` | Reads the `InputModeProperty` override. Null means "detect instead". |
+| `ResolveFormFactor(StyledElement)` <span class="kit-access">static</span> | [`FormFactor`](/csharp/form-factor) | The form factor in force for `element`: the nearest override if there is one, otherwise the width of the window it is in. |
+| `ResolveInputMode(StyledElement)` <span class="kit-access">static</span> | [`InputMode`](/csharp/input-mode) | The input mode in force for `element`: the nearest override if there is one, otherwise what the last pointer event on its window reported. |
+| `SetFormFactor(StyledElement, FormFactor?)` <span class="kit-access">static</span> | `void` | Forces the form factor for `element` and everything beneath it. |
+| `SetInputMode(StyledElement, InputMode?)` <span class="kit-access">static</span> | `void` | Forces the input mode for `element` and everything beneath it. |
+
+::: details Declarations
+```csharp
+public static FormFactor FromWidth(double width);
+public static FormFactor? GetFormFactor(StyledElement element);
+public static InputMode? GetInputMode(StyledElement element);
+public static FormFactor ResolveFormFactor(StyledElement element);
+public static InputMode ResolveInputMode(StyledElement element);
+public static void SetFormFactor(StyledElement element, FormFactor? value);
+public static void SetInputMode(StyledElement element, InputMode? value);
+```
+:::
 
 ## See also
 
 - [Adaptive axis](/guide/adaptive)
 - [Touch-friendly layout](/recipes/touch-layout)
 - [Class index](/csharp/classes)
+- [AvaloniaControls.Kit.Adaptive namespace](/csharp/namespaces/adaptive)

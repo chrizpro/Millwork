@@ -2,22 +2,13 @@
 
 ## Overview
 
-A compact count or status label used to annotate another element.
+A small count, word or dot that marks something as new, unread or in a certain state. To place one on the corner of another
+control, use [`BadgeDecorator`](/components/composition-helpers). For something people can press or remove, use a
+[Chip](/components/chip).
 
 ## Examples
 
-### Presentation and behavior options
-
-
-<Example example="badge-options" poster="/snapshots/fig-badge-options-light.png" posterDark="/snapshots/fig-badge-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
-
-```xml
-<kit:Badge Count="{Binding UnreadCount}" IsInvisible="{Binding HideBadge}" />
-```
-
-`IsInvisible` hides the badge without losing its count; clearing it restores the normal zero-count rules. `CountFormatter` is a C# delegate called with the uncapped count; returning null falls back to normal `MaxCount` formatting. The formatter must be fast and side-effect free. Use inherited alignment and margin when overlaying a badge on another control.
-
-A compact count or status adornment for a tab, a menu entry or an avatar.
+### Basic use
 
 ```xml
 <kit:Badge Count="{Binding UnreadCount}" />
@@ -27,28 +18,19 @@ A compact count or status adornment for a tab, a menu entry or an avatar.
 
 <Figure src="/snapshots/fig-badge-light.png" dark="/snapshots/fig-badge-dark.png" alt="Badges showing counts, color variants, dots, and badges beside labels" />
 
-### Counts
+- `Count` shows a number. It takes precedence over `Content`.
+- `Content` shows a short word, such as *New* or *Beta*.
+- `IsDot` shows a dot without text.
 
-`Count` is the property for a number. Past `MaxCount` it reads as `99+`, and at zero the badge hides
-itself, because a badge reading 0 is noise. Set `ShowZero` when zero means something.
+### Counts
 
 ```xml
 <kit:Badge Count="{Binding Notifications}" MaxCount="9" />
 ```
 
-`Count` takes precedence over `Content`. Use `Content` for short words — `New`, `Beta` — and `IsDot`
-for an indicator with no text at all.
+A count above `MaxCount` is shown as *9+* or *99+*. At zero the badge hides itself. Set `ShowZero` when zero means something.
 
-### Variants
-
-`Danger` is the default because an unread count is the common case. `Primary` marks something new,
-`Neutral` a count that informs rather than demands, and `Success` and `Warning` a status.
-
-### More options
-
-The [Advanced controls guide](/guide/advanced-controls) covers the newer interaction, presentation and data options for this control, along with its known limits.
-
-### Appearance
+### Color and emphasis
 
 <Figure src="/snapshots/fig-badge-appearance-light.png" dark="/snapshots/fig-badge-appearance-dark.png" alt="Badges and chips in the solid, subtle and outline appearances across the semantic colors" />
 
@@ -57,18 +39,37 @@ The [Advanced controls guide](/guide/advanced-controls) covers the newer interac
 <kit:Badge Variant="Danger" Appearance="Outline" Content="Overdue" />
 ```
 
-`Appearance` is `Solid`, the default, `Subtle`, which tints the badge and colors the text, or `Outline`, which draws only a border and the text. A dot badge is always solid.
+`Variant` chooses the color. `Danger` is the default, because most badges are unread counts. `Primary` suits something new,
+`Neutral` a number that needs no action, and `Success` and `Warning` a status.
+
+`Appearance` chooses how strong it is: `Solid`, a `Subtle` tint, or an `Outline`. A dot is always solid.
+
+### Hide it, or write the number yourself
+
+<Example example="badge-options" poster="/snapshots/fig-badge-options-light.png" posterDark="/snapshots/fig-badge-options-dark.png" :height="520" caption="Switch between the default and customized configuration." />
+
+```xml
+<kit:Badge Count="{Binding UnreadCount}" IsInvisible="{Binding HideBadge}" />
+```
+
+`IsInvisible` hides the badge and keeps its count. `CountFormatter`, set in code, turns the number into text of your own;
+return null for the usual text.
+
+## Usage notes
+
+- A badge is not announced when it changes. If the new count is important, say it somewhere else too.
+- Do not rely on the color alone. *Overdue* in red is clear; a red dot by itself is not.
 
 ## API
 
-Component members and the commonly used inherited members are listed below. Standard Avalonia layout, focus, and input members remain available. A default of `—` indicates a computed or runtime value.
+What the control adds, with the inherited members you are most likely to use. The class page for [`Badge`](/csharp/badge) lists everything. A default of `—` is worked out while the app runs.
 
 ### Properties
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
 | `Appearance` | [`Appearance`](/csharp/appearance) | `Solid` | Solid fill, subtle tint or outline. |
-| `Content` | `object?` | `null` | Inherited. Short text when Count is not set. |
+| `Content` | `object?` | `null` | Short text, shown when `Count` is not set. <span class="kit-from kit-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Count` | `int?` | `null` | A number to show, capped at MaxCount and hidden at zero. |
 | `CountFormatter` | `Func<int, string>?` | `null` | Optional formatter for counts, including values above MaxCount. |
 | `IsDot` | `bool` | `false` | A small dot with no text. |
@@ -93,25 +94,43 @@ Component members and the commonly used inherited members are listed below. Stan
 
 <!-- styling-reference-note -->
 
-This table is a styling reference, not a list of properties to set on the control. Use the component type in an Avalonia selector—for example, `kit|Badge`. Entries written as `Badge:state` are selector forms: append the pseudo-class to the type selector, such as `kit|Badge:state`. Entries beginning with `Kit` are theme resources; reference them with `{DynamicResource …}` in a setter. See the [Styling guide](/guide/styling) for complete examples.
-
+Style the control through its type, `kit|Badge`. A name with a colon is a state: add it to the type, as in `kit|Badge:danger`. A name that starts with `Kit` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 | Token or style target | Purpose |
 | --- | --- |
 | `:subtle`, `:outline` | Pseudo-classes set from `Appearance`. |
-| `Badge` | Apply styles to this control type. Replace its ControlTheme when the visual structure needs to change. |
-| `KitBrushDanger` | Danger brush from the active theme. |
-| `KitBrushForeground` | Foreground brush from the active theme. |
-| `KitBrushForegroundOnAccent` | Foreground On Accent brush from the active theme. |
-| `KitBrushPrimary` | Primary brush from the active theme. |
-| `KitBrushSuccess` | Success brush from the active theme. |
-| `KitBrushSurfaceVariant` | Surface Variant brush from the active theme. |
-| `KitBrushWarning` | Warning brush from the active theme. |
-| `KitFontSizeXs` | Font Size Xs theme metric. |
-| `Badge:danger` | State selector maintained by the control; use it in styles to customize that state. |
-| `Badge:dot` | State selector maintained by the control; use it in styles to customize that state. |
-| `Badge:hidden` | State selector maintained by the control; use it in styles to customize that state. |
-| `Badge:neutral` | State selector maintained by the control; use it in styles to customize that state. |
-| `Badge:primary` | State selector maintained by the control; use it in styles to customize that state. |
-| `Badge:success` | State selector maintained by the control; use it in styles to customize that state. |
-| `Badge:warning` | State selector maintained by the control; use it in styles to customize that state. |
+| `KitBrushForegroundOnStatus` | Text and icons on solid success and danger fills. |
+
+<!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
+
+#### States
+
+| State | When |
+| --- | --- |
+| `:danger`, `:neutral`, `:primary`, `:success`, `:warning` | `Variant` has this value. |
+| `:dot` | `IsDot` is true. |
+| `:hidden` | `IsInvisible` is true, or the count is zero and `ShowZero` is false. |
+| `:outline`, `:subtle` | `Appearance` has this value. |
+
+#### Theme resources
+
+| Resource | Where it is used |
+| --- | --- |
+| `KitBrushDanger` | Background; border in `:outline`. |
+| `KitBrushDangerSubtle` | Background in `:subtle`. |
+| `KitBrushDangerText` | Text in `:subtle`, `:outline`. |
+| `KitBrushForeground` | Text in `:warning`, `:neutral`, `:subtle:warning` and 1 more states. |
+| `KitBrushForegroundMuted` | Text in `:subtle:neutral`, `:outline:neutral`. |
+| `KitBrushForegroundOnAccent` | Text in `:primary`. |
+| `KitBrushForegroundOnStatus` | Text. |
+| `KitBrushOutlineStrong` | Border in `:outline:neutral`. |
+| `KitBrushPrimary` | Background in `:primary`; border in `:outline:primary`. |
+| `KitBrushPrimarySubtle` | Background in `:subtle:primary`. |
+| `KitBrushPrimaryText` | Text in `:subtle:primary`, `:outline:primary`. |
+| `KitBrushSuccess` | Background in `:success`; border in `:outline:success`. |
+| `KitBrushSuccessSubtle` | Background in `:subtle:success`. |
+| `KitBrushSuccessText` | Text in `:subtle:success`, `:outline:success`. |
+| `KitBrushSurfaceVariant` | Background in `:neutral`, `:subtle:neutral`. |
+| `KitBrushWarning` | Background in `:warning`; border in `:outline:warning`. |
+| `KitBrushWarningSubtle` | Background in `:subtle:warning`. |
+| `KitFontSizeXs` | Text size. |
