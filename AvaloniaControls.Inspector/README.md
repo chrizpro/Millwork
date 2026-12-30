@@ -274,7 +274,7 @@ updates each row with the result. Filter by endpoint or HTTP method.
 **Active** and **Inactive** filter realized controls by attachment and
 effective visibility. **Not in view** lists public concrete control
 types from the app and configured assemblies that are absent from the
-realized visual tree. Refresh the tree after switching views to update this list. **Assets**
+realized visual tree, and follows the app as views change. **Assets**
 lists packaged `avares://` URIs with search and a selectable URI. Filter
 by a common extension present in the inventory, or choose **Other** for
 uncommon extensions and files without one.

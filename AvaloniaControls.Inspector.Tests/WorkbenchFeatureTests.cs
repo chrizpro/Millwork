@@ -213,10 +213,11 @@ public class WorkbenchFeatureTests
     public async Task Mocks_support_headers_text_bodies_and_prefix_urls()
     {
         var mocks = new InspectorHttpMocks();
-        mocks.SetRules("""
+        var count = mocks.SetRules("""
             [{"url":"https://example.test/api/*","status":200,"contentType":"text/plain","body":"pong",
               "headers":{"X-Trace":"abc","Retry-After":"5"}}]
             """);
+        Assert.Equal(1, count);
         using var client = new HttpClient(mocks.CreateHandler(new Unreachable()));
         using var response = await client.GetAsync("https://example.test/api/ping?x=1");
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);

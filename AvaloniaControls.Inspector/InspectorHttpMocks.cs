@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace AvaloniaControls.Inspector;
 
-/// <summary>Exact-match JSON fixtures and request observations for opted-in HttpClients.</summary>
+/// <summary>JSON fixtures for exact URLs or URL prefixes, and request observations for opted-in HttpClients.</summary>
 public sealed class InspectorHttpMocks
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
@@ -50,7 +50,7 @@ public sealed class InspectorHttpMocks
     /// <summary>The currently applied JSON fixture definitions.</summary>
     public string RulesJson => Volatile.Read(ref _rules).Json;
 
-    /// <summary>Validates and atomically replaces the active fixture definitions.</summary>
+    /// <summary>Validates and atomically replaces the active fixture definitions. Returns how many there are.</summary>
     public int SetRules(string json)
     {
         ArgumentNullException.ThrowIfNull(json);
@@ -94,7 +94,7 @@ public sealed class InspectorHttpMocks
 
         Volatile.Write(ref _rules, new RuleSet(json, responses,
             prefixes.OrderByDescending(prefix => prefix.Prefix.Length).ToArray()));
-        return responses.Count;
+        return responses.Count + prefixes.Count;
     }
 
     private static Response ValidateStep(Step? step, string method, string label)
