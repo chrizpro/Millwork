@@ -1,0 +1,48 @@
+<fw:SkyPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:data="using:Fairweather.Data"
+            x:Class="Fairweather.Pages.OrdersPage" x:DataType="fw:SkyPage" Lead="Who wants what weather, where, and how much fuss they would like with it.">
+  <fw:SkyPage.Actions>
+    <kit:Button Name="New" Classes="sky" Content="New order" Icon="{fw:Icon plus}" />
+  </fw:SkyPage.Actions>
+  <fw:SkyPage.Styles>
+    <Style Selector="kit|DataGrid TextBlock.cell"><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="TextTrimming" Value="CharacterEllipsis" /></Style>
+  </fw:SkyPage.Styles>
+  <StackPanel Spacing="24">
+    <kit:MeterGroup Name="Mix" ShowValues="True" Thickness="14" SegmentGap="4" LegendPlacement="Bottom" ValueFormat="N0" />
+
+    <WrapPanel Name="Tools">
+      <kit:SearchBar Name="Find" Width="280" Margin="0,0,12,12" Watermark="Search orders" />
+      <kit:SegmentedControl Name="GroupBy" Margin="0,0,12,12" SelectedIndex="0" AutomationProperties.Name="Group orders by">
+        <kit:SegmentedControlItem Content="No groups" /><kit:SegmentedControlItem Content="By status" /><kit:SegmentedControlItem Content="By weather" />
+      </kit:SegmentedControl>
+      <kit:ButtonGroup Name="GridTools" Variant="Outlined" Margin="0,0,12,12" />
+    </WrapPanel>
+
+    <kit:Alert Name="Picked" Severity="Neutral" Appearance="Subtle" ShowIcon="False" IsOpen="False" IsFullWidth="True">
+      <kit:Alert.ActionContent>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <kit:Button Name="Deliver" Content="Mark delivered" Size="Small" Icon="{fw:Icon check, Size=15}" />
+          <kit:Button Name="CallOff" Content="Call off" Size="Small" Variant="DangerOutlined" />
+        </StackPanel>
+      </kit:Alert.ActionContent>
+    </kit:Alert>
+
+    <kit:DataGrid Name="Grid" Height="660" PageSize="25" SelectionMode="Toggle" CanUserEdit="True" CanUserMultiSort="True" GridLines="Horizontal">
+      <kit:DataGrid.RowDetailsTemplate>
+        <DataTemplate x:DataType="data:WeatherOrder">
+          <fw:Row Weights="2,3" Gap="24" StackBelow="620" Margin="12,8,24,20">
+            <sky:SkyStill Recipe="{Binding Recipe}" Seed="{Binding Number}" CornerRadius="18" Height="190" />
+            <kit:Timeline ItemSpacing="4">
+              <kit:TimelineItem Header="Ordered" Time="{Binding OrderedText}" Content="{Binding Client.Name, StringFormat='By {0}, over the counter.'}" Variant="Success" />
+              <kit:TimelineItem Header="Mixed" Content="Two stirs clockwise. Tasted by the night shift." Variant="Primary" />
+              <kit:TimelineItem Header="{Binding StatusText}" Time="{Binding DueText}" Content="{Binding Place, StringFormat='Destination: {0}.'}" Variant="Neutral" />
+            </kit:Timeline>
+          </fw:Row>
+        </DataTemplate>
+      </kit:DataGrid.RowDetailsTemplate>
+      <kit:DataGrid.EmptyContent>
+        <kit:EmptyState Icon="{fw:Icon cloud-fog, Size=40}" Title="Nothing out there" Description="No order matches. Try a shorter search, or clear the price filter." />
+      </kit:DataGrid.EmptyContent>
+    </kit:DataGrid>
+  </StackPanel>
+</fw:SkyPage>

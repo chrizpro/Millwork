@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="showcase/Fairweather/Fairweather.csproj" />
+  <Project Path="showcase/Fairweather.Desktop/Fairweather.Desktop.csproj" />
+  <Project Path="showcase/Fairweather.Browser/Fairweather.Browser.csproj" />
+  <Project Path="showcase/Fairweather.Shots/Fairweather.Shots.csproj" />
+</Solution>

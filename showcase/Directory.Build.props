@@ -1,0 +1,13 @@
+<Project>
+  <!-- Deliberately does not import the library's build properties: this app is a customer of the
+       package, not part of the repository's build. -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <IsPackable>false</IsPackable>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <KitPackageVersion Condition="'$(KitPackageVersion)' == ''">0.1.0-local</KitPackageVersion>
+  </PropertyGroup>
+</Project>

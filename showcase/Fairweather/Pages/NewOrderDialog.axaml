@@ -1,0 +1,35 @@
+<kit:Dialog xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:data="using:Fairweather.Data"
+            x:Class="Fairweather.Pages.NewOrderDialog" Title="New order" Size="Large" CloseOnScrim="False">
+  <kit:Form Name="Form" FocusFirstInvalid="True">
+    <StackPanel Spacing="16">
+      <kit:ValidationSummary Form="{Binding #Form}" />
+      <kit:Dropdown Name="Kind" Label="Weather" PlaceholderText="Choose the weather" HorizontalAlignment="Stretch" kit:Validation.Rule="required" SheetTitle="Choose the weather">
+        <kit:Dropdown.ItemTemplate>
+          <DataTemplate x:DataType="sky:WeatherRecipe"><StackPanel Orientation="Horizontal" Spacing="12"><sky:SkyStill Recipe="{Binding}" Width="44" Height="28" CornerRadius="8" /><TextBlock Text="{Binding Name}" VerticalAlignment="Center" /></StackPanel></DataTemplate>
+        </kit:Dropdown.ItemTemplate>
+      </kit:Dropdown>
+      <fw:Row Weights="1,1" Gap="16" StackBelow="480">
+        <StackPanel Spacing="6"><TextBlock Text="Client" FontSize="12" FontWeight="SemiBold" Classes="muted" /><kit:Autocomplete Name="Who" Placeholder="Start typing a name" kit:Validation.Rule="required" kit:Validation.Name="The client" OpenOnFocus="True" EmptyText="Nobody by that name. Yet." /></StackPanel>
+        <kit:TextField Name="Place" Label="Falls on" Watermark="A town, a garden, a parade" IsRequired="True" kit:Validation.Rule="required|max:40" IsClearable="True" />
+      </fw:Row>
+      <fw:Row Weights="1,1" Gap="16" StackBelow="480">
+        <kit:DateTimeField Name="Day" Label="Day" UseCalendar="True" kit:Validation.Rule="required" />
+        <kit:TimeField Name="Time" Label="Time" UseDigitalList="False" MinuteIncrement="15" Is24Hour="True" kit:Validation.Rule="required" />
+      </fw:Row>
+      <fw:Row Weights="1,1" Gap="16" StackBelow="480">
+        <kit:NumericField Name="Price" Label="Price" Value="240" Minimum="0" Maximum="20000" Step="20" FormatString="N0" ShowStepButtons="True" HelperText="Breezes from 20." />
+        <kit:TextField Name="Email" Label="Email for the forecast" LeadingContent="{fw:Icon mail}" kit:Validation.Rule="required|email" kit:Validation.Mode="Eager" />
+      </fw:Row>
+      <kit:TextArea Name="Reason" Label="Reason for the thunder" MinRows="2" MaxRows="5" AutoSize="True" HelperText="Only needed for thunder. A line will do." />
+      <kit:CheckBox Name="Terms" Content="I understand that weather cannot be returned once wet" kit:Validation.Rule="required" kit:Validation.Name="The warning" />
+      <kit:ValidationMessage For="{Binding #Terms}" />
+    </StackPanel>
+  </kit:Form>
+  <kit:Dialog.Footer>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <kit:Button Name="Dismiss" Variant="Text" Content="Not today" />
+      <kit:Button Name="Submit" Content="Place the order" LoadingText="Asking the wind" Icon="{fw:Icon send, Size=16}" />
+    </StackPanel>
+  </kit:Dialog.Footer>
+</kit:Dialog>

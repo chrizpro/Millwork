@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:themes="using:Fairweather.Themes"
+             x:Class="Fairweather.Shell" Foreground="{DynamicResource KitBrushForeground}">
+  <UserControl.Styles>
+    <Style Selector="kit|TopAppBar.shell">
+      <Setter Property="Background" Value="Transparent" /><Setter Property="Padding" Value="20,10" />
+      <Setter Property="Transitions"><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.18" /></Transitions></Setter>
+    </Style>
+    <Style Selector="kit|TopAppBar.shell:elevated"><Setter Property="Background" Value="{DynamicResource KitBrushSurfaceRaised}" /></Style>
+    <Style Selector="kit|TopAppBar.shell TextBlock.brand"><Setter Property="Foreground" Value="White" /></Style>
+    <Style Selector="kit|TopAppBar.shell:elevated TextBlock.brand"><Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /></Style>
+
+    <!-- The rail: a Kit text button reshaped by a class into a stacked icon and caption. -->
+    <Style Selector="kit|Button.rail">
+      <Setter Property="Variant" Value="Text" /><Setter Property="Padding" Value="4,9" /><Setter Property="CornerRadius" Value="18" />
+      <Setter Property="Foreground" Value="{DynamicResource KitBrushForeground}" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="kit|Button.rail.current"><Setter Property="Background" Value="{DynamicResource KitBrushPrimary}" /><Setter Property="Foreground" Value="{DynamicResource KitBrushForegroundOnAccent}" /></Style>
+  </UserControl.Styles>
+
+  <Panel Name="Root">
+    <sky:SkyView Name="Sky" />
+
+    <kit:NavigationDrawer Name="Drawer" Mode="Rail" RailSize="92" DrawerWidth="272" EnableSwipe="True" Background="{DynamicResource SkyRail}">
+      <kit:NavigationDrawer.RailContent>
+        <DockPanel Margin="8,14">
+          <kit:Button Name="OpenDrawer" DockPanel.Dock="Top" Classes="rail" Margin="0,0,0,10" AutomationProperties.Name="Open the menu"><fw:Glyph Kind="menu" Size="22" /></kit:Button>
+          <ScrollViewer VerticalScrollBarVisibility="Hidden"><StackPanel Name="Rail" Spacing="6" /></ScrollViewer>
+        </DockPanel>
+      </kit:NavigationDrawer.RailContent>
+      <kit:NavigationDrawer.Drawer>
+        <DockPanel Margin="14,18">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="8,0,0,16">
+            <TextBlock Text="Fairweather" FontFamily="{StaticResource Display}" FontSize="26" VerticalAlignment="Center" />
+            <kit:Button Name="CloseDrawer" Grid.Column="1" Variant="Text" Icon="{fw:Icon chevron-left}" AutomationProperties.Name="Close the menu" />
+          </Grid>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="14" Margin="8,16,8,4">
+            <kit:Divider />
+            <kit:Switch Content="Dress to match the sky" IsChecked="{Binding FollowsSky, Source={x:Static themes:Wardrobe.Current}, Mode=TwoWay}" />
+            <kit:Switch Content="Hold the sky still" IsChecked="{Binding IsPaused, Source={x:Static sky:Weather.Current}, Mode=TwoWay}" />
+          </StackPanel>
+          <kit:List Name="Menu" Background="Transparent" BorderThickness="0" />
+        </DockPanel>
+      </kit:NavigationDrawer.Drawer>
+
+      <Panel>
+        <ContentControl Name="Host" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+        <kit:TopAppBar Name="Bar" Classes="shell" VerticalAlignment="Top" HideOnScroll="True">
+          <TextBlock Name="Brand" Classes="brand" Text="Fairweather" FontFamily="{StaticResource Display}" FontSize="24" FontWeight="Normal" VerticalAlignment="Center" />
+          <kit:TopAppBar.Actions>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <kit:Button Name="Search" Classes="sky" Icon="{fw:Icon search}" AutomationProperties.Name="Search pages and weather">
+                <TextBlock Name="SearchHint" Text="Ctrl K" />
+              </kit:Button>
+              <kit:BadgeDecorator IsBadgeVisible="{Binding #Unread.Count, Converter={x:Static fw:Convert.NotZero}}" BadgeHorizontalAlignment="Right" BadgeVerticalAlignment="Top">
+                <kit:BadgeDecorator.BadgeContent><kit:Badge Name="Unread" Variant="Primary" Count="3" MaxCount="9" /></kit:BadgeDecorator.BadgeContent>
+                <kit:BadgeDecorator.ChildContent>
+                  <kit:Button Name="Bell" Classes="sky" Icon="{fw:Icon bell}" AutomationProperties.Name="Notices" />
+                </kit:BadgeDecorator.ChildContent>
+              </kit:BadgeDecorator>
+            </StackPanel>
+          </kit:TopAppBar.Actions>
+        </kit:TopAppBar>
+      </Panel>
+    </kit:NavigationDrawer>
+
+    <kit:BottomNavigation Name="Bottom" VerticalAlignment="Bottom" IsVisible="False" />
+
+    <kit:ActionSheet Name="More" Title="Everywhere else"><StackPanel Name="MoreItems" /></kit:ActionSheet>
+    <Panel Name="Overlays" />
+    <kit:ToastHost Name="Toasts" MaxVisible="3" />
+  </Panel>
+</UserControl>

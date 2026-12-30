@@ -1,0 +1,101 @@
+<fw:SkyPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky"
+            x:Class="Fairweather.Pages.ReadingsPage" x:DataType="sky:Weather" Lead="What the instruments say. Drag, scroll or point at anything; the live ones listen to the mixer.">
+  <fw:SkyPage.Actions>
+    <kit:SegmentedControl Name="Span" SelectedIndex="1"><kit:SegmentedControlItem Content="Day" /><kit:SegmentedControlItem Content="Week" /><kit:SegmentedControlItem Content="Month" /></kit:SegmentedControl>
+  </fw:SkyPage.Actions>
+  <fw:SkyPage.Styles>
+    <!-- One rule for every chart on the page. -->
+    <Style Selector=":is(kit|CartesianChartBase)"><Setter Property="ShowAxisLabels" Value="True" /><Setter Property="PlotPadding" Value="40,22,14,24" /></Style>
+    <Style Selector="kit|HeatMap"><Setter Property="PlotPadding" Value="0,4" /></Style>
+    <Style Selector="kit|LineChart"><Setter Property="ShowMarkers" Value="False" /></Style>
+  </fw:SkyPage.Styles>
+  <StackPanel Spacing="44">
+    <StackPanel Spacing="12">
+      <DockPanel>
+        <kit:Button Name="ResetZoom" DockPanel.Dock="Right" Variant="Text" Content="Show everything" Icon="{fw:Icon undo-2, Size=16}" VerticalAlignment="Center" />
+        <TextBlock Classes="h2" Text="Pressure in three towns" />
+      </DockPanel>
+      <TextBlock Name="PressureNote" Classes="muted" Text="Scroll to zoom. Hold Shift and drag to measure a stretch." />
+      <kit:LineChart Name="Pressure" Height="340" EnableZoom="True" EnableBrushSelection="True" TooltipMode="Axis" StrokeThickness="2.5" GridLineCount="5" />
+      <kit:ChartLegend Chart="{Binding #Pressure}" />
+    </StackPanel>
+
+    <fw:Row Weights="3,2">
+      <Border Classes="tray">
+        <StackPanel Spacing="12">
+          <DockPanel><kit:Switch Name="Live" DockPanel.Dock="Right" Content="Live" IsChecked="True" /><TextBlock Classes="h2" Text="At the vane, right now" /></DockPanel>
+          <kit:AreaChart Name="Gusts" Height="230" Minimum="0" Maximum="70" StrokeThickness="2.5" Interpolation="Linear" IsInteractive="False" />
+        </StackPanel>
+      </Border>
+      <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="20" RowSpacing="20">
+        <StackPanel Spacing="8" VerticalAlignment="Center"><kit:Progress Name="Humidity" Variant="Gauge" Label="Humidity" ShowValue="True" ValueFormat="{}{0:0}%" Diameter="132" StrokeThickness="12" HorizontalAlignment="Center" /><TextBlock Classes="h3" Text="Humidity" HorizontalAlignment="Center" /></StackPanel>
+        <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center"><kit:Progress Name="Cover" Variant="Circular" ShowValue="True" ValueFormat="{}{0:0}%" Diameter="118" StrokeThickness="12" Label="Cloud cover" HorizontalAlignment="Center" /><TextBlock Classes="h3" Text="Cloud cover" HorizontalAlignment="Center" /></StackPanel>
+        <kit:Progress Name="Bucket" Grid.Row="1" Grid.ColumnSpan="2" Variant="Segmented" SegmentCount="12" Label="Rain bucket" ShowValue="True" ValueFormat="{}{0:0}%" VerticalAlignment="Center" />
+      </Grid>
+    </fw:Row>
+
+    <StackPanel Spacing="12">
+      <TextBlock Classes="h2" Text="Wind over the harbor" />
+      <TextBlock Classes="muted" Text="Each staff points into the wind. A long barb is ten knots, a short one five, a flag fifty." />
+      <fw:WindChart Name="Harbor" Height="260" Minimum="0" Maximum="65" GridLineCount="4" PlotPadding="44,34,24,28" />
+    </StackPanel>
+
+    <fw:Row Weights="1,1">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h2" Text="Rain and warmth" />
+        <kit:ComposedChart Name="Climate" Height="290" PlotPadding="40,22,40,24" Maximum="110" StrokeThickness="2.5" TooltipMode="Axis" />
+        <kit:ChartLegend Chart="{Binding #Climate}" />
+      </StackPanel>
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h2" Text="When the sun turns up" />
+        <TextBlock Classes="muted" Text="Hours of the day across, months down." />
+        <kit:HeatMap Name="Sun" Height="290" CellGap="3" />
+      </StackPanel>
+    </fw:Row>
+
+    <fw:Row Weights="3,2">
+      <StackPanel Spacing="12">
+        <DockPanel>
+          <kit:SegmentedControl Name="BarLayout" DockPanel.Dock="Right" SelectedIndex="0" Size="Small" VerticalAlignment="Center"><kit:SegmentedControlItem Content="Stacked" /><kit:SegmentedControlItem Content="Side by side" /></kit:SegmentedControl>
+          <TextBlock Classes="h2" Text="What people order" />
+        </DockPanel>
+        <kit:BarChart Name="Sold" Height="300" Layout="Stacked" BarCornerRadius="6" BarWidthRatio="0.6" TooltipMode="Axis" />
+        <kit:ChartLegend Chart="{Binding #Sold}" />
+      </StackPanel>
+      <Border Classes="tray">
+        <StackPanel Spacing="16">
+          <TextBlock Classes="h2" Text="Complaints" />
+          <kit:PieChart Name="Complaints" Height="210" InnerRadiusRatio="0.62" SliceOutlineThickness="3" SliceOutline="{DynamicResource KitBrushSurfaceRaised}" PlotPadding="4" />
+          <kit:MeterGroup Name="ComplaintKey" Maximum="88" ShowValues="True" Thickness="8" />
+        </StackPanel>
+      </Border>
+    </fw:Row>
+
+    <fw:Row Weights="1,1">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h2" Text="Raindrops by season" />
+        <TextBlock Classes="muted" Text="Millimeters across. Autumn is not trying to be small." />
+        <kit:BoxPlot Name="Drops" Height="260" Minimum="0" BoxWidthRatio="0.5" StrokeThickness="2" />
+      </StackPanel>
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h2" Text="How far hats got" />
+        <TextBlock Classes="muted" Text="Meters from owner, last windy Saturday." />
+        <kit:Histogram Name="Hats" Height="260" BinGap="0.08" />
+      </StackPanel>
+    </fw:Row>
+
+    <fw:Row Weights="1,1">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h2" Text="Strikes on the map" />
+        <TextBlock Classes="muted" Text="Kilometers east and north of the depot. Bigger is louder." />
+        <kit:BubbleMap Name="Strikes" Height="280" MinimumBubbleSize="8" MaximumBubbleSize="54" MinimumX="0" MaximumX="40" Minimum="0" Maximum="25" />
+      </StackPanel>
+      <StackPanel Spacing="12">
+        <TextBlock Classes="h2" Text="Altitude against ambition" />
+        <TextBlock Classes="muted" Text="One dot per cloud. There is a trend, and it is worrying." />
+        <kit:ScatterPlot Name="Ambition" Height="280" MarkerSize="11" MarkerOutlineThickness="2" MinimumX="0" MaximumX="10" Minimum="0" Maximum="12" />
+      </StackPanel>
+    </fw:Row>
+  </StackPanel>
+</fw:SkyPage>

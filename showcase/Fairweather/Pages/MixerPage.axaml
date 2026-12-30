@@ -1,0 +1,96 @@
+<fw:SkyPage xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:kit="https://schemas.avaloniacontrols.dev/kit" xmlns:fw="using:Fairweather.Controls" xmlns:sky="using:Fairweather.Sky" xmlns:data="using:Fairweather.Data"
+            x:Class="Fairweather.Pages.MixerPage" x:DataType="sky:Weather" Lead="Pour, stir, look up. Everything here changes the sky at the top of the page.">
+  <fw:SkyPage.Actions>
+    <kit:Button Name="Undo" Classes="sky" Content="Start again" Icon="{fw:Icon rotate-ccw}" />
+  </fw:SkyPage.Actions>
+  <StackPanel Spacing="44">
+    <fw:Row Weights="3,2">
+      <Border Classes="tray">
+        <StackPanel Spacing="20">
+          <TextBlock Classes="h2" Text="Basics" />
+          <kit:Slider Name="Cloud" Label="Cloud" Maximum="1" SmallChange="0.05" Value="{Binding Cloud, Mode=TwoWay}" ShowValue="True" ValueLabelMode="HoverOrFocus" />
+          <kit:Slider Name="Rain" Label="Rain" Maximum="1" SmallChange="0.05" Value="{Binding Rain, Mode=TwoWay}" ShowValue="True" HelperText="Above two thirds, the word at the top changes its mind." />
+          <kit:Slider Name="Snow" Label="Snow" Maximum="1" Value="{Binding Snow, Mode=TwoWay}" ShowValue="True" SnapToMarksOnly="True" ShowTicks="True" />
+          <kit:Slider Name="Wind" Label="Wind" Maximum="1" SmallChange="0.05" Value="{Binding Wind, Mode=TwoWay}" ShowValue="True" />
+          <kit:Slider Name="Temper" Label="Temperament" Minimum="-1" Maximum="1" SmallChange="0.1" Origin="Center" ShowValue="True" />
+          <kit:Slider Name="Drop" Label="Raindrop size" Minimum="0.1" Maximum="10" Value="1.2" ShowValue="True" ShowTicks="True" />
+          <kit:Slider Name="Clear" Label="Clear air" Maximum="1" SmallChange="0.05" TrackMode="Inverted" ShowValue="True" />
+          <kit:Slider Name="Hours" Label="Open to the public" Maximum="24" IsRange="True" Value="7" UpperValue="21.5" MinimumDistance="2" AllowThumbSwap="True" ShowValue="True" SmallChange="0.25" />
+        </StackPanel>
+      </Border>
+      <StackPanel Spacing="24">
+        <kit:RadarChart Name="Shape" Height="330" GridShape="Circle" ShowMarkers="True" StrokeThickness="2.5" />
+        <kit:ChartLegend Chart="{Binding #Shape}" HorizontalAlignment="Center" />
+        <Grid ColumnDefinitions="*,*,*" HorizontalAlignment="Stretch">
+          <kit:Knob Label="Rainbow" Maximum="1" SmallChange="0.05" Value="{Binding Rainbow, Mode=TwoWay}" FormatString="P0" HorizontalAlignment="Center" />
+          <kit:Knob Grid.Column="1" Label="Aurora" Maximum="1" SmallChange="0.05" Value="{Binding Aurora, Mode=TwoWay}" FormatString="P0" HorizontalAlignment="Center" />
+          <kit:Knob Grid.Column="2" Label="Thunder" Maximum="1" SmallChange="0.125" TickFrequency="0.125" IsSnapToTickEnabled="True" Value="{Binding Thunder, Mode=TwoWay}" FormatString="P0" HorizontalAlignment="Center" />
+        </Grid>
+      </StackPanel>
+    </fw:Row>
+
+    <fw:Row Weights="2,3">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h2" Text="Paint the sunset" />
+        <TextBlock Classes="muted" Text="The color goes into the light around the sun, so it shows best between four and eight in the evening." />
+        <kit:ColorField Name="Paint" Label="Sunset color" HelperText="Any color but beige. We have had complaints." IsAlphaEnabled="False" />
+        <StackPanel Name="Paints" Orientation="Horizontal" Spacing="8" />
+        <kit:Switch Name="Natural" Content="Leave it to the sun" Size="Large" IsRaised="True" />
+      </StackPanel>
+      <StackPanel Spacing="14">
+        <TextBlock Classes="h2" Text="Yesterday and today" />
+        <kit:Compare Name="Before" Height="300" FirstLabel="Yesterday" SecondLabel="Today" Position="0.5" />
+      </StackPanel>
+    </fw:Row>
+
+    <StackPanel Spacing="16">
+      <TextBlock Classes="h2" Text="Season it" />
+      <TextBlock Classes="muted" Text="Ingredients work best in small numbers. Order matters: whatever is at the top falls first." />
+      <kit:PickList Name="Pot" SourceHeader="Pantry" TargetHeader="In the pot" CanReorder="True" ShowFilters="True" Height="380">
+        <kit:PickList.ItemTemplate>
+          <DataTemplate x:DataType="data:Ingredient"><StackPanel Orientation="Horizontal" Spacing="12"><fw:Glyph Kind="{Binding Glyph}" /><TextBlock Text="{Binding Name}" VerticalAlignment="Center" /></StackPanel></DataTemplate>
+        </kit:PickList.ItemTemplate>
+      </kit:PickList>
+      <TextBlock Name="Tasting" Classes="muted" />
+    </StackPanel>
+
+    <fw:Row Weights="1,1,1">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h3" Text="Sent by" />
+        <kit:RadioButton Content="Prevailing wind" IsChecked="True" GroupName="carrier" />
+        <kit:RadioButton Content="Kite, second class" GroupName="carrier" Appearance="Subtle" />
+        <kit:RadioButton Content="Jar, by post" GroupName="carrier" Appearance="Outline" />
+        <kit:RadioButton Content="Goose (geese are away)" GroupName="carrier" IsEnabled="False" />
+      </StackPanel>
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h3" Text="Include" />
+        <kit:CheckBox Name="Everything" Content="All the trimmings" IsThreeState="True" Size="Large" />
+        <StackPanel Name="Trimmings" Spacing="10" Margin="28,0,0,0">
+          <kit:CheckBox Content="Smell of rain" IsChecked="True" />
+          <kit:CheckBox Content="Distant rumble" />
+          <kit:CheckBox Content="One dramatic gull" IsChecked="True" Appearance="Subtle" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h3" Text="How it is drawn" />
+        <kit:SegmentedControl Name="Detail" HorizontalAlignment="Stretch">
+          <kit:SegmentedControlItem Content="Light" /><kit:SegmentedControlItem Content="Balanced" /><kit:SegmentedControlItem Content="Full" />
+        </kit:SegmentedControl>
+        <TextBlock Classes="muted small" Text="Full paints a cloud for every pixel. Light is kinder to a battery." />
+        <kit:NumericField Label="Cloud base, in meters" Value="1200" Minimum="100" Maximum="12000" Step="100" LargeStep="1000" FormatString="N0" ShowStepButtons="True" />
+      </StackPanel>
+    </fw:Row>
+
+    <Border Classes="tray">
+      <StackPanel Spacing="16">
+        <TextBlock Classes="h2" Text="Keep it" />
+        <fw:Row Weights="3,1" Gap="14" StackBelow="560">
+          <kit:TextField Name="RecipeName" Label="Name this weather" Watermark="Tuesday, but better" MaxLength="28" ShowCharacterCount="True" IsClearable="True" SubmitOnEnter="True" />
+          <kit:Button Name="Save" Content="Bottle it" Icon="{fw:Icon archive}" Size="Large" IsFullWidth="True" VerticalAlignment="Top" Margin="0,24,0,0" />
+        </fw:Row>
+        <WrapPanel Name="Saved" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</fw:SkyPage>
