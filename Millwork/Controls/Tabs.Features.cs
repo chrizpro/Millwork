@@ -42,7 +42,8 @@ public partial class Tabs
             return;
         }
         var vertical = TabStripPlacement is Dock.Left or Dock.Right;
-        var direction = e.Key == (vertical ? Key.Down : Key.Right) ? 1 : e.Key == (vertical ? Key.Up : Key.Left) ? -1 : 0;
+        var mirrored = FlowDirection == Avalonia.Media.FlowDirection.RightToLeft;
+        var direction = e.Key == (vertical ? Key.Down : mirrored ? Key.Left : Key.Right) ? 1 : e.Key == (vertical ? Key.Up : mirrored ? Key.Right : Key.Left) ? -1 : 0;
         var next = e.Key == Key.Home ? 0 : e.Key == Key.End ? ItemCount - 1 : index + direction;
         if (direction == 0 && e.Key is not (Key.Home or Key.End)) return;
         if (direction == 0) direction = e.Key == Key.Home ? 1 : -1;

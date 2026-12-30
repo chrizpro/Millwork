@@ -141,7 +141,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | Event | Arguments | Description |
 | --- | --- | --- |
 | `ColorChanged` | `EventArgs` | The color changed, whichever part changed it. |
-| `ColorCommitted` | `EventArgs` | Raised when `SetColor()` or `CommitHex()` changes the color. `ColorChanged` is raised for every change. |
+| `ColorCommitted` | `EventArgs` | Raised once when a change is finished: on letting go of the square or a strip, after an arrow key, on <kbd>Enter</kbd> or on leaving the hex field, on choosing a swatch, and after `SetColor()` or `CommitHex()`. Save on this one. `ColorChanged` is raised all through a drag. |
 | `ColorField.Opened` | `EventArgs` | Raised after the picker opens. |
 | `ColorField.Closed` | `EventArgs` | Raised after the picker closes. |
 | `ColorPalette.SelectionChanged` | `SelectionChangedEventArgs` | Raised when the selection changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |

@@ -59,6 +59,21 @@ public partial class Slider
     public System.Collections.ObjectModel.ObservableCollection<SliderMark> Marks { get; } = [];
     /// <summary>Raised while the thumb is being dragged, before the value is committed.</summary>
     public event EventHandler<RangeValueCommittedEventArgs>? PreviewChanged;
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        // Avalonia's slider always takes the right arrow for more. Read from the right, more is on the left.
+        if (e.Handled || e.Key is not (Key.Left or Key.Right) || FlowDirection != Avalonia.Media.FlowDirection.RightToLeft || Orientation != Avalonia.Layout.Orientation.Horizontal)
+        {
+            base.OnKeyDown(e);
+            return;
+        }
+
+        var mirrored = new KeyEventArgs { RoutedEvent = e.RoutedEvent, Source = e.Source, Key = e.Key == Key.Left ? Key.Right : Key.Left, KeyModifiers = e.KeyModifiers };
+        base.OnKeyDown(mirrored);
+        e.Handled = mirrored.Handled;
+    }
+
     /// <summary>Raised when a drag is abandoned.</summary>
     public event EventHandler? InteractionCanceled;
     private SliderMarksPresenter? _marksPresenter;

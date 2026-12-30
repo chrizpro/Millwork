@@ -116,7 +116,9 @@ public partial class TextField : TextBox
 
     private void ClearButtonClick(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        if (ClearText()) e.Handled = true;
+        if (!ClearText()) return;
+        Focus(); // So that people can type the new text straight away.
+        e.Handled = true;
     }
 
     private void UpdatePseudoClasses()

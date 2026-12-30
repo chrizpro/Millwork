@@ -86,7 +86,7 @@ Every part is optional, and a part that is not set takes no room.
 | `Actions` | `object?` | The action strip at the bottom of the card. Usually a horizontal `StackPanel` of buttons. |
 | `ActionsAlignment` | [`CardActionsAlignment`](/csharp/card-actions-alignment) | Horizontal arrangement of `Actions`. Defaults to `End`. |
 | `BusyContent` | `object?` | Optional message shown beside the progress ring while `IsBusy` is set. |
-| `Command` | `ICommand?` | Command run when a clickable card is activated. |
+| `Command` | `ICommand?` | Command run when a clickable card is activated. While it cannot run, the card cannot be pressed, but the controls on it still work. |
 | `CommandParameter` | `object?` | Parameter passed to `Command`. |
 | `Elevation` | `int` | Shadow depth from 0 (flat) to 4, coerced into that range. Only meaningful for `Elevated`; the other variants ignore it. The default is `1`. |
 | `EmptyContent` | `object?` | Shown in place of the body when `Content` is null and the card is not loading. |

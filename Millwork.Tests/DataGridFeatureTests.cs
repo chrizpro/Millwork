@@ -345,7 +345,8 @@ public class DataGridFeatureTests
             var all = Assert.IsType<MillworkCheckBox>(header.Content);
             Assert.False(all.IsChecked); all.IsChecked = true; Assert.Equal(4, grid.SelectedItems!.Count);
             grid.SetRowSelected(rows[1], false); Assert.Null(all.IsChecked);
-            all.IsChecked = false; Assert.Empty(grid.SelectedItems!);
+            all.IsChecked = false; Assert.Equal(4, grid.SelectedItems!.Count); // Half ticked: a press selects the rest.
+            all.IsChecked = null; Assert.Empty(grid.SelectedItems!);           // Full: a press clears.
             grid.Columns[0].SelectionControl = DataGridSelectionControl.RadioButton; Settle(window);
             var radios = grid.GetVisualDescendants().OfType<MillworkRadioButton>().ToArray();
             Assert.Equal(4, radios.Length);

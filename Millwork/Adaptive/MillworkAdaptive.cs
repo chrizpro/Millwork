@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
+using Avalonia.Threading;
 
 namespace Millwork.Adaptive;
 
@@ -55,7 +56,26 @@ public static class MillworkAdaptive
         // sees the event before anything can mark it handled. handledEventsToo covers the rest:
         // knowing what the input was must not depend on who consumed it.
         InputElement.PointerPressedEvent.AddClassHandler<TopLevel>(
-            (top, e) => Detect(top, e.Pointer.Type),
+            (top, e) =>
+            {
+                if (e.Pointer.Type != PointerType.Touch)
+                {
+                    Detect(top, e.Pointer.Type);
+                }
+            },
+            RoutingStrategies.Tunnel,
+            handledEventsToo: true);
+
+        // Controls grow for touch. Growing them while the finger is still down would move the one being
+        // tapped out from under it, so the first tap in the app would miss. Wait until the finger lifts.
+        InputElement.PointerReleasedEvent.AddClassHandler<TopLevel>(
+            (top, e) =>
+            {
+                if (e.Pointer.Type == PointerType.Touch)
+                {
+                    Dispatcher.UIThread.Post(() => Detect(top, PointerType.Touch));
+                }
+            },
             RoutingStrategies.Tunnel,
             handledEventsToo: true);
 

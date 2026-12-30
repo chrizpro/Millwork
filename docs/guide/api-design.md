@@ -72,7 +72,8 @@ A closing event has a `Reason`, such as `EscapeKey` or `ScrimPressed`, so you ca
 handling keys yourself.
 
 `…Changed` and `…Committed` are different. A slider raises its value change for every step of a drag, and
-`ValueCommitted` once, at the end. Save or search on the second.
+`ValueCommitted` once, at the end. Save or search on the second. The lists of choices, such as `Dropdown` and `Tabs`, also raise
+`SelectionCommitted` when your code changes the selection.
 
 ## Templates
 

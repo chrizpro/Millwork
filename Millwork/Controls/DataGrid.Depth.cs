@@ -338,6 +338,7 @@ public partial class DataGrid
             var row = active.Row + (e.Key == Key.Up ? -1 : e.Key == Key.Down ? 1 : 0);
             var column = e.Key == Key.Home ? 0 : e.Key == Key.End ? DisplayColumns().Length - 1 : active.Column + (e.Key == Key.Left ? -1 : e.Key == Key.Right ? 1 : 0);
             SetActiveCell(Math.Clamp(row, 0, Math.Max(0, _view.Count - 1)), Math.Clamp(column, 0, Math.Max(0, DisplayColumns().Length - 1)), extend); e.Handled = true;
+            if (!primary && ActiveCell is { } moved && moved.Row != active.Row) SelectWithKeyboard(moved.Row, extend);
         }
         else if (e.Key == Key.Tab)
         {
@@ -345,6 +346,19 @@ public partial class DataGrid
             var index = active.Row * count + active.Column + (extend ? -1 : 1);
             if (index >= 0 && index < _view.Count * count) { SetActiveCell(index / count, index % count); e.Handled = true; }
         }
+    }
+    // The selection goes along with the arrow keys, as in a list. With Shift it grows from where it started.
+    private void SelectWithKeyboard(int row, bool extend)
+    {
+        if (_rows is null || SelectionMode is not (DataGridSelectionMode.Single or DataGridSelectionMode.Multiple)) return;
+        if (!extend || SelectionMode == DataGridSelectionMode.Single || SelectionAnchor is not { } anchor)
+        {
+            if (CanSelectRow?.Invoke(_view[row]) != false) _rows.SelectedItem = _view[row];
+            return;
+        }
+
+        for (var index = 0; index < _view.Count; index++)
+            SetRowSelected(_view[index], index >= Math.Min(row, anchor.Row) && index <= Math.Max(row, anchor.Row));
     }
     /// <summary>The selected cells as tab-separated text, ready for a spreadsheet.</summary>
     public string CopySelectedCells()

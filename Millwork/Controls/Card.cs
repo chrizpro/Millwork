@@ -325,7 +325,7 @@ public class Card : ContentControl
         set => SetValue(IsClickableProperty, value);
     }
 
-    /// <summary>Command run when a clickable card is activated.</summary>
+    /// <summary>Command run when a clickable card is activated. While it cannot run, the card cannot be pressed, but the controls on it still work.</summary>
     public ICommand? Command
     {
         get => GetValue(CommandProperty);
@@ -452,6 +452,8 @@ public class Card : ContentControl
 
     /// <summary>Tracks window width and input modality so the template can respond to both.</summary>
     private readonly AdaptiveWatcher _adaptive;
+    private ICommand? _observedCommand;
+    private bool _commandAllows = true;
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Card);
@@ -470,7 +472,7 @@ public class Card : ContentControl
         if (!IsInteractive) return false;
 
         if (IsSelectable) SetCurrentValue(IsSelectedProperty, !IsSelected);
-        if (IsClickable)
+        if (CanClick)
         {
             OnActivated();
             if (Command?.CanExecute(CommandParameter) == true) Command.Execute(CommandParameter);
@@ -502,6 +504,7 @@ public class Card : ContentControl
     {
         base.OnAttachedToVisualTree(e);
         _adaptive.Attach();
+        ObserveCommand(Command);
         UpdatePseudoClasses();
     }
 
@@ -510,6 +513,7 @@ public class Card : ContentControl
     {
         base.OnDetachedFromVisualTree(e);
         _adaptive.Detach();
+        ObserveCommand(null);
     }
 
     /// <inheritdoc />
@@ -604,6 +608,9 @@ public class Card : ContentControl
             UpdateFocusability();
         }
 
+        if (change.Property == CommandProperty && _observedCommand != Command && Avalonia.VisualTree.VisualExtensions.IsAttachedToVisualTree(this)) ObserveCommand(Command);
+        else if (change.Property == CommandParameterProperty) OnCanExecuteChanged(this, EventArgs.Empty);
+
         if (change.Property == IsExpandedProperty)
         {
             if (!ApproveExpandedState()) return;
@@ -613,7 +620,25 @@ public class Card : ContentControl
         }
     }
 
-    private bool IsInteractive => (IsClickable || IsSelectable) && IsEffectivelyEnabled && !IsBusy;
+    private bool IsInteractive => (CanClick || IsSelectable) && IsEffectivelyEnabled && !IsBusy;
+
+    // A command that cannot run turns off pressing the card, but not the card: buttons on it still work.
+    private bool CanClick => IsClickable && _commandAllows;
+
+    private void OnCanExecuteChanged(object? sender, EventArgs e)
+    {
+        _commandAllows = Command?.CanExecute(CommandParameter) ?? true;
+        UpdatePseudoClasses();
+        UpdateFocusability();
+    }
+
+    private void ObserveCommand(ICommand? command)
+    {
+        if (_observedCommand is not null) _observedCommand.CanExecuteChanged -= OnCanExecuteChanged;
+        _observedCommand = command;
+        if (command is not null) command.CanExecuteChanged += OnCanExecuteChanged;
+        OnCanExecuteChanged(this, EventArgs.Empty);
+    }
 
     /// <summary>
     /// Whether a visual belongs to the card's own chrome rather than to content someone placed in a
@@ -636,7 +661,7 @@ public class Card : ContentControl
 
     private void UpdateFocusability()
     {
-        var interactive = IsClickable || IsSelectable;
+        var interactive = CanClick || IsSelectable;
         Focusable = interactive;
         IsTabStop = interactive;
     }
@@ -742,7 +767,7 @@ public class Card : ContentControl
             PseudoClasses.Set($":elev-{i}", Variant == CardVariant.Elevated && Elevation == i);
         }
 
-        PseudoClasses.Set(":clickable", IsClickable);
+        PseudoClasses.Set(":clickable", CanClick);
         PseudoClasses.Set(":selectable", IsSelectable);
         PseudoClasses.Set(":selected", IsSelected);
         PseudoClasses.Set(":expandable", IsExpandable);

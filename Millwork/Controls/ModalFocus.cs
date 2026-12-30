@@ -1,3 +1,4 @@
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
@@ -12,6 +13,7 @@ internal sealed class ModalFocus
     private IInputElement? _previous;
     private Func<Control?>? _scope;
     private Func<bool>? _trap;
+    private Func<Control?>? _initial;
     private int _generation;
 
     public void Open(Control owner, Func<Control?> scope, Func<Control?> initial, Func<bool> trap)
@@ -21,14 +23,28 @@ internal sealed class ModalFocus
         _previous = TopLevel.GetTopLevel(owner)?.FocusManager?.GetFocusedElement();
         _scope = scope;
         _trap = trap;
+        _initial = initial;
         owner.AddHandler(InputElement.KeyDownEvent, OnKeyDown, RoutingStrategies.Tunnel);
+        owner.AttachedToVisualTree += OnAttached;
+        MoveIn(owner);
+    }
+
+    // The page around an open surface can leave the window and come back, as a page in a tab does. Its keys only work
+    // while focus is inside it.
+    private void OnAttached(object? sender, VisualTreeAttachmentEventArgs e)
+    {
+        if (_owner is { } owner) MoveIn(owner);
+    }
+
+    private void MoveIn(Control owner)
+    {
         var generation = ++_generation;
         Dispatcher.UIThread.Post(() =>
         {
             if (_owner != owner || generation != _generation) return;
-            var surface = scope();
-            if (surface is null) return;
-            var target = initial();
+            var surface = _scope?.Invoke();
+            if (surface is null || TopLevel.GetTopLevel(owner) is null) return;
+            var target = _initial?.Invoke();
             if (target is null || !surface.GetSelfAndVisualDescendants().Contains(target) || !CanFocus(target))
                 target = Candidates(surface).FirstOrDefault();
             if (target?.Focus() != true) owner.Focus();
@@ -39,6 +55,7 @@ internal sealed class ModalFocus
     {
         if (_owner is null) return;
         _owner.RemoveHandler(InputElement.KeyDownEvent, OnKeyDown);
+        _owner.AttachedToVisualTree -= OnAttached;
         _owner = null;
         _generation++;
         if (restore)
@@ -49,6 +66,7 @@ internal sealed class ModalFocus
         _previous = null;
         _scope = null;
         _trap = null;
+        _initial = null;
     }
 
     private static bool CanFocus(Control control) => control.Focusable && control.IsEffectivelyEnabled && control.IsEffectivelyVisible;

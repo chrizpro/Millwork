@@ -132,7 +132,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- |
 | `ValueChanging` | [`NumericValueChangingEventArgs`](/csharp/numeric-value-changing-event-args) | Raised before a method or a step button changes the value. Set Cancel to keep the old one. |
 | `ParseFailed` | `EventArgs` | Raised when submitted text cannot be parsed in the current culture. |
-| `ValueCommitted` | `EventArgs` | Raised after a step, a method or `CommitText` changes the value. With the default `UpdateTrigger`, typing changes the value without it. |
+| `ValueCommitted` | `EventArgs` | Raised once when a change is finished: on <kbd>Enter</kbd> or on leaving the field after typing, and after a step or a method changes the value. `Value` itself follows each keystroke. |
 | `TextCleared` | `EventArgs` | Raised after non-empty text is cleared through ClearText. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `Submitted` | `EventArgs` | Raised when Submit is invoked. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `TextChanged` | `TextChangedEventArgs` | Raised as the text changes. <span class="millwork-from millwork-from--avalonia">(Inherited from [TextBox](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_TextBox))</span> |

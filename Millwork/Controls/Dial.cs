@@ -75,6 +75,7 @@ public class Dial : RangeBase
     private int _tickCount;
     private string _valueText = "0";
     private bool _dragging;
+    private double _dragStart;
 
     /// <summary>Creates a <see cref="Dial"/>.</summary>
     public Dial() => Sync();
@@ -156,7 +157,7 @@ public class Dial : RangeBase
         set => SetValue(CanChangeValueProperty, value);
     }
 
-    /// <summary>Raised after a dial value request commits.</summary>
+    /// <summary>Raised once when people let go after turning the dial, and after a key, the wheel or a method changes the value.</summary>
     public event EventHandler<RangeValueCommittedEventArgs>? ValueCommitted;
 
     /// <summary>Requests a value through snapping, clamping, and the configured policy.</summary>
@@ -281,7 +282,8 @@ public class Dial : RangeBase
         _dragging = true;
         PseudoClasses.Set(":dragging", true);
         e.Pointer.Capture(_gauge);
-        Commit(ValueAt(e.GetPosition(_gauge), continuing: false));
+        _dragStart = Value;
+        Request(ValueAt(e.GetPosition(_gauge), continuing: false));
         e.Handled = true;
     }
 
@@ -289,7 +291,7 @@ public class Dial : RangeBase
     {
         if (_dragging && _gauge is not null)
         {
-            Commit(ValueAt(e.GetPosition(_gauge), continuing: true));
+            Request(ValueAt(e.GetPosition(_gauge), continuing: true));
             e.Handled = true;
         }
     }
@@ -306,10 +308,13 @@ public class Dial : RangeBase
 
     private void OnGaugeCaptureLost(object? sender, PointerCaptureLostEventArgs e) => EndDrag();
 
+    // The value follows the pointer, and is committed once, when the drag ends.
     private void EndDrag()
     {
+        if (!_dragging) return;
         _dragging = false;
         PseudoClasses.Set(":dragging", false);
+        if (!Value.Equals(_dragStart)) OnValueCommitted(new RangeValueCommittedEventArgs(_dragStart, Value, InputChangeSource.Pointer));
     }
 
     /// <summary>The value whose place on the arc is nearest a point on the dial face.</summary>
@@ -335,6 +340,14 @@ public class Dial : RangeBase
 
     private bool Commit(double value)
     {
+        var previous = Value;
+        if (!Request(value)) return false;
+        OnValueCommitted(new RangeValueCommittedEventArgs(previous, Value));
+        return true;
+    }
+
+    private bool Request(double value)
+    {
         if (IsSnapToTickEnabled && TickFrequency > 0)
         {
             value = Minimum + Math.Round((value - Minimum) / TickFrequency) * TickFrequency;
@@ -342,9 +355,7 @@ public class Dial : RangeBase
 
         var requested = Math.Clamp(value, Minimum, Math.Max(Minimum, Maximum));
         if (requested.Equals(Value) || CanChangeValue?.Invoke(requested) == false) return false;
-        var previous = Value;
         SetCurrentValue(ValueProperty, requested);
-        OnValueCommitted(new RangeValueCommittedEventArgs(previous, Value));
         return true;
     }
 

@@ -45,6 +45,8 @@ item are:
 
 - **To open or close everything**, call `ExpandAll()` or `CollapseAll()`. `ExpandAll()` opens the nodes that exist on screen,
   so it takes a moment on a large tree.
+- **For more than about a thousand nodes**, use a [Tree Grid](/components/tree-grid) or the `HierarchicalTree` on the
+  [Tree Select](/components/tree-select) page. A `Tree` builds every open node, also those out of view, so a long one is slow to open.
 - <kbd>→</kbd> opens a node and <kbd>←</kbd> closes it. <kbd>↑</kbd> and <kbd>↓</kbd> move the selection.
 
 ## API

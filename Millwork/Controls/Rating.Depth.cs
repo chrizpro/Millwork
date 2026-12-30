@@ -35,9 +35,16 @@ public partial class Rating
     private double? _hoverValue;
     private double RatingStep => Precision == 1 && AllowHalf ? 0.5 : Precision;
 
+    // The stars are drawn again whenever the score changes. A finger lands and presses in one go, before the next layout.
+    private void ArrangeStars()
+    {
+        if (_stars is { IsArrangeValid: false }) _stars.UpdateLayout();
+    }
+
     private double RatingAt(Point point)
     {
         if (_stars is null) return Value;
+        ArrangeStars();
         for (var i = 0; i < _stars.Children.Count; i++)
         {
             var bounds = _stars.Children[i].Bounds;

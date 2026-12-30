@@ -77,7 +77,7 @@ public bool SetKnobValue(double value);
 
 | Name | Event data | Description |
 | --- | --- | --- |
-| `ValueCommitted` | [`RangeValueCommittedEventArgs`](/csharp/range-value-committed-event-args) | Raised after a dial value request commits. <span class="millwork-from">(Inherited from [Dial](/csharp/dial))</span> |
+| `ValueCommitted` | [`RangeValueCommittedEventArgs`](/csharp/range-value-committed-event-args) | Raised once when people let go after turning the dial, and after a key, the wheel or a method changes the value. <span class="millwork-from">(Inherited from [Dial](/csharp/dial))</span> |
 
 ## Notes to inheritors
 

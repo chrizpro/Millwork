@@ -84,7 +84,7 @@ public bool SetDialValue(double value);
 
 | Name | Event data | Description |
 | --- | --- | --- |
-| `ValueCommitted` | [`RangeValueCommittedEventArgs`](/csharp/range-value-committed-event-args) | Raised after a dial value request commits. |
+| `ValueCommitted` | [`RangeValueCommittedEventArgs`](/csharp/range-value-committed-event-args) | Raised once when people let go after turning the dial, and after a key, the wheel or a method changes the value. |
 
 ## Notes to inheritors
 

@@ -97,7 +97,8 @@ rule in several places, [derive a control](/csharp/derive).
 
 ## Usage notes
 
-- `SelectionCommitted` is raised after a choice was accepted, with the old and the new item.
+- `SelectionCommitted` is raised after a choice was accepted, with the old and the new item. A choice your code or a binding
+  makes counts too, so if you save on it, compare `Item` with what is already saved.
 - `Open()` and `Close()` work for the popup and the sheet.
 - Pressing the label or the helper text does not open the list.
 

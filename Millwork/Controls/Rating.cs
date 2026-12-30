@@ -134,6 +134,7 @@ public partial class Rating : TemplatedControl
         if (!IsReadOnly && IsEnabled && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         {
             if (_stars is null || _stars.Children.Count == 0) return;
+            ArrangeStars();
             var point = e.GetPosition(_stars);
             var last = _stars.Children[^1];
             if (point.X < 0 || point.X > last.Bounds.Right) return;
@@ -150,10 +151,11 @@ public partial class Rating : TemplatedControl
         {
             return;
         }
+        var (less, more) = FlowDirection == FlowDirection.RightToLeft ? (Key.Right, Key.Left) : (Key.Left, Key.Right);
         var value = e.Key switch
         {
-            Key.Left or Key.Down => Value - RatingStep,
-            Key.Right or Key.Up => Value + RatingStep,
+            _ when e.Key == less || e.Key == Key.Down => Value - RatingStep,
+            _ when e.Key == more || e.Key == Key.Up => Value + RatingStep,
             Key.Home => 0,
             Key.End => Maximum,
             _ => Value,

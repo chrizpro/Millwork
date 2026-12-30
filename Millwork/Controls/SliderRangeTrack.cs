@@ -187,7 +187,8 @@ internal sealed partial class SliderRangeTrack : Control
         {
             Begin(InputChangeSource.Keyboard);
             var current = _endActive ? Value.End : Value.Start;
-            var direction = e.Key is Key.Left or Key.Down or Key.PageDown ? -1 : 1;
+            var less = FlowDirection == FlowDirection.RightToLeft ? Key.Right : Key.Left;
+            var direction = e.Key == less || e.Key is Key.Down or Key.PageDown ? -1 : 1;
             var target = e.Key == Key.Home ? Minimum : e.Key == Key.End ? Maximum : current + direction * Step * (e.Key is Key.PageDown or Key.PageUp ? 10 : 1);
             if (SnapToMarksOnly && e.Key is not (Key.Home or Key.End))
             {

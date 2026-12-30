@@ -1678,7 +1678,8 @@ public class DataGridColumnHeader : ContentControl
             _selectAll.PropertyChanged += (_, change) =>
             {
                 if (_updatingSelectAll || change.Property != ToggleButton.IsCheckedProperty || _selectionGrid is null) return;
-                if (_selectAll.IsChecked == true) _selectionGrid.SelectAllRows(); else _selectionGrid.ClearRowSelection();
+                // With some rows selected, a press selects the rest. Only a full tick is taken away.
+                if (change.OldValue is true) _selectionGrid.ClearRowSelection(); else _selectionGrid.SelectAllRows();
             };
             Content = _selectAll;
             ContentTemplate = null;
@@ -1754,7 +1755,9 @@ public class DataGridColumnHeader : ContentControl
         {
             var count = _selectionGrid.View.Count(_selectionGrid.IsRowSelected);
             _selectAll.IsEnabled = _selectionGrid.View.Count > 0 && _selectionGrid.SelectionMode is DataGridSelectionMode.Multiple or DataGridSelectionMode.Toggle;
-            _selectAll.IsChecked = count == 0 ? false : count == _selectionGrid.View.Count ? true : null;
+            // Rows that cannot be selected do not keep the box from being full.
+            var possible = _selectionGrid.View.Count(row => _selectionGrid.CanSelectRow?.Invoke(row) != false);
+            _selectAll.IsChecked = count == 0 ? false : count >= possible ? true : null;
         }
         finally { _updatingSelectAll = false; }
     }

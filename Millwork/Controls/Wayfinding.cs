@@ -304,6 +304,11 @@ public partial class Steps : TabControl
         _next = new DelegateCommand(() => Next(), () => CanGoNext && IsEffectivelyEnabled && OnCanMoveTo(SelectedIndex + 1));
         _back = new DelegateCommand(() => Back(), () => CanGoBack && IsEffectivelyEnabled && OnCanMoveTo(SelectedIndex - 1));
         Items.CollectionChanged += (_, _) => Sync();
+        SelectionPolicy.InstallKeys(this, () => index => (!IsLinear || index <= FurthestIndex) && OnCanMoveTo(index), index =>
+        {
+            SetCurrentValue(SelectedIndexProperty, index);
+            return SelectedIndex == index;
+        });
     }
 
     /// <summary>

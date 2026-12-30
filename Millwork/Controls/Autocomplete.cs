@@ -220,7 +220,8 @@ public class Autocomplete : UserControl
         _input.AddHandler(KeyDownEvent, OnInputKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
         _results.SelectionChanged += (_, _) => HighlightedItem = _results.SelectedItem;
         _results.ContainerPrepared += (_, args) => { if (args.Index >= 0 && args.Index < _results.ItemCount && _results.Items[args.Index] is { } item) args.Container.IsEnabled = CanSelectItem?.Invoke(item) != false; };
-        _results.PointerReleased += (_, e) => { if ((e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Avalonia.Controls.ListBoxItem>().Any() == true && _results.SelectedItem is { } item) Select(item); };
+        // A row is selected on the press of a mouse but on the release of a finger, which the row then marks as handled.
+        _results.AddHandler(PointerReleasedEvent, (_, e) => { if ((e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Avalonia.Controls.ListBoxItem>().Any() == true && _results.SelectedItem is { } item) Select(item); }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _results.KeyDown += (_, e) => { if (e.Key == Key.Enter && HighlightedItem is { } item) { Select(item); e.Handled = true; } else if (e.Key == Key.Escape) { _popup.IsOpen = false; _input.Focus(); e.Handled = true; } };
         _retry.Click += async (_, _) => await RefreshAsync();
         SelectedItems.CollectionChanged += (_, _) => { RebuildTokens(); RefreshResults(); };

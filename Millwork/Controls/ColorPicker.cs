@@ -88,6 +88,10 @@ public partial class ColorPicker : TemplatedControl
     private Color _opaqueColor;
     private bool _syncing;
 
+    // The color when it was last committed or set from outside.
+    private Color _settledColor;
+    private bool _hexTyped;
+
     /// <summary>Creates a <see cref="ColorPicker"/>.</summary>
     public ColorPicker()
     {
@@ -97,7 +101,7 @@ public partial class ColorPicker : TemplatedControl
 
     /// <summary>Raised when <see cref="Color"/> changes, whichever part of the picker changed it.</summary>
     public event EventHandler? ColorChanged;
-    /// <summary>Raised when <see cref="SetColor"/> or <see cref="CommitHex"/> changes the color. <see cref="ColorChanged"/> is raised for every change.</summary>
+    /// <summary>Raised once when a change is finished: on letting go of the square or a strip, after an arrow key, on Enter or on leaving the hex field, on choosing a swatch, and after <see cref="SetColor"/> or <see cref="CommitHex"/>. <see cref="ColorChanged"/> is raised all through a drag.</summary>
     public event EventHandler? ColorCommitted;
 
     /// <summary>The chosen color. Binds two-way.</summary>
@@ -214,13 +218,40 @@ public partial class ColorPicker : TemplatedControl
         return SetColor(color);
     }
 
+    /// <summary>Raises <see cref="ColorCommitted"/> if people have changed the color since it was last raised.</summary>
+    internal void FinishChange()
+    {
+        if (Color == _settledColor) return;
+        _settledColor = Color;
+        OnColorCommitted();
+    }
+
+    private void OnHexKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter) FinishHex();
+    }
+
+    private void OnHexLostFocus(object? sender, RoutedEventArgs e) => FinishHex();
+
+    private void FinishHex()
+    {
+        if (!_hexTyped) return;
+        _hexTyped = false;
+        FinishChange();
+    }
+
     /// <summary>Raises <see cref="ColorCommitted"/>.</summary>
     protected virtual void OnColorCommitted() => ColorCommitted?.Invoke(this, EventArgs.Empty);
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
-        if (_hex is not null) _hex.PropertyChanged -= OnHexBoxChanged;
+        if (_hex is not null)
+        {
+            _hex.PropertyChanged -= OnHexBoxChanged;
+            _hex.RemoveHandler(KeyDownEvent, OnHexKeyDown);
+            _hex.LostFocus -= OnHexLostFocus;
+        }
         if (_palette is not null) _palette.SelectionChanged -= OnPaletteChanged;
 
         base.OnApplyTemplate(e);
@@ -232,6 +263,8 @@ public partial class ColorPicker : TemplatedControl
             _hex.Text = HexText;
             _hex.IsReadOnly = IsReadOnly;
             _hex.PropertyChanged += OnHexBoxChanged;
+            _hex.AddHandler(KeyDownEvent, OnHexKeyDown, RoutingStrategies.Tunnel);
+            _hex.LostFocus += OnHexLostFocus;
         }
 
         if (_palette is not null)
@@ -256,6 +289,7 @@ public partial class ColorPicker : TemplatedControl
         if (change.Property == ColorProperty)
         {
             FromColor(writeHex: true);
+            _settledColor = Color;
         }
         else if (change.Property == HueProperty || change.Property == SaturationProperty ||
                  change.Property == BrightnessProperty || change.Property == AlphaProperty)
@@ -401,7 +435,10 @@ public partial class ColorPicker : TemplatedControl
         {
             if (IsReadOnly || !IsEffectivelyEnabled) _hex.SetCurrentValue(TextBox.TextProperty, HexText);
             else if (!TryParseHex(_hex.Text, out var parsed) || CanSelectColor?.Invoke(parsed) != false)
+            {
+                _hexTyped = true;
                 SetCurrentValue(HexTextProperty, _hex.Text);
+            }
         }
     }
 
@@ -905,6 +942,7 @@ public class ColorSpectrum : Control
     {
         base.OnPointerCaptureLost(e);
         _dragging = false;
+        this.FindAncestorOfType<ColorPicker>()?.FinishChange();
     }
 
     /// <inheritdoc />
@@ -922,6 +960,7 @@ public class ColorSpectrum : Control
             default: return;
         }
 
+        this.FindAncestorOfType<ColorPicker>()?.FinishChange();
         e.Handled = true;
     }
 
@@ -1092,6 +1131,7 @@ public class ColorTrack : Control
     {
         base.OnPointerCaptureLost(e);
         _dragging = false;
+        this.FindAncestorOfType<ColorPicker>()?.FinishChange();
     }
 
     /// <inheritdoc />
@@ -1103,11 +1143,13 @@ public class ColorTrack : Control
         if (e.Key is Key.Left or Key.Down)
         {
             SetCurrentValue(ValueProperty, Math.Clamp(Value - step, 0, Maximum));
+            this.FindAncestorOfType<ColorPicker>()?.FinishChange();
             e.Handled = true;
         }
         else if (e.Key is Key.Right or Key.Up)
         {
             SetCurrentValue(ValueProperty, Math.Clamp(Value + step, 0, Maximum));
+            this.FindAncestorOfType<ColorPicker>()?.FinishChange();
             e.Handled = true;
         }
     }

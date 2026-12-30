@@ -147,6 +147,16 @@ public partial class DateTimeField
     }
 
     /// <summary>
+    /// A moment in the time zone the field's value uses: the offset of a value the application gave in some other
+    /// zone, and local time otherwise. The local offset is that of the new day, which daylight saving can change.
+    /// </summary>
+    private static DateTimeOffset InZoneOf(DateTimeOffset? current, DateTime moment)
+    {
+        var local = DateTime.SpecifyKind(moment, DateTimeKind.Unspecified);
+        return new DateTimeOffset(local, current is { } value && value.Offset != TimeZoneInfo.Local.GetUtcOffset(value) ? value.Offset : TimeZoneInfo.Local.GetUtcOffset(local));
+    }
+
+    /// <summary>
     /// Carries the time of day already chosen over to a newly picked date. Without a time part the
     /// picked value passes through untouched.
     /// </summary>
@@ -154,7 +164,7 @@ public partial class DateTimeField
     {
         if (!IncludeTime || picked is not { } day) return picked;
         var current = IsEditing ? DraftValue : SelectedDate;
-        return new DateTimeOffset(day.Date + (current?.TimeOfDay ?? TimeSpan.Zero), current?.Offset ?? day.Offset);
+        return InZoneOf(current ?? day, day.Date + (current?.TimeOfDay ?? TimeSpan.Zero));
     }
 
     /// <summary>With no date chosen, the calendar opens on the reference month.</summary>
@@ -179,7 +189,7 @@ public partial class DateTimeField
 
         // A time chosen before any date lands on the reference day, or today.
         var day = (IsEditing ? DraftValue : SelectedDate) ?? ReferenceValue ?? DateTimeOffset.Now;
-        RequestDate(new DateTimeOffset(day.Date + time, day.Offset));
+        RequestDate(InZoneOf(day, day.Date + time));
         SyncDatePicker();
     }
 
@@ -201,7 +211,7 @@ public partial class DateTimeField
         if (_syncingPicker) return;
         if (e.Property == CalendarDatePicker.DisplayDateProperty) { RefreshCalendar(); return; }
         if (e.Property != CalendarDatePicker.SelectedDateProperty) return;
-        RequestDate(WithTime(_calendar?.SelectedDate is { } date ? new DateTimeOffset(date, TimeSpan.Zero) : null));
+        RequestDate(WithTime(_calendar?.SelectedDate is { } date ? InZoneOf(IsEditing ? DraftValue : SelectedDate, date) : null));
         SyncDatePicker();
     }
 
@@ -244,7 +254,7 @@ public partial class DateTimeField
             DateTime? rangeStart = null;
             for (var day = first; ; day = day.AddDays(1))
             {
-                var unavailable = empty || !IsDateSelectable(new DateTimeOffset(day, TimeSpan.Zero));
+                var unavailable = empty || !IsDateSelectable(InZoneOf(SelectedDate, day));
                 if (unavailable) rangeStart ??= day;
                 else if (rangeStart is { } start)
                 {

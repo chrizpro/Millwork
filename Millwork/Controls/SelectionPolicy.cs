@@ -30,14 +30,30 @@ internal static class SelectionPolicy
         }, RoutingStrategies.Tunnel);
     }
 
-    /// <summary>The same, plus arrow keys, Home, End, Space and Enter, which step over a refused item.</summary>
+    /// <summary>
+    /// The same, plus arrow keys, Home, End, Space and Enter, which step over a refused item. ListBox has arrow keys of
+    /// its own only for a panel that can say what is next to what, and the UniformGrid these controls use cannot.
+    /// </summary>
     public static void Install(SelectingItemsControl owner, Func<Func<int, bool>?> policy, Func<int, bool> select)
     {
         Install(owner, policy);
+        InstallKeys(owner, policy, select);
+    }
+
+    public static void InstallKeys(SelectingItemsControl owner, Func<Func<int, bool>?> policy, Func<int, bool> select) =>
         owner.AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
-            if (policy() is not { } allows || e.KeyModifiers != KeyModifiers.None || IndexAt(owner, e.Source) is not (>= 0 and var from)) return;
-            if (e.Key is Key.Space or Key.Enter) { select(from); e.Handled = true; return; }
+            if (e.KeyModifiers != KeyModifiers.None || IndexAt(owner, e.Source) is not (>= 0 and var from)) return;
+            var allows = policy() ?? (_ => true);
+            var several = owner is ListBox list && (list.SelectionMode & (SelectionMode.Multiple | SelectionMode.Toggle)) != 0;
+            if (e.Key is Key.Space or Key.Enter)
+            {
+                if (several && allows(from)) return; // ListBox adds it to the others, or takes it away.
+                if (!several) select(from);
+                e.Handled = true;
+                return;
+            }
+
             var forward = owner.FlowDirection == Avalonia.Media.FlowDirection.RightToLeft ? Key.Left : Key.Right;
             var (start, step) = e.Key switch
             {
@@ -55,11 +71,10 @@ internal static class SelectionPolicy
             {
                 if (owner.ContainerFromIndex(next) is not { IsEffectivelyEnabled: true } container || !allows(next)) continue;
                 container.Focus(NavigationMethod.Directional);
-                select(next);
+                if (!several) select(next); // With several, the arrows only move, and Space chooses.
                 break;
             }
         }, RoutingStrategies.Tunnel);
-    }
 
     // The item under the pointer, or -1. A button inside an item keeps its own press.
     private static int IndexAt(SelectingItemsControl owner, object? source)

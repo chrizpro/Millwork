@@ -55,6 +55,10 @@ public partial class NumericField : TextField
     private bool _updatingText;
     private bool _readingText;
 
+    // The value when it was last committed or set from outside. Typing moves Value away from it.
+    private double _settledValue;
+    private bool _typed;
+
     /// <summary>Two-way numeric value, constrained to <see cref="Minimum"/> through <see cref="Maximum"/>.</summary>
     public double Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, value); }
     /// <summary>Smallest accepted value.</summary>
@@ -68,7 +72,7 @@ public partial class NumericField : TextField
 
     /// <summary>Raised when submitted text cannot be parsed in the current culture.</summary>
     public event EventHandler? ParseFailed;
-    /// <summary>Raised after a step, a method or <see cref="CommitText"/> changes the value. With the default <see cref="UpdateTrigger"/>, typing changes the value without it.</summary>
+    /// <summary>Raised once when a change is finished: on Enter or on leaving the field after typing, and after a step or a method changes the value. With the default <see cref="UpdateTrigger"/>, <see cref="Value"/> itself follows each keystroke.</summary>
     public event EventHandler? ValueCommitted;
 
     /// <inheritdoc />
@@ -112,7 +116,15 @@ public partial class NumericField : TextField
             return false;
         }
 
-        SetNumericValue(value);
+        var typed = !Value.Equals(_settledValue);
+        _typed = false;
+
+        if (!SetNumericValue(value) && typed)
+        {
+            _settledValue = Value;
+            OnValueCommitted();
+        }
+
         UpdateText();
         return true;
     }
@@ -130,7 +142,7 @@ public partial class NumericField : TextField
     /// <inheritdoc />
     protected override void OnLostFocus(RoutedEventArgs e)
     {
-        if (UpdateTrigger == NumericUpdateTrigger.LostFocus) CommitText();
+        if (_typed || UpdateTrigger == NumericUpdateTrigger.LostFocus) CommitText();
         base.OnLostFocus(e);
     }
 
@@ -167,6 +179,9 @@ public partial class NumericField : TextField
         {
             UpdateStepButtons();
         }
+
+        if (change.Property == ValueProperty && !_readingText) _settledValue = Value;
+        if (change.Property == TextProperty && !_updatingText) _typed = true;
 
         if (change.Property == TextProperty && !_updatingText && UpdateTrigger == NumericUpdateTrigger.PropertyChanged && TryParse(out var value))
         {

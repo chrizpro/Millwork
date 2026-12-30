@@ -88,7 +88,7 @@ public static bool TryParseHex(string? text, out Color color);
 | Name | Event data | Description |
 | --- | --- | --- |
 | `ColorChanged` | `EventArgs` | Raised when `Color` changes, whichever part of the picker changed it. |
-| `ColorCommitted` | `EventArgs` | Raised when `SetColor()` or `CommitHex()` changes the color. `ColorChanged` is raised for every change. |
+| `ColorCommitted` | `EventArgs` | Raised once when a change is finished: on letting go of the square or a strip, after an arrow key, on Enter or on leaving the hex field, on choosing a swatch, and after `SetColor()` or `CommitHex()`. `ColorChanged` is raised all through a drag. |
 
 ## Notes to inheritors
 

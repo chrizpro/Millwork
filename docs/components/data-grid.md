@@ -388,7 +388,7 @@ Empty cells are not counted. For another look, set `GroupHeaderTemplate`, `Group
 <div class="millwork-platforms">
   <div class="millwork-platform">
     <span class="millwork-platform__name">Desktop</span>
-    <span>Arrow keys and Home/End move through the rows; Enter activates. Sortable headers are focusable and sort on Enter or Space.</span>
+    <span>Arrow keys move from cell to cell and take the selected row along; Home and End go to the first and last column. Shift extends the selection, and Ctrl leaves it as it is. Enter activates. Sortable headers are focusable and sort on Enter or Space.</span>
   </div>
   <div class="millwork-platform">
     <span class="millwork-platform__name">Mobile</span>

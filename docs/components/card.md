@@ -170,7 +170,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `Actions` | `object?` | `null` | The action strip. |
 | `ActionsAlignment` | [`CardActionsAlignment`](/csharp/card-actions-alignment) | `End` | Start, Center, End or Stretch. |
 | `BusyContent` | `object?` | `null` | Optional message shown beside the progress ring while `IsBusy` is set. |
-| `Command` | `ICommand?` | `null` | Command run when a clickable card is activated. |
+| `Command` | `ICommand?` | `null` | Command run when a clickable card is activated. While it cannot run, the card cannot be pressed, but the controls on it still work. |
 | `CommandParameter` | `object?` | `null` | Parameter passed to `Command`. |
 | `Content` | `object?` | `null` | The body of the card. <span class="millwork-from millwork-from--avalonia">(Inherited from [ContentControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ContentControl))</span> |
 | `Elevation` | `int` | `1` | Shadow depth 0-4, clamped. Elevated variant only. |

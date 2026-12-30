@@ -75,7 +75,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Event | Arguments | Description |
 | --- | --- | --- |
-| `ValueCommitted` | [`RangeValueCommittedEventArgs`](/csharp/range-value-committed-event-args) | Raised after an accepted change; subclasses can override OnValueCommitted. |
+| `ValueCommitted` | [`RangeValueCommittedEventArgs`](/csharp/range-value-committed-event-args) | Raised once when people let go after turning the dial, and after a key, the wheel or a method changes the value. |
 
 ### Styling
 
