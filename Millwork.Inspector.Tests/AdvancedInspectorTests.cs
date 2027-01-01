@@ -36,6 +36,9 @@ public class AdvancedInspectorTests
         mocks.SetRules("""[{"url":"https://example.test/save","body":{"ok":true}}]""");
         using var http = new HttpClient(mocks.CreateHandler());
         window.Show();
+        // A hit test sees what was drawn last, and nothing has been drawn yet.
+        Dispatcher.UIThread.RunJobs();
+        Avalonia.Headless.AvaloniaHeadlessPlatform.ForceRenderTimerTick();
         using var attachment = window.AttachInspector(new InspectorOptions
         {
             EnableMcp = true, HttpMocks = mocks, ContextProviders = [new ContextProvider()]
