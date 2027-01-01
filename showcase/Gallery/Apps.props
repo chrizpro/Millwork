@@ -1,0 +1,7 @@
+<Project>
+  <!-- The apps of the showcase, for the projects that run them. -->
+  <ItemGroup>
+    <ShowcaseApp Include="Provenance;Downlink;Frontrunner;Switchback;Tuppence;Backbeat;Fixer" />
+    <ProjectReference Include="@(ShowcaseApp->'$(MSBuildThisFileDirectory)../%(Identity)/%(Identity).csproj')" />
+  </ItemGroup>
+</Project>

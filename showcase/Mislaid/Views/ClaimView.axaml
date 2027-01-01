@@ -1,0 +1,129 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels"
+             x:Class="Mislaid.Views.ClaimView" x:DataType="vm:ClaimViewModel">
+  <UserControl.Styles>
+    <!-- The form reads as printed paper: numbered parts with a rule above each. -->
+    <Style Selector="StackPanel.part"><Setter Property="Spacing" Value="16" /></Style>
+    <Style Selector="mw|TextField.paper"><Setter Property="Variant" Value="Flushed" /></Style>
+  </UserControl.Styles>
+  <ScrollViewer Name="Page" Classes="page">
+    <mw:Form Name="Claim" Command="{Binding FileCommand}" FocusFirstInvalid="True" SubmitFailed="OnRefused" Submitted="OnFiled">
+      <StackPanel Classes="page">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="title" Text="Make a claim" />
+          <TextBlock Classes="note" Text="Tell us enough that we can find it, and enough that we believe you." />
+        </StackPanel>
+        <m:Cols Shares="5,2" Gap="40" Below="960">
+          <StackPanel Spacing="30">
+            <mw:ValidationSummary Name="Summary" Form="{Binding #Claim}" ShowBeforeSubmit="True" Title="Before we can file this" />
+
+            <StackPanel Classes="part">
+              <mw:Divider Label="Who you are" LabelAlignment="Left" LineThickness="2" />
+              <m:Cols Gap="18" Below="560">
+                <mw:TextField Name="Who" Classes="paper" Label="Your name" IsRequired="True" RequiredMarker="(needed)" ReserveHelperSpace="True" HelperText="As it is on your ticket" Text="{Binding Name, Mode=TwoWay}" mw:Validation.Rule="required|min:2" mw:Validation.Name="Your name" mw:Validation.Mode="Eager" />
+                <mw:TextField Name="Phone" Classes="paper" Label="Phone" Mask="(000) 000-0000" LeadingContent="phone" ReserveHelperSpace="True" Text="{Binding Phone, Mode=TwoWay}" mw:Validation.Rule="required" mw:Validation.Name="Phone">
+                  <mw:TextField.LeadingContentTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" Size="16" Margin="0,0,8,0" /></DataTemplate></mw:TextField.LeadingContentTemplate>
+                </mw:TextField>
+              </m:Cols>
+              <m:Cols Gap="18" Below="560">
+                <mw:TextField Name="Secret" Label="Something only the owner knows" IsPassword="True" ShowRevealButton="False" IsPasswordRevealed="{Binding #ShowSecret.IsChecked, Mode=TwoWay}" Text="{Binding Secret, Mode=TwoWay}" RevealChanged="OnReveal" mw:Validation.Rule="required|min:4" mw:Validation.Name="The secret" />
+                <mw:TextField Name="Again" Label="The same again" IsPassword="True" TrailingContent="lock" mw:Validation.Rule="matches:Secret" mw:Validation.Name="The second one" mw:Validation.DependsOn="Secret">
+                  <mw:TextField.TrailingContentTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" Size="16" /></DataTemplate></mw:TextField.TrailingContentTemplate>
+                </mw:TextField>
+              </m:Cols>
+              <mw:CheckBox Name="ShowSecret" Content="Show what I typed" Appearance="Subtle" Size="Small" />
+            </StackPanel>
+
+            <StackPanel Classes="part">
+              <mw:Divider Label="What it is" LabelAlignment="Left" LineThickness="2" />
+              <m:Cols Gap="18" Below="560">
+                <mw:Dropdown Name="Kind" Label="Kind of thing" Variant="Filled" HorizontalAlignment="Stretch" PlaceholderText="Choose a shelf" IsClearable="True" Presentation="Popup" ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind, Mode=TwoWay}" Icon="tag"
+                             HelperText="Shelves are not certain" Opened="OnKindOpened" Closed="OnKindClosed" SelectionCommitted="OnKindChosen" mw:Validation.Rule="required" mw:Validation.Name="Kind of thing">
+                  <mw:Dropdown.ItemTemplate><DataTemplate x:DataType="vm:KindChoice"><StackPanel Orientation="Horizontal" Spacing="10"><m:Picto Kind="{Binding Picto}" Size="18" /><TextBlock Text="{Binding Name}" /></StackPanel></DataTemplate></mw:Dropdown.ItemTemplate>
+                </mw:Dropdown>
+                <mw:NumericField Name="Worth" Label="Worth, in euros" Culture="de-DE" DecimalPlaces="2" FormatString="N2" Step="0.5" LargeStep="100" Minimum="0" Maximum="100000" UpdateTrigger="LostFocus" AllowMouseWheel="False" Value="{Binding Worth, Mode=TwoWay}"
+                                 HelperText="Written the German way: 1.234,50" ParseFailed="OnNotANumber" ValueChanging="OnWorthChanging" ValueCommitted="OnWorth">
+                  <mw:NumericField.TrailingContent><TextBlock Text="€" FontWeight="Bold" VerticalAlignment="Center" /></mw:NumericField.TrailingContent>
+                </mw:NumericField>
+              </m:Cols>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="strong" Text="What is in the pockets, and any marks" />
+                <mw:Autocomplete Name="Traits" IsMultiple="True" Variant="Filled" Placeholder="Keys, a burn, initials" AllowCustomText="True" TokenLimit="2" MaximumSelections="5" KeepOpenOnSelection="True" SelectOnTab="True" AutoHighlight="True" ClearOnEscape="True" DebounceDelay="0:0:0.12"
+                                 LoadingText="Asking the back room" EmptyText="Nobody has mentioned that. Press Enter to add it." SelectionCommitted="OnTrait" CustomTextRejected="OnTraitRejected" />
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <TextBlock Classes="strong" Text="Colors, one word each" />
+                <mw:TagsInput Name="Colors" mw:Validation.Rule="" Placeholder="Type a color and press Enter" MaximumSelections="4" />
+              </StackPanel>
+            </StackPanel>
+
+            <StackPanel Classes="part">
+              <mw:Divider Label="When" LabelAlignment="Left" LineThickness="2" />
+              <mw:DateTimeRangeField Name="Window" MinimumDuration="0:5:0" MaximumDuration="3.0:0:0" Accepted="OnWindow" Canceled="OnWindowCanceled" />
+              <m:Cols Gap="18" Below="560">
+                <mw:DateTimeField Name="PickUp" Label="We should expect you on" UseCalendar="True" UseTextEntry="True" IsClearable="True" FirstDayOfWeek="Monday" DateFormat="ddd d MMM yyyy" Placeholder="Pick a day" SelectedDate="{Binding PickUp, Mode=TwoWay}" ValidationChanged="OnDayValidation" DateCommitted="OnDay" mw:Validation.Rule="required" mw:Validation.Name="The day" />
+                <mw:TimeField Name="At" Label="At about" UseDigitalList="True" DigitalIncrement="0:30:0" MinTime="8:0:0" MaxTime="18:0:0" HideUnavailableTimes="True" RequireConfirmation="True" IsClearable="True" TimeFormat="HH:mm" Is24Hour="True" SelectedTime="{Binding At, Mode=TwoWay}" Accepted="OnTime" Canceled="OnTimeCanceled" />
+              </m:Cols>
+            </StackPanel>
+
+            <StackPanel Classes="part">
+              <mw:Divider Label="Why it matters" LabelAlignment="Left" LineThickness="2" />
+              <m:Cols Gap="18" Below="560">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="strong" Text="How fond of it are you?" />
+                  <mw:Rating Name="Fondness" Maximum="5" Precision="0.25" Size="Large" Value="{Binding Fondness, Mode=TwoWay}" AllowClear="True" ToggleOnClick="True" ActiveBrush="#D4145A" SymbolGeometry="{x:Static m:Marks.Heart}" EmptySymbolGeometry="{x:Static m:Marks.Diamond}" HoverChanged="OnFondHover" RatingCommitted="OnFond" />
+                  <TextBlock Classes="note" Text="{Binding #Fondness.ValueText}" />
+                </StackPanel>
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="strong" Text="How are you taking it?" />
+                  <mw:Rating Name="Temper" Maximum="5" Size="Large" HighlightSelectedOnly="True" AllowClear="False" Value="{Binding Temper, Mode=TwoWay}" SymbolGeometry="{x:Static m:Marks.Square}" InactiveBrush="{DynamicResource MillworkBrushOutline}" />
+                  <TextBlock Classes="note" Text="{Binding #Temper.ValueText}" />
+                </StackPanel>
+                <mw:NumericField Name="Missed" Label="Trains missed over this" IsTextEditable="False" IsSpinEnabled="True" ShowStepButtons="True" Minimum="0" Maximum="9" Value="{Binding Missed, Mode=TwoWay}" />
+              </m:Cols>
+              <mw:TextArea Name="Story" Label="In your own words" MinRows="2" MaxRows="6" AutoSize="True" MaxLength="160" ShowCharacterCount="True" SubmitOnEnter="False" Text="{Binding Story, Mode=TwoWay}" mw:Validation.Rule="requiredif:Kind,Beyond us|max:160" mw:Validation.Name="Your own words" />
+              <mw:FileUpload Name="Photos" Title="A photo of the two of you together" BrowseText="Choose a photo" Accept=".png,.jpg" MinFileSize="2000" MaxFileSize="3000000" MaxFiles="2" AllowMultiple="True" IsCompact="False" FilesAdded="OnPhotos" FileRejected="OnPhotoRefused" FileRemoved="OnPhotoRemoved" />
+            </StackPanel>
+
+            <StackPanel Classes="part">
+              <mw:Divider Label="How you want it back" LabelAlignment="Left" LineThickness="2" />
+              <WrapPanel ItemSpacing="22" LineSpacing="12">
+                <mw:RadioButton Name="Collect" GroupName="back" Content="I will come for it" IsChecked="True" Appearance="Solid" />
+                <mw:RadioButton Name="Post" GroupName="back" Content="Post it" Appearance="Outline" />
+                <mw:RadioButton Name="Keep" GroupName="back" Content="Let it have its freedom" Appearance="Subtle" Size="Large" />
+              </WrapPanel>
+              <mw:CheckBox Name="Truth" Content="All of this is true, more or less" mw:Validation.Rule="required" mw:Validation.Name="The promise" />
+              <mw:ValidationMessage Name="TruthMessage" For="{Binding #Truth}" />
+              <WrapPanel ItemSpacing="10" LineSpacing="10">
+                <mw:Button Name="Submit" Content="File the claim" Size="Large" Icon="stamp" Command="{Binding #Claim.SubmitCommand}" IsLoading="{Binding #Claim.IsSubmitting}" LoadingText="Checking" />
+                <mw:Button Name="Reset" Content="Start over" Size="Large" Variant="Text" Click="OnStartOver" />
+                <mw:Button Name="Doubt" Content="Ask the night clerk" Size="Large" Variant="Outlined" Click="OnAskClerk" />
+              </WrapPanel>
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Spacing="20">
+            <Border Background="{DynamicResource ManilaBrush}" Padding="20,18" TextElement.Foreground="{DynamicResource ManilaInkBrush}">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="head" Text="The clerk’s copy" />
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6">
+                  <TextBlock Text="Fields changed" /><TextBlock Name="Changed" Grid.Column="1" Classes="strong" Text="0" />
+                  <TextBlock Grid.Row="1" Text="Fields visited" /><TextBlock Name="Visited" Grid.Row="1" Grid.Column="1" Classes="strong" Text="0" />
+                  <TextBlock Grid.Row="2" Text="Messages showing" /><TextBlock Name="Showing" Grid.Row="2" Grid.Column="1" Classes="strong" Text="{Binding #Claim.ErrorCount}" />
+                  <TextBlock Grid.Row="3" Text="Still wrong" /><TextBlock Name="Wrong" Grid.Row="3" Grid.Column="1" Classes="strong" Text="0" />
+                </Grid>
+                <TextBlock Name="Ready" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+            <mw:Alert Name="Outcome" Severity="Success" Appearance="Solid" Title="Filed" IsOpen="{Binding IsFiled, Mode=TwoWay}" Content="{Binding Outcome}" />
+            <StackPanel Spacing="10" IsVisible="{Binding IsFiled}">
+              <TextBlock Text="Sign for it. Hold at the end until the ink takes." TextWrapping="Wrap" />
+              <mw:SlideToConfirm Name="Signature" Content="Slide to sign" ConfirmedContent="Signed" HoldDuration="0:0:0.35" AutoReset="False" IsConfirmed="{Binding IsSigned, Mode=TwoWay}" Command="{Binding SignCommand}" CommandParameter="{Binding Name}" ResetCompleted="OnUnsigned" />
+              <mw:Button Name="Another" Content="Make another claim" Variant="Text" Command="{Binding AnotherCommand}" Click="OnStartOver" />
+            </StackPanel>
+          </StackPanel>
+        </m:Cols>
+      </StackPanel>
+    </mw:Form>
+  </ScrollViewer>
+</UserControl>

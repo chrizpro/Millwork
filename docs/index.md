@@ -3,6 +3,15 @@ layout: home
 title: Components for every screen
 ---
 
+## Whole apps, not only parts
+
+These two are made of the same controls. They run in the browser, and so do [five more](/showcase/).
+
+<div class="demo-duo">
+<a href="./showcase/provenance" aria-label="Provenance, a shop"><DemoFrame app="provenance" still /></a>
+<a href="./showcase/fixer" aria-label="Fixer, a photo editor"><DemoFrame app="fixer" still /></a>
+</div>
+
 ## One control, several ways in
 
 The API does not force every application into either code-behind or MVVM. Bind state when it belongs

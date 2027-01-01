@@ -1,0 +1,200 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels"
+             x:Class="Mislaid.Views.BenchView" x:DataType="vm:BenchViewModel">
+  <UserControl.Styles>
+    <!-- Every sample chip obeys the same switches, whichever way it got its corners. -->
+    <Style Selector=":is(mw|Chip).sample" x:DataType="vm:BenchViewModel">
+      <Setter Property="Content" Value="{Binding Words}" />
+      <Setter Property="Size" Value="{Binding Size}" />
+      <Setter Property="Variant" Value="{Binding Variant}" />
+      <Setter Property="Icon" Value="{Binding Mark}" />
+      <Setter Property="IsRemovable" Value="{Binding IsRemovable}" />
+      <Setter Property="IsSelectable" Value="{Binding IsSelectable}" />
+      <Setter Property="IsEnabled" Value="{Binding IsAvailable}" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="m|Cols.way"><Setter Property="Margin" Value="0,10" /></Style>
+    <Style Selector="m|Cols.way > StackPanel"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+
+    <!-- Millwork controls in the station's own shapes, by styling the named parts of their templates. -->
+    <Style Selector="mw|Switch.lever /template/ Border#PART_Track"><Setter Property="CornerRadius" Value="2" /></Style>
+    <Style Selector="mw|AccordionItem.drawer"><Setter Property="HeaderPadding" Value="0,14" /><Setter Property="ContentPadding" Value="0,0,0,16" /><Setter Property="ShowDivider" Value="False" /></Style>
+  </UserControl.Styles>
+  <ScrollViewer Name="Page" Classes="page">
+    <StackPanel Classes="page">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="title" Text="A chip with corners" />
+        <TextBlock Classes="note" MaxWidth="640" HorizontalAlignment="Left" Text="Millwork’s chip starts as a pill. Here are five ways to make it a rectangle, from one attribute to a control of your own. They all answer to the same switches." />
+      </StackPanel>
+      <m:Cols Shares="3,2" Gap="40" Below="900">
+        <StackPanel>
+          <m:Cols Classes="way" Shares="2,5" Gap="12" Below="420">
+            <mw:Chip Name="Way1" Classes="sample" Shape="Square" Command="{Binding TappedCommand}" CommandParameter="1" Removed="OnRemoved" />
+            <StackPanel><TextBlock Classes="strong" Text="One attribute" /><TextBlock Classes="note" Text="Shape=&quot;Square&quot; on this chip" /></StackPanel>
+          </m:Cols>
+          <mw:Divider />
+          <m:Cols Classes="way" Shares="2,5" Gap="12" Below="420">
+            <mw:Chip Name="Way2" Classes="sample square" Command="{Binding TappedCommand}" CommandParameter="2" Removed="OnRemoved" />
+            <StackPanel><TextBlock Classes="strong" Text="A class" /><TextBlock Classes="note" Text="A style for Chip.square, used where you want it" /></StackPanel>
+          </m:Cols>
+          <mw:Divider />
+          <m:Cols Classes="way" Shares="2,5" Gap="12" Below="420">
+            <Panel Name="Scoped">
+              <Panel.Resources><CornerRadius x:Key="MillworkRadiusPill">0</CornerRadius></Panel.Resources>
+              <mw:Chip Name="Way3" Classes="sample" Command="{Binding TappedCommand}" CommandParameter="3" Removed="OnRemoved" />
+            </Panel>
+            <StackPanel><TextBlock Classes="strong" Text="A token" /><TextBlock Classes="note" Text="MillworkRadiusPill set to 0 for one panel, and every pill in it" /></StackPanel>
+          </m:Cols>
+          <mw:Divider />
+          <m:Cols Classes="way" Shares="2,5" Gap="12" Below="420">
+            <mw:Chip Name="Way4" Classes="sample" Theme="{StaticResource LuggageLabel}" Command="{Binding TappedCommand}" CommandParameter="4" Removed="OnRemoved" />
+            <StackPanel><TextBlock Classes="strong" Text="A theme" /><TextBlock Classes="note" Text="A control theme with a template of its own: cut corners and a hole" /></StackPanel>
+          </m:Cols>
+          <mw:Divider />
+          <m:Cols Classes="way" Shares="2,5" Gap="12" Below="420">
+            <m:ShapedChip Name="Way5" Classes="sample" Cut="{Binding Shape}" Command="{Binding TappedCommand}" CommandParameter="5" Removed="OnRemoved" />
+            <StackPanel><TextBlock Classes="strong" Text="A control of your own" /><TextBlock Classes="note" Text="A class derived from Chip, with a Cut property: one is a luggage label" /></StackPanel>
+          </m:Cols>
+        </StackPanel>
+        <StackPanel Classes="stack">
+          <mw:TextField Name="Words" Label="Words" Text="{Binding Words, Mode=TwoWay}" IsClearable="True" />
+          <StackPanel Spacing="6"><TextBlock Classes="note" Text="Size" />
+            <mw:SegmentedControl Name="Sizes" Variant="Outlined" SelectedIndex="{Binding SizeAt, Mode=TwoWay}"><mw:SegmentedControlItem Content="Small" /><mw:SegmentedControlItem Content="Medium" /><mw:SegmentedControlItem Content="Large" /></mw:SegmentedControl></StackPanel>
+          <StackPanel Spacing="6"><TextBlock Classes="note" Text="Variant" />
+            <mw:SegmentedControl Name="Variants" Size="Small" SelectedIndex="{Binding VariantAt, Mode=TwoWay}"><mw:SegmentedControlItem Content="Outlined" /><mw:SegmentedControlItem Content="Filled" /><mw:SegmentedControlItem Content="Tonal" /><mw:SegmentedControlItem Content="Solid" /></mw:SegmentedControl></StackPanel>
+          <StackPanel Spacing="6"><TextBlock Classes="note" Text="Shape, for the last one" />
+            <mw:SegmentedControl Name="Shapes" Size="Small" SelectedIndex="{Binding ShapeAt, Mode=TwoWay}"><mw:SegmentedControlItem Content="Pill" /><mw:SegmentedControlItem Content="Rounded" /><mw:SegmentedControlItem Content="Rectangle" /><mw:SegmentedControlItem Content="Tag" /></mw:SegmentedControl></StackPanel>
+          <WrapPanel ItemSpacing="20" LineSpacing="12">
+            <mw:Switch Name="Removable" Classes="lever" Content="Can be removed" IsChecked="{Binding IsRemovable, Mode=TwoWay}" />
+            <mw:Switch Name="Selectable" Classes="lever" Content="Can be chosen" IsChecked="{Binding IsSelectable, Mode=TwoWay}" />
+            <mw:Switch Name="WithPicto" Classes="lever" Content="Icon" IsChecked="{Binding HasPicto, Mode=TwoWay}" />
+            <mw:Switch Name="Available" Classes="lever" Content="Available" IsChecked="{Binding IsAvailable, Mode=TwoWay}" />
+          </WrapPanel>
+          <TextBlock Classes="strong" Text="Stickers, with another remove button" />
+          <ItemsControl Name="Spares" ItemsSource="{Binding Spares}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="8" LineSpacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="x:String">
+                <m:ShapedChip Cut="Rectangle" Variant="Solid" Content="{Binding}" IsRemovable="True" RemoveIcon="scissors" RemoveCommand="{Binding $parent[UserControl].((vm:BenchViewModel)DataContext).PeelCommand}" RemoveCommandParameter="{Binding}">
+                  <mw:Chip.RemoveIconTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" Size="14" /></DataTemplate></mw:Chip.RemoveIconTemplate>
+                </m:ShapedChip>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <mw:Button Name="Restock" Content="New sheet of stickers" Variant="Text" Size="Small" HorizontalAlignment="Left" Command="{Binding RestockCommand}" />
+        </StackPanel>
+      </m:Cols>
+
+      <mw:Divider LineThickness="3" />
+
+      <m:Cols Shares="3,2" Gap="40" Below="900">
+        <StackPanel Classes="stack">
+          <TextBlock Classes="title" Text="Cut a tag" />
+          <Border Background="{DynamicResource MillworkBrushSurfaceSunken}" Height="300" ClipToBounds="True">
+            <m:TagPlate Name="Plate" Width="340" Height="170" Background="{Binding CardBrush}" BorderBrush="{Binding InkBrush}" Line="{Binding Line}" Cut="{Binding Cut}" Hole="{Binding Hole}" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <m:TagPlate.RenderTransform><RotateTransform Angle="{Binding Tilt}" /></m:TagPlate.RenderTransform>
+              <StackPanel Margin="80,0,24,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Words}" FontSize="48" FontWeight="Black" Foreground="{Binding InkBrush}" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="Platform 9, 18 Nov" Foreground="{Binding InkBrush}" />
+              </StackPanel>
+            </m:TagPlate>
+          </Border>
+          <TextBlock Name="Contrast" Classes="note" Text="{Binding Contrast}" />
+          <WrapPanel ItemSpacing="26" LineSpacing="18">
+            <mw:Dial Name="Tilt" Label="Tilt" Minimum="-30" Maximum="30" Value="{Binding Tilt, Mode=TwoWay}" StartAngle="-90" SweepAngle="180" TickFrequency="5" IsSnapToTickEnabled="True" TrackThickness="9" Diameter="112" FormatString="0°" ValueCommitted="OnTilt" />
+            <mw:Knob Name="Cutter" Label="Corners cut" Minimum="0" Maximum="80" Value="{Binding Cut, Mode=TwoWay}" Size="Large" TickFrequency="10" ShowValue="True" ValueCommitted="OnCut" />
+            <mw:DialGauge Name="Gauge" Width="96" Height="96" StartAngle="180" SweepAngle="360" Thickness="14" TickCount="0" Fraction="{Binding #Tilt.Fraction}" ValueBrush="{Binding InkBrush}" TrackBrush="{Binding CardBrush}" ThumbBrush="{DynamicResource MillworkBrushSurfaceRaised}" VerticalAlignment="Center" />
+          </WrapPanel>
+          <mw:Slider Name="Line" Label="Line" Minimum="0" Maximum="12" Value="{Binding Line, Mode=TwoWay}" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueSuffix=" px" ValueFormat="0.#" TrackMode="Inverted" ShowValue="True" ValueLabelMode="HoverOrFocus" />
+          <mw:Slider Name="Hole" Label="Hole" Minimum="0" Maximum="24" Value="{Binding Hole, Mode=TwoWay}" SnapToMarksOnly="True" ShowTicks="True" Origin="Center" ShowValue="True" HelperText="The punch comes in five sizes">
+            <mw:Slider.Marks><mw:SliderMark Value="0" Label="None" /><mw:SliderMark Value="5" Label="5" /><mw:SliderMark Value="9" Label="9" /><mw:SliderMark Value="14" Label="14" /><mw:SliderMark Value="24" Label="24" /></mw:Slider.Marks>
+          </mw:Slider>
+          <mw:Slider Name="Copies" Label="Copies" Minimum="1" Maximum="10000" Value="{Binding Copies, Mode=TwoWay}" Mapping="{x:Static m:Benchwork.Copies}" ShowValue="True" ValueLabelMode="Always" ValueCommitted="OnCopies" HelperText="Each step along is a bigger pile" />
+        </StackPanel>
+        <StackPanel Classes="stack">
+          <TextBlock Classes="head" Text="Card" />
+          <mw:ColorSpectrum Name="Spectrum" Height="150" Hue="{Binding #Hue.Value}" />
+          <mw:ColorTrack Name="Hue" Kind="Hue" Maximum="360" Value="40" />
+          <mw:ColorPalette Name="Palette" ItemsSource="{x:Static m:Benchwork.Cards}" SelectedColor="{Binding Card, Mode=TwoWay, Converter={x:Static m:Benchwork.NullToNothing}}" />
+          <TextBlock Classes="head" Text="Ink" />
+          <mw:ColorPicker Name="InkPicker" Color="{Binding Ink, Mode=TwoWay}" ShowSpectrum="False" ShowHex="True" Palette="{x:Static m:Benchwork.Inks}" CanSelectColor="{x:Static m:Benchwork.CanPrint}" ColorCommitted="OnInk" />
+          <mw:ColorField Name="Ribbon" Label="Ribbon" IsAlphaEnabled="True" RequireConfirmation="True" Color="#D4145A" Accepted="OnRibbon" Canceled="OnRibbonLeft" PreviewChanged="OnRibbonTried" />
+        </StackPanel>
+      </m:Cols>
+
+      <mw:Divider LineThickness="3" />
+
+      <m:Cols Shares="1,1" Gap="40" Below="900">
+        <StackPanel Classes="stack">
+          <TextBlock Classes="title" Text="The press" />
+          <WrapPanel ItemSpacing="12" LineSpacing="12">
+            <mw:Button Name="Press" Content="Press the tags" Icon="stamp" Size="Large" Elevation="3" IsRippleEnabled="True" RippleBrush="{DynamicResource SignBrush}" IsLoading="{Binding IsPressing}" LoadingText="Pressing" LoadingPlacement="Right" Command="{Binding PressCommand}">
+              <mw:Button.LoadingContentTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" Size="18" /></DataTemplate></mw:Button.LoadingContentTemplate>
+              <mw:Button.LoadingContent>stamp</mw:Button.LoadingContent>
+            </mw:Button>
+            <mw:Button Name="Flat" Content="No ripples, no fuss" Size="Large" Variant="Tonal" IsAnimationEnabled="False" Shape="Pill" />
+            <mw:Button Name="Scrap" Content="Scrap the run" Size="Large" Variant="DangerOutlined" Icon="trash-2" IconPlacement="Right" />
+          </WrapPanel>
+          <mw:Progress Name="Run" Label="This run" Value="{Binding Printed}" BufferValue="{Binding Inked}" BufferBrush="{DynamicResource SignBrush}" IsStriped="True" StrokeThickness="16" Shape="Square" ShowValue="True" Completed="OnRun" />
+          <WrapPanel ItemSpacing="28" LineSpacing="16">
+            <mw:Progress Name="Ring" Variant="Circular" Diameter="104" StrokeThickness="16" Value="{Binding Printed}" ShowValue="True" ShowTrack="False" />
+            <mw:Progress Name="Meter" Variant="Gauge" Diameter="104" Value="{Binding Inked}" TrackBrush="{DynamicResource ManilaBrush}" ShowValue="True" ValueFormat="{}{0:0} ml" />
+            <mw:Progress Name="Steps" Variant="Segmented" SegmentCount="8" Shape="Rounded" Value="{Binding Printed}" Width="190" StrokeThickness="18" VerticalAlignment="Center" />
+          </WrapPanel>
+          <TextBlock Classes="head" Text="Proofs drying" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <mw:Skeleton Variant="Rectangular" Animation="Pulse" Width="120" Height="56" /><mw:Skeleton Variant="Circular" Animation="Wave" Width="56" Height="56" /><mw:Skeleton Variant="Rounded" Animation="None" Width="120" Height="56" />
+          </StackPanel>
+        </StackPanel>
+        <StackPanel Classes="stack">
+          <TextBlock Classes="title" Text="New and after a winter" />
+          <mw:Compare Name="Winter" Height="230" FirstLabel="New" SecondLabel="After" Position="{Binding Worn, Mode=TwoWay}" KeyboardStep="0.1" PositionCommitted="OnWorn">
+            <mw:Compare.First><Border Background="{Binding CardBrush}"><TextBlock Text="{Binding Words}" FontSize="76" FontWeight="Black" Foreground="{Binding InkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></mw:Compare.First>
+            <mw:Compare.Second><Border Background="#8D8672"><TextBlock Text="{Binding Words}" FontSize="76" FontWeight="Black" Foreground="#6E6858" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></mw:Compare.Second>
+          </mw:Compare>
+          <mw:Breadcrumb Name="Trail" MaxItems="4" ItemsBeforeCollapse="1" ItemsAfterCollapse="2" Separator="chevron-right" ItemInvoked="OnTrail" ExpandLabel="Show every stop">
+            <mw:Breadcrumb.SeparatorTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" Size="13" /></DataTemplate></mw:Breadcrumb.SeparatorTemplate>
+            <mw:BreadcrumbItem Content="Tree" /><mw:BreadcrumbItem Content="Mill" /><mw:BreadcrumbItem Content="Card" /><mw:BreadcrumbItem Content="Guillotine" /><mw:BreadcrumbItem Content="Bench" /><mw:BreadcrumbItem Content="Tag" />
+          </mw:Breadcrumb>
+        </StackPanel>
+      </m:Cols>
+
+      <mw:Divider LineThickness="3" />
+
+      <StackPanel Classes="stack">
+        <TextBlock Classes="title" Text="In the drawers" />
+        <mw:Tabs Name="Drawers" TabStripPlacement="Left" Variant="Line" ActivationMode="Manual" MinHeight="300" CanSelectIndex="{x:Static m:Benchwork.CanOpenDrawer}">
+          <mw:Tab Header="String">
+            <mw:Accordion Name="String" Variant="Plain" AllowMultiple="False" IsCollapsible="False" ExpandedIndex="0" ItemSpacing="0" Margin="24,0,0,0">
+              <mw:AccordionItem Classes="drawer" Header="Butcher’s twine" Subtitle="For anything that wriggles" ExpandIcon="folder" CollapseIcon="folder-open"><mw:AccordionItem.IndicatorTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" /></DataTemplate></mw:AccordionItem.IndicatorTemplate>Red and white, cut to the length of an arm.</mw:AccordionItem>
+              <mw:AccordionItem Classes="drawer" Header="Fishing line" Subtitle="For things that should look untied" ExpandIcon="folder" CollapseIcon="folder-open" Expanding="OnFishing"><mw:AccordionItem.IndicatorTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" /></DataTemplate></mw:AccordionItem.IndicatorTemplate>Invisible, which is why we are always out of it.</mw:AccordionItem>
+              <mw:AccordionItem Classes="drawer" Header="Wire" Subtitle="Locked since the umbrella incident" IsHeaderEnabled="False" ShowExpandIcon="False">You should not be able to read this.</mw:AccordionItem>
+            </mw:Accordion>
+          </mw:Tab>
+          <mw:Tab Header="Clerks">
+            <StackPanel Classes="stack" Margin="24,8,0,0">
+              <StackPanel Orientation="Horizontal" Spacing="14">
+                <mw:Avatar Name="Ines" Initials="IA" Shape="Square" Size="Large" AutoColor="True" ColorSeed="Ines Aalto" Status="Success" />
+                <mw:Avatar Name="Tomas" Shape="Square" Size="Large" FallbackContent="bird"><mw:Avatar.FallbackContentTemplate><DataTemplate x:DataType="x:String"><m:Picto Kind="{Binding}" Size="22" /></DataTemplate></mw:Avatar.FallbackContentTemplate></mw:Avatar>
+                <mw:Avatar Name="Priya" Diameter="64" Source="{x:Static m:Benchwork.Portrait}" ImageStretch="UniformToFill" Status="Warning" />
+              </StackPanel>
+              <mw:AvatarGroup Name="Night" MaxVisible="3" Overlap="16" TotalCount="14" HorizontalAlignment="Left">
+                <mw:Avatar Initials="OA" AutoColor="True" /><mw:Avatar Initials="LV" AutoColor="True" /><mw:Avatar Initials="MD" AutoColor="True" /><mw:Avatar Initials="PN" AutoColor="True" />
+              </mw:AvatarGroup>
+              <StackPanel Orientation="Horizontal" Spacing="16">
+                <mw:Badge Name="Zero" Count="0" ShowZero="True" Variant="Neutral" /><mw:Badge Name="Many" Count="4180" MaxCount="999" Variant="Primary" Appearance="Outline" /><mw:Badge Name="Rough" Count="4180" MaxCount="9999" Variant="Success" Appearance="Subtle" />
+              </StackPanel>
+            </StackPanel>
+          </mw:Tab>
+          <mw:Tab Header="Locked" />
+          <mw:Tab Header="Hints">
+            <WrapPanel Margin="24,8,0,0" ItemSpacing="12" LineSpacing="12">
+              <mw:Button Name="Quick" Content="Quick to answer" Variant="Outlined" /><mw:Button Name="Slow" Content="Takes its time" Variant="Outlined" /><mw:Button Name="Rich" Content="Shows you" Variant="Outlined" />
+            </WrapPanel>
+          </mw:Tab>
+        </mw:Tabs>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

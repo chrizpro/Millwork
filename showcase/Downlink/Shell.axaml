@@ -1,0 +1,129 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:d="using:Downlink"
+             x:Class="Downlink.Shell" x:DataType="d:Feed" g:Responsive.NarrowBelow="820" Background="{DynamicResource MillworkBrushSurface}">
+  <UserControl.Styles>
+    <Style Selector=":is(UserControl).narrow :is(Control).wide"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector=":is(UserControl):not(.narrow) :is(Control).slim"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="Grid.columns"><Setter Property="MaxWidth" Value="1240" /><Setter Property="Margin" Value="20,0" /></Style>
+    <Style Selector=":is(UserControl).narrow Grid.columns"><Setter Property="Margin" Value="0" /></Style>
+    <Style Selector="StackPanel.feed"><Setter Property="Margin" Value="4,20,4,40" /><Setter Property="Spacing" Value="14" /><Setter Property="MaxWidth" Value="640" /></Style>
+    <Style Selector=":is(UserControl).narrow StackPanel.feed"><Setter Property="Margin" Value="10,10,10,24" /></Style>
+    <Style Selector=":is(UserControl).narrow mw|SegmentedControlItem"><Setter Property="Padding" Value="4,0" /></Style>
+  </UserControl.Styles>
+  <Panel>
+    <DockPanel>
+      <Border Classes="slim" DockPanel.Dock="Top" Background="{DynamicResource MillworkBrushSurfaceRaised}" Padding="16,8,8,8">
+        <DockPanel><mw:Button DockPanel.Dock="Right" Variant="Text" Shape="Square" Classes="muted" Icon="moon" Click="FlipSides" AutomationProperties.Name="Dark or light" />
+          <StackPanel Orientation="Horizontal" Spacing="8"><g:Icon Kind="satellite-dish" Size="22" Foreground="{DynamicResource MillworkBrushPrimary}" /><TextBlock Classes="logo" FontSize="21" Text="downlink" VerticalAlignment="Center" /></StackPanel></DockPanel>
+      </Border>
+      <mw:BottomNavigation Classes="slim" DockPanel.Dock="Bottom" SelectedIndex="{Binding Place, Mode=TwoWay}" LabelPolicy="Never">
+        <mw:BottomNavigationItem Label="Home"><mw:BottomNavigationItem.Icon><g:Icon Kind="house" Size="23" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+        <mw:BottomNavigationItem Label="Explore"><mw:BottomNavigationItem.Icon><g:Icon Kind="telescope" Size="23" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+        <mw:BottomNavigationItem Label="Received"><mw:BottomNavigationItem.Icon><g:Icon Kind="bell" Size="23" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+        <mw:BottomNavigationItem Label="Saved"><mw:BottomNavigationItem.Icon><g:Icon Kind="bookmark" Size="23" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+      </mw:BottomNavigation>
+
+      <Grid Classes="columns" ColumnDefinitions="Auto,*,Auto">
+        <!-- Left -->
+        <DockPanel Classes="wide" Width="208" Margin="0,20,20,20">
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="9" Margin="14,0,0,18"><g:Icon Kind="satellite-dish" Size="27" Foreground="{DynamicResource MillworkBrushPrimary}" /><TextBlock Classes="logo" Text="downlink" VerticalAlignment="Center" /></StackPanel>
+          <Border DockPanel.Dock="Bottom" Classes="card" Padding="14,12">
+            <mw:Switch IsChecked="{Binding IsDark, Mode=TwoWay}" OnContent="Far side" OffContent="Near side" ToolTip.Tip="Dark or light" />
+          </Border>
+          <StackPanel Spacing="16">
+            <mw:List Classes="menu" SelectedIndex="{Binding Place, Mode=TwoWay}" ShowDividers="False">
+              <mw:ListItem Content="Home"><mw:ListItem.LeadingContent><g:Icon Kind="house" Size="22" /></mw:ListItem.LeadingContent></mw:ListItem>
+              <mw:ListItem Content="Explore"><mw:ListItem.LeadingContent><g:Icon Kind="telescope" Size="22" /></mw:ListItem.LeadingContent></mw:ListItem>
+              <mw:ListItem Content="Received"><mw:ListItem.LeadingContent><g:Icon Kind="bell" Size="22" /></mw:ListItem.LeadingContent><mw:ListItem.TrailingContent><mw:Badge Count="{Binding Unread}" Variant="Primary" /></mw:ListItem.TrailingContent></mw:ListItem>
+              <mw:ListItem Content="Saved"><mw:ListItem.LeadingContent><g:Icon Kind="bookmark" Size="22" /></mw:ListItem.LeadingContent></mw:ListItem>
+            </mw:List>
+            <mw:Button Content="Transmit" Icon="radio-tower" Size="Large" Shape="Pill" IsFullWidth="True" Click="StartWriting" />
+          </StackPanel>
+        </DockPanel>
+
+        <!-- Middle -->
+        <ScrollViewer Grid.Column="1" Name="Scroller"><Panel>
+          <StackPanel Classes="feed" IsVisible="{Binding IsHome}">
+            <!-- Who is overhead -->
+            <Border Classes="card" Padding="6,14"><ScrollViewer HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding Members}" Margin="10,0"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Member"><StackPanel Width="70" Spacing="6"><d:Face Member="{Binding}" Size="62" HorizontalAlignment="Center" Command="{Binding $parent[UserControl].((d:Feed)DataContext).VisitCommand}" CommandParameter="{Binding}" /><TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="Medium" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" /></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </ScrollViewer></Border>
+            <!-- Write -->
+            <Border Classes="card" Padding="18,8,14,12"><StackPanel Spacing="4">
+              <mw:TextArea Name="Draft" Classes="draft" Text="{Binding Draft, Mode=TwoWay}" Watermark="Say something to whoever is listening" AutoSize="True" MinRows="1" MaxRows="6" AutomationProperties.Name="New post" />
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="12"><TextBlock Classes="quiet" Text="{Binding DraftLeft}" VerticalAlignment="Center" /><mw:Progress Variant="Circular" Diameter="24" StrokeThickness="3" Value="{Binding DraftShare}" VerticalAlignment="Center" /><mw:Button Content="Transmit" Shape="Pill" Command="{Binding TransmitCommand}" /></StackPanel>
+                <TextBlock Classes="quiet" VerticalAlignment="Center" Text="Travels at the speed of light" TextTrimming="CharacterEllipsis" />
+              </DockPanel>
+            </StackPanel></Border>
+            <mw:SegmentedControl SelectedIndex="{Binding Tab, Mode=TwoWay}" HorizontalAlignment="Stretch"><mw:SegmentedControlItem Content="Everyone" /><mw:SegmentedControlItem Content="Following" /><mw:SegmentedControlItem Content="Nearby" /></mw:SegmentedControl>
+            <ItemsControl ItemsSource="{Binding Shown}" ItemTemplate="{StaticResource PostCard}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+          </StackPanel>
+
+          <StackPanel Classes="feed" IsVisible="{Binding IsExplore}">
+            <TextBlock Classes="title" Text="Explore" Margin="6,0" />
+            <ItemsControl ItemsSource="{Binding Tiles}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><mw:ResponsiveGrid MinColumnWidth="160" MaxColumns="3" ColumnSpacing="6" RowSpacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Tile"><Button Classes="bare" Height="200" Command="{Binding $parent[UserControl].((d:Feed)DataContext).LookCommand}" CommandParameter="{Binding Post}"><g:Photo Source="{Binding Photo}" CornerRadius="14" /></Button></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          </StackPanel>
+
+          <StackPanel Classes="feed" IsVisible="{Binding IsNotes}">
+            <TextBlock Classes="title" Text="Received" Margin="6,0" />
+            <Border Classes="card" ClipToBounds="True"><ItemsControl ItemsSource="{Binding Notes}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Note">
+              <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Margin="18,14"><Panel><d:Face Member="{Binding By}" Size="46" /><Border Background="{DynamicResource MillworkBrushPrimary}" BorderBrush="{DynamicResource MillworkBrushSurfaceRaised}" BorderThickness="2" CornerRadius="99" Width="24" Height="24" Margin="0,0,-5,-3" HorizontalAlignment="Right" VerticalAlignment="Bottom"><g:Icon Kind="{Binding Icon}" Size="12" Weight="2.6" Foreground="White" /></Border></Panel>
+                <TextBlock Grid.Column="1" TextWrapping="Wrap" FontSize="15.5" LineHeight="21" VerticalAlignment="Center"><Run FontWeight="Bold" Text="{Binding By.Name, Mode=OneWay}" /><Run Text=" " /><Run Text="{Binding Text, Mode=OneWay}" /></TextBlock><TextBlock Grid.Column="2" Classes="quiet" Text="{Binding When}" VerticalAlignment="Center" /></Grid>
+            </DataTemplate></ItemsControl.ItemTemplate></ItemsControl></Border>
+          </StackPanel>
+
+          <StackPanel Classes="feed" IsVisible="{Binding IsSaved}">
+            <TextBlock Classes="title" Text="Saved" Margin="6,0" />
+            <ItemsControl ItemsSource="{Binding Saved}" ItemTemplate="{StaticResource PostCard}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+            <mw:EmptyState IsVisible="{Binding HasNoSaved}" Title="Nothing saved" Description="Press the bookmark under a post to keep it here." Margin="0,80"><mw:EmptyState.Icon><g:Icon Kind="bookmark" Size="38" /></mw:EmptyState.Icon></mw:EmptyState>
+          </StackPanel>
+
+          <StackPanel Classes="feed" IsVisible="{Binding IsProfile}">
+            <Border Classes="card" ClipToBounds="True"><StackPanel>
+              <g:Photo Source="{Binding Profile.Cover}" Height="220" />
+              <DockPanel Margin="20,-44,20,0"><mw:Button DockPanel.Dock="Right" Shape="Pill" VerticalAlignment="Bottom" Content="{Binding Profile.FollowText}" Command="{Binding FollowCommand}" CommandParameter="{Binding Profile}" /><Border Background="{DynamicResource MillworkBrushSurfaceRaised}" CornerRadius="99" Padding="4" HorizontalAlignment="Left"><d:Face Member="{Binding Profile}" Size="96" /></Border></DockPanel>
+              <StackPanel Margin="20,12,20,20" Spacing="8"><StackPanel><TextBlock Classes="title" FontSize="27" Text="{Binding Profile.Name}" /><TextBlock Classes="quiet" Text="{Binding Profile.Handle}" /></StackPanel><TextBlock FontSize="16" LineHeight="23" TextWrapping="Wrap" Text="{Binding Profile.Bio}" />
+                <WrapPanel ItemSpacing="18" LineSpacing="6"><StackPanel Orientation="Horizontal" Spacing="6"><g:Icon Kind="map-pin" Size="15" Foreground="{DynamicResource MillworkBrushForegroundMuted}" /><TextBlock Classes="quiet" Text="{Binding Profile.Place}" /></StackPanel><StackPanel Orientation="Horizontal" Spacing="6"><g:Icon Kind="rocket" Size="15" Foreground="{DynamicResource MillworkBrushForegroundMuted}" /><TextBlock Classes="quiet" Text="{Binding Profile.Since, StringFormat='Left in {0}'}" /></StackPanel></WrapPanel>
+                <DockPanel HorizontalSpacing="12"><TextBlock Classes="quiet" Text="{Binding Profile.LightText, StringFormat='{}{0} away'}" VerticalAlignment="Center" /><d:SignalPath Light="{Binding Profile.Light}" VerticalAlignment="Center" /></DockPanel></StackPanel>
+            </StackPanel></Border>
+            <ItemsControl ItemsSource="{Binding ProfilePosts}" ItemTemplate="{StaticResource PostCard}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+          </StackPanel>
+        </Panel></ScrollViewer>
+
+        <!-- Right -->
+        <ScrollViewer Grid.Column="2" Name="Aside" Width="300" Margin="20,0,0,0" VerticalScrollBarVisibility="Hidden"><StackPanel Margin="0,20" Spacing="14">
+          <Border Classes="card" Padding="20,18"><StackPanel Spacing="14"><TextBlock Classes="title" Text="Listening now" />
+            <ItemsControl ItemsSource="{Binding Dishes}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Dish"><Grid ColumnDefinitions="*,86" ColumnSpacing="12" Margin="0,7"><StackPanel><TextBlock Classes="name" FontSize="14.5" Text="{Binding Place}" /><TextBlock Classes="quiet"><Run Text="{Binding Talking, Mode=OneWay}" /><Run Text=", " /><Run Text="{Binding Rate, Mode=OneWay}" /></TextBlock></StackPanel><mw:Sparkline Grid.Column="1" Values="{Binding Signal}" Kind="Bar" Width="86" Height="30" Stroke="{DynamicResource MillworkBrushPrimary}" Fill="{DynamicResource MillworkBrushPrimary}" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border>
+          <Border Classes="card" Padding="20,18"><StackPanel Spacing="10"><TextBlock Classes="title" Text="Worth following" />
+            <ItemsControl ItemsSource="{Binding Suggested}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Member"><Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11" Margin="0,7"><d:Face Member="{Binding}" Size="42" Command="{Binding $parent[UserControl].((d:Feed)DataContext).VisitCommand}" CommandParameter="{Binding}" /><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Classes="name" FontSize="14.5" Text="{Binding Name}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="quiet" FontSize="12.5" Text="{Binding Place}" TextTrimming="CharacterEllipsis" /></StackPanel><mw:Button Grid.Column="2" Size="Small" Shape="Pill" Variant="Tonal" Content="{Binding FollowText}" Command="{Binding $parent[UserControl].((d:Feed)DataContext).FollowCommand}" CommandParameter="{Binding}" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border>
+          <Border Classes="card" Padding="20,18"><StackPanel Spacing="12"><TextBlock Classes="title" Text="Talked about" />
+            <ItemsControl ItemsSource="{Binding Trends}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Trend"><StackPanel Margin="0,5"><TextBlock Classes="name" Text="{Binding Tag}" /><TextBlock Classes="quiet" Text="{Binding Line}" /></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border>
+          <TextBlock Classes="quiet" FontSize="12" Margin="20,0" TextWrapping="Wrap" Text="A demo. The pictures are NASA's. The words are not: no spacecraft wrote any of this, and NASA has not endorsed it." />
+        </StackPanel></ScrollViewer>
+      </Grid>
+    </DockPanel>
+
+    <!-- Answers -->
+    <mw:Dialog Title="Answers" IsOpen="{Binding IsTalking, Mode=TwoWay}" Size="Medium">
+      <StackPanel Spacing="16" DataContext="{Binding Talk}" x:DataType="d:Post">
+        <Border Background="{DynamicResource MillworkBrushSurfaceSunken}" CornerRadius="14" Padding="16"><StackPanel Spacing="4"><TextBlock Classes="name" Text="{Binding By.Name}" /><TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="21" /></StackPanel></Border>
+        <ItemsControl ItemsSource="{Binding Replies}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Reply"><Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,8"><d:Face Member="{Binding By}" Size="38" VerticalAlignment="Top" /><StackPanel Grid.Column="1" Spacing="2"><StackPanel Orientation="Horizontal" Spacing="8"><TextBlock Classes="name" FontSize="14.5" Text="{Binding By.Name}" /><TextBlock Classes="quiet" Text="{Binding When}" VerticalAlignment="Center" /></StackPanel><TextBlock Text="{Binding Text}" TextWrapping="Wrap" FontSize="15" /></StackPanel></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+        <mw:TextField Name="AnswerField" Watermark="Answer" Text="{Binding $parent[UserControl].((d:Feed)DataContext).Answer, Mode=TwoWay}" SubmitOnEnter="True"><mw:TextField.TrailingContent><mw:Button Size="Small" Variant="Text" Icon="send" Shape="Square" Command="{Binding $parent[UserControl].((d:Feed)DataContext).SendAnswerCommand}" AutomationProperties.Name="Send" /></mw:TextField.TrailingContent></mw:TextField>
+      </StackPanel>
+    </mw:Dialog>
+
+    <!-- One picture, large -->
+    <mw:Dialog Name="Viewer" IsOpen="{Binding IsLooking, Mode=TwoWay}" IsFullScreen="True" Background="#0A0814" CornerRadius="0" Padding="0" ShowCloseButton="False">
+      <Panel>
+        <mw:Carousel ItemsSource="{Binding Looking.Photos}" SelectedIndex="{Binding LookingAt, Mode=TwoWay}" ShowIndicator="{Binding Looking.HasPair}" ShowArrows="{Binding Looking.HasPair}"><mw:Carousel.ItemTemplate><DataTemplate x:DataType="x:String"><Image Source="{Binding Converter={x:Static d:Pictures.Open}}" Stretch="Uniform" /></DataTemplate></mw:Carousel.ItemTemplate></mw:Carousel>
+        <Border VerticalAlignment="Bottom" Padding="28,60,28,30" IsHitTestVisible="False"><Border.Background><LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%"><GradientStop Offset="0" Color="#000A0814" /><GradientStop Offset="0.6" Color="#D00A0814" /></LinearGradientBrush></Border.Background>
+          <StackPanel Spacing="6" MaxWidth="720"><TextBlock Classes="name" Foreground="White" Text="{Binding Looking.By.Name}" /><TextBlock Foreground="#D9D5EA" FontSize="16" LineHeight="23" TextWrapping="Wrap" Text="{Binding Looking.Text}" /></StackPanel></Border>
+        <mw:Button HorizontalAlignment="Right" VerticalAlignment="Top" Margin="16" Shape="Pill" Background="#66000000" Foreground="White" BorderThickness="0" Variant="Outlined" Icon="x" Click="StopLooking" AutomationProperties.Name="Close" />
+      </Panel>
+    </mw:Dialog>
+    <mw:ToastHost Name="Toasts" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="16,16,16,72" />
+  </Panel>
+</UserControl>

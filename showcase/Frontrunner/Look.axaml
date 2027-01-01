@@ -1,0 +1,66 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:f="using:Frontrunner" x:Class="Frontrunner.Look">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- Turf for the race itself, cobalt for what you can press. The bright colors belong to the jackets. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#EFF2F5" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#F5F7FA" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#E6EAF0" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#DFE4EB" />
+          <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#A5AEBD" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#14171F" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#4E5668" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#6A7386" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#2747D9" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#1D38B4" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#152B90" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#2747D9" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#E6EBFD" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#D5DDFB" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#C1CCF8" />
+          <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#2747D9" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#2747D9" />
+          <SolidColorBrush x:Key="UpBrush" Color="#0E7A4F" />
+          <SolidColorBrush x:Key="DownBrush" Color="#C01C42" />
+          <SolidColorBrush x:Key="PaddockBrush" Color="#0A3A28" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <CornerRadius x:Key="MillworkRadiusSm">6</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusMd">8</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusLg">12</CornerRadius>
+      <FontFamily x:Key="Narrow">avares://Frontrunner/Assets/Fonts#Archivo Narrow Cut</FontFamily>
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><g:Icon Kind="{Binding}" Size="18" /></DataTemplate>
+      <!-- A place gained or lost since twelve weeks ago. -->
+      <DataTemplate x:Key="Move" x:DataType="f:Keyword">
+        <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+          <g:Icon Kind="arrow-up" Size="14" Weight="3" Foreground="{DynamicResource UpBrush}" IsVisible="{Binding IsUp}" />
+          <g:Icon Kind="arrow-down" Size="14" Weight="3" Foreground="{DynamicResource DownBrush}" IsVisible="{Binding IsDown}" />
+          <TextBlock Text="{Binding ChangeText}" FontWeight="SemiBold" />
+        </StackPanel>
+      </DataTemplate>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="TextBlock.big"><Setter Property="FontFamily" Value="{StaticResource Narrow}" /><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="46" /><Setter Property="LineHeight" Value="50" /><Setter Property="ClipToBounds" Value="False" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.head"><Setter Property="FontFamily" Value="{StaticResource Narrow}" /><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="24" /></Style>
+  <Style Selector="TextBlock.figure"><Setter Property="FontFamily" Value="{StaticResource Narrow}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="18" /></Style>
+  <Style Selector="TextBlock.quiet"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /><Setter Property="FontSize" Value="13.5" /></Style>
+  <Style Selector="Border.sheet"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" /><Setter Property="CornerRadius" Value="16" /><Setter Property="Padding" Value="22,20" /></Style>
+  <Style Selector=":is(UserControl).narrow TextBlock.big"><Setter Property="FontSize" Value="34" /><Setter Property="LineHeight" Value="38" /></Style>
+  <Style Selector=":is(UserControl).narrow Border.sheet"><Setter Property="Padding" Value="16,16" /></Style>
+
+  <!-- What stands on the paddock green. -->
+  <Style Selector="mw|SegmentedControl.paddock"><Setter Property="Background" Value="#14523B" /><Setter Property="Foreground" Value="#D5E8DE" /><Setter Property="BorderThickness" Value="0" /></Style>
+  <Style Selector="mw|SegmentedControl.paddock :is(ListBoxItem)"><Setter Property="Foreground" Value="#D5E8DE" /><Setter Property="Padding" Value="16,6" /></Style>
+  <Style Selector="mw|SegmentedControl.paddock :is(ListBoxItem):selected"><Setter Property="Foreground" Value="#0A3A28" /></Style>
+
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+
+  <!-- The grids. -->
+  <Style Selector="mw|DataGrid.card"><Setter Property="BorderThickness" Value="0" /><Setter Property="Background" Value="Transparent" /></Style>
+  <Style Selector="mw|DataGrid.card mw|DataGridCell"><Setter Property="FontSize" Value="14.5" /></Style>
+  <Style Selector="Border.form"><Setter Property="Width" Value="21" /><Setter Property="Height" Value="24" /><Setter Property="CornerRadius" Value="4" /><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" /></Style>
+</Styles>

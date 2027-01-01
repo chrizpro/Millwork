@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0-browser</TargetFramework><OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="Avalonia.Browser" /></ItemGroup>
+  <Import Project="../Gallery/Apps.props" />
+  <!-- Nothing refers to the apps by type, so they are kept by name. -->
+  <ItemGroup><TrimmerRootAssembly Include="@(ShowcaseApp)" /></ItemGroup>
+  <!-- main.js asks for the one that is opened. -->
+  <ItemGroup><BlazorWebAssemblyLazyLoad Include="@(ShowcaseApp->'%(Identity).wasm')" /></ItemGroup>
+</Project>

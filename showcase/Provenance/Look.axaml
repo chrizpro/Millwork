@@ -1,0 +1,127 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:p="using:Provenance" x:Class="Provenance.Look">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- The shop's colors: lapis for what you can press, vermilion for what is on sale, marigold for stars. Everything
+           else is the gray of the paper that museums photograph their objects on. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#F1F0F2" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#E8E7EA" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#DEDDE2" />
+          <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#A9A7B1" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#17161C" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#5B5966" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#777583" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#2A2FD0" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#1E22AE" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#15188A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#2A2FD0" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#E9EAFB" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#D8DAF8" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#C3C6F4" />
+          <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#2A2FD0" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#2A2FD0" />
+          <SolidColorBrush x:Key="MillworkBrushScrim" Color="#8017161C" />
+          <SolidColorBrush x:Key="SaleBrush" Color="#E2402B" />
+          <SolidColorBrush x:Key="SaleTextBrush" Color="#C42E1B" />
+          <SolidColorBrush x:Key="StarBrush" Color="#EFAA1F" />
+          <SolidColorBrush x:Key="InkBrush" Color="#17161C" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <CornerRadius x:Key="MillworkRadiusSm">4</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusMd">6</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusLg">8</CornerRadius>
+      <FontFamily x:Key="Display">avares://Provenance/Assets/Fonts#Bricolage Display</FontFamily>
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><g:Icon Kind="{Binding}" Size="18" /></DataTemplate>
+
+      <!-- One product, wherever it turns up. It is Millwork's Card without the card: no border, no shadow, a photograph
+           that moves closer and a price tag that swings when the pointer is over it. -->
+      <DataTemplate x:Key="ProductTile" x:DataType="p:Product">
+        <mw:Card Classes="tile" IsClickable="True" Command="{Binding $parent[UserControl].((p:Shop)DataContext).OpenCommand}" CommandParameter="{Binding}">
+          <mw:Card.Media>
+            <Panel Classes="picture">
+              <g:Photo Source="{Binding File}" CornerRadius="8" />
+              <mw:Badge Classes="flag" Content="{Binding Flag}" IsVisible="{Binding HasFlag}" />
+              <p:HangTag Price="{Binding PriceText}" Was="{Binding WasText}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,12,0" />
+            </Panel>
+          </mw:Card.Media>
+          <DockPanel>
+            <mw:Button DockPanel.Dock="Right" Classes="put" Shape="Square" Icon="plus" VerticalAlignment="Top" Margin="8,0,0,0" ToolTip.Tip="Add to basket" AutomationProperties.Name="Add to basket"
+                       Command="{Binding $parent[UserControl].((p:Shop)DataContext).AddCommand}" CommandParameter="{Binding}" />
+            <StackPanel Spacing="2">
+              <TextBlock Text="{Binding Name}" Classes="name" />
+              <TextBlock Text="{Binding Made}" Classes="small" TextTrimming="CharacterEllipsis" />
+              <StackPanel Orientation="Horizontal" Spacing="5" Margin="0,3,0,0">
+                <mw:Rating Classes="stars" Value="{Binding Rating}" />
+                <TextBlock Text="{Binding ReviewText}" Classes="small" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Classes="small" Margin="0,2,0,0"><Run Text="Get it" /><Run Text=" " /><Run Text="{Binding Delivery, Mode=OneWay}" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" /></TextBlock>
+            </StackPanel>
+          </DockPanel>
+        </mw:Card>
+      </DataTemplate>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- Words -->
+  <Style Selector="TextBlock.display"><Setter Property="FontFamily" Value="{DynamicResource Display}" /><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="ClipToBounds" Value="False" /></Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontFamily" Value="{DynamicResource Display}" /><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="32" /></Style>
+  <Style Selector="TextBlock.name"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="15" /><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="MaxLines" Value="2" /></Style>
+  <Style Selector="TextBlock.small"><Setter Property="FontSize" Value="13" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /></Style>
+  <Style Selector="TextBlock.body"><Setter Property="FontSize" Value="15.5" /><Setter Property="LineHeight" Value="24" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+
+  <!-- Millwork's controls, in the shop's clothes -->
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="mw|Button.buy"><Setter Property="Size" Value="Large" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="17" /></Style>
+  <Style Selector="mw|Button.put">
+    <Setter Property="Variant" Value="Outlined" /><Setter Property="Background" Value="White" /><Setter Property="CornerRadius" Value="19" />
+  </Style>
+  <Style Selector="mw|Button.put:pointerover"><Setter Property="Variant" Value="Filled" /><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
+  <Style Selector="mw|Button.dark"><Setter Property="Variant" Value="Text" /><Setter Property="Foreground" Value="White" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+  <Style Selector="mw|Button.dark:pointerover"><Setter Property="Background" Value="#2C2B34" /></Style>
+  <Style Selector="mw|Button.dark:pressed"><Setter Property="Background" Value="#3C3A47" /></Style>
+
+  <Style Selector="mw|Card.tile"><Setter Property="Variant" Value="Outlined" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Background" Value="Transparent" /><Setter Property="CornerRadius" Value="8" /><Setter Property="Padding" Value="2,10,2,4" /></Style>
+  <Style Selector="mw|Card.tile:pointerover /template/ Border#PART_Root"><Setter Property="Background" Value="Transparent" /></Style>
+  <Style Selector="mw|Card.tile Panel.picture"><Setter Property="Height" Value="270" /></Style>
+  <Style Selector=":is(UserControl).narrow mw|Card.tile Panel.picture"><Setter Property="Height" Value="190" /></Style>
+  <Style Selector="mw|Card.tile g|Photo"><Setter Property="Transitions"><Transitions><DoubleTransition Property="Zoom" Duration="0:0:0.5" Easing="CubicEaseOut" /></Transitions></Setter></Style>
+  <Style Selector="mw|Card.tile:pointerover g|Photo"><Setter Property="Zoom" Value="1.07" /></Style>
+  <Style Selector="mw|Card.tile:pointerover p|HangTag">
+    <Style.Animations>
+      <Animation Duration="0:0:1.5" Easing="SineEaseInOut">
+        <KeyFrame Cue="0%"><Setter Property="RotateTransform.Angle" Value="0" /></KeyFrame>
+        <KeyFrame Cue="14%"><Setter Property="RotateTransform.Angle" Value="11" /></KeyFrame>
+        <KeyFrame Cue="36%"><Setter Property="RotateTransform.Angle" Value="-8" /></KeyFrame>
+        <KeyFrame Cue="58%"><Setter Property="RotateTransform.Angle" Value="5" /></KeyFrame>
+        <KeyFrame Cue="78%"><Setter Property="RotateTransform.Angle" Value="-2.5" /></KeyFrame>
+        <KeyFrame Cue="100%"><Setter Property="RotateTransform.Angle" Value="0" /></KeyFrame>
+      </Animation>
+    </Style.Animations>
+  </Style>
+
+  <Style Selector="mw|Badge.flag">
+    <Setter Property="Background" Value="White" /><Setter Property="Foreground" Value="{DynamicResource InkBrush}" /><Setter Property="CornerRadius" Value="3" /><Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="8,3" /><Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Bottom" /><Setter Property="Margin" Value="10" /><Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="mw|Badge.count"><Setter Property="Background" Value="{DynamicResource StarBrush}" /><Setter Property="Foreground" Value="{DynamicResource InkBrush}" /><Setter Property="FontWeight" Value="ExtraBold" /></Style>
+
+  <Style Selector="mw|Rating"><Setter Property="ActiveBrush" Value="{DynamicResource StarBrush}" /></Style>
+  <Style Selector="mw|Rating.stars"><Setter Property="IsReadOnly" Value="True" /><Setter Property="Precision" Value="0.1" /><Setter Property="Size" Value="Small" /></Style>
+
+  <!-- The search box is one white slab in a dark bar. -->
+  <Style Selector="mw|SearchBar.big"><Setter Property="Background" Value="White" /><Setter Property="BorderBrush" Value="White" /><Setter Property="CornerRadius" Value="6" /><Setter Property="FontSize" Value="16" /></Style>
+
+  <Style Selector="mw|Chip"><Setter Property="CornerRadius" Value="4" /></Style>
+  <Style Selector="mw|TextField, mw|Dropdown, mw|DateTimeField"><Setter Property="CornerRadius" Value="4" /></Style>
+  <Style Selector="mw|Progress.share"><Setter Property="TrackBrush" Value="{DynamicResource MillworkBrushSurfaceVariant}" /><Setter Property="Foreground" Value="{DynamicResource StarBrush}" /><Setter Property="StrokeThickness" Value="10" /><Setter Property="Shape" Value="Square" /></Style>
+  <Style Selector="mw|TimelineItem"><Setter Property="FontSize" Value="14.5" /></Style>
+
+  <!-- The strip of departments under the dark bar -->
+  <Style Selector="mw|Button.aisle"><Setter Property="Variant" Value="Text" /><Setter Property="Size" Value="Small" /><Setter Property="Foreground" Value="{DynamicResource InkBrush}" /><Setter Property="FontSize" Value="14.5" /></Style>
+
+  <Style Selector="Border.panel"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceSunken}" /><Setter Property="CornerRadius" Value="8" /></Style>
+</Styles>

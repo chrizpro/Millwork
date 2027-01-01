@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:p="using:Provenance"
+             x:Class="Provenance.Browse" x:DataType="p:Shop" g:Responsive.NarrowBelow="760">
+  <UserControl.Styles>
+    <Style Selector=":is(UserControl).narrow :is(Control).wide"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector=":is(UserControl):not(.narrow) :is(Control).slim"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="mw|SidebarLayout.page"><Setter Property="Margin" Value="40,28,40,64" /><Setter Property="MaxWidth" Value="1360" /></Style>
+    <Style Selector=":is(UserControl).narrow mw|SidebarLayout.page"><Setter Property="Margin" Value="16,16,16,40" /></Style>
+  </UserControl.Styles>
+  <UserControl.Resources>
+    <DataTemplate x:Key="Filters" x:DataType="p:Shop">
+      <StackPanel Spacing="22">
+        <StackPanel Spacing="10"><TextBlock Classes="name" Text="Price" />
+          <mw:Slider IsRange="True" Minimum="0" Maximum="10000" SmallChange="100" MinimumDistance="500" TickFrequency="100" IsSnapToTickEnabled="True" Value="{Binding Least, Mode=TwoWay}" UpperValue="{Binding Most, Mode=TwoWay}" ShowValueTooltip="True" ValueFormat="$#,0" />
+          <DockPanel><TextBlock DockPanel.Dock="Right" Classes="small" Text="{Binding Most, StringFormat=$#\,0}" /><TextBlock Classes="small" Text="{Binding Least, StringFormat=$#\,0}" /></DockPanel></StackPanel>
+        <StackPanel Spacing="8"><TextBlock Classes="name" Text="Rated at least" /><mw:Rating Value="{Binding LeastRating, Mode=TwoWay}" AllowClear="True" ToggleOnClick="True" Precision="0.5" /></StackPanel>
+        <StackPanel Spacing="4"><TextBlock Classes="name" Text="Only show" Margin="0,0,0,4" />
+          <mw:CheckBox Content="Deals of the century" IsChecked="{Binding OnlyDeals, Mode=TwoWay}" /><mw:CheckBox Content="Here tomorrow" IsChecked="{Binding OnlyTomorrow, Mode=TwoWay}" /></StackPanel>
+        <mw:Button Content="Clear filters" Variant="Outlined" Size="Small" HorizontalAlignment="Left" Command="{Binding ClearFiltersCommand}" />
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.Resources>
+  <Panel>
+    <mw:SidebarLayout Classes="page" SidebarWidth="228" Spacing="36" StackBelow="0">
+      <mw:SidebarLayout.Sidebar>
+        <StackPanel Classes="wide" Spacing="18"><TextBlock Classes="title" Text="{Binding Heading}" TextWrapping="Wrap" /><ContentControl Content="{Binding}" ContentTemplate="{StaticResource Filters}" /></StackPanel>
+      </mw:SidebarLayout.Sidebar>
+      <StackPanel Spacing="20">
+        <TextBlock Classes="title slim" Text="{Binding Heading}" />
+        <DockPanel>
+          <mw:Dropdown DockPanel.Dock="Right" Width="190" ItemsSource="{Binding Sorts}" SelectedItem="{Binding Sort, Mode=TwoWay}" AutomationProperties.Name="Sort by" Size="Small" SheetTitle="Sort by" />
+          <StackPanel Orientation="Horizontal" Spacing="12"><mw:Button Classes="slim" Content="Filter" Icon="sliders-horizontal" Size="Small" Variant="Outlined" Command="{Binding FilterCommand}" /><TextBlock Text="{Binding FoundText}" VerticalAlignment="Center" Classes="small" /></StackPanel>
+        </DockPanel>
+        <ItemsControl ItemsSource="{Binding Found}" ItemTemplate="{StaticResource ProductTile}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><mw:ResponsiveGrid MinColumnWidth="150" MaxColumns="4" ColumnSpacing="18" RowSpacing="30" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+        <mw:EmptyState IsVisible="{Binding NothingFound}" Title="Nobody has made that yet" Description="Try fewer words, or a wider price." Margin="0,60">
+          <mw:EmptyState.Icon><g:Icon Kind="search" Size="40" /></mw:EmptyState.Icon><mw:Button Content="Clear everything" Command="{Binding ClearFiltersCommand}" />
+        </mw:EmptyState>
+      </StackPanel>
+    </mw:SidebarLayout>
+    <mw:Sheet Title="Filter" IsOpen="{Binding IsFiltering, Mode=TwoWay}"><StackPanel Spacing="18"><ContentControl Content="{Binding}" ContentTemplate="{StaticResource Filters}" /><mw:Button Content="{Binding FoundText, StringFormat='Show {0}'}" IsFullWidth="True" Command="{Binding FilterCommand}" /></StackPanel></mw:Sheet>
+  </Panel>
+</UserControl>

@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:p="using:Provenance"
+             x:Class="Provenance.ProductPage" x:DataType="p:Shop" g:Responsive.NarrowBelow="860">
+  <UserControl.Styles>
+    <Style Selector="StackPanel.page"><Setter Property="Margin" Value="40,22,40,64" /><Setter Property="MaxWidth" Value="1240" /><Setter Property="Spacing" Value="48" /></Style>
+    <Style Selector=":is(UserControl).narrow StackPanel.page"><Setter Property="Margin" Value="16,14,16,40" /><Setter Property="Spacing" Value="32" /></Style>
+    <Style Selector="mw|ResponsiveGrid.halves"><Setter Property="MinColumnWidth" Value="420" /><Setter Property="MaxColumns" Value="2" /><Setter Property="ColumnSpacing" Value="48" /><Setter Property="RowSpacing" Value="24" /></Style>
+    <Style Selector=":is(UserControl).narrow mw|ResponsiveGrid.halves"><Setter Property="MaxColumns" Value="1" /></Style>
+    <Style Selector="Panel.big"><Setter Property="Height" Value="560" /></Style>
+    <Style Selector=":is(UserControl).narrow Panel.big"><Setter Property="Height" Value="400" /></Style>
+    <!-- The three details under the photograph are a SegmentedControl whose segments are pictures. -->
+    <Style Selector="mw|SegmentedControl.details"><Setter Property="Background" Value="Transparent" /><Setter Property="Padding" Value="0" /><Setter Property="BorderThickness" Value="0" /></Style>
+  </UserControl.Styles>
+  <StackPanel Classes="page">
+    <mw:Breadcrumb Name="Path" Margin="0,0,0,-26" />
+    <mw:ResponsiveGrid Classes="halves">
+      <StackPanel Spacing="12">
+        <Panel Classes="big"><g:Photo Name="Picture" Source="{Binding Product.File}" CornerRadius="10"><g:Photo.Transitions><Transitions><DoubleTransition Property="Zoom" Duration="0:0:0.4" Easing="CubicEaseOut" /></Transitions></g:Photo.Transitions></g:Photo>
+          <p:HangTag Price="{Binding Product.PriceText}" Was="{Binding Product.WasText}" FontSize="34" String="44" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,34,0" />
+        </Panel>
+        <mw:Slider Name="Closer" Minimum="1" Maximum="3" SmallChange="0.1" Value="1" Label="Look closer" ShowValue="True" ValueFormat="0.0" ValueSuffix="×" />
+      </StackPanel>
+      <StackPanel Spacing="16">
+        <TextBlock Classes="display" FontSize="46" LineHeight="45" Text="{Binding Product.Name}" />
+        <TextBlock Text="{Binding Product.Made}" Classes="small" FontSize="16" />
+        <StackPanel Orientation="Horizontal" Spacing="8"><mw:Rating Classes="stars" Size="Medium" Value="{Binding Product.Rating}" /><TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{Binding Product.Rating, StringFormat=0.0}" /><TextBlock Classes="small" VerticalAlignment="Center" Text="{Binding Product.ReviewText, StringFormat='{}{0} reviews'}" /></StackPanel>
+        <TextBlock Classes="body" Text="{Binding Product.Blurb}" />
+        <TextBlock Foreground="{DynamicResource SaleTextBrush}" FontWeight="SemiBold" Text="{Binding Product.SavingText}" IsVisible="{Binding Product.SavingText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <Border Classes="panel" Padding="18"><StackPanel Spacing="14">
+          <DockPanel HorizontalSpacing="12"><g:Icon Kind="truck" Size="22" /><TextBlock VerticalAlignment="Center" TextWrapping="Wrap"><Run Text="Arrives:" /><Run Text=" " /><Run FontWeight="SemiBold" Text="{Binding Product.Delivery, Mode=OneWay}" /><Run Text=". Someone has to sign for it." /></TextBlock></DockPanel>
+          <mw:Switch Content="Wrap it as a gift" IsChecked="{Binding IsWrapped, Mode=TwoWay}" OffContent="Wrap it as a gift" OnContent="Wrapped, with a ribbon" />
+          <DockPanel HorizontalSpacing="12"><mw:NumericField Width="130" Size="Large" Minimum="1" Maximum="20" ShowStepButtons="True" Value="{Binding ProductQuantity, Mode=TwoWay}" AutomationProperties.Name="Quantity" /><mw:Button Classes="buy" IsFullWidth="True" Content="Add to basket" Icon="shopping-basket" Command="{Binding AddThisCommand}" /></DockPanel>
+        </StackPanel></Border>
+        <mw:Accordion Variant="Plain" ExpandedIndex="0">
+          <mw:AccordionItem Header="What it is"><StackPanel Spacing="6"><DockPanel><TextBlock Width="110" Classes="small" Text="Material" /><TextBlock Text="{Binding Product.Material}" TextWrapping="Wrap" /></DockPanel><DockPanel><TextBlock Width="110" Classes="small" Text="Made" /><TextBlock Text="{Binding Product.Made}" TextWrapping="Wrap" /></DockPanel><DockPanel><TextBlock Width="110" Classes="small" Text="Department" /><TextBlock Text="{Binding Product.Department}" /></DockPanel></StackPanel></mw:AccordionItem>
+          <mw:AccordionItem Header="How it gets to you"><mw:Timeline ItemSpacing="10"><mw:TimelineItem Header="You order" Variant="Success">A bell rings in the depot.</mw:TimelineItem><mw:TimelineItem Header="It is dusted">With a brush made from one kind of goat.</mw:TimelineItem><mw:TimelineItem Header="It arrives">Two people, a blanket and a form.</mw:TimelineItem></mw:Timeline></mw:AccordionItem>
+          <mw:AccordionItem Header="Care"><TextBlock TextWrapping="Wrap" Text="Keep away from sunlight, elbows and enthusiasm." /></mw:AccordionItem>
+        </mw:Accordion>
+      </StackPanel>
+    </mw:ResponsiveGrid>
+
+    <mw:ResponsiveGrid Classes="halves">
+      <StackPanel Spacing="12">
+        <TextBlock Classes="title" Text="What people say" />
+        <ItemsControl ItemsSource="{Binding Shares}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="p:StarShare"><Grid ColumnDefinitions="54,*,42" Margin="0,4"><TextBlock Classes="small" Text="{Binding Label}" /><mw:Progress Grid.Column="1" Classes="share" Value="{Binding Share}" VerticalAlignment="Center" /><TextBlock Grid.Column="2" Classes="small" Text="{Binding Text}" HorizontalAlignment="Right" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+      </StackPanel>
+      <ItemsControl ItemsSource="{Binding ProductReviews}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="p:Review"><Border BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="0,0,0,1" Padding="0,0,0,18" Margin="0,0,0,18"><StackPanel Spacing="6">
+        <StackPanel Orientation="Horizontal" Spacing="10"><mw:Avatar Initials="{Binding Who, Converter={x:Static p:Converters.Initial}}" ColorSeed="{Binding Who}" AutoColor="True" Size="Small" /><TextBlock Classes="name" Text="{Binding Who}" VerticalAlignment="Center" /><TextBlock Classes="small" Text="{Binding When}" VerticalAlignment="Center" /></StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="8"><mw:Rating Classes="stars" Value="{Binding Stars}" /><TextBlock Classes="name" Text="{Binding Title}" /></StackPanel>
+        <TextBlock TextWrapping="Wrap" Text="{Binding Text}" LineHeight="21" />
+        <mw:Chip Classes="helpful" Size="Small" IsSelectable="True" Content="{Binding Helpful, StringFormat='Helpful to {0}'}" HorizontalAlignment="Left" />
+      </StackPanel></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+    </mw:ResponsiveGrid>
+
+    <StackPanel Spacing="18"><TextBlock Classes="title" Text="Often seen in the same room" />
+      <ItemsControl ItemsSource="{Binding GoesWith}" ItemTemplate="{StaticResource ProductTile}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><mw:ResponsiveGrid MinColumnWidth="150" MaxColumns="4" ColumnSpacing="18" RowSpacing="24" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></StackPanel>
+  </StackPanel>
+</UserControl>

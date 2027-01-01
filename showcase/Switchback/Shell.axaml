@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="using:System"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:s="using:Switchback"
+             x:Class="Switchback.Shell" x:DataType="s:Trip" Background="{DynamicResource MillworkBrushSurface}" FontSize="16">
+  <Panel>
+    <DockPanel>
+      <mw:BottomNavigation DockPanel.Dock="Bottom" SelectedIndex="{Binding Page, Mode=TwoWay}" BorderThickness="0" Padding="8,8,8,14">
+        <mw:BottomNavigationItem Label="Find"><mw:BottomNavigationItem.Icon><g:Icon Kind="mountain" Size="22" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+        <mw:BottomNavigationItem Label="Pack"><mw:BottomNavigationItem.Icon><g:Icon Kind="backpack" Size="22" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+        <mw:BottomNavigationItem Label="Walked"><mw:BottomNavigationItem.Icon><g:Icon Kind="footprints" Size="22" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+      </mw:BottomNavigation>
+      <Panel>
+        <!-- Find -->
+        <ScrollViewer IsVisible="{Binding IsFind}" VerticalScrollBarVisibility="Hidden"><StackPanel>
+          <Panel Background="{DynamicResource SpruceBrush}">
+            <s:Contours Terrain="{Binding Pattern}" Stroke="#2A5C49" />
+            <StackPanel>
+              <g:StatusBar Foreground="White" />
+              <StackPanel Margin="20,14,20,22" Spacing="18">
+                <TextBlock Classes="big" Foreground="White" Text="Saturday stays dry until five" />
+                <UniformGrid Rows="1"><UniformGrid.Styles><Style Selector="TextBlock"><Setter Property="Foreground" Value="#DDE9E1" /><Setter Property="HorizontalAlignment" Value="Center" /></Style></UniformGrid.Styles>
+                  <ItemsControl ItemsSource="{Binding Hours}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate><DataTemplate x:DataType="s:Hour"><StackPanel Spacing="7"><TextBlock Text="{Binding Time}" FontSize="13.5" /><g:Icon Kind="{Binding Icon}" Size="24" Foreground="{DynamicResource BlazeBrush}" /><TextBlock Text="{Binding Warmth}" FontWeight="SemiBold" /></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></UniformGrid>
+                <mw:SegmentedControl Classes="onspruce" HorizontalAlignment="Stretch" SelectedIndex="{Binding Length, Mode=TwoWay}"><mw:SegmentedControlItem Content="Any length" /><mw:SegmentedControlItem Content="A morning" /><mw:SegmentedControlItem Content="All day" /></mw:SegmentedControl>
+              </StackPanel>
+            </StackPanel>
+          </Panel>
+          <StackPanel Margin="16,16,16,28" Spacing="14">
+            <Button Classes="bare" Command="{Binding ShowCommand}" CommandParameter="{Binding Lead}"><Panel Height="326">
+              <g:Photo Source="{Binding Lead.Photo}" CornerRadius="26" /><Border Classes="veil" CornerRadius="26" Height="190" VerticalAlignment="Bottom" />
+              <s:TrailMap Trail="{Binding Lead}" Width="104" Height="116" CornerRadius="18" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="14" />
+              <StackPanel VerticalAlignment="Bottom" Margin="20" Spacing="5"><TextBlock Classes="big" FontSize="31" Foreground="White" Text="{Binding Lead.Name}" /><DockPanel HorizontalSpacing="12"><s:Blazes Count="{Binding Lead.Blazes}" VerticalAlignment="Center" /><TextBlock Foreground="White" Text="{Binding Lead.Summary}" /></DockPanel></StackPanel>
+            </Panel></Button>
+            <ItemsControl ItemsSource="{Binding Rest}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="s:Trail"><Button Classes="bare" Command="{Binding $parent[UserControl].((s:Trip)DataContext).ShowCommand}" CommandParameter="{Binding}"><Border Classes="card" Padding="10"><Grid ColumnDefinitions="96,*" ColumnSpacing="16"><g:Photo Source="{Binding Photo}" Height="96" CornerRadius="15" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock Classes="name" Text="{Binding Name}" /><TextBlock Classes="quiet" Text="{Binding Place}" /><DockPanel HorizontalSpacing="11" Margin="0,7,0,0"><s:Blazes Count="{Binding Blazes}" VerticalAlignment="Center" /><TextBlock Text="{Binding Summary}" FontSize="15" /></DockPanel></StackPanel></Grid></Border></Button></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          </StackPanel>
+        </StackPanel></ScrollViewer>
+
+        <!-- Pack -->
+        <ScrollViewer IsVisible="{Binding IsPack}" VerticalScrollBarVisibility="Hidden"><StackPanel>
+          <g:StatusBar />
+          <StackPanel Margin="16,14,16,28" Spacing="14">
+            <DockPanel Margin="4,0" HorizontalSpacing="18"><mw:Progress DockPanel.Dock="Right" Variant="Circular" Value="{Binding Packed}" Diameter="84" StrokeThickness="11" Foreground="{DynamicResource BlazeBrush}" TrackBrush="#CDD4CA" /><StackPanel VerticalAlignment="Center" Spacing="4"><TextBlock Classes="big" Text="{Binding PackedText, StringFormat='{}{0} packed'}" /><TextBlock Classes="quiet" FontSize="16" Text="{Binding LoadText}" /></StackPanel></DockPanel>
+            <ItemsControl ItemsSource="{Binding Pockets}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="s:Pocket"><Border Classes="card" Padding="18,16,18,8"><StackPanel Spacing="4"><TextBlock Classes="head" Text="{Binding Name}" />
+              <ItemsControl ItemsSource="{Binding Things}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="s:Thing"><DockPanel Height="48"><TextBlock DockPanel.Dock="Right" Classes="quiet" Text="{Binding Weight}" VerticalAlignment="Center" /><mw:CheckBox Size="Large" Content="{Binding Name}" IsChecked="{Binding IsIn, Mode=TwoWay}" VerticalAlignment="Center" /></DockPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          </StackPanel></StackPanel></ScrollViewer>
+
+        <!-- Walked -->
+        <ScrollViewer IsVisible="{Binding IsWalked}" VerticalScrollBarVisibility="Hidden"><StackPanel>
+          <g:StatusBar />
+          <StackPanel Margin="16,14,16,28" Spacing="14">
+            <TextBlock Classes="big" Margin="4,0" Text="265 km this year" />
+            <Border Classes="card" Padding="14,16,14,10"><mw:BarChart Height="150" Values="{Binding Monthly}" CategoryLabels="{Binding Months}" ShowAxisLabels="True" ShowGridLines="False" PlotPadding="26,8,6,24" BarCornerRadius="7" BarWidthRatio="0.62" Accent="{DynamicResource BlazeBrush}" ValueAxis="{x:Static s:Shell.Kilometers}" Minimum="0" Maximum="70" AutomationProperties.Name="Kilometers by month" /></Border>
+            <ItemsControl ItemsSource="{Binding Log}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="s:Walked"><Border Classes="card" Padding="10"><Grid ColumnDefinitions="84,*" ColumnSpacing="16"><g:Photo Source="{Binding Photo}" Height="84" CornerRadius="15" /><StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock Classes="name" Text="{Binding Name}" /><TextBlock Classes="quiet"><Run Text="{Binding When, Mode=OneWay}" /><Run Text=", " /><Run Text="{Binding Line, Mode=OneWay}" /></TextBlock><mw:Rating Value="{Binding Stars}" IsReadOnly="True" Size="Small" Foreground="#E0A400" /></StackPanel></Grid></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            <TextBlock Classes="quiet" FontSize="13" Margin="4,4" TextWrapping="Wrap" Text="A demo. The photographs are real places. The trails, the maps and the marmots' opinions are made up, so do not walk by them." />
+          </StackPanel></StackPanel></ScrollViewer>
+      </Panel>
+    </DockPanel>
+
+    <!-- One trail -->
+    <Panel Name="TrailPage" Background="{DynamicResource MillworkBrushSurface}" IsVisible="{Binding IsOpen}"><DockPanel DataContext="{Binding}">
+      <Border DockPanel.Dock="Bottom" Background="{DynamicResource MillworkBrushSurfaceRaised}" Padding="16,12,16,18"><mw:SlideToConfirm HoldDuration="0" Name="Off" HorizontalAlignment="Stretch" Content="Slide to set off" ConfirmedContent="Off you go" AutoReset="True" Command="{Binding SetOffCommand}" /></Border>
+      <ScrollViewer Name="TrailScroll" VerticalScrollBarVisibility="Hidden"><StackPanel>
+        <Panel Height="350"><g:Photo Source="{Binding Open.Photo}" /><Border Classes="veil" Height="230" VerticalAlignment="Bottom" />
+          <Border VerticalAlignment="Top" Height="90"><Border.Background><LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%"><GradientStop Offset="0" Color="#800A1A13" /><GradientStop Offset="1" Color="#000A1A13" /></LinearGradientBrush></Border.Background></Border>
+          <StackPanel VerticalAlignment="Top"><g:StatusBar Foreground="White" /><DockPanel Margin="16,8"><mw:Button Classes="round" Icon="arrow-left" Command="{Binding BackCommand}" AutomationProperties.Name="Back" /><mw:Chip DockPanel.Dock="Right" HorizontalAlignment="Right" Name="KeepChip" IsSelectable="True" IsChecked="{Binding Open.IsKept, Mode=TwoWay}" Content="Keep" Variant="Solid" Background="#CCFBFCFA" Foreground="#12372A" VerticalAlignment="Center" /></DockPanel></StackPanel>
+          <StackPanel VerticalAlignment="Bottom" Margin="20,0,20,20" Spacing="4"><TextBlock Classes="big" Foreground="White" Text="{Binding Open.Name}" /><DockPanel HorizontalSpacing="12"><s:Blazes Count="{Binding Open.Blazes}" VerticalAlignment="Center" /><TextBlock Foreground="White"><Run Text="{Binding Open.Grade, Mode=OneWay}" /><Run Text=", " /><Run Text="{Binding Open.Place, Mode=OneWay}" /></TextBlock></DockPanel></StackPanel></Panel>
+        <StackPanel Margin="16,18,16,28" Spacing="16">
+          <UniformGrid Rows="1" Margin="4,0"><StackPanel><TextBlock Classes="figure" Text="{Binding Open.KmText}" /><TextBlock Classes="quiet" Text="there and back" /></StackPanel><StackPanel><TextBlock Classes="figure" Text="{Binding Open.ClimbText}" /><TextBlock Classes="quiet" Text="uphill" /></StackPanel><StackPanel><TextBlock Classes="figure" Text="{Binding Open.HoursText}" /><TextBlock Classes="quiet" Text="with lunch" /></StackPanel></UniformGrid>
+          <TextBlock Margin="4,0" FontSize="17" LineHeight="25" TextWrapping="Wrap" Text="{Binding Open.Line}" />
+          <Border Classes="card" Padding="0" ClipToBounds="True"><StackPanel>
+            <s:TrailMap Trail="{Binding Open}" At="{Binding Peek}" Height="300" CornerRadius="22,22,0,0" />
+            <StackPanel Margin="16,14,16,12" Spacing="6"><TextBlock Classes="name" Text="{Binding PeekText}" />
+              <mw:AreaChart Name="Hill" Height="118" Values="{Binding Open.Profile}" Minimum="{Binding Open.Lowest}" Maximum="{Binding Open.Highest}" ShowGridLines="False" PlotPadding="0,8,0,2" StrokeThickness="4" Accent="{DynamicResource SpruceBrush}" AreaFill="#FFC72C" AutomationProperties.Name="Height along the way" /></StackPanel>
+          </StackPanel></Border>
+          <Border Classes="card"><StackPanel Spacing="14"><TextBlock Classes="head" Text="On the way" />
+            <mw:Timeline ItemsSource="{Binding Open.Stops}" ItemSpacing="18"><mw:Timeline.ItemContainerTheme><ControlTheme TargetType="mw:TimelineItem" BasedOn="{StaticResource {x:Type mw:TimelineItem}}" x:DataType="s:Stop"><Setter Property="Header" Value="{Binding Name}" /><Setter Property="Time" Value="{Binding Where}" /><Setter Property="TimeWidth" Value="58" /><Setter Property="Marker" Value="{Binding Icon}" /><Setter Property="MarkerTemplate" Value="{StaticResource Pict}" /></ControlTheme></mw:Timeline.ItemContainerTheme>
+              <mw:Timeline.ItemTemplate><DataTemplate x:DataType="s:Stop"><TextBlock Classes="quiet" Text="{Binding Note}" TextWrapping="Wrap" /></DataTemplate></mw:Timeline.ItemTemplate></mw:Timeline></StackPanel></Border>
+          <Border Classes="card"><Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="14">
+            <g:Icon Kind="droplets" Size="22" /><TextBlock Grid.Column="1"><Run Text="Water: " FontWeight="SemiBold" /><Run Text="{Binding Open.Water, Mode=OneWay}" /></TextBlock>
+            <g:Icon Grid.Row="1" Kind="trees" Size="22" /><TextBlock Grid.Row="1" Grid.Column="1"><Run Text="Shade: " FontWeight="SemiBold" /><Run Text="{Binding Open.Shade, Mode=OneWay}" /></TextBlock>
+            <g:Icon Grid.Row="2" Kind="footprints" Size="22" /><TextBlock Grid.Row="2" Grid.Column="1"><Run Text="Dogs: " FontWeight="SemiBold" /><Run Text="{Binding Open.Dogs, Mode=OneWay}" /></TextBlock></Grid></Border>
+        </StackPanel>
+      </StackPanel></ScrollViewer>
+    </DockPanel></Panel>
+
+    <!-- Walking it -->
+    <Panel IsVisible="{Binding IsWalking}" Background="{DynamicResource MillworkBrushSurface}">
+      <s:TrailMap Trail="{Binding Open}" At="{Binding At}" Follows="True" Margin="0,0,0,270" />
+      <g:StatusBar VerticalAlignment="Top" Foreground="#12372A" />
+      <Border Classes="card" VerticalAlignment="Top" Margin="16,60,16,0" Padding="16,13"><Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14"><Border Background="{DynamicResource BlazeBrush}" CornerRadius="12" Width="44" Height="44"><g:Icon Kind="{Binding Next.Icon}" Size="24" Foreground="{DynamicResource SpruceBrush}" /></Border><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Classes="name" Text="{Binding Next.Name}" /><TextBlock Classes="quiet" Text="{Binding Next.Note}" TextTrimming="CharacterEllipsis" /></StackPanel><TextBlock Grid.Column="2" Text="{Binding NextText}" FontWeight="SemiBold" VerticalAlignment="Center" /></Grid></Border>
+      <Border VerticalAlignment="Bottom" Height="296" Background="{DynamicResource SpruceBrush}" CornerRadius="28,28,0,0" ClipToBounds="True"><Panel><s:Contours Terrain="{Binding Pattern}" Stroke="#214F3E" />
+        <StackPanel Margin="20,22,20,20" Spacing="18"><StackPanel.Styles><Style Selector="TextBlock.figure"><Setter Property="Foreground" Value="White" /><Setter Property="FontSize" Value="38" /></Style><Style Selector="TextBlock.quiet"><Setter Property="Foreground" Value="#BCD2C6" /></Style></StackPanel.Styles>
+          <UniformGrid Rows="1"><StackPanel><TextBlock Classes="figure" Text="{Binding GoneText}" /><TextBlock Classes="quiet" Text="km walked" /></StackPanel><StackPanel><TextBlock Classes="figure" Text="{Binding TimeText}" /><TextBlock Classes="quiet" Text="hours out" /></StackPanel><StackPanel><TextBlock Classes="figure" Text="{Binding HeightText}" /><TextBlock Classes="quiet" Text="m above the sea" /></StackPanel></UniformGrid>
+          <Panel><mw:AreaChart Name="Walk" Height="62" Values="{Binding Open.Profile}" Minimum="{Binding Open.Lowest}" Maximum="{Binding Open.Highest}" ShowGridLines="False" IsInteractive="False" PlotPadding="0,3" StrokeThickness="3" Accent="#6F9A86" AreaFill="#24503F" />
+            <Border Name="Mark" Width="4" CornerRadius="2" Background="{DynamicResource BlazeBrush}" HorizontalAlignment="Left" /></Panel>
+          <UniformGrid Rows="1" ColumnSpacing="12"><mw:Button Name="PauseButton" Classes="blaze" Size="Large" Shape="Pill" IsFullWidth="True" Icon="pause" Content="Rest a while" Command="{Binding PauseCommand}" /><mw:Button Size="Large" Shape="Pill" IsFullWidth="True" Background="#24503F" Content="Turn back" Command="{Binding TurnBackCommand}" /></UniformGrid>
+        </StackPanel></Panel></Border>
+    </Panel>
+
+    <mw:Sheet Name="DoneSheet" IsOpen="{Binding IsDone, Mode=TwoWay}" IsDismissable="False"><StackPanel Spacing="16" Margin="6,0,6,12">
+      <StackPanel Orientation="Horizontal" Spacing="12"><s:Blazes Count="3" RenderTransform="scale(1.5)" Margin="8,0,12,0" VerticalAlignment="Center" /><TextBlock Classes="big" Text="That is all of it" /></StackPanel>
+      <TextBlock FontSize="17" LineHeight="25" TextWrapping="Wrap"><Run Text="{Binding Open.KmText, Mode=OneWay}" /><Run Text=" and " /><Run Text="{Binding Open.ClimbText, Mode=OneWay}" /><Run Text=" of climbing. How was it?" /></TextBlock>
+      <mw:Rating Value="{Binding Stars, Mode=TwoWay}" Size="Large" Foreground="#E0A400" />
+      <mw:Button Classes="blaze" Size="Large" Shape="Pill" IsFullWidth="True" Content="Keep this walk" Command="{Binding KeepCommand}" /></StackPanel></mw:Sheet>
+  </Panel>
+</UserControl>

@@ -1,0 +1,54 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:s="using:Switchback" x:Class="Switchback.Look">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- Spruce, granite, and the yellow that trail marks are painted in. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#E7E9E4" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#FBFCFA" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#DCE0D9" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#D3D9D0" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#D0D6CD" />
+          <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#8D9A8F" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#17211B" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#4C5A51" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#64726A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#12372A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#1B4C3B" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#0B271D" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#12372A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#FFE08A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#FFD665" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#FFC72C" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#1D6B50" />
+          <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#1D6B50" />
+          <SolidColorBrush x:Key="MillworkBrushScrim" Color="#99101C16" />
+          <SolidColorBrush x:Key="BlazeBrush" Color="#FFC72C" />
+          <SolidColorBrush x:Key="SpruceBrush" Color="#12372A" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <CornerRadius x:Key="MillworkRadiusSm">8</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusMd">12</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusLg">18</CornerRadius>
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><g:Icon Kind="{Binding}" Size="20" /></DataTemplate>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="TextBlock.big"><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="35" /><Setter Property="LineHeight" Value="37" /><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="ClipToBounds" Value="False" /></Style>
+  <Style Selector="TextBlock.head"><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="21" /></Style>
+  <Style Selector="TextBlock.name"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="17.5" /></Style>
+  <Style Selector="TextBlock.figure"><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="25" /></Style>
+  <Style Selector="TextBlock.quiet"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /><Setter Property="FontSize" Value="14.5" /></Style>
+  <Style Selector="Border.card"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" /><Setter Property="CornerRadius" Value="22" /><Setter Property="Padding" Value="18" /></Style>
+  <Style Selector="Border.veil"><Setter Property="Background"><LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%"><GradientStop Offset="0" Color="#000A1A13" /><GradientStop Offset="1" Color="#E00A1A13" /></LinearGradientBrush></Setter></Style>
+  <!-- A picture or a row that can be pressed and looks like nothing else. -->
+  <Style Selector="Button.bare"><Setter Property="Padding" Value="0" /><Setter Property="Background" Value="Transparent" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="Cursor" Value="Hand" /><Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
+    <Setter Property="Template"><ControlTemplate><ContentPresenter Name="Inside" Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" /></ControlTemplate></Setter></Style>
+  <Style Selector="Button.bare:pressed"><Setter Property="RenderTransform" Value="scale(0.98)" /></Style>
+  <Style Selector="mw|Button.round"><Setter Property="Shape" Value="Pill" /><Setter Property="Background" Value="#CCFBFCFA" /><Setter Property="Foreground" Value="#12372A" /><Setter Property="MinHeight" Value="44" /><Setter Property="Width" Value="44" /><Setter Property="Padding" Value="0" /></Style>
+  <Style Selector="mw|Button.blaze"><Setter Property="Background" Value="{DynamicResource BlazeBrush}" /><Setter Property="Foreground" Value="{DynamicResource SpruceBrush}" /></Style>
+  <Style Selector="mw|SegmentedControl.onspruce"><Setter Property="Background" Value="#24503F" /><Setter Property="BorderThickness" Value="0" /></Style>
+  <Style Selector="mw|SegmentedControl.onspruce mw|SegmentedControlItem"><Setter Property="Foreground" Value="#DDE9E1" /><Setter Property="FontSize" Value="15" /></Style>
+  <Style Selector="mw|SegmentedControl.onspruce mw|SegmentedControlItem:selected"><Setter Property="Background" Value="{DynamicResource BlazeBrush}" /><Setter Property="Foreground" Value="{DynamicResource SpruceBrush}" /></Style>
+</Styles>

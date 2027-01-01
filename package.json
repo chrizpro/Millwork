@@ -8,7 +8,9 @@
     "docs:build": "npm run docs:check && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "docs:playground": "node scripts/build-playground.mjs",
-    "docs:full": "npm run docs:playground && npm run docs:build"
+    "docs:showcase": "node scripts/build-showcase.mjs",
+    "docs:showcase-pictures": "node scripts/showcase-pictures.mjs",
+    "docs:full": "npm run docs:playground && npm run docs:showcase && npm run docs:build"
   },
   "devDependencies": {
     "vitepress": "^1.6.3",

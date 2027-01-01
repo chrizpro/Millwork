@@ -1,0 +1,107 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:d="using:Downlink" x:Class="Downlink.Look">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- The near side of the Moon and the far side. The orange is the one on launch suits. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#E9E8F1" /><SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#FFFFFF" /><SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#F4F3F9" /><SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#E1DFEC" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#DAD8E6" /><SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#AAA6BF" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#17132B" /><SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#5D5876" /><SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#736E8C" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#D93A0B" /><SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#BD3107" /><SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#992704" /><SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#C23207" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#FFE7DE" /><SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#FFD5C6" /><SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#FFC0AA" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#D93A0B" /><SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#D93A0B" /><SolidColorBrush x:Key="MillworkBrushScrim" Color="#B317132B" />
+          <SolidColorBrush x:Key="EarthBrush" Color="#2E6BE6" /><SolidColorBrush x:Key="ShareBrush" Color="#FFE1D6" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#100D1F" /><SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#1C1832" /><SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#16122A" /><SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#2C2748" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#322C50" /><SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#5A5380" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#F3F1FB" /><SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#B4AECF" /><SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#958EB5" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#D9400F" /><SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#EE5524" /><SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#B9350A" /><SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#FF8E66" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#46231D" /><SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#5A2B20" /><SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#6E3424" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#FF8E66" /><SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#FF8E66" /><SolidColorBrush x:Key="MillworkBrushPopupBackground" Color="#241F3E" /><SolidColorBrush x:Key="MillworkBrushScrim" Color="#CC08060F" />
+          <SolidColorBrush x:Key="EarthBrush" Color="#6EA0FF" /><SolidColorBrush x:Key="ShareBrush" Color="#4A2720" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <CornerRadius x:Key="MillworkRadiusMd">14</CornerRadius><CornerRadius x:Key="MillworkRadiusLg">22</CornerRadius>
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><g:Icon Kind="{Binding}" Size="19" /></DataTemplate>
+
+      <!-- A button under a post. It is a Chip whose icon fills when it is on. -->
+      <ControlTheme x:Key="Reaction" TargetType="mw:Chip" BasedOn="{StaticResource {x:Type mw:Chip}}">
+        <Setter Property="IsSelectable" Value="True" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
+        <Setter Property="FontSize" Value="13.5" /><Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Template"><ControlTemplate>
+          <Border Name="PART_Root" Background="{TemplateBinding Background}" CornerRadius="999" Padding="10,8" MinWidth="44">
+            <StackPanel Orientation="Horizontal" Spacing="7" HorizontalAlignment="Center">
+              <g:Icon Name="Mark" Kind="{Binding Icon, RelativeSource={RelativeSource TemplatedParent}}" Size="19" RenderTransformOrigin="50%,50%"><g:Icon.Transitions><Transitions><TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.25" Easing="BackEaseOut" /></Transitions></g:Icon.Transitions></g:Icon>
+              <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate></Setter>
+        <Style Selector="^:pointerover /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
+        <Style Selector="^:checked"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" /><Setter Property="Background" Value="Transparent" /></Style>
+        <Style Selector="^:checked /template/ g|Icon#Mark"><Setter Property="IsFilled" Value="True" /><Setter Property="RenderTransform" Value="scale(1.12)" /></Style>
+        <Style Selector="^.line:checked /template/ g|Icon#Mark"><Setter Property="IsFilled" Value="False" /></Style>
+        <Style Selector="^:pressed /template/ g|Icon#Mark"><Setter Property="RenderTransform" Value="scale(0.8)" /></Style>
+      </ControlTheme>
+
+      <DataTemplate x:Key="PostCard" x:DataType="d:Post">
+        <Border Classes="card" ClipToBounds="True"><StackPanel>
+          <StackPanel Margin="20,18,20,14" Spacing="12">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+              <d:Face Member="{Binding By}" Size="46" Command="{Binding $parent[UserControl].((d:Feed)DataContext).VisitCommand}" CommandParameter="{Binding By}" />
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1"><StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Classes="name" Text="{Binding By.Name}" /><TextBlock Classes="quiet" Text="{Binding When}" VerticalAlignment="Center" /></StackPanel><TextBlock Classes="quiet" Text="{Binding By.Place}" /></StackPanel>
+              <mw:Button Grid.Column="2" Variant="Text" Shape="Square" Icon="ellipsis" Classes="muted" VerticalAlignment="Top" AutomationProperties.Name="More"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedRight"><mw:MenuItem Header="Visit" Command="{Binding $parent[UserControl].((d:Feed)DataContext).VisitCommand}" CommandParameter="{Binding By}" /><mw:MenuItem Header="{Binding By.FollowText}" Command="{Binding $parent[UserControl].((d:Feed)DataContext).FollowCommand}" CommandParameter="{Binding By}" /><Separator /><mw:MenuItem Header="Ask to repeat, signal was weak" /><mw:MenuItem Header="Report as noise" IsDestructive="True" /></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+            </Grid>
+            <SelectableTextBlock Classes="post" Text="{Binding Text}" IsVisible="{Binding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <ItemsControl IsVisible="{Binding HasPoll}" ItemsSource="{Binding Choices}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="d:Choice">
+              <mw:Button Classes="choice" Classes.mine="{Binding IsMine}" IsFullWidth="True" Command="{Binding VoteCommand}" Margin="0,3"><Border CornerRadius="13" ClipToBounds="True"><Panel><mw:Progress Classes="share" IsVisible="{Binding HasVoted}" Value="{Binding Share}" /><DockPanel Margin="16,0"><TextBlock DockPanel.Dock="Right" Text="{Binding ShareText}" FontWeight="Bold" VerticalAlignment="Center" /><TextBlock Text="{Binding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" /></DockPanel></Panel></Border></mw:Button>
+            </DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          </StackPanel>
+          <Grid IsVisible="{Binding HasPhotos}" Classes="photos" ColumnDefinitions="*,Auto">
+            <Button Classes="bare" Command="{Binding $parent[UserControl].((d:Feed)DataContext).LookCommand}" CommandParameter="{Binding}"><g:Photo Source="{Binding First}" /></Button>
+            <Button Grid.Column="1" Classes="bare second" IsVisible="{Binding HasPair}" Command="{Binding $parent[UserControl].((d:Feed)DataContext).LookSecondCommand}" CommandParameter="{Binding}"><g:Photo Source="{Binding Second}" /></Button>
+          </Grid>
+          <StackPanel Margin="10,10,10,12" Spacing="8">
+            <DockPanel Margin="10,2,10,0" IsVisible="{Binding !IsTravelling}" HorizontalSpacing="12"><TextBlock Classes="quiet" DockPanel.Dock="Left" Text="{Binding SignalText}" VerticalAlignment="Center" /><d:SignalPath Light="{Binding By.Light}" VerticalAlignment="Center" /></DockPanel>
+            <StackPanel Margin="10,2,10,0" IsVisible="{Binding IsTravelling}" Spacing="6"><TextBlock Classes="quiet" Text="On its way up" /><mw:Progress Value="{Binding Travelled}" /></StackPanel>
+            <Grid ColumnDefinitions="Auto,Auto,Auto,*,Auto" ColumnSpacing="6">
+              <mw:Chip Theme="{StaticResource Reaction}" Icon="heart" Content="{Binding LikesText}" IsChecked="{Binding IsLiked, Mode=TwoWay}" Command="{Binding $parent[UserControl].((d:Feed)DataContext).LikeCommand}" CommandParameter="{Binding}" AutomationProperties.Name="Like" />
+              <mw:Chip Grid.Column="1" Classes="line" Theme="{StaticResource Reaction}" Icon="repeat-2" Content="{Binding EchoesText}" IsChecked="{Binding IsEchoed, Mode=TwoWay}" Command="{Binding $parent[UserControl].((d:Feed)DataContext).EchoCommand}" CommandParameter="{Binding}" AutomationProperties.Name="Echo" />
+              <mw:Button Grid.Column="2" Classes="talk" Variant="Text" Icon="message-circle" Content="{Binding RepliesText}" Command="{Binding $parent[UserControl].((d:Feed)DataContext).DiscussCommand}" CommandParameter="{Binding}" AutomationProperties.Name="Answer" />
+              <mw:Chip Grid.Column="4" Theme="{StaticResource Reaction}" Icon="bookmark" IsChecked="{Binding IsSaved, Mode=TwoWay}" Command="{Binding $parent[UserControl].((d:Feed)DataContext).SaveCommand}" CommandParameter="{Binding}" AutomationProperties.Name="Save" />
+            </Grid>
+          </StackPanel>
+        </StackPanel></Border>
+      </DataTemplate>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <Style Selector="TextBlock.logo"><Setter Property="FontWeight" Value="Black" /><Setter Property="FontSize" Value="25" /><Setter Property="LetterSpacing" Value="-1" /></Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontWeight" Value="Black" /><Setter Property="FontSize" Value="21" /><Setter Property="LetterSpacing" Value="-0.5" /></Style>
+  <Style Selector="TextBlock.name"><Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="15.5" /></Style>
+  <Style Selector="TextBlock.quiet"><Setter Property="FontSize" Value="13" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /></Style>
+  <Style Selector="SelectableTextBlock.post"><Setter Property="FontSize" Value="17" /><Setter Property="LineHeight" Value="25" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="d|SignalPath"><Setter Property="Track" Value="{DynamicResource MillworkBrushOutlineStrong}" /><Setter Property="Pulse" Value="{DynamicResource MillworkBrushPrimary}" /><Setter Property="Earth" Value="{DynamicResource EarthBrush}" /></Style>
+  <Style Selector="Border.card"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" /><Setter Property="CornerRadius" Value="22" /></Style>
+  <Style Selector="Grid.photos g|Photo"><Setter Property="Height" Value="400" /></Style>
+  <Style Selector=":is(UserControl).narrow Grid.photos g|Photo"><Setter Property="Height" Value="270" /></Style>
+  <Style Selector="Button.second"><Setter Property="Width" Value="290" /><Setter Property="Margin" Value="3,0,0,0" /></Style>
+  <Style Selector=":is(UserControl).narrow Button.second"><Setter Property="Width" Value="170" /></Style>
+  <Style Selector="Button.bare"><Setter Property="Cursor" Value="Hand" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="VerticalAlignment" Value="Stretch" /><Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
+    <Setter Property="Template"><ControlTemplate><ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" /></ControlTemplate></Setter></Style>
+
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /><Setter Property="FontWeight" Value="Bold" /></Style>
+  <Style Selector="mw|Button.muted"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /></Style>
+  <Style Selector="mw|Button.talk"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /><Setter Property="Shape" Value="Pill" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="FontSize" Value="13.5" /><Setter Property="Padding" Value="10,0" /></Style>
+  <Style Selector="mw|Button.choice"><Setter Property="Variant" Value="Outlined" /><Setter Property="Padding" Value="0" /><Setter Property="Height" Value="44" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="FontSize" Value="15" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="ClipToBounds" Value="True" /></Style>
+  <Style Selector="mw|Button.choice.mine"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
+  <Style Selector="mw|Progress.share"><Setter Property="StrokeThickness" Value="44" /><Setter Property="Foreground" Value="{DynamicResource ShareBrush}" /><Setter Property="ShowTrack" Value="False" /><Setter Property="Shape" Value="Square" /></Style>
+
+  <!-- The menu on the left. On a phone the same five places are a BottomNavigation. -->
+  <Style Selector="mw|List.menu"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /></Style>
+  <Style Selector="mw|List.menu mw|ListItem"><Setter Property="CornerRadius" Value="999" /><Setter Property="Padding" Value="16,11" /><Setter Property="FontSize" Value="16.5" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="Cursor" Value="Hand" /><Setter Property="Margin" Value="0,2" /></Style>
+  <Style Selector="mw|List.menu mw|ListItem:selected"><Setter Property="FontWeight" Value="Bold" /></Style>
+  <Style Selector="mw|TextArea.draft"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="FontSize" Value="17" /><Setter Property="Padding" Value="0,10" /></Style>
+  <Style Selector="mw|TextArea.draft:focus-visible /template/ Border#PART_Field"><Setter Property="BorderThickness" Value="0" /></Style>
+</Styles>

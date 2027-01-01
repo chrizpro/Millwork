@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:f="using:Fixer"
+             x:Class="Fixer.Shell" x:DataType="f:Room" Background="{DynamicResource MillworkBrushSurface}" FontSize="13.5" Foreground="{DynamicResource MillworkBrushForeground}" Focusable="True">
+  <UserControl.KeyBindings><KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" /><KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" /><KeyBinding Gesture="Ctrl+E" Command="{Binding ExportCommand}" /></UserControl.KeyBindings>
+  <Panel><DockPanel>
+    <g:TitleBar DockPanel.Dock="Top" Title="{Binding Title}" Foreground="{DynamicResource MillworkBrushForeground}"><StackPanel Orientation="Horizontal" Spacing="2" Margin="12,0">
+      <g:Icon Kind="aperture" Size="18" Foreground="{DynamicResource MillworkBrushPrimary}" Margin="0,0,8,0" /><TextBlock Text="Fixer" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0" />
+      <mw:Button Classes="menu" Content="File"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedLeft"><mw:MenuItem Header="Open a photo…" Click="OnOpen" /><mw:MenuItem Header="Export…" InputGesture="Ctrl+E" Command="{Binding ExportCommand}" /></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+      <mw:Button Classes="menu" Content="Edit"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedLeft"><mw:MenuItem Header="{Binding LastStep}" InputGesture="Ctrl+Z" Command="{Binding UndoCommand}" /><mw:MenuItem Header="Redo" InputGesture="Ctrl+Y" Command="{Binding RedoCommand}" /><Separator /><mw:MenuItem Header="Make every photo look like this" Command="{Binding ToAllCommand}" /><mw:MenuItem Header="Start again" Command="{Binding ResetCommand}" /></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+      <mw:Button Classes="menu" Content="View"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedLeft"><mw:MenuItem Header="Print" Command="{Binding ViewCommand}" CommandParameter="0" /><mw:MenuItem Header="Before and after" Command="{Binding ViewCommand}" CommandParameter="1" /><mw:MenuItem Header="Test strip" Command="{Binding ViewCommand}" CommandParameter="2" /><Separator /><mw:MenuItem Header="Fit in the window" Command="{Binding FitCommand}" /><mw:MenuItem Header="Switch the lamp" Command="{Binding LampCommand}" /></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+    </StackPanel></g:TitleBar>
+
+    <!-- The film -->
+    <Panel DockPanel.Dock="Bottom" Height="118"><f:Film />
+      <mw:List Classes="film" ItemsSource="{Binding Frames}" SelectedItem="{Binding Picked, Mode=TwoWay}" Margin="8,17,8,0" ScrollViewer.HorizontalScrollBarVisibility="Hidden" ScrollViewer.VerticalScrollBarVisibility="Disabled" AutomationProperties.Name="Film">
+        <mw:List.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></mw:List.ItemsPanel>
+        <mw:List.ItemTemplate><DataTemplate x:DataType="f:Frame"><Panel Width="117" Height="84" ToolTip.Tip="{Binding Name}"><f:Easel Negative="{Binding Negative}" Recipe="{Binding Recipe}" Fills="True" Height="74" VerticalAlignment="Top" Margin="0,2,0,0" /><f:Pencil Margin="-3,-2,-3,4" /></Panel></DataTemplate></mw:List.ItemTemplate></mw:List></Panel>
+
+    <!-- The finishes -->
+    <Border DockPanel.Dock="Left" Width="212" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="0,1,1,0"><DockPanel>
+      <TextBlock DockPanel.Dock="Top" Text="Finishes" FontWeight="SemiBold" FontSize="14.5" Margin="16,12,16,8" />
+      <ScrollViewer><ItemsControl ItemsSource="{Binding Finishes}" Margin="12,0,12,12"><ItemsControl.ItemsPanel><ItemsPanelTemplate><mw:ResponsiveGrid MinColumnWidth="80" MaxColumns="2" ColumnSpacing="10" RowSpacing="10" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate><DataTemplate x:DataType="f:Finish"><mw:Button Classes="finish" Command="{Binding $parent[UserControl].((f:Room)DataContext).ApplyCommand}" CommandParameter="{Binding}"><StackPanel Spacing="4"><Panel><f:Easel Negative="{Binding Negative}" Recipe="{Binding Recipe}" Fills="True" Height="92" /><f:Pencil Margin="-4" IsVisible="{Binding IsChosen}" /></Panel><TextBlock Text="{Binding Name}" HorizontalAlignment="Center" /></StackPanel></mw:Button></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer></DockPanel></Border>
+
+    <!-- The enlarger -->
+    <Border DockPanel.Dock="Right" Width="292" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1,1,0,0"><DockPanel>
+      <Border DockPanel.Dock="Top" Height="92" Margin="14,14,14,6" CornerRadius="6" Background="{DynamicResource MillworkBrushSurfaceSunken}"><f:Graph Counts="{Binding Counts}" /></Border>
+      <ScrollViewer><mw:Accordion AllowMultiple="True" Variant="Plain">
+        <mw:AccordionItem Header="Light" IsExpanded="True"><StackPanel Spacing="4"><mw:Slider Classes="both" Label="Exposure" Value="{Binding Exposure, Mode=TwoWay}" x:Name="SExposure" /><mw:Slider Classes="both" Label="Contrast" Value="{Binding Contrast, Mode=TwoWay}" x:Name="SContrast" /><mw:Slider Classes="both" Label="Highlights" Value="{Binding Highlights, Mode=TwoWay}" x:Name="SHighlights" /><mw:Slider Classes="both" Label="Shadows" Value="{Binding Shadows, Mode=TwoWay}" x:Name="SShadows" /></StackPanel></mw:AccordionItem>
+        <mw:AccordionItem Header="Color" IsExpanded="True"><StackPanel Spacing="4"><mw:Slider Classes="both" Label="Warmth" Value="{Binding Warmth, Mode=TwoWay}" x:Name="SWarmth" /><mw:Slider Classes="both" Label="Tint" Value="{Binding Tint, Mode=TwoWay}" x:Name="STint" /><mw:Slider Classes="both" Label="Saturation" Value="{Binding Saturation, Mode=TwoWay}" x:Name="SSaturation" /></StackPanel></mw:AccordionItem>
+        <mw:AccordionItem Header="Black and white"><StackPanel Spacing="12"><mw:Switch IsChecked="{Binding IsMono, Mode=TwoWay}" Content="Print in black and white" /><Grid ColumnDefinitions="*,*" ColumnSpacing="10"><mw:Dropdown MinWidth="0" Size="Small" Label="Filter" ItemsSource="{Binding Glasses}" SelectedIndex="{Binding Glass, Mode=TwoWay}" IsEnabled="{Binding IsMono}" /><mw:Dropdown MinWidth="0" Grid.Column="1" Size="Small" Label="Toner" ItemsSource="{Binding Baths}" SelectedIndex="{Binding Bath, Mode=TwoWay}" /></Grid></StackPanel></mw:AccordionItem>
+        <mw:AccordionItem Header="Paper"><StackPanel Spacing="4"><mw:Slider Classes="one" Label="Fade" Value="{Binding Fade, Mode=TwoWay}" /><mw:Slider Classes="one" Label="Grain" Value="{Binding Grain, Mode=TwoWay}" /><mw:Slider Classes="one" Label="Dark corners" Value="{Binding Vignette, Mode=TwoWay}" /></StackPanel></mw:AccordionItem>
+        <mw:AccordionItem Header="Crop"><StackPanel Spacing="8"><mw:SegmentedControl Size="Small" HorizontalAlignment="Stretch" SelectedIndex="{Binding Cut, Mode=TwoWay}" AutomationProperties.Name="Shape"><mw:SegmentedControlItem Content="Full" /><mw:SegmentedControlItem Content="3:2" /><mw:SegmentedControlItem Content="16:9" /><mw:SegmentedControlItem Content="1:1" /></mw:SegmentedControl><mw:Slider Label="Straighten" Minimum="-12" Maximum="12" Origin="Center" TickFrequency="0.1" ValueSuffix="°" ValueFormat="0.0" Value="{Binding Turn, Mode=TwoWay}" /></StackPanel></mw:AccordionItem>
+      </mw:Accordion></ScrollViewer></DockPanel></Border>
+
+    <!-- The easel -->
+    <Border Background="{DynamicResource WellBrush}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="0,1,0,0"><DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="12,8" HorizontalSpacing="8">
+        <mw:SegmentedControl Size="Small" SelectedIndex="{Binding Mode, Mode=TwoWay}" AutomationProperties.Name="View"><mw:SegmentedControlItem Content="Print" /><mw:SegmentedControlItem Content="Before and after" /><mw:SegmentedControlItem Content="Test strip" /></mw:SegmentedControl>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="2"><mw:Button Classes="tool" Icon="undo-2" Command="{Binding UndoCommand}" ToolTip.Tip="{Binding LastStep}" AutomationProperties.Name="Undo" /><mw:Button Classes="tool" Icon="redo-2" Command="{Binding RedoCommand}" ToolTip.Tip="Redo" AutomationProperties.Name="Redo" /><mw:Button Classes="tool" Name="LampButton" Icon="lightbulb" Command="{Binding LampCommand}" ToolTip.Tip="Switch between the lamp and the safelight" AutomationProperties.Name="Lamp" /><mw:Button Size="Small" Icon="download" Content="Export" Margin="8,0,0,0" Command="{Binding ExportCommand}" /></StackPanel><Panel /></DockPanel>
+      <DockPanel DockPanel.Dock="Bottom" Margin="16,6" Height="32" HorizontalSpacing="14">
+        <mw:Rating DockPanel.Dock="Left" Size="Small" Value="{Binding Frame.Stars, Mode=TwoWay}" AllowClear="True" ActiveBrush="{DynamicResource PencilBrush}" VerticalAlignment="Center" AutomationProperties.Name="Stars" />
+        <mw:Slider DockPanel.Dock="Right" Width="150" Minimum="1" Maximum="4" ShowValue="False" Value="{Binding Zoom, Mode=TwoWay}" VerticalAlignment="Center" AutomationProperties.Name="Zoom" /><g:Icon DockPanel.Dock="Right" Kind="zoom-in" Size="16" />
+        <Panel><TextBlock Text="{Binding Frame.Size}" Foreground="{DynamicResource MillworkBrushForegroundMuted}" VerticalAlignment="Center" IsVisible="{Binding !IsStrip}" />
+          <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding IsStrip}"><mw:SegmentedControl Size="Small" SelectedIndex="{Binding StripOf, Mode=TwoWay}" VerticalAlignment="Center" AutomationProperties.Name="Test"><mw:SegmentedControlItem Content="Exposure" /><mw:SegmentedControlItem Content="Contrast" /><mw:SegmentedControlItem Content="Warmth" /></mw:SegmentedControl><TextBlock Text="Press the band that looks right" VerticalAlignment="Center" /></StackPanel></Panel></DockPanel>
+      <f:Easel Name="Print" Paper="16" Margin="22,8" Negative="{Binding Frame.Negative}" Recipe="{Binding Recipe}" Mode="{Binding Easel}" Strips="{Binding Strips}" StripLabels="{Binding StripLabels}" Zoom="{Binding Zoom, Mode=TwoWay}" />
+    </DockPanel></Border>
+  </DockPanel>
+  <mw:ToastHost Name="Toasts" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,130" />
+  <mw:Dialog Title="Export this print" IsOpen="{Binding IsExporting, Mode=TwoWay}" Size="Small"><StackPanel Spacing="16">
+    <f:Easel Negative="{Binding Frame.Negative}" Recipe="{Binding Recipe}" Height="190" />
+    <mw:SegmentedControl HorizontalAlignment="Stretch" SelectedIndex="{Binding FileKind, Mode=TwoWay}" AutomationProperties.Name="Kind of file"><mw:SegmentedControlItem Content="JPEG" /><mw:SegmentedControlItem Content="PNG" /></mw:SegmentedControl>
+    <mw:Slider Classes="one" Label="Quality" Value="{Binding Quality, Mode=TwoWay}" IsEnabled="{Binding FileKind, Converter={x:Static f:Shell.IsZero}}" />
+    <mw:Button IsFullWidth="True" Content="Save to this computer" IsLoading="{Binding IsBusy}" Click="OnSave" /></StackPanel></mw:Dialog></Panel>
+</UserControl>

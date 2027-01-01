@@ -1,0 +1,146 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels" xmlns:data="using:Mislaid.Data"
+             x:Class="Mislaid.Views.LedgerView" x:DataType="vm:LedgerViewModel">
+  <UserControl.Styles>
+    <Style Selector="StackPanel.figure"><Setter Property="Spacing" Value="10" /></Style>
+    <Style Selector="mw|DataGrid.ledger"><Setter Property="CornerRadius" Value="0" /><Setter Property="BorderThickness" Value="0,3,0,3" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushForeground}" /></Style>
+  </UserControl.Styles>
+  <ScrollViewer Name="Page" Classes="page">
+    <StackPanel Classes="page">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="title" Text="Ninety days of losing things" />
+        <TextBlock Classes="note" MaxWidth="640" HorizontalAlignment="Left" Text="Ctrl and the wheel zoom in on the first chart, Ctrl and a drag move along it, Shift and a drag measure a stretch of it." />
+      </StackPanel>
+
+      <StackPanel Classes="figure">
+        <WrapPanel ItemSpacing="18" LineSpacing="10">
+          <mw:SegmentedControl Name="Steps" Size="Small" SelectedIndex="{Binding StepsAt, Mode=TwoWay}"><mw:SegmentedControlItem Content="Straight" /><mw:SegmentedControlItem Content="Step before" /><mw:SegmentedControlItem Content="Step after" /><mw:SegmentedControlItem Content="Step between" /></mw:SegmentedControl>
+          <mw:Switch Name="Gaps" Content="Bridge the strike" IsChecked="{Binding SpansGaps, Mode=TwoWay}" />
+          <mw:Switch Name="Dashed" Content="Dashes" IsChecked="{Binding IsDashed, Mode=TwoWay}" />
+          <mw:Switch Name="Both" Content="Tell both lines at once" IsChecked="{Binding TellsBoth, Mode=TwoWay}" />
+        </WrapPanel>
+        <mw:LineChart Name="Daily" Height="320" CategoryLabels="{Binding DayNames}" ShowAxisLabels="True" PlotPadding="44,18,20,34" EnableZoom="True" EnableBrushSelection="True"
+                      Interpolation="{Binding Interpolation}" SpanGaps="{Binding SpansGaps}" StrokeDashArray="{Binding Dashes}" StrokeThickness="2.5"
+                      ShowMarkers="True" MarkerShape="Diamond" MarkerSize="7" MarkerFill="{DynamicResource MillworkBrushSurface}" MarkerOutlineThickness="1.5"
+                      TooltipMode="{Binding Tooltips}" TooltipFormatter="{Binding TellDay}" GridLineCount="4" GridLineThickness="1" GridLineBrush="{DynamicResource MillworkBrushOutline}" Minimum="0" Maximum="30"
+                      ViewChanged="OnViewChanged" RegionSelected="OnRegion" ItemActivated="OnDay" AutomationProperties.Name="Things found and given back each day">
+          <mw:LineChart.Series>
+            <mw:ChartSeries Id="found" Label="Found" Values="{Binding FoundEach}" Brush="{DynamicResource MillworkBrushPrimary}" />
+            <mw:ChartSeries Id="given" Label="Given back" Values="{Binding GivenEach}" Brush="{DynamicResource RaspberryBrush}" />
+          </mw:LineChart.Series>
+          <mw:LineChart.ReferenceLines><mw:ChartReferenceLine Value="24" Label="The shelves fill up" /></mw:LineChart.ReferenceLines>
+          <mw:LineChart.ValueAxis><mw:ChartAxis TickCount="4" LabelFormatter="{Binding Things}" /></mw:LineChart.ValueAxis>
+        </mw:LineChart>
+        <WrapPanel ItemSpacing="24" LineSpacing="12">
+          <mw:ChartLegend Name="Legend" Chart="{Binding #Daily}" />
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <mw:Button Name="Closer" Content="Closer" Size="Small" Variant="Outlined" Icon="zoom-in" Click="OnCloser" />
+            <mw:Button Name="LastWeek" Content="Last fortnight" Size="Small" Variant="Outlined" Click="OnLastWeek" />
+            <mw:Button Name="Whole" Content="All of it" Size="Small" Variant="Text" Click="OnWhole" />
+          </WrapPanel>
+        </WrapPanel>
+        <TextBlock Name="Stretch" Classes="note" Text="Showing all ninety days." />
+      </StackPanel>
+
+      <m:Cols Shares="1,1" Gap="40" Below="900">
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="Did we give back more than came in?" />
+          <mw:AreaChart Name="Balance" Height="230" Values="{Binding Balance}" CategoryLabels="{Binding Weeks}" Baseline="{Binding Level}" Accent="{DynamicResource MillworkBrushPrimary}" AreaFill="{DynamicResource MillworkBrushPrimarySubtle}" ShowAxisLabels="True" PlotPadding="44,12,16,30" Interpolation="StepCenter" TooltipFormatter="{Binding TellPlain}" />
+          <mw:Slider Name="Level" Label="Fill from" Minimum="-60" Maximum="60" Value="{Binding Level, Mode=TwoWay}" ShowValue="True" ValueFormat="0" Origin="Center" />
+        </StackPanel>
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="Days on the shelf, by kind" />
+          <mw:BoxPlot Name="Waits" Height="290" Boxes="{Binding Boxes}" CategoryLabels="{Binding Kinds}" BoxFill="{DynamicResource SignBrush}" BoxWidthRatio="0.6" StrokeThickness="2" Accent="{DynamicResource MillworkBrushForeground}" ShowAxisLabels="True" PlotPadding="44,12,16,30">
+            <mw:BoxPlot.ReferenceLines><mw:ChartReferenceLine Value="90" Label="Auction" Brush="#D4145A" /></mw:BoxPlot.ReferenceLines>
+          </mw:BoxPlot>
+        </StackPanel>
+      </m:Cols>
+
+      <m:Cols Shares="1,1,1" Gap="36" Below="900">
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="What it was" />
+          <mw:PieChart Name="Wheel" Height="250" Palette="{Binding Wheel}" Values="{Binding KindCounts}" CategoryLabels="{Binding Kinds}" StartAngle="{Binding Spin}" InnerRadiusRatio="0.45" SliceOutlineThickness="3" SliceOutline="{DynamicResource MillworkBrushSurface}" TooltipFormatter="{Binding TellPlain}" ItemActivated="OnSlice" AutomationProperties.Name="Things by kind" />
+          <mw:Button Name="Turn" Content="Turn the wheel" Icon="rotate-cw" Size="Small" Variant="Outlined" HorizontalAlignment="Left" Command="{Binding TurnCommand}" />
+        </StackPanel>
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="Umbrellas against tubas" />
+          <mw:RadarChart Name="Traits" Height="250" Labels="Often, Heavy, Dear, Claimed, Odd, Loud" Minimum="0" Maximum="10" Clockwise="{Binding IsClockwise}" StartAngle="{Binding Spin}" FillOpacity="0.5" LabelFontSize="13" LabelGap="12" LabelBrush="{DynamicResource MillworkBrushForeground}" MarkerSize="9">
+            <mw:RadarChart.Series>
+              <mw:ChartSeries Label="Umbrella" Brush="{DynamicResource MillworkBrushPrimary}" Values="10,2,1,3,2,1" />
+              <mw:ChartSeries Label="Tuba" Brush="{DynamicResource RaspberryBrush}" Values="1,9,9,7,6,10" />
+            </mw:RadarChart.Series>
+          </mw:RadarChart>
+          <WrapPanel ItemSpacing="16" LineSpacing="8">
+            <mw:CheckBox Name="Clockwise" Content="Clockwise" IsChecked="{Binding IsClockwise, Mode=TwoWay}" />
+            <mw:CheckBox Name="Spokes" Content="Spokes" IsChecked="{Binding #Traits.ShowAxisLines, Mode=TwoWay}" />
+            <mw:CheckBox Name="Names" Content="Names" IsChecked="{Binding #Traits.ShowLabels, Mode=TwoWay}" />
+            <mw:CheckBox Name="Filled" Content="Filled" IsChecked="{Binding #Traits.ShowFill, Mode=TwoWay}" />
+          </WrapPanel>
+        </StackPanel>
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="Room in the basement" />
+          <mw:MeterGroup Name="Room" Items="{Binding SpaceUsed}" Height="250" Orientation="Vertical" Maximum="100" Thickness="46" SegmentGap="4" LegendPlacement="End" ValueFormat="0" ValueSuffix=" m²" />
+          <TextBlock Classes="note" Text="{Binding #Room.Total, StringFormat='{}{0:0} of 100 m² are taken.'}" />
+        </StackPanel>
+      </m:Cols>
+
+      <m:Cols Shares="1,1" Gap="40" Below="900">
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="When things are found" />
+          <mw:HeatMap Name="Hours" Height="240" Cells="{Binding Hours}" Rows="7" Columns="9" CellGap="2" LowBrush="{DynamicResource MillworkBrushSurfaceVariant}" HighBrush="{DynamicResource MillworkBrushPrimary}" Minimum="0" Maximum="20" HighlightChanged="OnHour" AutomationProperties.Name="Things found by day and hour" />
+          <TextBlock Name="Hour" Classes="note" Text="Monday to Sunday down, 06:00 to 22:00 across." />
+        </StackPanel>
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="Where in the station" />
+          <Border Background="{DynamicResource MillworkBrushSurfaceSunken}">
+            <mw:BubbleMap Name="Station" Height="240" Points="{Binding Spots}" MinimumX="0" MaximumX="10" Minimum="0" Maximum="4.5" MinimumBubbleSize="14" MaximumBubbleSize="64" BubbleFill="{DynamicResource SignBrush}" BubbleOutline="{DynamicResource MillworkBrushForeground}" ShowGridLines="False" DataItemsProvider="{Binding Source={x:Static vm:LedgerNames.Places}}" ItemActivated="OnPlace" AutomationProperties.Name="Things found in each place" />
+          </Border>
+          <TextBlock Name="Place" Classes="note" Text="Press a place." />
+        </StackPanel>
+      </m:Cols>
+
+      <m:Cols Shares="1,1" Gap="40" Below="900">
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="What things are worth" />
+          <mw:Histogram Name="Worths" Height="220" CategoryLabels="{Binding WorthSteps}" Values="{Binding Worths}" BinGap="0" Accent="{DynamicResource MillworkBrushPrimarySubtle}" Outline="{DynamicResource MillworkBrushPrimary}" OutlineThickness="2" ShowAxisLabels="True" PlotPadding="44,12,16,30" />
+        </StackPanel>
+        <StackPanel Classes="figure">
+          <TextBlock Classes="head" Text="Heavy is not the same as dear" />
+          <mw:ScatterPlot Name="Weights" Height="220" Points="{Binding WeightWorth}" MarkerFill="{DynamicResource MillworkBrushSurface}" MarkerOutline="{DynamicResource RaspberryBrush}" MarkerOutlineThickness="2" MarkerSize="11" MinimumX="0" MaximumX="5" ShowAxisLabels="True" PlotPadding="44,12,16,30" />
+        </StackPanel>
+      </m:Cols>
+
+      <mw:Divider LineThickness="3" />
+
+      <DockPanel>
+        <WrapPanel DockPanel.Dock="Right" ItemSpacing="16" VerticalAlignment="Center">
+          <mw:Switch Name="Nested" Content="By fate as well" IsChecked="{Binding IsNested, Mode=TwoWay}" />
+          <mw:Switch Name="OwnTotals" Content="Totals in our own words" IsChecked="{Binding IsOwnSummary, Mode=TwoWay}" />
+        </WrapPanel>
+        <TextBlock Classes="title" Text="The books" />
+      </DockPanel>
+      <mw:DataGrid Name="Books" Classes="ledger" Height="560" ItemsSource="{Binding Rows}" ShowGroupFooters="True" SelectionMode="Multiple" PageSize="40">
+        <mw:DataGridColumn Key="what" Header="What it is" Flex="2.4" MinWidth="200" Aggregate="Count" AggregateFormat="{}{0} things" x:DataType="data:LostItem" Binding="{Binding What}" />
+        <mw:DataGridColumn Key="tag" Header="Tag" Width="100" x:DataType="data:LostItem" Binding="{Binding Tag}" />
+        <mw:DataGridColumn Key="fragile" Header="Fragile" Width="130" x:DataType="data:LostItem" Binding="{Binding IsFragile}" Aggregate="Custom" AggregateFormat="{}{0} fragile">
+          <mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="data:LostItem"><m:Picto Kind="wine" Size="17" IsVisible="{Binding IsFragile}" HorizontalAlignment="Left" /></DataTemplate></mw:DataGridColumn.CellTemplate>
+        </mw:DataGridColumn>
+        <mw:DataGridColumn Key="found" Header="Found" Width="130" Format="d MMM" Aggregate="Minimum" AggregateFormat="{}since {0:d MMM}" x:DataType="data:LostItem" Binding="{Binding Found}" />
+        <mw:DataGridColumn Key="days" Header="Days here" Width="120" Alignment="Right" Aggregate="Average" AggregateFormat="0.0" x:DataType="data:LostItem" Binding="{Binding DaysHere}" />
+        <mw:DataGridColumn Key="worth" Header="Worth" Width="120" Alignment="Right" Format="N0" Aggregate="Sum" AggregateFormat="N0" x:DataType="data:LostItem" Binding="{Binding Worth}" />
+        <mw:DataGrid.GroupHeaderTemplate>
+          <DataTemplate x:DataType="mw:DataGridRowGroup">
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,6">
+              <m:ShapedChip Cut="Rectangle" Variant="Solid" Size="Small" Content="{Binding Key}" IsClickable="False" />
+              <TextBlock Classes="note" VerticalAlignment="Center" Text="{Binding Items.Count, StringFormat='{}{0} things'}" />
+            </StackPanel>
+          </DataTemplate>
+        </mw:DataGrid.GroupHeaderTemplate>
+        <mw:DataGrid.SummaryRows>
+          <mw:DataGridSummaryRow Header="Everything" />
+          <mw:DataGridSummaryRow Header="Chosen" Scope="SelectedRows" />
+        </mw:DataGrid.SummaryRows>
+      </mw:DataGrid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

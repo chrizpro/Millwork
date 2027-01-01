@@ -1,0 +1,142 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- Icons are written as names everywhere, and this template draws them. -->
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><m:Picto Kind="{Binding}" Size="18" /></DataTemplate>
+      <DataTemplate x:Key="PictLarge" x:DataType="x:String"><m:Picto Kind="{Binding}" Size="34" Weight="1.8" /></DataTemplate>
+
+      <!-- Rectangular chip, way 4 of 5: a control theme with a structure of its own, a luggage label with a hole in it.
+           Millwork's states still work because the theme is based on Millwork's. -->
+      <ControlTheme x:Key="LuggageLabel" TargetType="mw:Chip" BasedOn="{StaticResource {x:Type mw:Chip}}">
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Background" Value="{DynamicResource ManilaBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource ManilaInkBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ManilaInkBrush}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Padding" Value="24,0,12,0" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <m:TagPlate Name="PART_Root" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" MinHeight="{TemplateBinding MinHeight}">
+              <DockPanel HorizontalSpacing="7" Margin="{TemplateBinding Padding}">
+                <ContentPresenter Name="PART_Icon" DockPanel.Dock="Left" Content="{TemplateBinding Icon}" ContentTemplate="{TemplateBinding IconTemplate}" VerticalAlignment="Center" IsVisible="False" />
+                <Button Name="PART_RemoveButton" DockPanel.Dock="Right" Theme="{StaticResource {x:Type mw:Button}}" Background="Transparent" BorderThickness="0" Padding="4,0" IsVisible="False" Cursor="Hand"
+                        Content="{TemplateBinding RemoveIcon}" ContentTemplate="{TemplateBinding RemoveIconTemplate}" Foreground="{TemplateBinding Foreground}" AutomationProperties.Name="Remove" />
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+              </DockPanel>
+            </m:TagPlate>
+          </ControlTemplate>
+        </Setter>
+        <!-- Millwork sets the padding for each size, so a theme that needs other padding says so for each size as well. -->
+        <Style Selector="^:small"><Setter Property="Padding" Value="20,0,9,0" /></Style>
+        <Style Selector="^:large"><Setter Property="Padding" Value="28,0,16,0" /></Style>
+        <Style Selector="^ /template/ Button#PART_RemoveButton"><Setter Property="VerticalAlignment" Value="Center" /></Style>
+        <Style Selector="^:checked">
+          <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
+          <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" />
+          <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" />
+        </Style>
+        <Style Selector="^:pointerover:not(:checked) /template/ m|TagPlate#PART_Root"><Setter Property="Line" Value="2" /></Style>
+        <Style Selector="^:focus-visible /template/ m|TagPlate#PART_Root"><Setter Property="Line" Value="3" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
+      </ControlTheme>
+
+      <!-- Way 5: the theme of the subclass, which has a Shape property. -->
+      <ControlTheme x:Key="{x:Type m:ShapedChip}" TargetType="m:ShapedChip" BasedOn="{StaticResource {x:Type mw:Chip}}">
+        <Style Selector="^:softened"><Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusLg}" /></Style>
+        <Style Selector="^:rectangle"><Setter Property="CornerRadius" Value="0" /></Style>
+      </ControlTheme>
+
+      <!-- A one-time code field dressed as a split-flap departure board. -->
+      <ControlTheme x:Key="FlapBoard" TargetType="mw:OtpField" BasedOn="{StaticResource {x:Type mw:OtpField}}">
+        <Setter Property="Background" Value="{DynamicResource FlapBrush}" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="Black" />
+        <Setter Property="FontSize" Value="62" />
+        <Setter Property="Cursor" Value="Ibeam" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Panel Background="Transparent">
+              <ItemsControl ItemsSource="{TemplateBinding Cells}" IsHitTestVisible="False">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Rows="1" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="mw:OtpCell">
+                    <Border Classes="flap" Classes.active="{Binding IsActive}" Classes.filled="{Binding IsFilled}">
+                      <Panel>
+                        <TextBlock Text="{Binding Text}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Border Classes="split" />
+                      </Panel>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ScrollViewer Name="PART_ScrollViewer" Opacity="0" IsHitTestVisible="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden">
+                <TextPresenter Name="PART_TextPresenter" Text="{TemplateBinding Text}" CaretIndex="{TemplateBinding CaretIndex}" SelectionStart="{TemplateBinding SelectionStart}" SelectionEnd="{TemplateBinding SelectionEnd}" />
+              </ScrollViewer>
+            </Panel>
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+
+      <!-- A quiet square icon button, used in rows and toolbars. -->
+      <ControlTheme x:Key="Tool" TargetType="mw:Button" BasedOn="{StaticResource {x:Type mw:Button}}">
+        <Setter Property="Variant" Value="Text" />
+        <Setter Property="Shape" Value="Square" />
+        <Setter Property="IconTemplate" Value="{StaticResource Pict}" />
+        <Setter Property="Padding" Value="10,0" />
+      </ControlTheme>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- Words -->
+  <Style Selector="TextBlock.sign"><Setter Property="FontWeight" Value="Black" /><Setter Property="FontSize" Value="46" /><Setter Property="LineHeight" Value="48" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontWeight" Value="Black" /><Setter Property="FontSize" Value="30" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.head"><Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="19" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.note"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /><Setter Property="FontSize" Value="14" /><Setter Property="LineHeight" Value="20" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.strong"><Setter Property="FontWeight" Value="Bold" /></Style>
+
+  <!-- The page: a scroller whose content keeps a readable width. -->
+  <Style Selector="ScrollViewer.page"><Setter Property="HorizontalScrollBarVisibility" Value="Disabled" /></Style>
+  <Style Selector="StackPanel.page"><Setter Property="MaxWidth" Value="1280" /><Setter Property="Margin" Value="28,26,28,56" /><Setter Property="Spacing" Value="24" /></Style>
+  <Style Selector="DockPanel.page"><Setter Property="Margin" Value="28,22" /></Style>
+  <Style Selector="mw|BottomNavigation.phone"><Setter Property="IsVisible" Value="False" /></Style>
+  <Style Selector="StackPanel.stack"><Setter Property="Spacing" Value="14" /></Style>
+
+  <!-- Way 2 of 5: a class. -->
+  <Style Selector="mw|Chip.square"><Setter Property="CornerRadius" Value="0" /></Style>
+
+  <Style Selector="m|ShapedChip:tag"><Setter Property="Theme" Value="{StaticResource LuggageLabel}" /></Style>
+
+  <!-- Every icon given as a name -->
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="mw|FloatingActionButton"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector=":is(mw|Chip)"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="mw|Dropdown"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="mw|EmptyState"><Setter Property="IconTemplate" Value="{StaticResource PictLarge}" /></Style>
+  <Style Selector="mw|Card"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+
+  <Style Selector="mw|OtpField Border.flap"><Setter Property="Background" Value="{DynamicResource FlapBrush}" /><Setter Property="Width" Value="78" /><Setter Property="Height" Value="104" /><Setter Property="Margin" Value="0,0,6,0" /><Setter Property="CornerRadius" Value="4" /></Style>
+  <Style Selector="mw|OtpField Border.split"><Setter Property="Background" Value="{DynamicResource SignBrush}" /><Setter Property="Height" Value="2" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Opacity" Value="0.55" /></Style>
+  <Style Selector="mw|OtpField:focus Border.flap.active"><Setter Property="BoxShadow" Value="inset 0 -8 0 0 #D4145A" /></Style>
+  <Style Selector="mw|OtpField:error Border.flap"><Setter Property="Background" Value="{DynamicResource MillworkBrushDanger}" /></Style>
+
+  <!-- The tabs are dividers standing up out of the yellow sign. -->
+  <Style Selector="mw|Tabs.station /template/ Border#PART_Strip"><Setter Property="Background" Value="{DynamicResource SignBrush}" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="20,0" /></Style>
+  <Style Selector="mw|Tabs.station > mw|Tab">
+    <Setter Property="Foreground" Value="{DynamicResource SignInkBrush}" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="FontSize" Value="16" />
+    <Setter Property="Padding" Value="18,0" /><Setter Property="MinHeight" Value="44" /><Setter Property="CornerRadius" Value="4,4,0,0" />
+  </Style>
+  <Style Selector="mw|Tabs.station > mw|Tab:pointerover:not(:selected)"><Setter Property="Background" Value="#24142834" /></Style>
+  <Style Selector="mw|Tabs.station > mw|Tab:selected"><Setter Property="Background" Value="{DynamicResource SignInkBrush}" /><Setter Property="Foreground" Value="White" /></Style>
+  <Style Selector="mw|Tabs.station > mw|Tab:selected /template/ Border#PART_Indicator"><Setter Property="IsVisible" Value="False" /></Style>
+
+  <!-- What changes on a narrow window. The shell is the container these ask about. -->
+  <ContainerQuery Name="shell" Query="max-width:600">
+    <Style Selector="mw|OtpField.board Border.flap"><Setter Property="Width" Value="58" /><Setter Property="Height" Value="80" /></Style>
+    <Style Selector="mw|OtpField.board"><Setter Property="FontSize" Value="44" /></Style>
+    <Style Selector="mw|Tabs.station /template/ Border#PART_Strip"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="mw|BottomNavigation.phone"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="TextBlock.sign"><Setter Property="FontSize" Value="34" /><Setter Property="LineHeight" Value="36" /></Style>
+    <Style Selector="StackPanel.page"><Setter Property="Margin" Value="16,18,16,96" /></Style>
+    <Style Selector="DockPanel.page"><Setter Property="Margin" Value="16,16" /></Style>
+  </ContainerQuery>
+</Styles>

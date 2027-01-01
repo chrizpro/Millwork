@@ -1,0 +1,52 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:t="using:Tuppence" x:Class="Tuppence.Look">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- The colors of a banknote: mint paper, plum ink, magenta for what you can press. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#D9F0E0" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#F4FBF5" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#C8E6D2" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#C1E1CC" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#BFDDC9" />
+          <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#7DA08B" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#35103F" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#614A69" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#735D7A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#C72870" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#AB1C5C" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#8D124A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#A81A59" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#F9D3E2" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#F5BFD5" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#F0A8C6" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#35103F" />
+          <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#35103F" />
+          <SolidColorBrush x:Key="MillworkBrushScrim" Color="#8035103F" />
+          <SolidColorBrush x:Key="InBrush" Color="#0A6A69" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <CornerRadius x:Key="MillworkRadiusSm">10</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusMd">14</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusLg">20</CornerRadius>
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><g:Icon Kind="{Binding}" Size="20" Weight="2.3" /></DataTemplate>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="TextBlock.big"><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="33" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.head"><Setter Property="FontWeight" Value="ExtraBold" /><Setter Property="FontSize" Value="21" /></Style>
+  <Style Selector="TextBlock.name"><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="17.5" /></Style>
+  <Style Selector="TextBlock.quiet"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /><Setter Property="FontSize" Value="14.5" /></Style>
+  <Style Selector="Border.card"><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" /><Setter Property="CornerRadius" Value="24" /><Setter Property="Padding" Value="18" /></Style>
+  <Style Selector="Border.coin"><Setter Property="Width" Value="46" /><Setter Property="Height" Value="46" /><Setter Property="CornerRadius" Value="99" /><Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" /></Style>
+  <Style Selector="Border.coin.in"><Setter Property="Background" Value="#F7DC9B" /></Style>
+  <Style Selector="TextBlock.in"><Setter Property="Foreground" Value="{DynamicResource InBrush}" /></Style>
+  <Style Selector="mw|Button.act"><Setter Property="Background" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="Foreground" Value="White" /><Setter Property="Shape" Value="Pill" /><Setter Property="Size" Value="Large" /></Style>
+  <Style Selector="mw|Button.key"><Setter Property="Variant" Value="Text" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="FontSize" Value="27" /><Setter Property="MinHeight" Value="58" /><Setter Property="Shape" Value="Pill" /></Style>
+  <Style Selector="Button.bare"><Setter Property="Padding" Value="0" /><Setter Property="Background" Value="Transparent" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="Cursor" Value="Hand" /><Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
+    <Setter Property="Template"><ControlTemplate><ContentPresenter Name="Inside" Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" /></ControlTemplate></Setter></Style>
+  <Style Selector="Button.bare:pressed"><Setter Property="RenderTransform" Value="scale(0.98)" /></Style>
+  <Style Selector="Border.ring"><Setter Property="BorderThickness" Value="3" /><Setter Property="BorderBrush" Value="Transparent" /><Setter Property="CornerRadius" Value="99" /><Setter Property="Padding" Value="3" /></Style>
+  <Style Selector="Border.ring.on"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
+</Styles>

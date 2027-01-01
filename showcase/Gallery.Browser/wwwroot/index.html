@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Millwork showcase</title>
+<script>
+// What each app pretends to be, and the color behind it while it loads.
+const kinds = {
+  Provenance: ['web', '#ffffff'], Downlink: ['web', '#e9e8f1'], Frontrunner: ['web', '#f3f5f8'],
+  Switchback: ['phone', '#12372a'], Tuppence: ['phone', '#dcefe2'],
+  Backbeat: ['desktop', '#d8d7d1'], Fixer: ['desktop', '#565756'],
+}
+{
+  const query = new URLSearchParams(location.search), root = document.documentElement
+  const name = Object.keys(kinds).find(name => name.toLowerCase() === query.get('app')?.toLowerCase()) ?? 'Provenance'
+  const [kind, color] = kinds[name]
+  document.title = name; root.style.setProperty('--app', color)
+  // The docs page draws the phone and the window around the app itself and asks for a bare one.
+  if (!query.has('bare')) root.classList.add(kind)
+  // A desktop app needs room. A phone shows it as it shows an old web page: small, and ready to be zoomed.
+  if (kind === 'desktop' && !query.has('bare') && screen.width < 900) document.querySelector('meta[name=viewport]').content = 'width=1180'
+}
+</script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:var(--app)}
+#out{height:100vh;height:100dvh}
+#wait{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+#wait i{width:34px;height:34px;border-radius:50%;border:3px solid #8888;border-top-color:transparent;animation:turn 1s linear infinite}
+html.up #wait{display:none}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#wait i{animation-duration:4s}}
+@media (min-width:560px){
+  html.phone,html.phone body{background:#cfd6d3}
+  html.phone body{display:grid;place-items:center}
+  html.phone #out{box-sizing:content-box;width:390px;height:min(844px,calc(100dvh - 60px));border:11px solid #17181a;border-radius:56px;overflow:hidden;box-shadow:0 0 0 2px #50535a,0 40px 70px -24px #0008;transform:translateZ(0)}
+}
+@media (min-width:1330px) and (min-height:760px){
+  html.desktop,html.desktop body{background:linear-gradient(150deg,#6d8fa6,#c9b7a4 60%,#8d6f6a)}
+  html.desktop body{display:grid;place-items:center}
+  html.desktop #out{width:1280px;height:min(800px,calc(100dvh - 50px));border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #0004,0 40px 80px -20px #000a;transform:translateZ(0)}
+}
+</style>
+</head>
+<body><div id="out"></div><div id="wait"><i></i></div><script type="module" src="./main.js"></script></body>
+</html>

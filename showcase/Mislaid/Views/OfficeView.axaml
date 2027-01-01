@@ -1,0 +1,175 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels" xmlns:data="using:Mislaid.Data"
+             x:Class="Mislaid.Views.OfficeView" x:DataType="vm:OfficeViewModel">
+  <UserControl.Styles>
+    <Style Selector="Border.poster"><Setter Property="Background" Value="{DynamicResource SignBrush}" /><Setter Property="Padding" Value="62,22,62,44" /></Style>
+    <Style Selector="mw|Calendar.roster"><Setter Property="BorderThickness" Value="0" /></Style>
+  </UserControl.Styles>
+  <Panel>
+    <ScrollViewer Name="Page" Classes="page">
+      <StackPanel Classes="page">
+        <m:Cols Shares="1,1" Gap="40" Below="900">
+          <StackPanel Classes="stack">
+            <TextBlock Classes="title" Text="The handbook" />
+            <Border Height="380" BorderThickness="0,3,0,0" BorderBrush="{DynamicResource MillworkBrushForeground}">
+              <mw:NavigationStack Name="Book" Root="{Binding Handbook}" Navigating="OnLeaving" NavigationCompleted="OnTurned">
+                <mw:NavigationStack.PageTemplate>
+                  <DataTemplate x:DataType="vm:Chapter">
+                    <DockPanel Background="{DynamicResource MillworkBrushSurface}">
+                      <mw:TopAppBar DockPanel.Dock="Top" Content="{Binding Title}" IsElevated="False">
+                        <mw:TopAppBar.NavigationContent>
+                          <mw:Button Classes="back" Theme="{StaticResource Tool}" Icon="arrow-left" Command="{Binding $parent[mw:NavigationStack].BackCommand}" IsVisible="{Binding $parent[mw:NavigationStack].CanGoBack}" AutomationProperties.Name="Back" />
+                        </mw:TopAppBar.NavigationContent>
+                      </mw:TopAppBar>
+                      <StackPanel Classes="stack" Margin="16,8,16,0">
+                        <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                        <mw:CheckBox Name="Sign" Content="I have read this" IsVisible="{Binding MustSign}" IsChecked="{Binding IsSigned, Mode=TwoWay}" />
+                        <ItemsControl ItemsSource="{Binding Next}">
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:Chapter">
+                              <mw:Button Content="{Binding Title}" Variant="Text" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Icon="chevron-right" IconPlacement="Right" Click="OnChapter" />
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </DockPanel>
+                  </DataTemplate>
+                </mw:NavigationStack.PageTemplate>
+              </mw:NavigationStack>
+            </Border>
+            <DockPanel>
+              <mw:Button Name="Cover" DockPanel.Dock="Right" Content="Back to the cover" Size="Small" Variant="Text" Click="OnCover" />
+              <TextBlock Name="Where" Classes="note" VerticalAlignment="Center" Text="{Binding #Book.Depth, StringFormat='Page {0} deep'}" />
+            </DockPanel>
+          </StackPanel>
+
+          <StackPanel Classes="stack">
+            <TextBlock Classes="title" Text="Who works when" />
+            <mw:Calendar Name="Roster" Classes="roster" SelectionMode="Multiple" FirstDayOfWeek="Monday" DisplayDate="{Binding Month, Mode=TwoWay}" Minimum="{Binding First}" Maximum="{Binding Last}"
+                         DisabledDates="{Binding FullDays}" SelectedDates="{Binding Shifts}" Markers="{Binding Markers}" DateFilter="{Binding OpenDays}"
+                         ShowOutsideDays="{Binding ShowsOutside}" ShowWeekNumbers="{Binding ShowsWeeks}" ShowTodayButton="True" SelectionChanged="OnShifts" HorizontalAlignment="Left" />
+            <WrapPanel ItemSpacing="18" LineSpacing="8">
+              <mw:Switch Name="Outside" Content="Days around the month" IsChecked="{Binding ShowsOutside, Mode=TwoWay}" />
+              <mw:Switch Name="Weeks" Content="Week numbers" IsChecked="{Binding ShowsWeeks, Mode=TwoWay}" />
+              <mw:Switch Name="Roomy" Content="Big days" IsChecked="{Binding IsRoomy, Mode=TwoWay}" />
+            </WrapPanel>
+            <TextBlock Name="ShiftText" Classes="note" Text="Closed on Sundays. Three days are full." />
+          </StackPanel>
+        </m:Cols>
+
+        <mw:Divider LineThickness="3" />
+
+        <m:Cols Shares="1,1" Gap="40" Below="900">
+          <StackPanel Classes="stack">
+            <TextBlock Classes="title" Text="Closing time" />
+            <mw:Steps Name="Closing" IsVertical="True" IsLinear="True" SelectionChanged="OnStep">
+              <mw:StepItem Name="Count" Header="Count the umbrellas" Description="Twice, if there are more than this morning"><mw:Button Name="Counted" Content="Counted" Variant="Tonal" Size="Small" HorizontalAlignment="Left" Click="OnNextStep" /></mw:StepItem>
+              <mw:StepItem Name="Goldfish" Header="Feed the goldfish" Description="It will say it has not eaten" IsOptional="True">
+                <WrapPanel ItemSpacing="8"><mw:Button Name="Fed" Content="Fed" Variant="Tonal" Size="Small" Click="OnNextStep" /><mw:Button Name="SkipFish" Content="Leave it to the night shift" Variant="Text" Size="Small" Click="OnSkipFish" /></WrapPanel>
+              </mw:StepItem>
+              <mw:StepItem Name="Lock" Header="Lock the basement" Description="Call out first">
+                <WrapPanel ItemSpacing="8"><mw:Button Name="Locked" Content="Locked" Variant="Tonal" Size="Small" Click="OnNextStep" /><mw:Button Name="Stuck" Content="The key does not fit" Variant="Text" Size="Small" Click="OnStuck" /></WrapPanel>
+              </mw:StepItem>
+              <mw:StepItem Name="Lights" Header="Turn off the lights"><mw:Button Name="Again" Content="Start again tomorrow" Variant="Tonal" Size="Small" HorizontalAlignment="Left" Click="OnAgain" /></mw:StepItem>
+            </mw:Steps>
+          </StackPanel>
+
+          <StackPanel Classes="stack">
+            <DockPanel>
+              <mw:Button Name="Load" DockPanel.Dock="Right" Content="Fetch the list" Size="Small" Variant="Outlined" Icon="refresh-cw" Command="{Binding LoadCommand}" />
+              <TextBlock Classes="title" Text="The clerks" />
+            </DockPanel>
+            <StackPanel Name="Waiting" Spacing="12" IsVisible="{Binding IsLoading}">
+              <mw:Skeleton Variant="Rectangular" Animation="Pulse" Height="52" /><mw:Skeleton Variant="Rectangular" Animation="Wave" Height="52" /><mw:Skeleton Variant="Rectangular" Animation="None" Height="52" />
+            </StackPanel>
+            <mw:List Name="Clerks" IsVisible="{Binding !IsLoading}" ItemsSource="{Binding Clerks}" SelectionMode="Multiple,Toggle" DividerInset="58,0,0,0" ShowDividers="True" DisableGutters="True" Background="Transparent" BorderThickness="0">
+              <mw:List.ItemContainerTheme>
+                <ControlTheme TargetType="mw:ListItem" BasedOn="{StaticResource {x:Type mw:ListItem}}" x:DataType="vm:Clerk">
+                  <Setter Property="SupportingText" Value="{Binding Job}" />
+                  <Setter Property="Value" Value="{Binding Phone, StringFormat='Ext. {0}'}" />
+                  <Setter Property="LeadingContent"><Template><mw:Avatar Initials="{Binding Initials}" ColorSeed="{Binding Name}" AutoColor="True" Shape="Square" Status="{Binding Status}" /></Template></Setter>
+                  <Setter Property="ContextMenu">
+                    <mw:ContextMenu>
+                      <mw:MenuItem Header="Ring them" Icon="{m:Picto phone}" InputGesture="Ctrl+R" Click="OnRing" />
+                      <mw:MenuItem Header="Send home" IsDestructive="True" Click="OnSendHome" />
+                    </mw:ContextMenu>
+                  </Setter>
+                </ControlTheme>
+              </mw:List.ItemContainerTheme>
+              <mw:List.ItemTemplate><DataTemplate x:DataType="vm:Clerk"><TextBlock Text="{Binding Name}" FontWeight="Bold" /></DataTemplate></mw:List.ItemTemplate>
+            </mw:List>
+          </StackPanel>
+        </m:Cols>
+
+        <mw:Divider LineThickness="3" />
+
+        <m:Cols Shares="1,1" Gap="40" Below="900">
+          <StackPanel Classes="stack">
+            <TextBlock Classes="title" Text="Interruptions" />
+            <StackPanel Spacing="6"><TextBlock Classes="note" Text="How wide" />
+              <mw:SegmentedControl Name="Widths" Size="Small" SelectedIndex="{Binding DialogSizeAt, Mode=TwoWay}"><mw:SegmentedControlItem Content="Small" /><mw:SegmentedControlItem Content="Medium" /><mw:SegmentedControlItem Content="Large" /><mw:SegmentedControlItem Content="Extra" /><mw:SegmentedControlItem Content="Full" /></mw:SegmentedControl></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="note" Text="Where" />
+              <mw:SegmentedControl Name="Places" Size="Small" SelectedIndex="{Binding DialogPlaceAt, Mode=TwoWay}"><mw:SegmentedControlItem Content="Centre" /><mw:SegmentedControlItem Content="Top" /><mw:SegmentedControlItem Content="Bottom" /></mw:SegmentedControl></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="note" Text="How tall the sheet is" />
+              <mw:SegmentedControl Name="Detents" Size="Small" SelectedIndex="{Binding DetentAt, Mode=TwoWay}"><mw:SegmentedControlItem Content="Content" /><mw:SegmentedControlItem Content="Half" /><mw:SegmentedControlItem Content="Large" /></mw:SegmentedControl></StackPanel>
+            <mw:Switch Name="Strict" Content="Only the buttons close it" IsChecked="{Binding IsStrict, Mode=TwoWay}" />
+            <WrapPanel ItemSpacing="10" LineSpacing="10">
+              <mw:Button Name="OpenRules" Content="House rules" Variant="Outlined" Click="OnOpenRules" />
+              <mw:Button Name="OpenAuction" Content="Auction the tuba" Variant="Danger" Icon="gavel" Click="OnOpenAuction" />
+              <mw:Button Name="OpenSheet" Content="Who is at the door" Variant="Outlined" Click="OnOpenSheet" />
+              <mw:Button Name="Why" Content="Why ninety days?" Variant="Text">
+                <mw:Button.Flyout>
+                  <mw:Popover Placement="Top" CloseRequested="OnPopoverClosing"><StackPanel Spacing="8" MaxWidth="260"><TextBlock Classes="strong" Text="It is the law" /><TextBlock Classes="note" Text="After ninety days a thing belongs to the station. The goldfish is an exception." /><mw:CheckBox Name="Stay" Content="Keep this open" /></StackPanel></mw:Popover>
+                </mw:Button.Flyout>
+              </mw:Button>
+            </WrapPanel>
+            <TextBlock Classes="head" Text="Announcements" />
+            <WrapPanel ItemSpacing="10" LineSpacing="10">
+              <mw:Button Name="Announce" Content="Announce" Icon="megaphone" Variant="Tonal" Click="OnAnnounce" />
+              <mw:Button Name="Three" Content="Three at once" Variant="Outlined" Click="OnThree" />
+              <mw:Button Name="Correct" Content="Correct the last one" Variant="Outlined" Click="OnCorrect" />
+              <mw:Button Name="Quiet" Content="Quiet, please" Variant="Text" Click="OnQuiet" />
+            </WrapPanel>
+          </StackPanel>
+
+          <StackPanel Classes="stack">
+            <TextBlock Classes="title" Text="Posters" />
+            <mw:Carousel Name="Posters" Height="210" ItemsSource="{Binding Posters}" AutoPlay="True" AutoPlayInterval="0:0:4" IsLooping="True" ShowArrows="True" IndicatorMode="Text" PageChanged="OnPoster">
+              <mw:Carousel.ItemTemplate><DataTemplate x:DataType="x:String"><Border Classes="poster"><TextBlock Classes="sign" Foreground="{DynamicResource SignInkBrush}" Text="{Binding}" VerticalAlignment="Center" /></Border></DataTemplate></mw:Carousel.ItemTemplate>
+            </mw:Carousel>
+            <mw:PageIndicator Name="PosterBar" Mode="Progress" Count="3" SelectedIndex="{Binding #Posters.SelectedIndex, Mode=TwoWay}" Spacing="4" />
+            <mw:RichTextEditor Name="Notice" Label="Notice for the door" Mode="Split" Tools="Bold,Italic,Heading,BulletList" MinLines="5" Text="{Binding Notice, Mode=TwoWay}" HelperText="{Binding #Notice.WordCount, StringFormat='{}{0} words. Nobody reads more than forty.'}" />
+          </StackPanel>
+        </m:Cols>
+      </StackPanel>
+    </ScrollViewer>
+
+    <mw:SpeedDial Name="Bell" Icon="{m:Picto bell}" OpenIcon="{m:Picto x}" Direction="Left" OpenOnHover="True" OpenOnFocus="True" CloseOnAction="False" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,28,24" AutomationProperties.Name="Ring for somebody">
+      <mw:SpeedDialAction Name="Tea" Icon="{m:Picto coffee}" Content="Tea" Click="OnBell" />
+      <mw:SpeedDialAction Name="Help" Icon="{m:Picto users}" Content="Help" Click="OnBell" />
+      <mw:SpeedDialAction Name="Alarm" Icon="{m:Picto siren}" Content="Alarm" Click="OnBell" />
+    </mw:SpeedDial>
+
+    <!-- Moved to the shell when the page opens, so that they cover the whole window. -->
+    <Panel Name="Popups">
+      <mw:Dialog Name="Rules" Title="House rules" ScrimBrush="#B0142834" SurfaceMaxHeight="420" InitialFocusControl="{Binding #Agree}" CloseOnEscape="{Binding !IsStrict}" CloseOnScrim="{Binding !IsStrict}" ShowCloseButton="{Binding !IsStrict}" Closing="OnRulesClosing" Closed="OnRulesClosed">
+        <mw:Dialog.Footer><DockPanel><mw:Button Name="Agree" DockPanel.Dock="Right" Content="I will behave" Click="OnAgree" /><mw:CheckBox Name="Truly" Content="Truly" /></DockPanel></mw:Dialog.Footer>
+        <StackPanel Classes="stack">
+          <TextBlock TextWrapping="Wrap" Text="Nobody tries on the wedding suit." /><TextBlock TextWrapping="Wrap" Text="Whoever makes the tuba sound pays for the cake." />
+          <TextBlock TextWrapping="Wrap" Text="Umbrellas are lent out when it rains and are back before it stops." /><TextBlock TextWrapping="Wrap" Text="The snow globe stays the right way up. It is a model of this station and nobody wants to find out." />
+          <TextBlock TextWrapping="Wrap" Text="If a briefcase stops humming, that is worse." /><TextBlock TextWrapping="Wrap" Text="Keys are tried on doors, not on colleagues’ cars." /><TextBlock TextWrapping="Wrap" Text="A thing without a tag does not exist. Tag it." /><TextBlock TextWrapping="Wrap" Text="The decoy duck is not a real duck. We have checked, and so have the ducks." />
+          <TextBlock Name="LastRule" TextWrapping="Wrap" Text="The last person out says good night to the goldfish." />
+        </StackPanel>
+      </mw:Dialog>
+      <mw:AlertDialog Name="Auction" Size="Small" IsDismissible="False" Title="Auction the tuba?" Content="It has been here for 212 days. Once it is sold it cannot come back, whoever comes for it.">
+        <mw:AlertDialog.Footer><StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right"><mw:Button Name="KeepTuba" Content="Keep it" Variant="Text" Click="OnKeepTuba" /><mw:Button Name="SellTuba" Content="Auction it" Variant="Danger" Click="OnSellTuba" /></StackPanel></mw:AlertDialog.Footer>
+      </mw:AlertDialog>
+      <mw:Sheet Name="Door" Title="Who is at the door" SurfaceMaxWidth="520" IsDismissable="{Binding !IsStrict}" ShowHandle="{Binding !IsStrict}" Closing="OnDoorClosing" ClosedDetailed="OnDoorClosed">
+        <StackPanel Classes="stack" Margin="0,0,0,12">
+          <TextBlock TextWrapping="Wrap" Text="Somebody tall, holding one tap shoe. They say they would like the other one, or failing that, to give us this one as well." />
+          <WrapPanel ItemSpacing="8"><mw:Button Name="LetIn" Content="Let them in" Click="OnLetIn" /><mw:CheckBox Name="Chain" Content="Keep the chain on" /></WrapPanel>
+        </StackPanel>
+      </mw:Sheet>
+    </Panel>
+  </Panel>
+</UserControl>

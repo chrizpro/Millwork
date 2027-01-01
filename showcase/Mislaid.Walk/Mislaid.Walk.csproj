@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><PackageReference Include="Avalonia.Headless" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Mislaid/Mislaid.csproj" /></ItemGroup>
+</Project>

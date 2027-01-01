@@ -1,0 +1,77 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:b="using:Backbeat" x:Class="Backbeat.Look">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- The gray of a machine from 1980 and the four colors of its keys. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#D8D7D1" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#ECEBE6" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#C6C4BC" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#BDBBB2" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#B5B3A9" />
+          <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#86837A" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#23221F" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#54524B" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#64615A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#C8461A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#AE3A12" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#932E0B" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#9C330F" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#EBCDBB" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#E4BCA5" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#23221F" />
+          <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#23221F" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledBackground" Color="#CFCDC5" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledForeground" Color="#B3B0A6" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledOutline" Color="#C0BDB3" />
+          <SolidColorBrush x:Key="PlateBrush" Color="#E3E2DC" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <CornerRadius x:Key="MillworkRadiusSm">4</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusMd">6</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusLg">8</CornerRadius>
+      <FontFamily x:Key="Narrow">avares://Backbeat/Assets/Fonts#Barlow Condensed</FontFamily>
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><g:Icon Kind="{Binding}" Size="17" /></DataTemplate>
+
+      <!-- A Millwork Chip that is a key of a drum machine: it can be on or off, which is all a key needs. -->
+      <ControlTheme x:Key="Key" TargetType="mw:Chip">
+        <Setter Property="Background" Value="#D93A2B" /><Setter Property="Cursor" Value="Hand" /><Setter Property="Height" Value="40" /><Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Template"><ControlTemplate><Panel>
+          <Border CornerRadius="5" Background="#8A877D" Margin="0,2,0,0" />
+          <Border Name="Face" CornerRadius="5" Margin="0,0,0,2" Background="{TemplateBinding Background}" BorderBrush="#33000000" BorderThickness="1">
+            <Panel><Border Name="Shine" CornerRadius="4" Height="13" VerticalAlignment="Top" Background="#2EFFFFFF" /><Border Name="Lamp" Width="12" Height="4" CornerRadius="2" VerticalAlignment="Bottom" Margin="0,0,0,6" Background="#40000000" /></Panel></Border>
+          <Border Name="Focus" CornerRadius="7" Margin="-2,-2,-2,0" BorderThickness="2" BorderBrush="Transparent" />
+        </Panel></ControlTemplate></Setter>
+        <Style Selector="^:not(:checked) /template/ Border#Face"><Setter Property="Background" Value="#CFCDC5" /></Style>
+        <Style Selector="^:not(:checked):pointerover /template/ Border#Face"><Setter Property="Background" Value="#E4E2DB" /></Style>
+        <Style Selector="^:checked /template/ Border#Lamp"><Setter Property="Background" Value="#FFF8E0" /></Style>
+        <Style Selector="^.now /template/ Border#Face"><Setter Property="BorderBrush" Value="#23221F" /><Setter Property="BorderThickness" Value="2" /></Style>
+        <Style Selector="^.now:checked /template/ Border#Lamp"><Setter Property="Width" Value="24" /><Setter Property="Background" Value="White" /><Setter Property="BoxShadow" Value="0 0 10 3 #CCFFFFFF" /></Style>
+        <Style Selector="^:focus-visible /template/ Border#Focus"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
+      </ControlTheme>
+      <!-- Millwork's Knob with a face of our own. Turning, keys and what a screen reader says stay as they are. -->
+      <ControlTheme x:Key="Pot" TargetType="mw:Knob"><Setter Property="Diameter" Value="38" /><Setter Property="Cursor" Value="SizeNorthSouth" /><Setter Property="Focusable" Value="True" /><Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="Template"><ControlTemplate><b:Cap Name="PART_Gauge" Width="{TemplateBinding Diameter}" Height="{TemplateBinding Diameter}" Fraction="{TemplateBinding Fraction}" StartAngle="{TemplateBinding StartAngle}" SweepAngle="{TemplateBinding SweepAngle}" ValueBrush="#C8461A" /></ControlTemplate></Setter>
+        <Style Selector="^:focus-visible /template/ b|Cap#PART_Gauge"><Setter Property="FocusBrush" Value="#C8461A" /></Style>
+      </ControlTheme>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="mw|Button.menu"><Setter Property="Variant" Value="Text" /><Setter Property="Size" Value="Small" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="FontSize" Value="13.5" /><Setter Property="MinHeight" Value="26" /><Setter Property="Padding" Value="9,2" /></Style>
+  <Style Selector="mw|Knob"><Setter Property="Theme" Value="{StaticResource Pot}" /></Style>
+  <Style Selector="mw|Chip.key"><Setter Property="Theme" Value="{StaticResource Key}" /></Style>
+  <Style Selector="mw|Chip.key.orange"><Setter Property="Background" Value="#EE8428" /></Style>
+  <Style Selector="mw|Chip.key.yellow"><Setter Property="Background" Value="#EFC02B" /></Style>
+  <Style Selector="mw|Chip.key.white"><Setter Property="Background" Value="#FDFCF8" /></Style>
+  <Style Selector="mw|Chip.key.white:checked /template/ Border#Lamp"><Setter Property="Background" Value="#C8461A" /></Style>
+  <Style Selector="mw|Chip.key.yellow:checked /template/ Border#Lamp"><Setter Property="Background" Value="#7A3A00" /></Style>
+  <Style Selector="mw|Chip.ms"><Setter Property="Width" Value="28" /><Setter Property="Height" Value="24" /><Setter Property="MinHeight" Value="24" /><Setter Property="Padding" Value="0" /><Setter Property="CornerRadius" Value="4" /><Setter Property="FontSize" Value="12.5" /><Setter Property="FontWeight" Value="Bold" /><Setter Property="HorizontalContentAlignment" Value="Center" /></Style>
+  <Style Selector="mw|Chip.ms:checked"><Setter Property="Background" Value="#23221F" /><Setter Property="BorderBrush" Value="#23221F" /><Setter Property="Foreground" Value="White" /></Style>
+  <Style Selector="mw|Slider"><Setter Property="Foreground" Value="#3A3935" /></Style>
+  <Style Selector="TextBlock.cap"><Setter Property="FontFamily" Value="{StaticResource Narrow}" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="FontSize" Value="14.5" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" /><Setter Property="HorizontalAlignment" Value="Center" /></Style>
+  <Style Selector="Border.plate"><Setter Property="Background" Value="{DynamicResource PlateBrush}" /><Setter Property="CornerRadius" Value="10" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" /><Setter Property="BorderThickness" Value="1" /></Style>
+  <Style Selector="mw|Button.voice"><Setter Property="Variant" Value="Text" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="FontFamily" Value="{StaticResource Narrow}" /><Setter Property="FontSize" Value="18" /><Setter Property="Padding" Value="10,4" /><Setter Property="IsFullWidth" Value="True" /><Setter Property="HorizontalContentAlignment" Value="Left" /></Style>
+  <Style Selector="mw|Button.voice.chosen"><Setter Property="Background" Value="#23221F" /><Setter Property="Foreground" Value="White" /></Style>
+  <Style Selector="mw|Button.play"><Setter Property="Background" Value="#C8461A" /><Setter Property="MinHeight" Value="64" /><Setter Property="Width" Value="116" /><Setter Property="FontSize" Value="18" /></Style>
+</Styles>

@@ -34,9 +34,8 @@ allows the form to grow vertically, and the action panel can wrap instead of squ
 The Cancel action is intentionally unwired here; connect it to your application's navigation or
 reset command before shipping the screen.
 
-Millwork's adaptive controls follow window width and pointer modality, but they do not automatically
-rearrange an arbitrary application view. Wrapping, scrolling, content constraints, and any alternate
-page structure remain application layout decisions.
+Millwork's controls follow the width and the finger by themselves. They do not rearrange your page.
+[Pages that fit a phone](/guide/responsive-pages) shows how to do that with `ResponsiveGrid`, `SidebarLayout` and `VisibleFrom`.
 
 ## Force touch mode when testing
 
@@ -50,8 +49,8 @@ For a deterministic preview, wrap the content in:
 ```
 
 These inherited attached properties override adaptive decisions for participating Millwork controls.
-They do not resize the window, make a mouse event into a native touch event, or retrofit arbitrary
-third-party controls. Also test actual narrow bounds, such as a 390px-wide host.
+They do not resize the window, make a mouse event into a native touch event, or make
+third-party controls larger. Also test actual narrow bounds, such as a 390px-wide host.
 
 Remove forced values in the production layout when you want automatic detection. Avoid selecting a
 phone layout solely because the app runs on Android or iOS: a window's available room is a more

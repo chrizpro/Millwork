@@ -1,0 +1,147 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels" xmlns:data="using:Mislaid.Data"
+             x:Class="Mislaid.Views.CounterView" x:DataType="vm:CounterViewModel">
+  <Panel>
+    <mw:PullToRefresh Name="Pull" IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}" RefreshCommand="{Binding RefreshCommand}" RefreshCompleted="OnRefreshed">
+      <ScrollViewer Name="Page" Classes="page">
+        <StackPanel>
+          <!-- The sign. The departure board under it is a one-time code field with another theme. -->
+          <Border Background="{DynamicResource SignBrush}" Padding="28,26,28,34">
+            <m:Cols Shares="3,2" Below="900" Gap="40" MaxWidth="1280">
+              <StackPanel Spacing="18">
+                <TextBlock Classes="sign" Foreground="{DynamicResource SignInkBrush}" Text="Lost something? Type the number on your tag." MaxWidth="620" HorizontalAlignment="Left" />
+                <mw:OtpField Name="Board" Classes="board" Theme="{StaticResource FlapBoard}" Length="5" DigitsOnly="False" AutoSubmit="True" Text="{Binding Code, Mode=TwoWay}" HasError="{Binding IsUnknown}"
+                             Completed="OnTagComplete" Submitted="OnTagSubmitted" AutomationProperties.Name="Tag number" />
+                <WrapPanel ItemSpacing="8" LineSpacing="8">
+                  <TextBlock Text="No tag? Try" Foreground="{DynamicResource SignInkBrush}" VerticalAlignment="Center" />
+                  <ItemsControl Name="Examples" ItemsSource="{Binding Examples}">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="8" LineSpacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <mw:Chip Theme="{StaticResource LuggageLabel}" Content="{Binding}" IsSelectable="False" Background="White" BorderBrush="{DynamicResource SignInkBrush}" Foreground="{DynamicResource SignInkBrush}"
+                                 Command="{Binding $parent[UserControl].((vm:CounterViewModel)DataContext).TryCommand}" CommandParameter="{Binding}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </WrapPanel>
+              </StackPanel>
+
+              <mw:Card Name="Found" Variant="Elevated" Elevation="3" MediaPlacement="Left" MediaSize="104" IsBusy="{Binding IsLooking}" BusyContent="Looking on the shelves" ActionsAlignment="Start"
+                       IsExpandable="{Binding HasFound}" Content="{Binding Found}" Media="{Binding Found}" Expanded="OnFoundExpanded" Collapsing="OnFoundCollapsing">
+                <mw:Card.MediaTemplate>
+                  <DataTemplate x:DataType="data:LostItem"><Border Background="{DynamicResource ManilaBrush}"><m:Picto Kind="{Binding Picto}" Size="54" Weight="1.7" Foreground="{DynamicResource ManilaInkBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></DataTemplate>
+                </mw:Card.MediaTemplate>
+                <mw:Card.HeaderTemplate><DataTemplate x:DataType="data:LostItem"><TextBlock Classes="head" Text="{Binding What}" /></DataTemplate></mw:Card.HeaderTemplate>
+                <mw:Card.ContentTemplate>
+                  <DataTemplate x:DataType="data:LostItem">
+                    <StackPanel Spacing="4">
+                      <TextBlock Classes="head" Text="{Binding What}" />
+                      <TextBlock Classes="note"><Run Text="Shelf" /> <Run Text="{Binding Shelf}" FontWeight="Bold" /><Run Text=", found at" /> <Run Text="{Binding FoundAt}" /> <Run Text="on" /> <Run Text="{Binding FoundText}" /></TextBlock>
+                      <mw:Progress Variant="Segmented" SegmentCount="9" Shape="Square" Maximum="90" Value="{Binding DaysLeft}" StrokeThickness="8" Margin="0,6,0,0" />
+                      <TextBlock Classes="note"><Run Text="{Binding DaysLeft}" /> <Run Text="of 90 days left" /></TextBlock>
+                    </StackPanel>
+                  </DataTemplate>
+                </mw:Card.ContentTemplate>
+                <mw:Card.EmptyContent>
+                  <mw:EmptyState Icon="tag" Title="Nothing looked up yet" Description="What we find for you hangs here." IconSize="56" ContentSpacing="4" />
+                </mw:Card.EmptyContent>
+                <mw:Card.Actions>
+                  <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasFound}">
+                    <mw:Button Name="GiveBack" Content="Give it back" Icon="hand-heart" Command="{Binding GiveBackCommand}" />
+                    <mw:Button Name="ClearFound" Content="Not this one" Variant="Outlined" Command="{Binding ClearCommand}" />
+                  </StackPanel>
+                </mw:Card.Actions>
+                <mw:Card.ExpandedContent>
+                  <mw:Timeline ItemsSource="{Binding History}" TimeWidth="58" ItemSpacing="10">
+                    <mw:Timeline.ItemContainerTheme>
+                      <ControlTheme TargetType="mw:TimelineItem" BasedOn="{StaticResource {x:Type mw:TimelineItem}}" x:DataType="vm:Happening">
+                        <Setter Property="Time" Value="{Binding Time}" /><Setter Property="Header" Value="{Binding What}" /><Setter Property="Content" Value="{Binding By}" /><Setter Property="Variant" Value="{Binding Kind}" />
+                      </ControlTheme>
+                    </mw:Timeline.ItemContainerTheme>
+                    <mw:Timeline.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Classes="note" Text="{Binding}" /></DataTemplate></mw:Timeline.ItemTemplate>
+                  </mw:Timeline>
+                </mw:Card.ExpandedContent>
+              </mw:Card>
+            </m:Cols>
+          </Border>
+
+          <StackPanel Classes="page">
+            <mw:Alert Name="Unknown" Severity="Error" Appearance="Outline" Title="We have nothing with that number" IsOpen="{Binding IsUnknown, Mode=TwoWay}" ActionText="Clear the board" ActionCommand="{Binding ClearCommand}">Check it against the tag. The first character is a letter.</mw:Alert>
+            <mw:Alert Name="Fee" Severity="Warning" Title="The office closes at 18:00 today" IsOpen="{Binding IsFeeOpen, Mode=TwoWay}" IsClosable="True" CloseButtonText="Hide the notice about closing time" CloseOnEscape="True" Closing="OnFeeClosing" Closed="OnFeeClosed">
+              <mw:Alert.IconTemplate><DataTemplate><m:Picto Kind="clock" Size="20" /></DataTemplate></mw:Alert.IconTemplate>
+              <mw:Alert.Icon>clock</mw:Alert.Icon>
+              Nobody told the trains.
+            </mw:Alert>
+
+            <m:Cols Shares="3,2" Gap="28" Below="900">
+              <DockPanel Name="Arrivals" Height="560">
+                <StackPanel DockPanel.Dock="Top" Spacing="2" Margin="0,0,0,10">
+                  <TextBlock Classes="title" Text="Handed in" />
+                  <TextBlock Classes="note" Text="Drag a row to the right to shelve it, or to the left to send it to auction. Anything fragile stays off the auction." />
+                </StackPanel>
+                <mw:SectionedList Name="Feed" ItemsSource="{Binding Today}" LoadMoreCommand="{Binding LoadMoreCommand}" IsLoadingMore="{Binding IsLoadingMore}" LoadMoreThreshold="60" LoadMoreCompleted="OnMoreLoaded">
+                  <mw:SectionedList.EmptyContent><mw:EmptyState Icon="inbox" Title="The counter is clear" Description="Enjoy it. The next train is in four minutes." /></mw:SectionedList.EmptyContent>
+                  <mw:SectionedList.ItemContainerTheme>
+                    <ControlTheme TargetType="mw:ListSection" BasedOn="{StaticResource {x:Type mw:ListSection}}" x:DataType="vm:RowGroup">
+                      <Setter Property="Header" Value="{Binding Hour}" /><Setter Property="ItemsSource" Value="{Binding Rows}" />
+                      <Setter Property="ItemTemplate">
+                        <DataTemplate x:DataType="vm:Arrival">
+                          <mw:SwipeActionRow RevealSide="{Binding Side, Mode=TwoWay}" RevealChanged="OnRowRevealed" Loaded="OnRowLoaded">
+                            <mw:SwipeActionRow.LeadingActions><mw:Button Icon="archive" Content="Shelve" Shape="Square" Command="{Binding ShelveCommand}" /></mw:SwipeActionRow.LeadingActions>
+                            <mw:SwipeActionRow.TrailingActions><mw:Button Icon="gavel" Content="Auction" Variant="Danger" Shape="Square" Command="{Binding AuctionCommand}" /></mw:SwipeActionRow.TrailingActions>
+                            <mw:ListItem LeadingContent="{Binding Item}" SupportingText="{Binding Item.FoundAt}" ValueContent="{Binding Item}" Content="{Binding Item.What}">
+                              <mw:ListItem.LeadingContentTemplate><DataTemplate x:DataType="data:LostItem"><m:Picto Kind="{Binding Picto}" Size="24" /></DataTemplate></mw:ListItem.LeadingContentTemplate>
+                              <mw:ListItem.ValueContentTemplate>
+                                <DataTemplate x:DataType="data:LostItem"><m:ShapedChip Cut="Tag" Content="{Binding Tag}" IsClickable="False" Size="Small" /></DataTemplate>
+                              </mw:ListItem.ValueContentTemplate>
+                            </mw:ListItem>
+                          </mw:SwipeActionRow>
+                        </DataTemplate>
+                      </Setter>
+                    </ControlTheme>
+                  </mw:SectionedList.ItemContainerTheme>
+                </mw:SectionedList>
+              </DockPanel>
+
+              <StackPanel Spacing="28">
+                <StackPanel Classes="stack">
+                  <TextBlock Classes="title" Text="Gone home" />
+                  <mw:Carousel Name="Reunions" ItemsSource="{Binding Reunions}" Height="230" IndicatorMode="Progress" ShowArrows="True" IsLooping="True" PageChanged="OnReunionChanged">
+                    <mw:Carousel.ItemTemplate>
+                      <DataTemplate x:DataType="vm:Reunion">
+                        <Border Background="{DynamicResource MillworkBrushSurfaceRaised}" Padding="52,18">
+                          <StackPanel Spacing="8" VerticalAlignment="Center">
+                            <m:Picto Kind="{Binding Picto}" Size="36" Foreground="{DynamicResource MillworkBrushPrimaryText}" HorizontalAlignment="Left" />
+                            <TextBlock Classes="head" Text="{Binding What}" /><TextBlock Text="{Binding Words}" TextWrapping="Wrap" /><TextBlock Classes="note" Text="{Binding Who}" />
+                          </StackPanel>
+                        </Border>
+                      </DataTemplate>
+                    </mw:Carousel.ItemTemplate>
+                  </mw:Carousel>
+                </StackPanel>
+                <StackPanel Classes="stack">
+                  <TextBlock Classes="title" Text="How to claim" />
+                  <TextBlock Name="StepText" Text="{Binding StepText}" TextWrapping="Wrap" FontSize="18" LineHeight="26" MinHeight="78" />
+                  <mw:PageIndicator Name="StepDots" Count="4" DotSize="14" Spacing="12" SelectedIndex="{Binding Step, Mode=TwoWay}" SelectionCommitted="OnStepChosen" HorizontalAlignment="Left" AutomationProperties.Name="Steps of a claim" />
+                  <mw:PageIndicator Name="StepWords" Count="4" Mode="Text" SelectedIndex="{Binding Step}" HorizontalAlignment="Left" />
+                </StackPanel>
+              </StackPanel>
+            </m:Cols>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </mw:PullToRefresh>
+
+    <mw:FloatingActionButton Name="HandIn" Icon="plus" Content="Hand something in" Elevation="4" IsRippleEnabled="True" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="28" Click="OnHandIn" />
+
+    <mw:Alert Name="ShelvedBar" Presentation="Snackbar" Severity="Success" IsOpen="{Binding IsShelvedOpen, Mode=TwoWay}" AutoHideDuration="0:0:6" ResumeHideDuration="0:0:2" PauseOnPointerOver="True" PauseOnFocus="True" PauseWhenWindowInactive="False"
+              Content="{Binding ShelvedText}" ActionText="Put it back" ActionCommand="{Binding PutBackCommand}" ActionCommandParameter="{Binding Shelved}" DismissOnAction="True" Closed="OnShelvedClosed" />
+
+    <mw:Sheet Name="HandInSheet" Title="Hand something in" IsOpen="{Binding IsHandInOpen, Mode=TwoWay}" SurfaceMaxWidth="520" ShowHandle="False" TrapFocus="True" RestoreFocus="True" InitialFocusControl="{Binding #HandInWhat}" FinalFocusControl="{Binding #HandIn}" Closing="OnHandInClosing" ClosedDetailed="OnHandInClosed">
+      <StackPanel Classes="stack" Margin="0,0,0,12">
+        <mw:TextField Name="HandInWhat" Label="What is it?" IsRequired="True" RequiredMarker="(needed)" ReserveHelperSpace="True" ShowCharacterCount="True" MaxLength="40" IsClearable="True" Text="{Binding HandInWhat, Mode=TwoWay}" TextCleared="OnHandInCleared" />
+        <mw:Button Name="Print" Content="Print a tag" Icon="printer" IsFullWidth="True" Size="Large" IsLoading="{Binding IsPrinting}" LoadingProgress="{Binding Printing}" LoadingText="Printing" LoadingPlacement="Right" Command="{Binding HandInCommand}" />
+      </StackPanel>
+    </mw:Sheet>
+  </Panel>
+</UserControl>

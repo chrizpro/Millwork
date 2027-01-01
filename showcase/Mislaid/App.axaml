@@ -1,0 +1,28 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:v="using:Mislaid.Views" xmlns:vm="using:Mislaid.ViewModels"
+             x:Class="Mislaid.App" Name="Mislaid" RequestedThemeVariant="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://Mislaid/Themes/Tokens.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <!-- View models are shown by type, the ordinary Avalonia way. Tabs, NavigationStack and drawers all find them here. -->
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:CounterViewModel"><v:CounterView /></DataTemplate>
+    <DataTemplate DataType="vm:ShelvesViewModel"><v:ShelvesView /></DataTemplate>
+    <DataTemplate DataType="vm:StoresViewModel"><v:StoresView /></DataTemplate>
+    <DataTemplate DataType="vm:ClaimViewModel"><v:ClaimView /></DataTemplate>
+    <DataTemplate DataType="vm:BenchViewModel"><v:BenchView /></DataTemplate>
+    <DataTemplate DataType="vm:LedgerViewModel"><v:LedgerView /></DataTemplate>
+    <DataTemplate DataType="vm:OfficeViewModel"><v:OfficeView /></DataTemplate>
+  </Application.DataTemplates>
+
+  <Application.Styles>
+    <FluentTheme />
+    <mw:MillworkTheme />
+    <StyleInclude Source="avares://Mislaid/Themes/Look.axaml" />
+  </Application.Styles>
+</Application>

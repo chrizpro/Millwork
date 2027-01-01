@@ -1,0 +1,90 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels" xmlns:data="using:Mislaid.Data"
+             x:Class="Mislaid.Views.StoresView" x:DataType="vm:StoresViewModel">
+  <ScrollViewer Classes="page">
+    <StackPanel Classes="page">
+      <mw:Splitter Name="Split" Height="620" FirstSize="380" FirstMinSize="220" SecondMinSize="260" KeyboardStep="24" ResizeCompleted="OnSplit">
+        <mw:Splitter.First>
+          <DockPanel Name="Left" Margin="0,0,14,0">
+            <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,10">
+              <TextBlock Classes="title" Text="The basement" />
+              <TextBlock Classes="note" Text="Open an aisle to send someone down to look. F2 renames a bay. Drag a bay to another aisle." />
+              <WrapPanel ItemSpacing="8" LineSpacing="8">
+                <mw:Button Name="OpenAll" Content="Open all" Size="Small" Variant="Outlined" Click="OnOpenAll" />
+                <mw:Button Name="CloseAll" Content="Close all" Size="Small" Variant="Outlined" Click="OnCloseAll" />
+                <TextBlock Name="Swept" Classes="note" VerticalAlignment="Center" Text="Nothing ticked" />
+              </WrapPanel>
+            </StackPanel>
+            <mw:Tree Name="Basement" />
+          </DockPanel>
+        </mw:Splitter.First>
+        <mw:Splitter.Second>
+          <DockPanel Name="Right" Margin="14,0,0,0">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+              <WrapPanel DockPanel.Dock="Right" ItemSpacing="14" VerticalAlignment="Center">
+                <mw:CheckBox Name="Tiles" Content="Tiles" Appearance="Outline" IsChecked="{Binding AsTiles, Mode=TwoWay}" />
+                <mw:CheckBox Name="Feed" Content="Keep adding" Appearance="Outline" IsChecked="{Binding AsFeed, Mode=TwoWay}" />
+              </WrapPanel>
+              <TextBlock Classes="title" Text="Beyond us" />
+            </DockPanel>
+            <mw:DataView Name="Oddities" Model="{Binding Cards}" IsMultiple="True" IncrementalLoading="{Binding AsFeed}" AutoLoadThreshold="80">
+              <mw:DataView.ItemTemplate>
+                <DataTemplate x:DataType="data:LostItem">
+                  <StackPanel Spacing="8" Width="150" Margin="6">
+                    <Border Height="92" Background="{DynamicResource ManilaBrush}"><m:Picto Kind="{Binding Picto}" Size="46" Weight="1.7" Foreground="{DynamicResource ManilaInkBrush}" HorizontalAlignment="Center" /></Border>
+                    <TextBlock Classes="strong" Text="{Binding What}" TextWrapping="Wrap" MinHeight="40" />
+                    <TextBlock Classes="note" Text="{Binding Weight}" />
+                  </StackPanel>
+                </DataTemplate>
+              </mw:DataView.ItemTemplate>
+            </mw:DataView>
+          </DockPanel>
+        </mw:Splitter.Second>
+      </mw:Splitter>
+
+      <m:Cols Shares="3,2" Gap="28" Below="900">
+        <StackPanel Classes="stack">
+          <TextBlock Classes="title" Text="Shelf by shelf" />
+          <ItemsControl Name="ShelfRow" ItemsSource="{Binding ShelfRow}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="12" LineSpacing="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="data:LostItem">
+                <mw:Card Width="220" Size="Small" Variant="Outlined" IsClickable="True" MediaPlacement="Left" MediaSize="56" Title="{Binding What}" Subtitle="{Binding Tag}" Media="{Binding Picto}"
+                         Command="{Binding $parent[UserControl].((vm:StoresViewModel)DataContext).HoldCommand}" CommandParameter="{Binding}">
+                  <mw:Card.MediaTemplate><DataTemplate x:DataType="x:String"><Border Background="{DynamicResource MillworkBrushSurfaceSunken}"><m:Picto Kind="{Binding}" Size="28" HorizontalAlignment="Center" /></Border></DataTemplate></mw:Card.MediaTemplate>
+                </mw:Card>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <mw:DataPaginator Name="Shelf" PageIndex="{Binding ShelfPage, Mode=TwoWay}" PageSize="{Binding ShelfSize, Mode=TwoWay}" TotalCount="{Binding ShelfTotal}" PageRequested="OnShelfPage" />
+        </StackPanel>
+        <StackPanel Classes="stack">
+          <TextBlock Classes="title" Text="In your hands" />
+          <mw:EmptyState Icon="hand-heart" Title="Empty, for once" Description="Pick something off a shelf to correct its label." IsVisible="{Binding Held, Converter={x:Static ObjectConverters.IsNull}}" />
+          <mw:RecordEditor Name="Editor" Session="{Binding Session}" IsVisible="{Binding Held, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <mw:RecordEditor.EditorTemplate>
+              <DataTemplate x:DataType="data:LostItem">
+                <StackPanel Spacing="12">
+                  <mw:TextField Name="DraftWhat" Label="What it is" Text="{Binding What, Mode=TwoWay}" />
+                  <mw:TextField Name="DraftShelf" Label="Shelf" Mask="A0" Text="{Binding Shelf, Mode=TwoWay}" />
+                  <mw:TextArea Name="DraftNotes" Label="What else" MinRows="2" MaxRows="5" AutoSize="True" Text="{Binding Notes, Mode=TwoWay}" />
+                </StackPanel>
+              </DataTemplate>
+            </mw:RecordEditor.EditorTemplate>
+          </mw:RecordEditor>
+          <mw:Switch Name="Jam" Content="Jam the label printer" IsChecked="{Binding PrinterJams, Mode=TwoWay}" />
+        </StackPanel>
+      </m:Cols>
+
+      <StackPanel Classes="stack">
+        <TextBlock Classes="title" Text="Today’s van" />
+        <mw:TreeSelect Name="Where" Model="{Binding Destinations}" SelectedKey="{Binding Destination, Mode=TwoWay}" Placeholder="Where is it going?" MaxWidth="360" HorizontalAlignment="Left" MinWidth="280" AutomationProperties.Name="Where the van is going" SelectionChanged="OnDestination" />
+        <mw:PickList Name="Loading" SourceItems="{Binding Waiting}" TargetItems="{Binding Van}" SourceHeader="Claimed, waiting" TargetHeader="On the van, first out last" ShowFilters="True" Height="420" Moved="OnLoaded">
+          <mw:PickList.ItemTemplate>
+            <DataTemplate x:DataType="data:LostItem"><DockPanel><m:Picto Kind="{Binding Picto}" Size="18" Margin="0,0,10,0" /><TextBlock Text="{Binding What}" TextTrimming="CharacterEllipsis" /></DockPanel></DataTemplate>
+          </mw:PickList.ItemTemplate>
+        </mw:PickList>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

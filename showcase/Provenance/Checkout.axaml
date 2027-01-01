@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:p="using:Provenance"
+             x:Class="Provenance.Checkout" x:DataType="p:Shop" g:Responsive.NarrowBelow="860">
+  <UserControl.Styles>
+    <Style Selector="mw|SidebarLayout.page"><Setter Property="Margin" Value="40,28,40,64" /><Setter Property="MaxWidth" Value="1080" /></Style>
+    <Style Selector=":is(UserControl).narrow mw|SidebarLayout.page"><Setter Property="Margin" Value="16,16,16,40" /></Style>
+    <Style Selector=":is(UserControl).narrow :is(Control).wide"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="StackPanel.step"><Setter Property="Spacing" Value="16" /><Setter Property="Margin" Value="0,20,0,0" /></Style>
+    <!-- Delivery choices are cards that can be selected. -->
+    <Style Selector="mw|RadioButton.choice"><Setter Property="Padding" Value="10,12" /></Style>
+  </UserControl.Styles>
+  <Panel>
+    <mw:SidebarLayout Classes="page" SidebarWidth="330" Spacing="48" IsVisible="{Binding !IsOrdered}" SidebarPlacement="Right" StackBelow="0">
+      <StackPanel Spacing="20">
+        <TextBlock Classes="title" Text="Checkout" />
+        <mw:Steps Name="Path">
+          <mw:StepItem Header="Address">
+            <mw:Form Name="AddressForm"><StackPanel Classes="step">
+              <mw:TextField Label="Name" Watermark="As it is on the door" mw:Validation.Rule="required" mw:Validation.Name="Your name" />
+              <mw:TextField Label="Email" Watermark="you@example.com" mw:Validation.Rule="required|email" mw:Validation.Name="Your email" />
+              <mw:ResponsiveGrid MinColumnWidth="180" MaxColumns="2" ColumnSpacing="14" RowSpacing="14"><mw:TextField Label="Street" mw:Validation.Rule="required" mw:Validation.Name="The street" /><mw:TextField Label="Postcode" Mask="00000" Watermark="10028" mw:Validation.Rule="required|pattern:\d{5}" mw:Validation.Name="The postcode" /></mw:ResponsiveGrid>
+              <mw:CheckBox Content="The door is wider than 80 cm" />
+              <mw:Button Classes="buy" Content="Choose a delivery" Click="Next" HorizontalAlignment="Left" />
+            </StackPanel></mw:Form>
+          </mw:StepItem>
+          <mw:StepItem Header="Delivery">
+            <StackPanel Classes="step">
+              <mw:RadioButton Classes="choice" GroupName="delivery" IsChecked="True" Content="Two people and a blanket" />
+              <mw:RadioButton Classes="choice" GroupName="delivery" Content="One person, very careful" />
+              <mw:RadioButton Classes="choice" GroupName="delivery" Content="I will come and look at it first" />
+              <mw:DateTimeField Label="Day" DisablePast="True" UseCalendar="True" SelectedDate="{Binding DeliveryDay, Mode=TwoWay}" />
+              <mw:TextArea Label="Anything we should know" Watermark="Stairs, dogs, curses" MinRows="2" MaxLength="140" ShowCharacterCount="True" />
+              <mw:Button Classes="buy" Content="Go to payment" Click="Next" HorizontalAlignment="Left" />
+            </StackPanel>
+          </mw:StepItem>
+          <mw:StepItem Header="Payment">
+            <mw:Form Name="CardForm"><StackPanel Classes="step">
+              <mw:TextField Label="Card number" Mask="0000 0000 0000 0000" Watermark="1234 1234 1234 1234" mw:Validation.Rule="required|min:19" mw:Validation.Name="The card number" LeadingContent="credit-card" LeadingContentTemplate="{StaticResource Pict}" />
+              <mw:ResponsiveGrid MinColumnWidth="140" MaxColumns="2" ColumnSpacing="14" RowSpacing="14"><mw:TextField Label="Valid until" Mask="00/00" Watermark="MM/YY" mw:Validation.Rule="required|min:5" mw:Validation.Name="The date" /><mw:TextField Label="Code" Mask="000" Watermark="123" mw:Validation.Rule="required|min:3" mw:Validation.Name="The code" /></mw:ResponsiveGrid>
+              <mw:Alert Severity="Info" Appearance="Subtle" Title="This is a demo">Any number works, and nothing is sent anywhere.</mw:Alert>
+              <mw:SlideToConfirm HoldDuration="0" Content="Slide to order" ConfirmedContent="Ordered" Confirmed="Order" Name="Slide" Width="340" HorizontalAlignment="Left" />
+            </StackPanel></mw:Form>
+          </mw:StepItem>
+        </mw:Steps>
+      </StackPanel>
+      <mw:SidebarLayout.Sidebar>
+        <Border Classes="panel wide" Padding="22" VerticalAlignment="Top"><StackPanel Spacing="14">
+          <TextBlock Classes="title" FontSize="24" Text="Your order" />
+          <ItemsControl ItemsSource="{Binding Basket}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="p:BasketLine"><Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="12" Margin="0,5"><g:Photo Source="{Binding Product.File}" Height="58" CornerRadius="5" /><StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{Binding Product.Name}" TextWrapping="Wrap" MaxLines="2" FontWeight="SemiBold" /><TextBlock Classes="small" Text="{Binding Quantity, StringFormat='Quantity {0}'}" /></StackPanel><TextBlock Grid.Column="2" Text="{Binding TotalText}" VerticalAlignment="Center" FontWeight="SemiBold" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          <mw:Divider />
+          <DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding DeliveryText}" /><TextBlock Text="Delivery" /></DockPanel>
+          <DockPanel><TextBlock DockPanel.Dock="Right" Classes="title" FontSize="28" Text="{Binding TotalText}" /><TextBlock Text="Total" FontWeight="SemiBold" VerticalAlignment="Center" /></DockPanel>
+        </StackPanel></Border>
+      </mw:SidebarLayout.Sidebar>
+    </mw:SidebarLayout>
+    <StackPanel IsVisible="{Binding IsOrdered}" MaxWidth="560" Margin="20,48" Spacing="22">
+      <Border CornerRadius="10" ClipToBounds="True" Height="260"><g:Photo Source="globe.jpg" Center="0.5,0.36" /></Border>
+      <TextBlock Classes="display" FontSize="48" LineHeight="46" Text="It is yours now. Look after it." TextAlignment="Center" />
+      <TextBlock Classes="body" TextAlignment="Center"><Run Text="Order" /><Run Text=" " /><Run Text="{Binding OrderNumber, Mode=OneWay}" FontWeight="SemiBold" /><Run Text=" is being dusted. We will write when it leaves the building." /></TextBlock>
+      <mw:Timeline Mode="Stepper" Orientation="Horizontal" CurrentIndex="1"><mw:TimelineItem Header="Ordered" /><mw:TimelineItem Header="Dusted" /><mw:TimelineItem Header="Carried" /><mw:TimelineItem Header="Signed for" /></mw:Timeline>
+      <mw:Button Classes="buy" Content="Keep looking" HorizontalAlignment="Center" Command="{Binding HomeCommand}" />
+    </StackPanel>
+  </Panel>
+</UserControl>

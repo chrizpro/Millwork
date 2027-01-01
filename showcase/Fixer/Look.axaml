@@ -1,0 +1,101 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:f="using:Fixer" x:Class="Fixer.Look">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- With the lights on the room is the gray of a photographer's gray card, so it does not color what you see.
+           The dark theme is the safelight: everything but the photos is red. -->
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#565756" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#626362" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#454645" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#7A7B7A" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#6F706F" />
+          <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#A0A1A0" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#F7F7F4" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#DCDCD8" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#CBCBC7" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundOnAccent" Color="#1D1A10" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundOnStatus" Color="#1D1A10" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#F4BE2A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#FFCF4A" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#D9A416" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#FFDA78" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#6E6238" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#7B6D3C" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#5E5430" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#FFDA78" />
+          <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#FFDA78" />
+          <SolidColorBrush x:Key="MillworkBrushHover" Color="#1CFFFFFF" />
+          <SolidColorBrush x:Key="MillworkBrushPressed" Color="#2CFFFFFF" />
+          <SolidColorBrush x:Key="MillworkBrushPopupBackground" Color="#3B3C3B" />
+          <SolidColorBrush x:Key="MillworkBrushPopupBorder" Color="#747574" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledBackground" Color="#5E5F5E" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledForeground" Color="#959695" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledOutline" Color="#6F706F" />
+          <SolidColorBrush x:Key="MillworkBrushScrim" Color="#99000000" />
+          <SolidColorBrush x:Key="MillworkBrushDanger" Color="#FF8B7A" />
+          <SolidColorBrush x:Key="MillworkBrushDangerText" Color="#FFB9AE" />
+          <SolidColorBrush x:Key="MillworkBrushDangerSubtle" Color="#6B3F39" />
+          <SolidColorBrush x:Key="FilmHoleBrush" Color="#6A6B6A" />
+          <SolidColorBrush x:Key="PencilBrush" Color="#FFD23E" />
+          <SolidColorBrush x:Key="WellBrush" Color="#4B4C4B" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="MillworkBrushSurface" Color="#1D0403" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#2B0806" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#100201" />
+          <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#5A150E" />
+          <SolidColorBrush x:Key="MillworkBrushOutline" Color="#4C130C" />
+          <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#97301F" />
+          <SolidColorBrush x:Key="MillworkBrushForeground" Color="#FF9E89" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#EA715B" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#DB604A" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundOnAccent" Color="#1D0403" />
+          <SolidColorBrush x:Key="MillworkBrushForegroundOnStatus" Color="#1D0403" />
+          <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#FF4028" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#FF6049" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#DB2D16" />
+          <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#FF7A63" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#4E1009" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#62160D" />
+          <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#3E0C06" />
+          <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#FF9E89" />
+          <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#FF9E89" />
+          <SolidColorBrush x:Key="MillworkBrushHover" Color="#20FF5038" />
+          <SolidColorBrush x:Key="MillworkBrushPressed" Color="#30FF5038" />
+          <SolidColorBrush x:Key="MillworkBrushPopupBackground" Color="#230605" />
+          <SolidColorBrush x:Key="MillworkBrushPopupBorder" Color="#6B1D13" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledBackground" Color="#2B0A07" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledForeground" Color="#873022" />
+          <SolidColorBrush x:Key="MillworkBrushDisabledOutline" Color="#4C130C" />
+          <SolidColorBrush x:Key="MillworkBrushScrim" Color="#B3000000" />
+          <SolidColorBrush x:Key="MillworkBrushDanger" Color="#FF4028" />
+          <SolidColorBrush x:Key="MillworkBrushDangerText" Color="#FF9E89" />
+          <SolidColorBrush x:Key="MillworkBrushDangerSubtle" Color="#4E1009" />
+          <SolidColorBrush x:Key="FilmHoleBrush" Color="#3A0B07" />
+          <SolidColorBrush x:Key="PencilBrush" Color="#FF5038" />
+          <SolidColorBrush x:Key="WellBrush" Color="#140202" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+      <CornerRadius x:Key="MillworkRadiusSm">3</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusMd">5</CornerRadius>
+      <CornerRadius x:Key="MillworkRadiusLg">6</CornerRadius>
+      <DataTemplate x:Key="Pict" x:DataType="x:String"><g:Icon Kind="{Binding}" Size="16" /></DataTemplate>
+    </ResourceDictionary>
+  </Styles.Resources>
+  <Style Selector="mw|Button"><Setter Property="IconTemplate" Value="{StaticResource Pict}" /></Style>
+  <Style Selector="mw|Button.menu"><Setter Property="Variant" Value="Text" /><Setter Property="Size" Value="Small" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="FontSize" Value="13" /><Setter Property="MinHeight" Value="26" /><Setter Property="Padding" Value="9,2" /></Style>
+  <Style Selector="mw|Button.tool"><Setter Property="Variant" Value="Text" /><Setter Property="Size" Value="Small" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="Padding" Value="8,4" /></Style>
+  <Style Selector="mw|Slider"><Setter Property="Size" Value="Small" /><Setter Property="ShowValue" Value="True" /><Setter Property="FontSize" Value="13" /></Style>
+  <Style Selector="mw|Slider.both"><Setter Property="Minimum" Value="-100" /><Setter Property="Maximum" Value="100" /><Setter Property="Origin" Value="Center" /></Style>
+  <Style Selector="mw|Slider.one"><Setter Property="Minimum" Value="0" /><Setter Property="Maximum" Value="100" /></Style>
+  <Style Selector="mw|AccordionItem"><Setter Property="HeaderPadding" Value="16,9" /><Setter Property="ContentPadding" Value="16,0,16,14" /><Setter Property="FontSize" Value="13.5" /></Style>
+  <!-- A finish: a small print with its name, and a pencil mark when it is on. -->
+  <Style Selector="mw|Button.finish"><Setter Property="Variant" Value="Text" /><Setter Property="Padding" Value="0" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" /><Setter Property="FontSize" Value="12.5" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="IsFullWidth" Value="True" /></Style>
+  <Style Selector="mw|List.film"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="0" /></Style>
+  <Style Selector="mw|List.film mw|ListItem"><Setter Property="Padding" Value="3,0" /><Setter Property="Margin" Value="0" /><Setter Property="MinHeight" Value="0" /><Setter Property="Background" Value="Transparent" /></Style>
+  <Style Selector="mw|List.film mw|ListItem /template/ Border#PART_Root"><Setter Property="Background" Value="Transparent" /></Style>
+  <Style Selector="mw|List.film f|Pencil"><Setter Property="IsVisible" Value="False" /></Style>
+  <Style Selector="mw|List.film mw|ListItem:selected f|Pencil"><Setter Property="IsVisible" Value="True" /></Style>
+</Styles>

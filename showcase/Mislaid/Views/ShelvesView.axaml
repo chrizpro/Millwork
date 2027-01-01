@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels" xmlns:data="using:Mislaid.Data"
+             x:Class="Mislaid.Views.ShelvesView" x:DataType="vm:ShelvesViewModel">
+  <UserControl.Styles>
+    <Style Selector="mw|DataGrid.register"><Setter Property="CornerRadius" Value="0" /><Setter Property="BorderThickness" Value="0,3,0,0" /><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushForeground}" /></Style>
+  </UserControl.Styles>
+  <DockPanel Classes="page">
+    <StackPanel DockPanel.Dock="Top" Spacing="14" Margin="0,0,0,14">
+      <DockPanel>
+        <WrapPanel DockPanel.Dock="Right" ItemSpacing="8" VerticalAlignment="Center">
+          <mw:Switch Name="Cut" Content="Cut the line" IsChecked="{Binding IsLineCut, Mode=TwoWay}" VerticalAlignment="Center" />
+        </WrapPanel>
+        <TextBlock Classes="title" Text="The register" />
+      </DockPanel>
+      <WrapPanel ItemSpacing="10" LineSpacing="10">
+        <mw:SearchBar Name="Search" Width="280" Watermark="Umbrella platform 9" IsClearable="True" Text="{Binding Search, Mode=TwoWay}" TextCleared="OnSearchCleared" />
+        <mw:Button Name="WorthFilter" Content="Worth" Icon="funnel" Variant="Outlined">
+          <mw:Button.Flyout><Flyout Placement="BottomEdgeAlignedLeft"><ContentControl Name="WorthEditor" MinWidth="300" /></Flyout></mw:Button.Flyout>
+        </mw:Button>
+        <mw:Button Name="Columns" Content="Columns" Icon="columns-3" Variant="Outlined">
+          <mw:Button.Flyout><Flyout Placement="BottomEdgeAlignedLeft"><ContentControl Name="Chooser" MinWidth="260" /></Flyout></mw:Button.Flyout>
+        </mw:Button>
+        <mw:ButtonGroup Variant="Outlined">
+          <mw:Button Name="Keep" Content="Keep this view" Click="OnKeep" />
+          <mw:Button Name="Restore" Content="Bring it back" Click="OnRestore" />
+        </mw:ButtonGroup>
+        <mw:SplitButton Name="Export" Content="Copy as CSV" Icon="{m:Picto download}" Variant="Tonal" Click="OnExport">
+          <mw:SplitButton.Flyout>
+            <mw:MenuFlyout Placement="BottomEdgeAlignedRight">
+              <mw:MenuItem Name="CopyCells" Header="Copy the chosen cells" InputGesture="Ctrl+C" Click="OnCopyCells" />
+              <mw:MenuItem Name="ClearAll" Header="Clear every filter and sort" Click="OnClearAll" />
+            </mw:MenuFlyout>
+          </mw:SplitButton.Flyout>
+        </mw:SplitButton>
+      </WrapPanel>
+      <mw:Alert Name="Broken" Severity="Error" Title="The register did not answer" IsOpen="False" ActionText="Try again" DismissOnAction="False" ActionInvoked="OnRetry" />
+      <WrapPanel ItemSpacing="10" LineSpacing="8" Name="ChosenBar">
+        <TextBlock Name="ChosenText" VerticalAlignment="Center" Classes="strong" Text="Nothing chosen" />
+        <mw:Button Name="ChooseAll" Content="Choose everything that matches" Variant="Text" Size="Small" Click="OnChooseAll" />
+        <mw:Button Name="ChooseNone" IsEnabled="False" Content="Choose nothing" Variant="Text" Size="Small" Click="OnChooseNone" />
+      </WrapPanel>
+    </StackPanel>
+
+    <mw:DataGrid Name="Register" Classes="register" FilterText="{Binding Search}" PageSize="25" IsStriped="True" GridLines="All" Size="Small" SelectionMode="Multiple" CommitEditOnLostFocus="True" CanUserEdit="True" CacheRemotePages="True"
+                 RowActivated="OnRowActivated" SortChanged="OnSorted" ColumnStateChanged="OnColumns" PersistentSelectionChanged="OnChosen" CellEditStarting="OnEditStarting" CellEditCommitted="OnEdited" CellEditCanceled="OnEditCanceled" RowExpanded="OnRowOpened" RowCollapsed="OnRowClosed">
+      <mw:DataGrid.EmptyContent><mw:EmptyState Icon="search" Title="Nobody has lost one of those" Description="Not here, anyway."><mw:Button Content="Clear the search" Variant="Tonal" Command="{Binding ClearSearchCommand}" /></mw:EmptyState></mw:DataGrid.EmptyContent>
+      <mw:DataGridColumn Key="pick" Header="" Width="46" MinWidth="40" SelectionControl="CheckBox" IsSortable="False" IsResizable="False" FrozenPosition="Left" />
+      <mw:DataGridColumn Key="open" Header="" Width="44" MinWidth="40" IsRowExpander="True" IsSortable="False" IsResizable="False" FrozenPosition="Left" />
+      <mw:DataGridColumn Key="tag" Header="Tag" Width="124" FrozenPosition="Left" x:DataType="data:LostItem" Binding="{Binding Tag}">
+        <mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="data:LostItem"><m:ShapedChip Cut="Tag" Size="Small" Content="{Binding Tag}" IsClickable="False" VerticalAlignment="Center" /></DataTemplate></mw:DataGridColumn.CellTemplate>
+      </mw:DataGridColumn>
+      <mw:DataGridColumn Key="what" Header="What it is" Flex="2.4" MinWidth="220" x:DataType="data:LostItem" Binding="{Binding What}" />
+      <mw:DataGridColumn Key="kind" Header="Kind" MinWidth="110" x:DataType="data:LostItem" Binding="{Binding Kind}" />
+      <mw:DataGridColumn Key="where" Header="Place" MinWidth="120" x:DataType="data:LostItem" Binding="{Binding FoundAt}" />
+      <mw:DataGridColumn Key="found" Header="When" MinWidth="130" FilterValueKind="Date" x:DataType="data:LostItem" Binding="{Binding Found}" Format="d MMM, HH:mm" />
+      <mw:DataGridColumn Key="shelf" Header="Shelf" Width="78" x:DataType="data:LostItem" Binding="{Binding Shelf}" />
+      <mw:DataGridColumn Key="worth" Header="Worth" Width="110" Alignment="Right" Format="N2" FilterValueKind="Number" x:DataType="data:LostItem" Binding="{Binding Worth}" />
+      <mw:DataGridProgressColumn Key="left" Header="Days left" Width="150" Maximum="90" ShowValue="True" ValueFormat="{}{0:0}" Variant="Segmented" SegmentCount="9" x:DataType="data:LostItem" Binding="{Binding DaysLeft}" />
+      <mw:DataGridColumn Key="fate" Header="Fate" Width="130" x:DataType="data:LostItem" Binding="{Binding FateText}" />
+      <mw:DataGrid.RowDetailsTemplate>
+        <DataTemplate x:DataType="data:LostItem">
+          <StackPanel Orientation="Horizontal" Spacing="24" Margin="100,14,20,16">
+            <m:Picto Kind="{Binding Picto}" Size="52" Weight="1.6" />
+            <StackPanel Spacing="4"><TextBlock Classes="head" Text="{Binding What}" /><TextBlock Classes="note"><Run Text="{Binding Weight}" /><Run Text=", handed in by" /> <Run Text="{Binding Finder}" /></TextBlock></StackPanel>
+          </StackPanel>
+        </DataTemplate>
+      </mw:DataGrid.RowDetailsTemplate>
+    </mw:DataGrid>
+  </DockPanel>
+</UserControl>

@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:m="using:Mislaid.Controls" xmlns:vm="using:Mislaid.ViewModels" xmlns:data="using:Mislaid.Data"
+             x:Class="Mislaid.Shell" x:DataType="vm:ShellViewModel"
+             Background="{DynamicResource MillworkBrushSurface}" Foreground="{DynamicResource MillworkBrushForeground}"
+             FlowDirection="{Binding Direction}">
+  <UserControl.KeyBindings><KeyBinding Gesture="Ctrl+K" Command="{Binding FindCommand}" /></UserControl.KeyBindings>
+  <Panel Name="Root" Container.Name="shell" Container.Sizing="Width">
+    <mw:NavigationDrawer Name="Drawer" Placement="Right" Mode="Persistent" ResponsiveBreakpoint="1240" DrawerWidth="320" IsOpen="{Binding IsBookOpen, Mode=TwoWay}" Closing="OnDrawerClosing" Closed="OnDrawerClosed">
+      <mw:NavigationDrawer.Drawer>
+        <DockPanel Margin="18" LastChildFill="True">
+          <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <mw:Button Name="CloseBook" DockPanel.Dock="Right" Theme="{StaticResource Tool}" Icon="x" Command="{Binding #Drawer.CloseCommand}" AutomationProperties.Name="Close the day book" />
+            <TextBlock Classes="head" Text="Day book" VerticalAlignment="Center" />
+          </DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="12" Margin="0,14,0,0">
+            <mw:Divider Label="How the office runs" LabelAlignment="Left" LineThickness="2" />
+            <mw:Switch Name="Night" Content="Night shift" IsChecked="{Binding IsNight, Mode=TwoWay}" />
+            <mw:Switch Name="Mirror" Content="Right to left" IsChecked="{Binding IsMirrored, Mode=TwoWay}" />
+            <mw:Switch Name="Gloves" Content="Working with gloves on" IsChecked="{Binding IsTouch, Mode=TwoWay}" />
+            <mw:Switch Name="Calm" Content="No moving parts" IsChecked="{Binding IsCalm, Mode=TwoWay}" />
+          </StackPanel>
+          <mw:List Name="Book" ItemsSource="{x:Static data:DayBook.Entries}" IsDense="True" DisableGutters="True" ShowDividers="True" DividerInset="0" Background="Transparent" BorderThickness="0">
+            <mw:List.HeaderTemplate><DataTemplate x:DataType="x:String"><TextBlock Classes="note" Text="{Binding}" Margin="0,0,0,8" /></DataTemplate></mw:List.HeaderTemplate>
+            <mw:List.Header>What the controls reported, newest first.</mw:List.Header>
+            <mw:List.ItemTemplate>
+              <DataTemplate x:DataType="data:Entry">
+                <StackPanel Margin="0,5">
+                  <TextBlock Text="{Binding What}" TextWrapping="Wrap" FontSize="14" />
+                  <TextBlock Classes="note" FontSize="12" Text="{Binding Who}" />
+                </StackPanel>
+              </DataTemplate>
+            </mw:List.ItemTemplate>
+          </mw:List>
+        </DockPanel>
+      </mw:NavigationDrawer.Drawer>
+
+      <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{DynamicResource SignBrush}" Padding="28,12,20,6">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <mw:Button Name="Find" Classes="onsign" Icon="search" Content="{Binding FindText}" Command="{Binding FindCommand}" AutomationProperties.Name="Find a page or a thing" />
+              <mw:BadgeDecorator IsBadgeVisible="{Binding !IsBookOpen}" BadgeVerticalAlignment="Top" BadgeHorizontalAlignment="Right">
+                <mw:BadgeDecorator.BadgeContent><mw:Badge IsDot="True" Variant="Danger" /></mw:BadgeDecorator.BadgeContent>
+                <mw:Button Name="OpenBook" Classes="onsign" Icon="notebook-pen" Command="{Binding ToggleBookCommand}" AutomationProperties.Name="Day book" />
+              </mw:BadgeDecorator>
+            </StackPanel>
+            <TextBlock Text="mislaid" FontWeight="Black" FontSize="34" Foreground="{DynamicResource SignInkBrush}" VerticalAlignment="Center" />
+          </DockPanel>
+        </Border>
+        <mw:BottomNavigation Name="Bottom" DockPanel.Dock="Bottom" Classes="phone" LabelPolicy="Always" ItemsSource="{Binding PhonePages}" SelectedIndex="{Binding PhonePage, Mode=TwoWay}" CanSelectIndex="{Binding CanSelectPhonePage}">
+          <mw:BottomNavigation.ItemContainerTheme>
+            <ControlTheme TargetType="mw:BottomNavigationItem" BasedOn="{StaticResource {x:Type mw:BottomNavigationItem}}" x:DataType="vm:PhonePage">
+              <Setter Property="Icon"><Template><m:Picto Kind="{Binding Picto}" Size="22" /></Template></Setter>
+              <Setter Property="Label" Value="{Binding Name}" /><Setter Property="Badge" Value="{Binding Badge}" />
+            </ControlTheme>
+          </mw:BottomNavigation.ItemContainerTheme>
+        </mw:BottomNavigation>
+        <mw:Tabs Name="Pages" Classes="station" IsFitted="False" ScrollButtons="Auto" LoopFocus="True" ItemsSource="{Binding Pages}" SelectedIndex="{Binding Page, Mode=TwoWay}" SelectionCommitted="OnPageChosen">
+          <mw:Tabs.ItemTemplate><DataTemplate x:DataType="vm:PageViewModel"><TextBlock Text="{Binding Title}" /></DataTemplate></mw:Tabs.ItemTemplate>
+        </mw:Tabs>
+      </DockPanel>
+    </mw:NavigationDrawer>
+    <mw:ActionSheet Name="More" Title="The rest of the office" IsOpen="{Binding IsMoreOpen, Mode=TwoWay}" SurfaceMaxWidth="480" ActionInvoked="OnMoreChosen">
+      <StackPanel>
+        <mw:ActionSheetItem Name="MoreBench" Icon="{m:Picto stamp}" Content="Tag bench" Command="{Binding OpenPageCommand}" CommandParameter="bench" />
+        <mw:ActionSheetItem Name="MoreLedger" Icon="{m:Picto chart-column}" Content="Ledger" Command="{Binding OpenPageCommand}" CommandParameter="ledger" />
+        <mw:ActionSheetItem Name="MoreOffice" Icon="{m:Picto bell}" Content="Back office" Command="{Binding OpenPageCommand}" CommandParameter="office" />
+        <mw:ActionSheetItem Name="MoreNight" Icon="{m:Picto moon}" Content="Night shift on or off" StaysOpen="True" Command="{Binding SwitchLightsCommand}" />
+      </StackPanel>
+    </mw:ActionSheet>
+    <Panel Name="Overlays" />
+    <mw:ToastHost Name="Toasts" Margin="0,0,0,12" MaxVisible="2" Duration="0:0:5" ToastQueued="OnToastQueued" ToastPresented="OnToastPresented" ToastDismissed="OnToastDismissed" />
+  </Panel>
+  <UserControl.Styles>
+    <Style Selector="mw|Button.onsign"><Setter Property="Variant" Value="Text" /><Setter Property="Shape" Value="Square" /><Setter Property="Foreground" Value="{DynamicResource SignInkBrush}" /><Setter Property="FontWeight" Value="Bold" /></Style>
+  </UserControl.Styles>
+</UserControl>

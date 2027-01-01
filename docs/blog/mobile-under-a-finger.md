@@ -25,6 +25,9 @@ press, and a list inside the page scrolls vertically as usual, because a mostly-
 qualifies. On release, the page changes only if the drag traveled **at least 56px**; a shorter swipe
 springs back. Dragging left brings the next page in.
 
+Some things inside a page want the horizontal drag for themselves: a slider, a chart, a text field, a row with actions behind it.
+They mark the movement as handled, and the watcher then leaves that drag alone. The page changes only when nobody else wanted it.
+
 Capturing takes the pointer from whatever held it, such as a pressed button, and that button reports
 losing it. The report bubbles through the watcher, so it only ends a swipe when the *owner itself*
 lost its capture. Without that check, the swipe canceled itself the instant it began.

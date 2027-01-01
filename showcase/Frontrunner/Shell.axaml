@@ -1,0 +1,128 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:f="using:Frontrunner"
+             x:Class="Frontrunner.Shell" x:DataType="f:Yard" g:Responsive.NarrowBelow="800" Background="{DynamicResource MillworkBrushSurface}">
+  <UserControl.Styles>
+    <Style Selector=":is(UserControl).narrow :is(Control).wide"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector=":is(UserControl):not(.narrow) :is(Control).slim"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="StackPanel.page"><Setter Property="MaxWidth" Value="1240" /><Setter Property="Margin" Value="28,24,28,40" /><Setter Property="Spacing" Value="18" /></Style>
+    <Style Selector=":is(UserControl).narrow StackPanel.page"><Setter Property="Margin" Value="14,16,14,28" /></Style>
+    <Style Selector="StackPanel.hero"><Setter Property="MaxWidth" Value="1240" /><Setter Property="Margin" Value="28,8,28,18" /><Setter Property="Spacing" Value="18" /></Style>
+    <Style Selector=":is(UserControl).narrow StackPanel.hero"><Setter Property="Margin" Value="14,4,14,14" /></Style>
+    <Style Selector="f|Race"><Setter Property="Height" Value="368" /></Style>
+    <Style Selector=":is(UserControl).narrow f|Race"><Setter Property="Height" Value="330" /><Setter Property="ShowNames" Value="False" /></Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Background="{DynamicResource PaddockBrush}" Padding="28,14">
+      <Grid ColumnDefinitions="Auto,*,Auto" MaxWidth="1240" ColumnSpacing="30">
+        <StackPanel Orientation="Horizontal" Spacing="9"><f:Silk Runner="{Binding Course.You}" Width="32" Height="32" /><TextBlock Classes="head" Text="Frontrunner" Foreground="White" VerticalAlignment="Center" /></StackPanel>
+        <mw:SegmentedControl Grid.Column="1" Classes="paddock wide" HorizontalAlignment="Left" SelectedIndex="{Binding Page, Mode=TwoWay}"><mw:SegmentedControlItem Content="Race" /><mw:SegmentedControlItem Content="Keywords" /><mw:SegmentedControlItem Content="Site check" /></mw:SegmentedControl>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center"><TextBlock Classes="wide" Text="driftwood.example" Foreground="#D5E8DE" VerticalAlignment="Center" /><mw:Avatar Initials="DK" Size="34" Background="#F5B21B" Foreground="#14171F" /></StackPanel>
+      </Grid>
+    </Border>
+    <mw:BottomNavigation Classes="slim" DockPanel.Dock="Bottom" SelectedIndex="{Binding Page, Mode=TwoWay}">
+      <mw:BottomNavigationItem Label="Race"><mw:BottomNavigationItem.Icon><g:Icon Kind="flag" Size="21" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+      <mw:BottomNavigationItem Label="Keywords"><mw:BottomNavigationItem.Icon><g:Icon Kind="search" Size="21" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+      <mw:BottomNavigationItem Label="Site check"><mw:BottomNavigationItem.Icon><g:Icon Kind="list-checks" Size="21" /></mw:BottomNavigationItem.Icon></mw:BottomNavigationItem>
+    </mw:BottomNavigation>
+
+    <Panel>
+      <!-- The race -->
+      <ScrollViewer IsVisible="{Binding IsRace}"><StackPanel>
+        <Border Background="{DynamicResource PaddockBrush}"><StackPanel Classes="hero">
+          <WrapPanel ItemSpacing="30" LineSpacing="12"><StackPanel Spacing="4"><TextBlock Classes="big" Foreground="White" Text="{Binding Headline}" /><TextBlock Foreground="#B9DCCB" FontSize="16" Text="{Binding Course.Line, StringFormat='{}{0}, over twelve weeks'}" /></StackPanel>
+            <mw:SegmentedControl Classes="paddock" ItemsSource="{Binding Courses}" SelectedIndex="{Binding CourseIndex, Mode=TwoWay}" VerticalAlignment="Center" /></WrapPanel>
+          <f:Race Name="Track" Runners="{Binding Course.Runners}" At="{Binding At, Mode=TwoWay}" ShowGridLines="False" AutomationProperties.Name="Twelve weeks of rankings" />
+          <DockPanel HorizontalSpacing="16" Margin="4,0"><mw:Button Icon="play" Content="Run it again" Click="RunAgain" Background="#F5B21B" Foreground="#14171F" Shape="Pill" />
+            <mw:Slider Name="Week" Classes="paddock" Minimum="0" Maximum="11" Value="{Binding At, Mode=TwoWay}" ValueLabelMode="HoverOrFocus" VerticalAlignment="Center" AutomationProperties.Name="Week"><mw:Slider.Resources><SolidColorBrush x:Key="MillworkBrushPrimary" Color="#F5B21B" /><SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#2B6B52" /></mw:Slider.Resources></mw:Slider></DockPanel>
+        </StackPanel></Border>
+
+        <StackPanel Classes="page">
+          <Border Classes="sheet"><StackPanel Spacing="10"><TextBlock Classes="head" Text="Racecard" />
+            <mw:DataGrid Classes="card wide" ItemsSource="{Binding Card}" Size="Large" GridLines="Horizontal" SelectionMode="None" CanUserResizeColumns="False" Height="412">
+              <mw:DataGridColumn Header="" Width="54" x:DataType="f:Runner" Binding="{Binding Now}"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Runner"><TextBlock Classes="head" Text="{Binding Now}" VerticalAlignment="Center" /></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+              <mw:DataGridColumn Header="Site" Flex="2" MinWidth="220" x:DataType="f:Runner" Binding="{Binding Name}"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Runner"><StackPanel Orientation="Horizontal" Spacing="12"><f:Silk Runner="{Binding}" Width="38" Height="38" /><StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15.5" /><TextBlock Classes="quiet" Text="{Binding Site}" /></StackPanel></StackPanel></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+              <mw:DataGridColumn Header="Last six weeks" Width="186" IsSortable="False" x:DataType="f:Runner"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Runner"><ItemsControl ItemsSource="{Binding Form}" VerticalAlignment="Center"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="x:Int32"><Border Classes="form"><TextBlock Text="{Binding}" FontWeight="SemiBold" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+              <mw:DataGridColumn Header="Visits from search" Flex="1.3" MinWidth="200" x:DataType="f:Runner" Binding="{Binding Monthly}"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Runner"><StackPanel Orientation="Horizontal" Spacing="14"><TextBlock Classes="figure" Width="62" Text="{Binding Monthly, StringFormat='{}{0:#,0}'}" VerticalAlignment="Center" /><mw:Sparkline Values="{Binding Visits}" Width="100" Height="34" Stroke="{DynamicResource MillworkBrushPrimary}" /></StackPanel></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+              <mw:DataGridColumn Header="Keywords" Width="116" Alignment="Right" Format="#,0" x:DataType="f:Runner" Binding="{Binding Keywords}" />
+              <mw:DataGridColumn Header="Links" Width="96" Alignment="Right" Format="#,0" x:DataType="f:Runner" Binding="{Binding Links}" />
+            </mw:DataGrid>
+            <ItemsControl Classes="slim" ItemsSource="{Binding Card}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="f:Runner"><Grid ColumnDefinitions="26,Auto,*,Auto" ColumnSpacing="10" Margin="0,8"><TextBlock Classes="head" Text="{Binding Now}" VerticalAlignment="Center" /><f:Silk Grid.Column="1" Runner="{Binding}" /><StackPanel Grid.Column="2" VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" /><TextBlock Classes="quiet" Text="{Binding Monthly, StringFormat='{}{0:#,0} visits'}" /></StackPanel><mw:Sparkline Grid.Column="3" Values="{Binding Visits}" Width="72" Height="30" Stroke="{DynamicResource MillworkBrushPrimary}" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          </StackPanel></Border>
+
+          <mw:ResponsiveGrid MinColumnWidth="340" MaxColumns="2" ColumnSpacing="18" RowSpacing="18">
+            <Border Classes="sheet"><StackPanel Spacing="14">
+              <WrapPanel ItemSpacing="16" LineSpacing="8"><TextBlock Classes="head" Text="Visits to Driftwood" VerticalAlignment="Center" /><mw:SegmentedControl Size="Small" SelectedIndex="{Binding Span, Mode=TwoWay}"><mw:SegmentedControlItem Content="3 months" /><mw:SegmentedControlItem Content="6 months" /><mw:SegmentedControlItem Content="A year" /></mw:SegmentedControl></WrapPanel>
+              <mw:AreaChart Name="Visits" Height="236" Series="{Binding VisitSeries}" CategoryLabels="{Binding Months}" ShowAxisLabels="True" PlotPadding="50,12,14,28" TooltipMode="Axis" GridLineCount="5" Minimum="0" Maximum="24000" ValueAxis="{x:Static f:Shell.Thousands}" StrokeThickness="3" AutomationProperties.Name="Visits by month" />
+              <mw:ChartLegend Chart="{Binding #Visits}" />
+              <mw:MeterGroup Items="{Binding Sources}" Thickness="10" ShowValues="True" ValueFormat="#,0" />
+            </StackPanel></Border>
+            <Border Classes="sheet"><StackPanel Spacing="8">
+              <TextBlock Classes="head" Text="What gained you ground" />
+              <ItemsControl ItemsSource="{Binding Movers}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="f:Keyword"><Grid ColumnDefinitions="*,Auto,52" ColumnSpacing="14" Margin="0,8"><StackPanel><TextBlock Text="{Binding Text}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" /><TextBlock Classes="quiet" Text="{Binding Position, StringFormat='Now number {0}'}" /></StackPanel><mw:Sparkline Grid.Column="1" Values="{Binding Trend}" Width="86" Height="30" Stroke="{DynamicResource UpBrush}" /><ContentControl Grid.Column="2" Content="{Binding}" ContentTemplate="{StaticResource Move}" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              <TextBlock Classes="head" Text="What lost it" Margin="0,8,0,0" />
+              <ItemsControl ItemsSource="{Binding Fallers}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="f:Keyword"><Grid ColumnDefinitions="*,Auto,52" ColumnSpacing="14" Margin="0,8"><StackPanel><TextBlock Text="{Binding Text}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis" /><TextBlock Classes="quiet" Text="{Binding Position, StringFormat='Now number {0}'}" /></StackPanel><mw:Sparkline Grid.Column="1" Values="{Binding Trend}" Width="86" Height="30" Stroke="{DynamicResource DownBrush}" /><ContentControl Grid.Column="2" Content="{Binding}" ContentTemplate="{StaticResource Move}" HorizontalAlignment="Right" VerticalAlignment="Center" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            </StackPanel></Border>
+          </mw:ResponsiveGrid>
+        </StackPanel>
+      </StackPanel></ScrollViewer>
+
+      <!-- Keywords -->
+      <ScrollViewer IsVisible="{Binding IsKeywords}"><StackPanel Classes="page">
+        <StackPanel Spacing="4"><TextBlock Classes="big" Text="Keywords" /><TextBlock Classes="quiet" FontSize="16" Text="{Binding FoundText}" /></StackPanel>
+        <Border Classes="sheet"><StackPanel Spacing="16">
+          <WrapPanel ItemSpacing="22" LineSpacing="14">
+            <mw:SearchBar Width="280" Watermark="Search the keywords" Text="{Binding Search, Mode=TwoWay}" IsClearable="True" VerticalAlignment="Center"><mw:SearchBar.LeadingContent><g:Icon Kind="search" Size="17" Margin="0,0,8,0" Foreground="{DynamicResource MillworkBrushForegroundMuted}" /></mw:SearchBar.LeadingContent></mw:SearchBar>
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"><mw:Chip Content="Buying" IsSelectable="True" IsChecked="{Binding Buying, Mode=TwoWay}" /><mw:Chip Content="Learning" IsSelectable="True" IsChecked="{Binding Learning, Mode=TwoWay}" /><mw:Chip Content="Visiting" IsSelectable="True" IsChecked="{Binding Visiting, Mode=TwoWay}" /></StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center"><TextBlock Text="Difficulty" VerticalAlignment="Center" FontWeight="SemiBold" /><mw:Slider Width="200" Minimum="0" Maximum="80" IsRange="True" Value="{Binding Easiest, Mode=TwoWay}" UpperValue="{Binding Hardest, Mode=TwoWay}" ValueLabelMode="HoverOrFocus" ValueFormat="0" MinimumDistance="5" AutomationProperties.Name="Difficulty" VerticalAlignment="Center" /></StackPanel>
+          </WrapPanel>
+          <mw:DataGrid Name="Words" Classes="card" ItemsSource="{Binding Found}" GridLines="Horizontal" SelectionMode="Single" PageSize="12" Height="600" RowActivated="OpenRow">
+            <mw:DataGrid.EmptyContent><mw:EmptyState Title="No keyword fits" Description="Try fewer filters."><mw:Button Content="Show everything" Variant="Tonal" Command="{Binding ShowEverythingCommand}" /></mw:EmptyState></mw:DataGrid.EmptyContent>
+            <mw:DataGridColumn Header="" Width="44" MinWidth="40" IsRowExpander="True" IsSortable="False" IsResizable="False" FrozenPosition="Left" />
+            <mw:DataGridColumn Header="Keyword" Flex="2" MinWidth="190" x:DataType="f:Keyword" Binding="{Binding Text}"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Keyword"><TextBlock Text="{Binding Text}" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" /></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+            <mw:DataGridColumn Header="Place" Width="84" x:DataType="f:Keyword" Binding="{Binding Position}"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Keyword"><TextBlock Classes="figure" Text="{Binding Position}" VerticalAlignment="Center" /></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+            <mw:DataGridColumn Header="Moved" Width="90" x:DataType="f:Keyword" Binding="{Binding Change}" CellTemplate="{StaticResource Move}" />
+            <mw:DataGridColumn Header="Twelve weeks" Width="136" IsSortable="False" x:DataType="f:Keyword"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Keyword"><mw:Sparkline Values="{Binding Trend}" Width="110" Height="28" Stroke="{DynamicResource MillworkBrushPrimary}" HorizontalAlignment="Left" /></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+            <mw:DataGridColumn Header="Searches" Width="112" Alignment="Right" Format="#,0" x:DataType="f:Keyword" Binding="{Binding Volume}" />
+            <mw:DataGridColumn Header="Visits" Width="96" Alignment="Right" Format="#,0" x:DataType="f:Keyword" Binding="{Binding Visits}" />
+            <mw:DataGridColumn Header="Difficulty" Width="150" x:DataType="f:Keyword" Binding="{Binding Difficulty}"><mw:DataGridColumn.CellTemplate><DataTemplate x:DataType="f:Keyword"><DockPanel VerticalAlignment="Center" HorizontalSpacing="8"><TextBlock Text="{Binding DifficultyText}" Width="44" /><mw:Progress Value="{Binding Difficulty}" StrokeThickness="6" Width="66" VerticalAlignment="Center" /></DockPanel></DataTemplate></mw:DataGridColumn.CellTemplate></mw:DataGridColumn>
+            <mw:DataGridColumn Header="Page" Flex="1.2" MinWidth="160" x:DataType="f:Keyword" Binding="{Binding Page}" />
+            <mw:DataGrid.RowDetailsTemplate><DataTemplate x:DataType="f:Keyword">
+              <mw:ResponsiveGrid MinColumnWidth="300" MaxColumns="2" ColumnSpacing="30" RowSpacing="16" Margin="24,16,24,22" MaxWidth="980" HorizontalAlignment="Left">
+                <StackPanel Spacing="8"><TextBlock Text="Your place, week by week" FontWeight="SemiBold" /><mw:LineChart Values="{Binding Trend}" Height="150" PlotPadding="34,10,12,10" ShowAxisLabels="True" GridLineCount="3" StrokeThickness="3" ShowMarkers="True" ValueAxis="{x:Static f:Shell.Upward}" Maximum="-1" /></StackPanel>
+                <StackPanel Spacing="6"><TextBlock Text="Who is ahead today" FontWeight="SemiBold" /><ItemsControl ItemsSource="{Binding Ahead}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="f:Placing"><Grid ColumnDefinitions="28,Auto,*" ColumnSpacing="10" Margin="0,2"><TextBlock Classes="figure" Text="{Binding Place}" VerticalAlignment="Center" /><f:Silk Grid.Column="1" Runner="{Binding Runner}" Width="24" Height="24" /><TextBlock Grid.Column="2" Text="{Binding Title}" VerticalAlignment="Center" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel>
+              </mw:ResponsiveGrid>
+            </DataTemplate></mw:DataGrid.RowDetailsTemplate>
+          </mw:DataGrid>
+        </StackPanel></Border>
+      </StackPanel></ScrollViewer>
+
+      <!-- Site check -->
+      <ScrollViewer IsVisible="{Binding IsCheck}"><StackPanel Classes="page">
+        <StackPanel Spacing="4"><TextBlock Classes="big" Text="{Binding GoingText, StringFormat='The going is {0}'}" /><TextBlock Classes="quiet" FontSize="16" Text="{Binding LeftText, StringFormat='{}{0}. Checked this morning, 368 pages'}" /></StackPanel>
+        <mw:SidebarLayout SidebarWidth="340" Spacing="18" StackBelow="760">
+          <mw:SidebarLayout.Sidebar>
+            <StackPanel Spacing="18">
+              <Border Classes="sheet"><StackPanel Spacing="18">
+                <mw:Progress Variant="Gauge" Value="{Binding Going}" Diameter="230" StrokeThickness="22" ShowValue="True" ValueFormat="{}{0:0}" Foreground="#17794F" HorizontalAlignment="Center" AutomationProperties.Name="Health of the site" />
+                <StackPanel Spacing="10"><TextBlock Text="Pages" FontWeight="SemiBold" /><mw:MeterGroup Items="{Binding Pages}" Thickness="14" ShowValues="True" ValueFormat="0" /></StackPanel>
+              </StackPanel></Border>
+            </StackPanel>
+          </mw:SidebarLayout.Sidebar>
+          <StackPanel Spacing="18">
+            <Border Classes="sheet"><StackPanel Spacing="8"><TextBlock Classes="head" Text="Fences" />
+              <ItemsControl ItemsSource="{Binding Fences}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="f:Fence">
+                <mw:AccordionItem Subtitle="{Binding Why}"><mw:AccordionItem.Header><DockPanel HorizontalSpacing="10"><mw:Badge DockPanel.Dock="Right" Content="{Binding Count}" Variant="Neutral" VerticalAlignment="Center" />
+                  <Panel><g:Icon Kind="fence" Size="20" Foreground="{DynamicResource DownBrush}" IsVisible="{Binding !IsCleared}" /><g:Icon Kind="check" Size="20" Weight="3" Foreground="{DynamicResource UpBrush}" IsVisible="{Binding IsCleared}" /></Panel>
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap" VerticalAlignment="Center" /></DockPanel></mw:AccordionItem.Header>
+                  <StackPanel Spacing="12"><ItemsControl ItemsSource="{Binding Pages}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="x:String"><TextBlock Text="{Binding}" Margin="0,3" TextWrapping="Wrap" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl><mw:CheckBox Content="{Binding Points, StringFormat='Cleared, worth {0} points'}" IsChecked="{Binding IsCleared, Mode=TwoWay}" /></StackPanel></mw:AccordionItem>
+              </DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel></Border>
+            <Border Classes="sheet"><StackPanel Spacing="12"><TextBlock Classes="head" Text="When Google came by" />
+              <Grid ColumnDefinitions="40,*" RowDefinitions="Auto,Auto"><UniformGrid Columns="1" Height="190"><TextBlock Classes="quiet" Text="Mon" VerticalAlignment="Center" /><TextBlock Classes="quiet" Text="Tue" VerticalAlignment="Center" /><TextBlock Classes="quiet" Text="Wed" VerticalAlignment="Center" /><TextBlock Classes="quiet" Text="Thu" VerticalAlignment="Center" /><TextBlock Classes="quiet" Text="Fri" VerticalAlignment="Center" /><TextBlock Classes="quiet" Text="Sat" VerticalAlignment="Center" /><TextBlock Classes="quiet" Text="Sun" VerticalAlignment="Center" /></UniformGrid>
+                <mw:HeatMap Grid.Column="1" Name="Crawl" Height="190" PlotPadding="0" Cells="{Binding Crawl}" Rows="7" Columns="24" CellGap="3" LowBrush="#E4F1EA" HighBrush="#0A5637" AutomationProperties.Name="Pages fetched by hour" />
+                <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,*,*,*" Margin="0,6,0,0"><TextBlock Classes="quiet" Text="00:00" /><TextBlock Grid.Column="1" Classes="quiet" Text="06:00" /><TextBlock Grid.Column="2" Classes="quiet" Text="12:00" /><TextBlock Grid.Column="3" Classes="quiet" Text="18:00" /></Grid></Grid></StackPanel></Border>
+          </StackPanel>
+        </mw:SidebarLayout>
+      </StackPanel></ScrollViewer>
+    </Panel>
+  </DockPanel>
+</UserControl>

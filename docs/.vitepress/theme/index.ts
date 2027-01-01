@@ -21,6 +21,9 @@ import ComponentNav from './components/ComponentNav.vue'
 import HomeShowcase from './components/HomeShowcase.vue'
 import AppearanceSettings from './components/AppearanceSettings.vue'
 import MemberFilter from './components/MemberFilter.vue'
+import DemoFrame from './components/DemoFrame.vue'
+import DemoWall from './components/DemoWall.vue'
+import LicenseText from './components/LicenseText.vue'
 import './site.css'
 
 export default {
@@ -43,5 +46,8 @@ export default {
     app.component('BlogIndex', BlogIndex)
     app.component('LatestPosts', LatestPosts)
     app.component('MemberFilter', MemberFilter)
+    app.component('DemoFrame', DemoFrame)
+    app.component('DemoWall', DemoWall)
+    app.component('LicenseText', LicenseText)
   },
 } satisfies Theme

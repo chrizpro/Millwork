@@ -1,0 +1,80 @@
+<!-- Millwork's own tokens with the station's values. Everything here is a plain resource with the same key. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="SignBrush" Color="#FFC917" />
+      <SolidColorBrush x:Key="SignInkBrush" Color="#142834" />
+      <SolidColorBrush x:Key="FlapBrush" Color="#142834" />
+      <SolidColorBrush x:Key="ManilaBrush" Color="#F6D9A0" />
+      <SolidColorBrush x:Key="ManilaInkBrush" Color="#4A3410" />
+      <SolidColorBrush x:Key="RaspberryBrush" Color="#C2134F" />
+      <SolidColorBrush x:Key="MillworkBrushDisabledBackground" Color="#DCE4E7" />
+      <SolidColorBrush x:Key="MillworkBrushDisabledForeground" Color="#7F919A" />
+      <SolidColorBrush x:Key="MillworkBrushDisabledOutline" Color="#C3CFD4" />
+      <SolidColorBrush x:Key="MillworkBrushSkeletonBase" Color="#D3DDE1" />
+      <SolidColorBrush x:Key="MillworkBrushSkeletonHighlight" Color="#E4EBED" />
+
+      <SolidColorBrush x:Key="MillworkBrushSurface" Color="#E9EEF0" />
+      <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#DCE4E7" />
+      <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#DFE7EA" />
+      <SolidColorBrush x:Key="MillworkBrushOutline" Color="#C3CFD4" />
+      <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#6F828C" />
+      <SolidColorBrush x:Key="MillworkBrushForeground" Color="#142834" />
+      <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#425661" />
+      <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#566A75" />
+      <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#0B5580" />
+      <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#094769" />
+      <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#073853" />
+      <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#D2E6F1" />
+      <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#BFDBEA" />
+      <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#AACFE2" />
+      <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#0B5580" />
+      <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#D4145A" />
+      <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#0B5580" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="SignBrush" Color="#F2BC00" />
+      <SolidColorBrush x:Key="SignInkBrush" Color="#142834" />
+      <SolidColorBrush x:Key="FlapBrush" Color="#0B161D" />
+      <SolidColorBrush x:Key="ManilaBrush" Color="#D9B36A" />
+      <SolidColorBrush x:Key="ManilaInkBrush" Color="#33240A" />
+      <SolidColorBrush x:Key="RaspberryBrush" Color="#FF7FAF" />
+      <SolidColorBrush x:Key="MillworkBrushDisabledBackground" Color="#22363F" />
+      <SolidColorBrush x:Key="MillworkBrushDisabledForeground" Color="#6B808A" />
+      <SolidColorBrush x:Key="MillworkBrushDisabledOutline" Color="#2F454F" />
+      <SolidColorBrush x:Key="MillworkBrushSkeletonBase" Color="#22363F" />
+      <SolidColorBrush x:Key="MillworkBrushSkeletonHighlight" Color="#2F454F" />
+
+      <SolidColorBrush x:Key="MillworkBrushSurface" Color="#0F1C24" />
+      <SolidColorBrush x:Key="MillworkBrushSurfaceRaised" Color="#182A34" />
+      <SolidColorBrush x:Key="MillworkBrushSurfaceSunken" Color="#0A141A" />
+      <SolidColorBrush x:Key="MillworkBrushSurfaceVariant" Color="#22363F" />
+      <SolidColorBrush x:Key="MillworkBrushOutline" Color="#2F454F" />
+      <SolidColorBrush x:Key="MillworkBrushOutlineStrong" Color="#7F949E" />
+      <SolidColorBrush x:Key="MillworkBrushForeground" Color="#EDF3F5" />
+      <SolidColorBrush x:Key="MillworkBrushForegroundMuted" Color="#B4C3CA" />
+      <SolidColorBrush x:Key="MillworkBrushForegroundSubtle" Color="#98AAB3" />
+      <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#1C76A8" />
+      <SolidColorBrush x:Key="MillworkBrushPrimaryHover" Color="#1A6D9B" />
+      <SolidColorBrush x:Key="MillworkBrushPrimaryPressed" Color="#155B82" />
+      <SolidColorBrush x:Key="MillworkBrushPrimarySubtle" Color="#17405A" />
+      <SolidColorBrush x:Key="MillworkBrushPrimarySubtleHover" Color="#1C4C6A" />
+      <SolidColorBrush x:Key="MillworkBrushPrimarySubtlePressed" Color="#215879" />
+      <SolidColorBrush x:Key="MillworkBrushPrimaryText" Color="#8FCDF0" />
+      <SolidColorBrush x:Key="MillworkBrushFocusRing" Color="#FF7FAF" />
+      <SolidColorBrush x:Key="MillworkBrushSelectionRing" Color="#8FCDF0" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Enamel signs have small, hard corners. Pill stays as it is: switches and sliders still need it. -->
+  <CornerRadius x:Key="MillworkRadiusSm">2</CornerRadius>
+  <CornerRadius x:Key="MillworkRadiusMd">3</CornerRadius>
+  <CornerRadius x:Key="MillworkRadiusLg">4</CornerRadius>
+  <CornerRadius x:Key="MillworkRadiusXl">6</CornerRadius>
+  <Thickness x:Key="MillworkCardPadding">18</Thickness>
+  <x:Double x:Key="MillworkFontSizeMd">15</x:Double>
+  <x:Double x:Key="MillworkFontSizeSm">13</x:Double>
+  <x:Double x:Key="MillworkFontSizeXs">12</x:Double>
+  <x:Double x:Key="MillworkControlHeightMd">40</x:Double>
+</ResourceDictionary>

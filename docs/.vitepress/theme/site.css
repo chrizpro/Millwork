@@ -148,3 +148,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
 }
+
+/* The showcase shows whole apps, so its pages are as wide as the window allows. */
+.demo-page .VPDoc .container { max-width: 1328px !important; }
+.demo-page .VPDoc .content { max-width: none !important; padding-inline: 0; }
+.demo-page .VPDoc .content-container { max-width: none !important; }
+.demo-page .vp-doc > div > :is(h1, h2, p, ul, div[class*='language-'], table) { max-width: 800px; }
+.demo-pair { max-width: 1000px; margin-top: 40px; }
+.demo-side { display: grid; grid-template-columns: 390px minmax(260px, 1fr) minmax(0, 330px); gap: 0 56px; align-items: start; }
+.demo-side h2 { margin-top: 28px; border-top: 0; padding-top: 0; }
+.demo-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; }
+@media (max-width: 767px) { .demo-duo { grid-template-columns: 1fr; gap: 0; } }
+@media (max-width: 1199px) { .demo-side { grid-template-columns: minmax(0, 390px) minmax(260px, 1fr); } .demo-side > .demo--still { display: none; } }
+@media (max-width: 767px) { .demo-side { display: block; } }

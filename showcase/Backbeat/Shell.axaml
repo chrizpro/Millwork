@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:b="using:Backbeat"
+             x:Class="Backbeat.Shell" x:DataType="b:Machine" Background="{DynamicResource MillworkBrushSurface}" FontSize="14.5" Focusable="True">
+  <UserControl.KeyBindings><KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" /><KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" /><KeyBinding Gesture="R" Command="{Binding SurpriseCommand}" /></UserControl.KeyBindings>
+  <Panel><DockPanel>
+    <g:TitleBar DockPanel.Dock="Top" Title="{Binding Groove.Name}" Foreground="{DynamicResource MillworkBrushForeground}"><StackPanel Orientation="Horizontal" Spacing="2" Margin="12,0">
+      <g:Icon Kind="drum" Size="19" Foreground="#C8461A" Margin="0,0,8,0" /><TextBlock Text="Backbeat" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,10,0" />
+      <mw:Button Classes="menu" Content="File"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedLeft"><mw:MenuItem Header="New pattern" Command="{Binding ClearCommand}" /><mw:MenuItem Header="Save" InputGesture="Ctrl+S" Command="{Binding SaveCommand}" /></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+      <mw:Button Classes="menu" Content="Edit"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedLeft"><mw:MenuItem Header="Undo" InputGesture="Ctrl+Z" Command="{Binding UndoCommand}" /><Separator /><mw:MenuItem Header="Clear this drum" Command="{Binding ClearTrackCommand}" /><mw:MenuItem Header="Clear everything" IsDestructive="True" Command="{Binding ClearCommand}" /></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+      <mw:Button Classes="menu" Content="Pattern"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedLeft"><mw:MenuItem Header="Surprise me" InputGesture="R" Command="{Binding SurpriseCommand}" /><mw:MenuItem Header="Move"><mw:MenuItem Header="One step later" Command="{Binding ShiftCommand}" CommandParameter="1" /><mw:MenuItem Header="One step earlier" Command="{Binding ShiftCommand}" CommandParameter="15" /></mw:MenuItem></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+      <mw:Button Classes="menu" Content="Kit"><mw:Button.Flyout><mw:MenuFlyout Placement="BottomEdgeAlignedLeft"><mw:MenuItem Header="Put the knobs back" Command="{Binding ResetKitCommand}" /></mw:MenuFlyout></mw:Button.Flyout></mw:Button>
+    </StackPanel></g:TitleBar>
+
+    <ScrollViewer Name="Desk" HorizontalScrollBarVisibility="Auto"><StackPanel Name="Panels" Margin="16,4,16,16" Spacing="12">
+      <!-- Transport -->
+      <Border Classes="plate" Padding="18,14"><Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="22">
+        <mw:Button Name="PlayButton" Classes="play" Icon="play" Content="Play" Command="{Binding PlayCommand}" />
+        <Grid Grid.Column="1" Height="110" MinWidth="470" ColumnDefinitions="430,*"><b:Display Grid.ColumnSpan="2" /><b:Scope Grid.Column="1" Margin="0,17,19,17" /></Grid>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="16" VerticalAlignment="Center">
+          <StackPanel Spacing="4"><mw:Knob Diameter="72" Minimum="60" Maximum="180" Value="{Binding Tempo, Mode=TwoWay}" AutomationProperties.Name="Tempo" /><TextBlock Classes="cap" Text="Tempo" /></StackPanel>
+          <StackPanel Spacing="4"><mw:Knob Diameter="72" Minimum="0" Maximum="100" Value="{Binding Swing, Mode=TwoWay}" AutomationProperties.Name="Swing" /><TextBlock Classes="cap" Text="Swing" /></StackPanel>
+          <StackPanel Spacing="4"><mw:Knob Diameter="72" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" AutomationProperties.Name="Volume" /><TextBlock Classes="cap" Text="Volume" /></StackPanel></StackPanel>
+        <StackPanel Grid.Column="3" Spacing="10" VerticalAlignment="Center" Width="210">
+          <mw:Dropdown ItemsSource="{Binding Grooves}" SelectedItem="{Binding Groove, Mode=TwoWay}" HorizontalAlignment="Stretch" Size="Small" AutomationProperties.Name="Groove" />
+          <DockPanel HorizontalSpacing="8"><mw:Button DockPanel.Dock="Right" Icon="dices" Size="Small" Variant="Outlined" Command="{Binding SurpriseCommand}" ToolTip.Tip="Surprise me" AutomationProperties.Name="Surprise me" /><mw:SegmentedControl Size="Small" HorizontalAlignment="Stretch" SelectedIndex="{Binding Slot, Mode=TwoWay}" AutomationProperties.Name="Pattern"><mw:SegmentedControlItem Content="A" /><mw:SegmentedControlItem Content="B" /><mw:SegmentedControlItem Content="C" /><mw:SegmentedControlItem Content="D" /></mw:SegmentedControl></DockPanel></StackPanel>
+      </Grid></Border>
+
+      <!-- The drums -->
+      <Border Classes="plate" Padding="14,10,18,14"><StackPanel Spacing="4">
+        <Grid ColumnDefinitions="112,66,*,48,48,120,54" ColumnSpacing="8"><TextBlock Grid.Column="3" Classes="cap" Text="Tune" /><TextBlock Grid.Column="4" Classes="cap" Text="Decay" /><TextBlock Grid.Column="5" Classes="cap" Text="Level" /></Grid>
+        <ItemsControl Name="Rows" ItemsSource="{Binding Tracks}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="b:Track">
+          <Grid ColumnDefinitions="112,66,*,48,48,120,54" ColumnSpacing="8" Height="47">
+            <mw:Button Classes="voice" Classes.chosen="{Binding IsChosen}" Content="{Binding Name}" Command="{Binding $parent[UserControl].((b:Machine)DataContext).ChooseCommand}" CommandParameter="{Binding}" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center"><mw:Chip Classes="ms" Content="M" IsSelectable="True" IsChecked="{Binding IsMuted, Mode=TwoWay}" ToolTip.Tip="Mute" AutomationProperties.Name="Mute" /><mw:Chip Classes="ms" Content="S" IsSelectable="True" IsChecked="{Binding IsSolo, Mode=TwoWay}" ToolTip.Tip="Solo" AutomationProperties.Name="Solo" /></StackPanel>
+            <ItemsControl Grid.Column="2" ItemsSource="{Binding Steps}" VerticalAlignment="Center"><ItemsControl.ItemsPanel><ItemsPanelTemplate><b:Quarters /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="b:Step"><mw:Chip Classes="key" Classes.red="{Binding IsRed}" Classes.orange="{Binding IsOrange}" Classes.yellow="{Binding IsYellow}" Classes.white="{Binding IsWhite}" Classes.now="{Binding IsNow}" IsSelectable="True" IsChecked="{Binding IsOn, Mode=TwoWay}" AutomationProperties.Name="{Binding Label}" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+            <mw:Knob Grid.Column="3" Minimum="0" Maximum="100" Value="{Binding Tune, Mode=TwoWay}" VerticalAlignment="Center" AutomationProperties.Name="Tune" /><mw:Knob Grid.Column="4" Minimum="0" Maximum="100" Value="{Binding Decay, Mode=TwoWay}" VerticalAlignment="Center" AutomationProperties.Name="Decay" />
+            <mw:Slider Grid.Column="5" MinWidth="100" Size="Small" Minimum="0" Maximum="100" Value="{Binding Volume, Mode=TwoWay}" VerticalAlignment="Center" AutomationProperties.Name="Level" />
+            <mw:Progress Grid.Column="6" Variant="Segmented" SegmentCount="8" StrokeThickness="16" Value="{Binding Level}" IsAnimationEnabled="False" Foreground="#4F8A3A" VerticalAlignment="Center" AutomationProperties.Name="Meter" />
+          </Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+      </StackPanel></Border>
+
+      <!-- How hard -->
+      <Border Classes="plate" Padding="14,12,18,10"><Grid ColumnDefinitions="186,*,294" ColumnSpacing="8">
+        <StackPanel Spacing="3" Margin="10,2,0,0"><TextBlock Text="{Binding Chosen.Name}" FontFamily="{StaticResource Narrow}" FontWeight="SemiBold" FontSize="24" /><TextBlock Text="How hard each step is hit" Foreground="{DynamicResource MillworkBrushForegroundMuted}" TextWrapping="Wrap" /></StackPanel>
+        <ItemsControl Grid.Column="1" ItemsSource="{Binding Chosen.Steps}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><b:Quarters /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="b:Step"><mw:Slider Orientation="Vertical" MinWidth="0" Size="Small" Height="112" Minimum="0" Maximum="100" Value="{Binding Force, Mode=TwoWay}" IsEnabled="{Binding IsOn}" HorizontalAlignment="Center" AutomationProperties.Name="{Binding Label}" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+        <TextBlock Grid.Column="2" Margin="14,2,0,0" Foreground="{DynamicResource MillworkBrushForegroundMuted}" TextWrapping="Wrap" LineHeight="21" Text="Drag across the keys to paint a beat. Press a name to hear that drum. Every sound is made on the spot by oscillators and noise, so the knobs change the sound itself." />
+      </Grid></Border>
+    </StackPanel></ScrollViewer>
+  </DockPanel>
+  <mw:ToastHost Name="Toasts" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="20" /></Panel>
+</UserControl>

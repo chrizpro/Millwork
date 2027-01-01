@@ -21,7 +21,8 @@ A field joins the form it sits inside as soon as it has rules and is in the tree
 register, and a field that is removed leaves. Fields are kept in the order they appear on the page,
 whatever order they attached in, so "the first problem" is the one nearest the top.
 
-`Form.Fields` is the current list. A control with no rules is not a field and is not counted.
+`Form.Fields` is the current list. A control with no rules is not a field and is not counted. To have one follow `Reset` and the
+unsaved changes all the same, give it an empty rule: `mw:Validation.Rule=""`.
 
 ## Submit
 

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="showcase/Mislaid/Mislaid.csproj" />
+  <Project Path="showcase/Mislaid.Desktop/Mislaid.Desktop.csproj" />
+  <Project Path="showcase/Mislaid.Browser/Mislaid.Browser.csproj" />
+  <Project Path="showcase/Mislaid.Walk/Mislaid.Walk.csproj" />
+</Solution>

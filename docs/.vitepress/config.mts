@@ -181,6 +181,7 @@ export default defineConfig({
       { text: 'Extensions', link: '/extensions/', activeMatch: '/extensions/|/validation/|/components/(' + extensionMatch + ')' },
       { text: 'Recipes', link: '/recipes/', activeMatch: '/recipes/' },
       { text: 'C# API', link: '/csharp/', activeMatch: '/csharp/' },
+      { text: 'Showcase', link: '/showcase/', activeMatch: '/showcase/' },
       { text: 'Inspector', link: '/inspector/', activeMatch: '/inspector/' },
       { text: 'Project', activeMatch: '/(blog|releases)/', items: [
         { text: 'Release notes', link: '/releases/' },
@@ -216,6 +217,7 @@ export default defineConfig({
           { text: 'Beta manual testing', link: '/releases/beta-testing' },
         ],
       },
+      { text: 'Legal', items: [{ text: 'Licenses', link: '/releases/licenses' }] },
       ],
 
       // Built from the posts themselves, newest first, so a new post needs no entry here.
@@ -318,6 +320,7 @@ export default defineConfig({
           { text: 'Theming', link: '/guide/theming' },
           { text: 'Styling', link: '/guide/styling' },
           { text: 'Platforms', link: '/guide/platforms' },
+          { text: 'Pages that fit a phone', link: '/guide/responsive-pages' },
           { text: 'Adaptive axis', link: '/guide/adaptive' },
         ],
       },
@@ -353,7 +356,7 @@ export default defineConfig({
     ],
 
     footer: {
-      message: 'Released under the MIT License. Avalonia is a registered trademark of AvaloniaUI OÜ. Millwork is an independent project.',
+      message: 'Released under the <a href="https://github.com/chrizpro/Millwork/blob/main/LICENSE">MIT License</a>. Avalonia is a registered trademark of AvaloniaUI OÜ. Millwork is an independent project.',
       copyright: 'Copyright © Christopher Williams',
     },
   },

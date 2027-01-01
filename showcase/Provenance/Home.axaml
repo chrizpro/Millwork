@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mw="urn:millwork" xmlns:g="urn:gallery" xmlns:p="using:Provenance"
+             x:Class="Provenance.Home" x:DataType="p:Shop" g:Responsive.NarrowBelow="760">
+  <UserControl.Styles>
+    <Style Selector=":is(UserControl).narrow :is(Control).wide"><Setter Property="IsVisible" Value="False" /></Style>
+    <Style Selector="StackPanel.page"><Setter Property="Margin" Value="40,28,40,64" /><Setter Property="MaxWidth" Value="1360" /><Setter Property="Spacing" Value="52" /></Style>
+    <Style Selector=":is(UserControl).narrow StackPanel.page"><Setter Property="Margin" Value="16,16,16,40" /><Setter Property="Spacing" Value="38" /></Style>
+    <Style Selector="mw|SidebarLayout.hero"><Setter Property="Height" Value="470" /></Style>
+    <Style Selector=":is(UserControl).narrow mw|SidebarLayout.hero"><Setter Property="Height" Value="540" /></Style>
+    <Style Selector="TextBlock.headline"><Setter Property="FontSize" Value="80" /><Setter Property="LineHeight" Value="72" /><Setter Property="MaxWidth" Value="470" /><Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="ClipToBounds" Value="False" /></Style>
+    <Style Selector=":is(UserControl).narrow TextBlock.headline"><Setter Property="FontSize" Value="50" /><Setter Property="LineHeight" Value="46" /></Style>
+    <Style Selector="StackPanel.pitch"><Setter Property="Margin" Value="44" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Spacing" Value="20" /></Style>
+    <Style Selector=":is(UserControl).narrow StackPanel.pitch"><Setter Property="Margin" Value="22" /><Setter Property="VerticalAlignment" Value="Bottom" /><Setter Property="Spacing" Value="12" /></Style>
+    <Style Selector="g|Photo.lamp"><Setter Property="Width" Value="430" /><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="OpacityMask"><LinearGradientBrush StartPoint="0%,0%" EndPoint="45%,0%"><GradientStop Offset="0" Color="Transparent" /><GradientStop Offset="1" Color="Black" /></LinearGradientBrush></Setter></Style>
+    <Style Selector=":is(UserControl).narrow g|Photo.lamp"><Setter Property="Width" Value="NaN" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="Height" Value="330" /><Setter Property="VerticalAlignment" Value="Top" /><Setter Property="Center" Value="0.5,0.3" /><Setter Property="OpacityMask"><LinearGradientBrush StartPoint="0%,60%" EndPoint="0%,100%"><GradientStop Offset="0" Color="Black" /><GradientStop Offset="1" Color="Transparent" /></LinearGradientBrush></Setter></Style>
+    <Style Selector="p|HangTag.hero"><Setter Property="Margin" Value="0,0,62,0" /></Style>
+    <Style Selector=":is(UserControl).narrow p|HangTag.hero"><Setter Property="Margin" Value="0,0,16,0" /><Setter Property="FontSize" Value="26" /></Style>
+    <Style Selector="p|HangTag.hero"><Style.Animations><Animation Duration="0:0:2.6" Delay="0:0:0.4" Easing="SineEaseInOut">
+      <KeyFrame Cue="0%"><Setter Property="RotateTransform.Angle" Value="0" /></KeyFrame><KeyFrame Cue="14%"><Setter Property="RotateTransform.Angle" Value="13" /></KeyFrame><KeyFrame Cue="36%"><Setter Property="RotateTransform.Angle" Value="-9" /></KeyFrame>
+      <KeyFrame Cue="58%"><Setter Property="RotateTransform.Angle" Value="6" /></KeyFrame><KeyFrame Cue="80%"><Setter Property="RotateTransform.Angle" Value="-3" /></KeyFrame><KeyFrame Cue="100%"><Setter Property="RotateTransform.Angle" Value="0" /></KeyFrame></Animation></Style.Animations></Style>
+    <Style Selector="Button.promo"><Setter Property="Theme" Value="{x:Null}" /><Setter Property="Cursor" Value="Hand" /><Setter Property="Template"><ControlTemplate><ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" /></ControlTemplate></Setter></Style>
+    <Style Selector="Button.promo g|Photo"><Setter Property="Transitions"><Transitions><DoubleTransition Property="Zoom" Duration="0:0:0.5" Easing="CubicEaseOut" /></Transitions></Setter></Style>
+    <Style Selector="Button.promo:pointerover g|Photo"><Setter Property="Zoom" Value="1.06" /></Style>
+    <Style Selector="Button.promo"><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="VerticalAlignment" Value="Stretch" /></Style>
+    <Style Selector="Button.promo:focus-visible"><Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" /></Style>
+  </UserControl.Styles>
+  <StackPanel Classes="page">
+    <mw:SidebarLayout Classes="hero" SidebarWidth="0.43*" Spacing="18" SidebarPlacement="Right" StackBelow="0">
+      <Border Background="#0D0D0F" CornerRadius="10" ClipToBounds="True">
+        <Panel>
+          <g:Photo Classes="lamp" Source="wisteria.jpg" />
+          <StackPanel Classes="pitch">
+            <TextBlock Classes="display headline" Text="Everything here has had a previous owner." Foreground="White" />
+            <TextBlock Classes="body" Foreground="#C9C7D2" MaxWidth="380" HorizontalAlignment="Left" Text="A department store for objects that outlived their first department store. This week, everything that lights up is less." />
+            <mw:Button Classes="buy" Content="Shop the lamps" HorizontalAlignment="Left" Icon="arrow-right" IconPlacement="Right" Command="{Binding OpenDepartmentCommand}" CommandParameter="{Binding Departments[0]}" />
+          </StackPanel>
+          <p:HangTag Classes="hero" Price="$4,890" Was="$6,200" FontSize="38" String="46" HorizontalAlignment="Right" VerticalAlignment="Top" />
+        </Panel>
+      </Border>
+      <mw:SidebarLayout.Sidebar>
+        <Grid RowDefinitions="*,*" RowSpacing="18" Classes="wide">
+          <Button Classes="promo" Command="{Binding OpenCommand}" CommandParameter="{Binding Cat}"><Panel><g:Photo Source="cat.jpg" CornerRadius="10" Center="0.5,0.34" />
+            <TextBlock Classes="title" FontSize="25" Margin="18,14" Text="Quiet, tidy,&#10;housetrained" /></Panel></Button>
+          <Button Classes="promo" Grid.Row="1" Command="{Binding OpenDepartmentCommand}" CommandParameter="{Binding Departments[4]}"><Panel><g:Photo Source="helmet-boat.jpg" CornerRadius="10" Center="0.5,0.45" />
+            <Border CornerRadius="10"><Border.Background><LinearGradientBrush StartPoint="0%,40%" EndPoint="0%,100%"><GradientStop Offset="0" Color="#00000000" /><GradientStop Offset="1" Color="#B8000000" /></LinearGradientBrush></Border.Background></Border>
+            <TextBlock Classes="title" FontSize="25" Margin="18,14" Foreground="White" VerticalAlignment="Bottom" Text="Workwear&#10;that means it" /></Panel></Button>
+        </Grid>
+      </mw:SidebarLayout.Sidebar>
+    </mw:SidebarLayout>
+
+    <StackPanel Spacing="18">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"><g:Icon Kind="clock" Foreground="{DynamicResource SaleTextBrush}" /><TextBlock Name="Countdown" Foreground="{DynamicResource SaleTextBrush}" FontWeight="SemiBold" FontFeatures="tnum" /></StackPanel>
+        <TextBlock Classes="title" Text="Deals of the century" />
+      </DockPanel>
+      <mw:Carousel Name="Deals" Classes="deals" ItemsSource="{Binding DealPages}" ShowIndicator="True" IsLooping="True" EnableSwipe="True">
+        <mw:Carousel.ItemTemplate><DataTemplate><ItemsControl ItemsSource="{Binding}" ItemTemplate="{StaticResource ProductTile}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><mw:ResponsiveGrid MinColumnWidth="150" MaxColumns="4" ColumnSpacing="18" RowSpacing="18" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl></DataTemplate></mw:Carousel.ItemTemplate>
+      </mw:Carousel>
+    </StackPanel>
+
+    <StackPanel Spacing="18">
+      <TextBlock Classes="title" Text="Departments" />
+      <ItemsControl ItemsSource="{Binding Departments}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><mw:ResponsiveGrid MinColumnWidth="155" MaxColumns="4" ColumnSpacing="14" RowSpacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="p:Department">
+            <Button Classes="promo" Command="{Binding $parent[UserControl].((p:Shop)DataContext).OpenDepartmentCommand}" CommandParameter="{Binding}">
+              <Border Classes="panel" ClipToBounds="True"><Grid ColumnDefinitions="2*,3*" Height="112"><g:Photo Source="{Binding Photo}" CornerRadius="8,0,0,8" />
+                <StackPanel Grid.Column="1" Margin="14,0" VerticalAlignment="Center" Spacing="3"><TextBlock Classes="title" FontSize="21" Text="{Binding Name}" /><TextBlock Classes="small" Text="{Binding Line}" TextWrapping="Wrap" MaxLines="3" /></StackPanel></Grid></Border>
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+
+    <StackPanel Spacing="18">
+      <TextBlock Classes="title" Text="What everybody else is looking at" />
+      <ItemsControl ItemsSource="{Binding Popular}" ItemTemplate="{StaticResource ProductTile}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><mw:ResponsiveGrid MinColumnWidth="150" MaxColumns="4" ColumnSpacing="18" RowSpacing="30" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+    </StackPanel>
+
+    <Border Classes="panel" Padding="26,24">
+      <mw:ResponsiveGrid MinColumnWidth="240" MaxColumns="3" ColumnSpacing="26" RowSpacing="26">
+        <DockPanel HorizontalSpacing="14"><g:Icon Kind="truck" Size="30" VerticalAlignment="Top" /><StackPanel Spacing="3"><TextBlock Classes="name" Text="Two people and a blanket" /><TextBlock Classes="small" TextWrapping="Wrap" Text="Every order over $5,000 is carried in by hand, free." /></StackPanel></DockPanel>
+        <DockPanel HorizontalSpacing="14"><g:Icon Kind="rotate-ccw" Size="30" VerticalAlignment="Top" /><StackPanel Spacing="3"><TextBlock Classes="name" Text="Return it within 200 years" /><TextBlock Classes="small" TextWrapping="Wrap" Text="In the state in which it arrived, cracks included." /></StackPanel></DockPanel>
+        <DockPanel HorizontalSpacing="14"><g:Icon Kind="landmark" Size="30" VerticalAlignment="Top" /><StackPanel Spacing="3"><TextBlock Classes="name" Text="Not really for sale" /><TextBlock Classes="small" TextWrapping="Wrap" Text="This shop is a demo. The photographs are CC0, from The Met and the Cleveland Museum of Art." /></StackPanel></DockPanel>
+      </mw:ResponsiveGrid>
+    </Border>
+  </StackPanel>
+</UserControl>

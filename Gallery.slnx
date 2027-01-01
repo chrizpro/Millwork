@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="showcase/Gallery/Gallery.csproj" />
+  <Project Path="showcase/Gallery.Desktop/Gallery.Desktop.csproj" />
+  <Project Path="showcase/Gallery.Browser/Gallery.Browser.csproj" />
+  <Project Path="showcase/Gallery.Shots/Gallery.Shots.csproj" />
+  <Project Path="showcase/Provenance/Provenance.csproj" />
+  <Project Path="showcase/Downlink/Downlink.csproj" />
+  <Project Path="showcase/Frontrunner/Frontrunner.csproj" />
+  <Project Path="showcase/Switchback/Switchback.csproj" />
+  <Project Path="showcase/Tuppence/Tuppence.csproj" />
+  <Project Path="showcase/Backbeat/Backbeat.csproj" />
+  <Project Path="showcase/Fixer/Fixer.csproj" />
+</Solution>
