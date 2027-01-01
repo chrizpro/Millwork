@@ -124,7 +124,7 @@ If the people who use your app should never see Markdown, this is the wrong cont
   </div>
   <div class="millwork-platform">
     <span class="millwork-platform__name">Mobile</span>
-    <span>The toolbar buttons grow to the 44px floor on touch, and a split editor stacks into two rows rather than two half-width columns. On a phone with the keyboard up there is room for one pane, so <code>Mode="Edit"</code> is worth setting explicitly there. See <a href="/guide/adaptive">the adaptive axis</a>.</span>
+    <span>The toolbar buttons grow to the 44px floor on touch, and a split editor stacks into two rows rather than two half-width columns. On a phone with the keyboard up there is room for one pane, so <code>Mode="Edit"</code> is worth setting explicitly there. See <a href="./../guide/adaptive">the adaptive axis</a>.</span>
   </div>
 </div>
 

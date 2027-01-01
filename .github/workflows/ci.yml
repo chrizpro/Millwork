@@ -73,3 +73,21 @@ jobs:
         with:
           name: packages
           path: artifacts/packages/*
+
+  # The sample apps use the library as a package, the way other people do. The walk uses one of them with a pointer and a keyboard.
+  samples:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Pack the library into a local feed
+        shell: pwsh
+        run: ./scripts/pack-local.ps1 -SkipVerification
+      - run: dotnet build showcase/Fairweather.Desktop
+      - run: dotnet build showcase/Gallery.Desktop
+      - run: dotnet build showcase/Mislaid.Desktop
+      - name: Walk through Mislaid
+        run: dotnet run --project showcase/Mislaid.Walk -- check
