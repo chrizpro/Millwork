@@ -11,6 +11,12 @@ export function publishWasm(project, staging, destination) {
   const published = join(staging, 'wwwroot')
   if (!existsSync(published)) throw new Error(`Expected published output at ${published}`)
 
+  // Without the wasm-tools workload of the right .NET version, the publish succeeds but leaves Skia out, and the app stops
+  // before it draws anything.
+  const native = readdirSync(join(published, '_framework')).find(name => /^dotnet\.native\..*wasm$/.test(name))
+  if (!native || !readFileSync(join(published, '_framework', native)).includes('SkSL'))
+    throw new Error('Skia is not in the published app. Run: dotnet workload install wasm-tools')
+
   rmSync(destination, { recursive: true, force: true })
   mkdirSync(destination, { recursive: true })
   cpSync(published, destination, { recursive: true })
