@@ -4,6 +4,9 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: write
+
 jobs:
   publish:
     runs-on: windows-latest
@@ -27,6 +30,9 @@ jobs:
           dotnet pack Millwork/Millwork.csproj
           -c Release -o artifacts/packages
           -p:Version=${{ steps.version.outputs.value }}
+
+      # The Inspector has a version of its own, in its project file. One that is already published is skipped below.
+      - run: dotnet pack Millwork.Inspector/Millwork.Inspector.csproj -c Release -o artifacts/packages
 
       - name: Push to NuGet
         run: >

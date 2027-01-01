@@ -16,7 +16,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # The figures are compared with pictures that were recorded on Windows.
+    runs-on: windows-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,13 +37,19 @@ jobs:
 
       - run: npm ci
 
-      # Running the tests is not optional here: it is what writes the token stylesheet the site
-      # imports and renders every figure the pages embed.
+      # These tests write the token stylesheet the site imports and every figure the pages embed. CI runs the others.
       - name: Generate tokens and figures
-        run: dotnet test Millwork.Tests/Millwork.Tests.csproj -c Release
+        run: dotnet test Millwork.Tests -c Release --filter "FullyQualifiedName~Millwork.Tests.DocsFigures|FullyQualifiedName~TokenCssExport"
+
+      - name: Generate the figures of the Inspector
+        run: dotnet test Millwork.Inspector.Tests -c Release
 
       - name: Publish the playground
         run: npm run docs:playground
+
+      # The seven apps use Millwork as a package, so this packs it first.
+      - name: Publish the showcase
+        run: npm run docs:showcase
 
       - name: Build the site
         run: npm run docs:build
@@ -52,6 +60,7 @@ jobs:
       - name: Keep Pages from running the output through Jekyll
         # Jekyll drops directories beginning with an underscore, which is where the entire .NET
         # runtime lives.
+        shell: bash
         run: touch docs/.vitepress/dist/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3

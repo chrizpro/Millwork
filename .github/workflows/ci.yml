@@ -5,36 +5,68 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  # The suite in parts that do not depend on each other. "rest" is everything the others leave out, so a new test always runs.
+  # The pictures were recorded on Windows, and other systems draw text slightly differently.
+  test:
+    name: Test (${{ matrix.part }})
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: figures
+            project: Millwork.Tests
+            filter: FullyQualifiedName~Millwork.Tests.DocsFigures
+          - part: playground
+            project: Millwork.Tests
+            filter: FullyQualifiedName~Millwork.Tests.PlaygroundAppTests|FullyQualifiedName~Snapshots
+          - part: usage
+            project: Millwork.Tests
+            filter: FullyQualifiedName~Millwork.Tests.Usage
+          - part: rest
+            project: Millwork.Tests
+            filter: FullyQualifiedName!~Millwork.Tests.DocsFigures&FullyQualifiedName!~Millwork.Tests.PlaygroundAppTests&FullyQualifiedName!~Snapshots&FullyQualifiedName!~Millwork.Tests.Usage
+          - part: inspector
+            project: Millwork.Inspector.Tests
+            filter: FullyQualifiedName~Inspector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test ${{ matrix.project }} -c Release --filter "${{ matrix.filter }}"
+      - name: Upload the pictures that differ
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures-${{ matrix.part }}
+          path: artifacts/golden-failures/*
+          if-no-files-found: ignore
+
+  # Only the two packages: the mobile heads need workloads that add several minutes to every run and prove nothing the
+  # library build does not already cover.
+  pack:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
         with:
           # Source Link needs the full history to resolve commit information.
           fetch-depth: 0
-
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-
-      # Only the library and its tests: the mobile heads need workloads that add several minutes to
-      # every run and prove nothing the library build does not already cover.
-      - run: dotnet restore Millwork/Millwork.csproj
-      - run: dotnet build Millwork/Millwork.csproj -c Release --no-restore
-      - run: dotnet test Millwork.Tests/Millwork.Tests.csproj -c Release
-
-      - name: Pack
-        run: dotnet pack Millwork/Millwork.csproj -c Release -o artifacts/packages
-
+      - run: dotnet pack Millwork -c Release -o artifacts/packages
+      - run: dotnet pack Millwork.Inspector -c Release -o artifacts/packages
       - uses: actions/upload-artifact@v4
         with:
           name: packages
           path: artifacts/packages/*
-
-      - name: Upload rendered snapshots
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: snapshots
-          path: artifacts/snapshots/*

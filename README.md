@@ -1,5 +1,8 @@
 # Millwork
 
+**[Documentation](https://chrizpro.github.io/Millwork/)** · [Components](https://chrizpro.github.io/Millwork/components/) ·
+[Demo apps](https://chrizpro.github.io/Millwork/showcase/)
+
 70+ components for [Avalonia](https://avaloniaui.net): form fields and validation, a data grid, charts, dialogs, navigation and
 mobile controls. They share one set of design tokens for light and dark, and run on desktop, mobile and in the browser.
 
@@ -57,8 +60,15 @@ The command runs when every field is right. Until then, each field shows its own
 | **Tools** | The [Inspector](docs/inspector/index.md), which opens beside your running app and shows why a control looks the way it does |
 
 Start with [Getting started](docs/guide/getting-started.md), or go to the [list of components](docs/components/index.md). Every one has
-a page with examples and its API. [Fairweather](showcase/README.md), in the picture, is an app built from the package, and its
-source is here too.
+a page with examples and its API. Fairweather, in the picture above, is an app built from the package.
+
+## What it can look like
+
+![Seven demo apps: a shop, a photo editor, a hiking app, a social network, a drum machine, a pocket money app and a search ranking tool](.github/images/showcase.webp)
+
+Millwork's controls do not all have to look the same. These seven apps are made of them, and all seven
+[run in the browser](https://chrizpro.github.io/Millwork/showcase/). Their source is in [showcase](showcase/README.md), with a note on
+how each got its look.
 
 ## A note from the author
 
@@ -94,4 +104,5 @@ what comes next, is in the [roadmap](docs/releases/roadmap.md).
 
 ## License
 
-[MIT](LICENSE). Avalonia is a registered trademark of AvaloniaUI OÜ. Millwork is an independent project.
+[MIT](LICENSE). What other people made, such as the fonts and photographs of the demo apps, is listed in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Avalonia is a registered trademark of AvaloniaUI OÜ. Millwork is an independent project.
