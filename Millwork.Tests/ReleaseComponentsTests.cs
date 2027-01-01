@@ -452,7 +452,8 @@ public class ReleaseComponentsTests
         var calendar = MakeCalendar(c => { c.ShowWeekNumbers = true; c.ShowOutsideDays = false; });
         Show(calendar, 440, 500);
 
-        Assert.Equal(6, calendar.GetVisualDescendants().OfType<TextBlock>().Count(block => block.Classes.Contains("weeknumber")));
+        // March 2026 fills five of the six rows, and an empty row has no week number.
+        Assert.Equal(5, calendar.GetVisualDescendants().OfType<TextBlock>().Count(block => block.Classes.Contains("weeknumber")));
         Assert.Equal(31, Cells(calendar).Count(cell => cell.IsHitTestVisible));
     }
 

@@ -83,7 +83,7 @@
                                           VerticalScrollBarVisibility="Auto">
                                 <ContentPresenter Name="PART_ContentHost"
                                                   Margin="{TemplateBinding Padding}"
-                                                  Content="{TemplateBinding Content}"
+                                                  TextWrapping="Wrap" Content="{TemplateBinding Content}"
                                                   ContentTemplate="{TemplateBinding ContentTemplate}"
                                                   HorizontalContentAlignment="Stretch" />
                             </ScrollViewer>

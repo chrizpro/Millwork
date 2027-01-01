@@ -81,7 +81,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `mw|FloatingActionButton`. A name with a colon is a state: add it to the type, as in `mw|FloatingActionButton:custom-loading`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|FloatingActionButton`. A name with a colon is a state: add it to the type, as in `mw|FloatingActionButton:custom-background`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -89,6 +89,7 @@ Style the control through its type, `mw|FloatingActionButton`. A name with a col
 
 | State | When |
 | --- | --- |
+| `:custom-background` | `Background` is not the one of the theme. |
 | `:custom-loading` | `LoadingContent` is set. |
 | `:danger`, `:danger-outlined`, `:filled`, `:outlined`, `:text`, `:tonal` | `Variant` has this value. |
 | `:elev-0`, `:elev-1`, `:elev-2`, `:elev-3`, `:elev-4` | `Elevation` has this value. |
@@ -157,4 +158,4 @@ Style the control through its type, `mw|FloatingActionButton`. A name with a col
 | `MillworkShadow2` | Shadow in `:elev-2`. |
 | `MillworkShadow3` | Shadow in `:elev-3`. |
 | `MillworkShadow4` | Shadow in `:elev-4`. |
-| `MillworkTouchTargetMin` | Minimum height in `:touch`; minimum width in `:touch:icon-only`. |
+| `MillworkTouchTargetMin` | Touch min height; touch min width in `:icon-only`. |

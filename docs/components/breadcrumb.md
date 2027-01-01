@@ -100,3 +100,4 @@ Use the properties above for presentation options and [theme tokens](/guide/them
 | `MillworkBrushPrimaryText` | Text of `BreadcrumbItem`. |
 | `MillworkFontSizeMd` | Text size of `BreadcrumbItem`. |
 | `MillworkRadiusSm` | Corners of `BreadcrumbItem`. |
+| `MillworkTouchTargetMin` | Touch min height of `BreadcrumbItem`. |

@@ -104,3 +104,4 @@ Style the control through its type, `mw|SplitButton`. A name with a colon is a s
 | `MillworkFontSizeMd` | Text size. |
 | `MillworkFontSizeSm` | Text size in `:small`. |
 | `MillworkRadiusMd` | Corners. |
+| `MillworkTouchTargetMin` | Touch min height. |

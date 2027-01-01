@@ -41,11 +41,14 @@ public partial class TimeField
     private Avalonia.Controls.Button? _acceptButton, _cancelButton;
     private Avalonia.Controls.StackPanel? _shortcutsPanel;
     /// <summary>The time being chosen, before it is accepted.</summary>
-    public TimeSpan? DraftValue { get => _draftValue; private set => SetAndRaise(DraftValueProperty, ref _draftValue, value); }
+    public TimeSpan? DraftValue => _draftValue;
+    private void WriteDraftValue(TimeSpan? value) => SetAndRaise(DraftValueProperty, ref _draftValue, value);
     /// <summary>Whether a draft is in progress.</summary>
-    public bool IsEditing { get => _isEditing; private set => SetAndRaise(IsEditingProperty, ref _isEditing, value); }
+    public bool IsEditing => _isEditing;
+    private void WriteIsEditing(bool value) => SetAndRaise(IsEditingProperty, ref _isEditing, value);
     /// <summary>Why the draft cannot be accepted, or <see cref="SelectionValidationReason.None"/>.</summary>
-    public SelectionValidationReason ValidationReason { get => _validationReason; private set => SetAndRaise(ValidationReasonProperty, ref _validationReason, value); }
+    public SelectionValidationReason ValidationReason => _validationReason;
+    private void WriteValidationReason(SelectionValidationReason value) => SetAndRaise(ValidationReasonProperty, ref _validationReason, value);
     /// <summary>One-press choices such as Now or Noon, listed in the picker.</summary>
     public ObservableCollection<PickerShortcut<TimeSpan>> Shortcuts { get; } = [];
     /// <summary>Raised when the draft changes.</summary>
@@ -62,14 +65,14 @@ public partial class TimeField
     {
         if (IsReadOnly || !IsEffectivelyEnabled) return false;
         if (IsEditing) return true;
-        DraftValue = SelectedTime; IsEditing = true;
+        WriteDraftValue(SelectedTime); WriteIsEditing(true);
         UpdateSessionAppearance(); return true;
     }
     /// <summary>Puts a time in the draft. Returns whether it could be accepted.</summary>
     public bool PreviewValue(TimeSpan? value, InputChangeSource source = InputChangeSource.Programmatic)
     {
         if (!BeginEdit()) return false;
-        var previous = DraftValue; DraftValue = value; _draftSource = source;
+        var previous = DraftValue; WriteDraftValue(value); _draftSource = source;
         SetValidation(value is { } candidate ? ValidateTime(candidate) : SelectionValidationReason.None);
         PreviewChanged?.Invoke(this, new(previous, value, source, _draftShortcut));
         SyncTimePicker();
@@ -83,7 +86,7 @@ public partial class TimeField
         var candidate = DraftValue;
         if (candidate is { } actual && ValidateTime(actual) != SelectionValidationReason.None) { SetValidation(ValidateTime(actual)); return false; }
         var previous = SelectedTime;
-        IsEditing = false;
+        WriteIsEditing(false);
         SetTime(candidate);
         Accepted?.Invoke(this, new(previous, SelectedTime, _draftSource, _draftShortcut));
         _draftShortcut = null;
@@ -93,7 +96,7 @@ public partial class TimeField
     public bool Cancel()
     {
         if (!IsEditing) return false;
-        IsEditing = false; DraftValue = SelectedTime; _draftShortcut = null;
+        WriteIsEditing(false); WriteDraftValue(SelectedTime); _draftShortcut = null;
         SetValidation(SelectedTime is { } candidate ? ValidateTime(candidate) : SelectionValidationReason.None);
         UpdateSessionAppearance(); UpdateEntryText(); SyncTimePicker();
         Canceled?.Invoke(this, EventArgs.Empty); return true;
@@ -105,7 +108,7 @@ public partial class TimeField
     private void RejectPick()
     {
         if (!IsEditing || RequireConfirmation || UseTextEntry || PreserveInvalidValue) return;
-        IsEditing = false; DraftValue = SelectedTime; _draftShortcut = null;
+        WriteIsEditing(false); WriteDraftValue(SelectedTime); _draftShortcut = null;
         UpdateSessionAppearance(); UpdateEntryText(); SyncTimePicker();
     }
     /// <summary>Puts a shortcut's time in the draft, and accepts it when the shortcut says so.</summary>
@@ -119,7 +122,7 @@ public partial class TimeField
     private void SetValidation(SelectionValidationReason reason)
     {
         var changed = ValidationReason != reason;
-        ValidationReason = reason;
+        WriteValidationReason(reason);
         var message = reason switch
         {
             SelectionValidationReason.None => null,
@@ -196,6 +199,8 @@ public partial class TimeField
         try { _textEntry.Text = (IsEditing ? DraftValue : SelectedTime) is { } value ? DateTime.Today.Add(value).ToString(TimeFormat ?? (Is24Hour ? "HH:mm" : "hh:mm tt"), System.Globalization.CultureInfo.CurrentCulture) : ""; }
         finally { _updatingText = false; }
     }
+    private void ShowEntryExample() =>
+        _textEntry!.Watermark = string.Format(System.Globalization.CultureInfo.CurrentCulture, MillworkPreferences.GetStrings(this).TypeExample, new DateTime(2026, 12, 31, 14, 30, 0).ToString(TimeFormat ?? (Is24Hour ? "HH:mm" : "hh:mm tt"), System.Globalization.CultureInfo.CurrentCulture));
     private void UpdateSessionAppearance()
     {
         var strings = MillworkPreferences.GetStrings(this);
@@ -204,7 +209,7 @@ public partial class TimeField
         PseudoClasses.Set(":text-entry", UseTextEntry);
         PseudoClasses.Set(":confirmation", RequireConfirmation || UseTextEntry);
         PseudoClasses.Set(":editing", IsEditing);
-        if (_textEntry is not null) _textEntry.IsReadOnly = IsReadOnly;
+        if (_textEntry is not null) { _textEntry.IsReadOnly = IsReadOnly; ShowEntryExample(); }
         if (_acceptButton is not null) _acceptButton.IsEnabled = IsEditing && ValidationReason == SelectionValidationReason.None && !IsReadOnly;
     }
     /// <summary>Identifies the TimeFormat property.</summary>
@@ -237,6 +242,7 @@ public partial class TimeField
             if (IsReadOnly) Cancel();
             UpdateSessionAppearance(); RebuildShortcuts();
         }
+        if (_textEntry is not null && (change.Property == TimeFormatProperty || change.Property == Is24HourProperty)) ShowEntryExample();
         if (!IsEditing && (change.Property == SelectedTimeProperty || change.Property == TimeFormatProperty || change.Property == Is24HourProperty)) UpdateEntryText();
     }
 }

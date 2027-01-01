@@ -21,8 +21,16 @@ public partial class TimeField
     public TimeSpan? MaxTime { get => GetValue(MaxTimeProperty); set => SetValue(MaxTimeProperty, value); }
     /// <summary>Returns true for an unavailable time, such as a booked appointment.</summary>
     public Func<TimeSpan, bool>? IsTimeUnavailable { get => GetValue(IsTimeUnavailableProperty); set => SetValue(IsTimeUnavailableProperty, value); }
-    /// <summary>Individual excluded times. Changes recheck the selected value.</summary>
-    public ObservableCollection<TimeSpan> ExcludedTimes { get; } = [];
+    /// <summary>Defines the <see cref="ExcludedTimes"/> property.</summary>
+    public static readonly DirectProperty<TimeField, IList<TimeSpan>> ExcludedTimesProperty =
+        AvaloniaProperty.RegisterDirect<TimeField, IList<TimeSpan>>(nameof(ExcludedTimes), owner => owner.ExcludedTimes, (owner, value) => owner.ExcludedTimes = value);
+    private readonly OwnedList<TimeSpan> _excludedTimes;
+    /// <summary>Individual excluded times. Changes recheck the selected value. Edit this list, or bind one of your own.</summary>
+    public IList<TimeSpan> ExcludedTimes
+    {
+        get => _excludedTimes.Items;
+        set { var old = _excludedTimes.Items; if (_excludedTimes.Use(value)) RaisePropertyChanged(ExcludedTimesProperty, old, _excludedTimes.Items); }
+    }
     /// <summary>Offers a button to clear the selected time.</summary>
     public bool IsClearable { get => GetValue(IsClearableProperty); set => SetValue(IsClearableProperty, value); }
 
@@ -34,7 +42,7 @@ public partial class TimeField
     /// <summary>Creates a time field with independent exclusions.</summary>
     public TimeField()
     {
-        ExcludedTimes.CollectionChanged += (_, _) => RefreshConstraints();
+        _excludedTimes = new OwnedList<TimeSpan>(RefreshConstraints).Start();
         Shortcuts.CollectionChanged += (_, _) => RebuildShortcuts();
     }
 
@@ -84,6 +92,7 @@ public partial class TimeField
             var candidate = IsEditing ? DraftValue : SelectedTime;
             if (candidate is { } value && (value < TimeSpan.Zero || value >= TimeSpan.FromDays(1))) candidate = null;
             if (_picker is not null && _picker.SelectedTime != candidate) _picker.SelectedTime = candidate;
+            if (_digitalList is not null && UseDigitalList) _digitalList.SelectedItem = _digitalList.Items.OfType<TimeChoice>().FirstOrDefault(choice => choice.Value == candidate);
         }
         finally { _syncingPicker = false; }
     }

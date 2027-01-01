@@ -59,6 +59,7 @@ three.
 - Select the most likely option to begin with. If there is no good default, leave them all empty and make the choice required
   with a [rule](/validation/).
 - Put the question above the group, and make each label an answer to it.
+- The arrow keys choose the next or the previous option of the group, and go round at the ends.
 
 ## API
 
@@ -150,4 +151,4 @@ Style the control through its type, `mw|RadioButton`. A name with a colon is a s
 | `MillworkFontSizeLg` | Text size in `:large`. |
 | `MillworkFontSizeMd` | Text size. |
 | `MillworkFontSizeSm` | Text size in `:small`. |
-| `MillworkTouchTargetMin` | Minimum height in `:touch`. |
+| `MillworkTouchTargetMin` | Touch min height. |

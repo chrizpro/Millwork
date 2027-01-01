@@ -15,10 +15,12 @@ public sealed record SliderMark
 
 | Name | Description |
 | --- | --- |
+| `SliderMark()` | Creates a mark at zero, for XAML, where the properties are set next. |
 | `SliderMark(double, string?)` | A named stop on a `Slider`. |
 
 ::: details Declarations
 ```csharp
+public SliderMark();
 public SliderMark(double Value, string? Label = null);
 ```
 :::

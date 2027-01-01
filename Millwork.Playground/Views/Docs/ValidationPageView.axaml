@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mw="urn:millwork"
+             xmlns:mw="urn:millwork" xmlns:docs="using:Millwork.Playground.Docs"
              xmlns:vm="clr-namespace:Millwork.Playground.ViewModels.Docs"
              x:Class="Millwork.Playground.Views.Docs.ValidationPageView"
              x:DataType="vm:ValidationPageViewModel">
@@ -19,10 +19,10 @@
   </UserControl.Styles>
 
   <StackPanel Margin="24" Spacing="16">
-    <TextBlock Text="{Binding Heading}" FontSize="28" FontWeight="SemiBold"/>
+    <TextBlock Text="{Binding Heading}" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
     <WrapPanel>
 
-      <Border Classes="surface" Width="440" IsVisible="{Binding ShowForm}">
+      <Border Classes="surface" docs:Fit.Width="440" IsVisible="{Binding ShowForm}">
         <mw:Form Name="SignUp" Command="{Binding CreateAccountCommand}" mw:Validation.Mode="{Binding Mode}">
           <StackPanel Spacing="14">
             <mw:ValidationSummary/>
@@ -36,16 +36,16 @@
               <mw:CheckBox Name="Terms" Content="I agree to the terms" mw:Validation.Name="The terms" mw:Validation.Rule="required"/>
               <mw:ValidationMessage For="{Binding #Terms}"/>
             </StackPanel>
-            <StackPanel Orientation="Horizontal" Spacing="8">
+            <WrapPanel ItemSpacing="8" LineSpacing="8">
               <mw:Button Content="Create account" Command="{Binding #SignUp.SubmitCommand}" IsLoading="{Binding #SignUp.IsSubmitting}"/>
               <mw:Button Content="Reset" Variant="Text" Command="{Binding #SignUp.ResetCommand}"/>
-            </StackPanel>
+            </WrapPanel>
             <TextBlock Classes="muted" Text="{Binding Status}"/>
           </StackPanel>
         </mw:Form>
       </Border>
 
-      <Border Classes="surface" Width="300" IsVisible="{Binding ShowModes}">
+      <Border Classes="surface" docs:Fit.Width="300" IsVisible="{Binding ShowModes}">
         <StackPanel Spacing="12">
           <TextBlock Text="When fields check themselves" FontWeight="SemiBold"/>
           <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding Mode}" HorizontalAlignment="Stretch"/>

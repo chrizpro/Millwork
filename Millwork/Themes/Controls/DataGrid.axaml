@@ -4,6 +4,7 @@
                     xmlns:prim="clr-namespace:Millwork.Primitives">
 
     <ControlTheme x:Key="{x:Type mw:DataGrid}" TargetType="mw:DataGrid">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
@@ -43,7 +44,6 @@
                                           HorizontalAlignment="Center"
                                           VerticalAlignment="Center"
                                           Margin="24,64,24,24"
-                                          IsHitTestVisible="False"
                                           IsVisible="False" />
 
                         <Border Name="PART_Busy"
@@ -105,6 +105,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:DataGridRow}" TargetType="mw:DataGridRow">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
@@ -156,6 +157,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:DataGridCell}" TargetType="mw:DataGridCell">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Padding" Value="12,6" />
@@ -181,11 +183,14 @@
         <Style Selector="^:divided">
             <Setter Property="BorderThickness" Value="0,0,1,0" />
         </Style>
+        <Style Selector="^:row-control"><Setter Property="Padding" Value="12,0" /></Style>
+        <Style Selector="^:row-expander"><Setter Property="Padding" Value="0" /></Style>
         <Style Selector="^:cell-selected"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" /></Style>
         <Style Selector="^:active-cell /template/ Border#PART_Root"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /><Setter Property="BorderThickness" Value="1" /></Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:DataGridColumnHeader}" TargetType="mw:DataGridColumnHeader">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" />
@@ -231,7 +236,7 @@
                                     <Border Background="Transparent">
                                         <Border Width="1"
                                                 Margin="0,10"
-                                                HorizontalAlignment="Right"
+                                                HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
                                                 Background="{DynamicResource MillworkBrushOutlineStrong}" />
                                     </Border>
                                 </ControlTemplate>
@@ -259,6 +264,9 @@
         </Style>
         <Style Selector="^:resizable /template/ Thumb#PART_Resize">
             <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:grip-left /template/ Thumb#PART_Resize">
+            <Setter Property="HorizontalAlignment" Value="Left" />
         </Style>
         <Style Selector="^:divided:not(:resizable)">
             <Setter Property="BorderThickness" Value="0,0,1,0" />

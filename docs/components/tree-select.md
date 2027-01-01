@@ -55,6 +55,8 @@ the department in `SelectedKeys` and the team in `ExcludedKeys`, so save both.
 <mw:TreeSelect Model="{Binding Departments}" SelectionMode="Subtree" SelectionChanged="OnDepartmentsChanged" />
 ```
 
+A node that cannot be chosen, such as a department in `Leaf` mode, opens and closes when its name is pressed.
+
 ### Loading children on demand
 
 Set `HasUnloadedChildren` so the node shows an arrow, and `LoadChildrenAsync` to fetch its children the first time it

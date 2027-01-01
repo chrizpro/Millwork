@@ -69,10 +69,12 @@ public partial class MobileAppPageViewModel : ViewModelBase
     [ObservableProperty] private bool _filterStarred;
     [ObservableProperty] private bool _isLoadingMore;
     [ObservableProperty] private ChipVariant _chipVariant;
+    [ObservableProperty] private ChipShape _chipShape;
     [ObservableProperty] private ControlSize _chipSize = ControlSize.Medium;
     [ObservableProperty] private bool _chipClickable = true;
     [ObservableProperty, NotifyPropertyChangedFor(nameof(ChipRemoveIcon))] private bool _chipCustomRemoveIcon;
     public ChipVariant[] ChipVariants { get; } = Enum.GetValues<ChipVariant>();
+    public ChipShape[] ChipShapes { get; } = Enum.GetValues<ChipShape>();
     public ControlSize[] ChipSizes { get; } = Enum.GetValues<ControlSize>();
     public string ChipRemoveIcon => ChipCustomRemoveIcon ? "−" : "×";
     [ObservableProperty] private bool _datesReadOnly;

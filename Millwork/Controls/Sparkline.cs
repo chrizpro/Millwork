@@ -150,6 +150,8 @@ public class Sparkline : Avalonia.Controls.Primitives.TemplatedControl
         var stroke = Stroke ?? Brushes.RoyalBlue;
         var min = values.Min();
         var max = values.Max();
+        // The length of a bar is its value, so bars start at zero.
+        if (Kind == SparklineKind.Bar) { min = Math.Min(0, min); max = Math.Max(0, max); }
         if (Math.Abs(max - min) < 1e-9) { min -= 1; max += 1; }
         var inset = StrokeThickness + 2;
         var width = Math.Max(1, plot.Width - 2 * inset);
@@ -162,8 +164,8 @@ public class Sparkline : Avalonia.Controls.Primitives.TemplatedControl
             for (var i = 0; i < values.Length; i++)
             {
                 var x = inset + slot * i + slot * 0.15;
-                context.FillRectangle(stroke, new Rect(x, Y(values[i]), Math.Max(1, slot * 0.7),
-                    inset + height - Y(values[i])));
+                var top = Y(Math.Max(0, values[i]));
+                context.FillRectangle(stroke, new Rect(x, top, Math.Max(1, slot * 0.7), Y(Math.Min(0, values[i])) - top));
             }
             return;
         }

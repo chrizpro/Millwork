@@ -52,6 +52,7 @@ public class TagsInput : Autocomplete
 | `PlaceholderProperty` | `StyledProperty<string?>` | Identifies the `Placeholder` property. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `QueryTextProperty` | `StyledProperty<string?>` | Identifies the `QueryText` property. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `SelectedItemProperty` | `StyledProperty<object?>` | Identifies the `SelectedItem` property. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
+| `SelectedItemsProperty` | `DirectProperty<Autocomplete, IList<object>>` | Identifies the `SelectedItems` property. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `SelectOnFocusProperty` | `StyledProperty<bool>` | Identifies the `SelectOnFocus` property. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `SelectOnTabProperty` | `StyledProperty<bool>` | Identifies the `SelectOnTab` property. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `TokenLimitProperty` | `StyledProperty<int>` | Identifies the `TokenLimit` property. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
@@ -90,7 +91,7 @@ public class TagsInput : Autocomplete
 | `Placeholder` | `string?` | The prompt shown while the field is empty. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `QueryText` | `string?` | What is typed in the field. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `SelectedItem` | `object?` | The chosen value, when one is allowed. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
-| `SelectedItems` | `ObservableCollection<object>` | The chosen values, when `IsMultiple` is on. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
+| `SelectedItems` | `IList<object>` | The chosen values, when `IsMultiple` is on. Edit this list, or bind one of your own. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `SelectOnFocus` | `bool` | Selects all query text on focus. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `SelectOnTab` | `bool` | Whether Tab chooses the highlighted result, as Enter does. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |
 | `TokenLimit` | `int` | How many tokens are shown before the rest collapse into a count. Zero shows them all. <span class="millwork-from">(Inherited from [Autocomplete](/csharp/autocomplete))</span> |

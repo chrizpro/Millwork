@@ -15,16 +15,20 @@ public partial class TextField
     private string _unmaskedText = "";
     private bool _applyingMask;
 
+    // Where the text box may still want to put the caret, counted in the text before it was shaped, and where that is now.
+    private Func<int, int>? _caretInShaped;
+
     /// <summary>
     /// A pattern the text is shaped to as it is typed or pasted, such as <c>(000) 000-0000</c> for a phone number or
     /// <c>0000 0000 0000 0000</c> for a card number. <c>0</c> takes a digit, <c>A</c> a letter and <c>*</c> a letter or digit.
     /// Every other character is shown as it is. <see cref="UnmaskedText"/> is what was typed, without them.
     /// </summary>
-    /// <remarks>The caret follows the end of the text, so the mask suits entry that runs forward. Unset, nothing is changed.</remarks>
+    /// <remarks>The caret stays behind the character that was typed, also in the middle of the text. Unset, nothing is changed.</remarks>
     public string? Mask { get => GetValue(MaskProperty); set => SetValue(MaskProperty, value); }
 
     /// <summary>The characters typed into a masked field, without the mask's own punctuation: <c>5551234567</c> for <c>(555) 123-4567</c>.</summary>
-    public string UnmaskedText { get => _unmaskedText; private set => SetAndRaise(UnmaskedTextProperty, ref _unmaskedText, value); }
+    public string UnmaskedText => _unmaskedText;
+    private void WriteUnmaskedText(string value) => SetAndRaise(UnmaskedTextProperty, ref _unmaskedText, value);
 
     private static bool IsSlot(char pattern) => pattern is '0' or 'A' or '*';
 
@@ -37,10 +41,18 @@ public partial class TextField
 
     private void UpdateMaskProperty(AvaloniaPropertyChangedEventArgs change)
     {
+        if (change.Property == CaretIndexProperty && _caretInShaped is { } place)
+        {
+            // The text box places the caret after it has changed the text, and does not know that the text was shaped.
+            _caretInShaped = null;
+            SetCurrentValue(CaretIndexProperty, place(CaretIndex));
+            return;
+        }
+
         if (_applyingMask || (change.Property != TextProperty && change.Property != MaskProperty)) return;
         if (string.IsNullOrEmpty(Mask))
         {
-            UnmaskedText = Text ?? "";
+            WriteUnmaskedText(Text ?? "");
             return;
         }
 
@@ -48,6 +60,7 @@ public partial class TextField
 
         var mask = Mask;
         var raw = new System.Text.StringBuilder();
+        var taken = new List<int>();
         var text = Text ?? "";
         var at = 0;
 
@@ -59,7 +72,11 @@ public partial class TextField
             if (IsSlot(pattern))
             {
                 while (at < text.Length && !Accepts(pattern, text[at])) at++;
-                if (at < text.Length) raw.Append(text[at++]);
+                if (at < text.Length)
+                {
+                    taken.Add(at);
+                    raw.Append(text[at++]);
+                }
             }
             else if (text[at] == pattern)
             {
@@ -68,7 +85,7 @@ public partial class TextField
         }
 
         var shaped = Shape(mask, raw.ToString());
-        UnmaskedText = raw.ToString();
+        WriteUnmaskedText(raw.ToString());
         if (shaped == text) return;
 
         _applyingMask = true;
@@ -81,6 +98,13 @@ public partial class TextField
         {
             _applyingMask = false;
         }
+
+        _caretInShaped = caret =>
+        {
+            var before = taken.Count(index => index < caret);
+            return before == taken.Count ? shaped.Length : Shape(mask, raw.ToString(0, before)).Length;
+        };
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => _caretInShaped = null, Avalonia.Threading.DispatcherPriority.Send);
     }
 
     // Literals are only written when more input follows them, so a trailing one never blocks a backspace.

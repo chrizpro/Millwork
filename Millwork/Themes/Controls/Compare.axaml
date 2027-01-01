@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns:prim="clr-namespace:Millwork.Primitives" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
   <ControlTheme x:Key="{x:Type mw:Compare}" TargetType="mw:Compare">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="MinHeight" Value="120" />
     <Setter Property="MinWidth" Value="160" />
     <Setter Property="Cursor" Value="SizeWestEast" />

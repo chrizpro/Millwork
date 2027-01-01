@@ -66,7 +66,8 @@ public partial class Slider
     public Func<SliderRange, bool>? CanChangeRange { get => GetValue(CanChangeRangeProperty); set => SetValue(CanChangeRangeProperty, value); }
 
     /// <summary>The two ends as one pair, whichever way they were set.</summary>
-    public SliderRange Range { get => _range; private set => SetAndRaise(RangeProperty, ref _range, value); }
+    public SliderRange Range => _range;
+    private void WriteRange(SliderRange value) => SetAndRaise(RangeProperty, ref _range, value);
 
     /// <summary>Raised continuously while a thumb is dragged or a key is held, with the range so far.</summary>
     public event EventHandler<RangeSelectionEventArgs>? RangePreviewChanged;
@@ -127,7 +128,7 @@ public partial class Slider
 
         if (change.Property == ValueProperty || change.Property == UpperValueProperty)
         {
-            Range = new SliderRange(Value, Math.Max(Value, UpperValue));
+            WriteRange(new SliderRange(Value, Math.Max(Value, UpperValue)));
         }
     }
 
@@ -145,7 +146,7 @@ public partial class Slider
             _rangeTrack.Minimum = Minimum;
             _rangeTrack.Maximum = Maximum;
             _rangeTrack.MinimumDistance = MinimumDistance;
-            _rangeTrack.Step = SmallChange > 0 ? SmallChange : 1;
+            _rangeTrack.Step = Step > 0 ? Step : 1;
             _rangeTrack.Scale = Mapping;
             _rangeTrack.SnapToMarksOnly = SnapToMarksOnly;
             _rangeTrack.AllowThumbSwap = AllowThumbSwap;

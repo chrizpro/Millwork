@@ -15,11 +15,11 @@ public sealed record MillworkStrings
 
 | Name | Description |
 | --- | --- |
-| `MillworkStrings(string, string, string, string, string, string, string, string, string, string)` | Localized default action labels. Set MillworkPreferences.Strings on the application root. |
+| `MillworkStrings(string, string, string, string, string, string, string, string, string, string, string)` | Localized default action labels. Set MillworkPreferences.Strings on the application root. |
 
 ::: details Declarations
 ```csharp
-public MillworkStrings(string Apply = "Apply", string Cancel = "Cancel", string Retry = "Retry", string Loading = "Loading…", string NoResults = "No results", string Remove = "Remove", string ExpandPath = "Show full path", string Optional = "Optional", string Skipped = "Skipped", string Completed = "Completed");
+public MillworkStrings(string Apply = "Apply", string Cancel = "Cancel", string Retry = "Retry", string Loading = "Loading…", string NoResults = "No results", string Remove = "Remove", string ExpandPath = "Show full path", string Optional = "Optional", string Skipped = "Skipped", string Completed = "Completed", string TypeExample = "Type it, such as {0}");
 ```
 :::
 
@@ -37,6 +37,7 @@ public MillworkStrings(string Apply = "Apply", string Cancel = "Cancel", string 
 | `Remove` | `string` | What a screen reader calls the button that removes a chosen value. |
 | `Retry` | `string` | The button that tries a failed load again. |
 | `Skipped` | `string` | The note under a step that was skipped. |
+| `TypeExample` | `string` | The hint in a date or time field that can be typed in. {0} is replaced by an example in the right format. |
 
 ## See also
 

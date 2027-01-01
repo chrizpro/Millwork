@@ -39,9 +39,11 @@ public sealed class HierarchyNode : AvaloniaObject
     /// <summary>Loads the children when the node is first expanded.</summary>
     public Func<HierarchyNode, CancellationToken, Task<IReadOnlyList<HierarchyNode>>>? LoadChildrenAsync { get; set; }
     /// <summary>Whether the children are being loaded.</summary>
-    public bool IsLoading { get; internal set; }
+    public bool IsLoading => Loading;
+    internal bool Loading;
     /// <summary>Why loading the children failed, or null.</summary>
-    public string? LoadError { get; internal set; }
+    public string? LoadError => Problem;
+    internal string? Problem;
     /// <summary>Whether the node has children, loaded or not.</summary>
     public bool CanExpand => Children.Count > 0 || HasUnloadedChildren;
     /// <summary>Creates a <see cref="HierarchyNode"/>.</summary>
@@ -170,7 +172,7 @@ public sealed class HierarchyModel : IDisposable
     public async Task<bool> LoadChildrenAsync(HierarchyNode node)
     {
         if (_disposed || node.LoadChildrenAsync is not { } loader || !_parents.ContainsKey(node) || node.IsLoading) return false;
-        var cancellation = new CancellationTokenSource(); _loads[node] = cancellation; node.IsLoading = true; node.LoadError = null; Changed?.Invoke(this, EventArgs.Empty);
+        var cancellation = new CancellationTokenSource(); _loads[node] = cancellation; node.Loading = true; node.Problem = null; Changed?.Invoke(this, EventArgs.Empty);
         try
         {
             var children = await loader(node, cancellation.Token);
@@ -184,8 +186,8 @@ public sealed class HierarchyModel : IDisposable
             Refresh(); return true;
         }
         catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { return false; }
-        catch (Exception error) { if (!cancellation.IsCancellationRequested) node.LoadError = error.Message; return false; }
-        finally { node.IsLoading = false; if (_loads.GetValueOrDefault(node) == cancellation) _loads.Remove(node); cancellation.Dispose(); Changed?.Invoke(this, EventArgs.Empty); }
+        catch (Exception error) { if (!cancellation.IsCancellationRequested) node.Problem = error.Message; return false; }
+        finally { node.Loading = false; if (_loads.GetValueOrDefault(node) == cancellation) _loads.Remove(node); cancellation.Dispose(); Changed?.Invoke(this, EventArgs.Empty); }
     }
     private IEnumerable<HierarchyNode> Descendants(HierarchyNode node) => node.Children.SelectMany(child => new[] { child }.Concat(Descendants(child)));
     /// <summary>Whether a node is selected, itself or through a selected node above it.</summary>

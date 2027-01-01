@@ -53,6 +53,7 @@ A step is a tab with another header, so items, selection and the content come fr
 | `FurthestIndexProperty` | `DirectProperty<Steps, int>` | Identifies the `FurthestIndex` property. |
 | `IsLinearProperty` | `StyledProperty<bool>` | Identifies the `IsLinear` property. |
 | `IsVerticalProperty` | `StyledProperty<bool>` | Identifies the `IsVertical` property. |
+| `MinStepWidthProperty` | `StyledProperty<double>` | Identifies the `MinStepWidth` property. |
 
 ## Properties
 
@@ -65,6 +66,7 @@ A step is a tab with another header, so items, selection and the content come fr
 | `FurthestIndex` | `int` | The furthest step reached so far. Steps before it show as complete. Read-only. |
 | `IsLinear` | `bool` | Whether steps are taken in order. A step ahead of the furthest one reached cannot be selected by pressing its marker; `Next()` is the way forward. Steps already reached can be revisited. The default is `true`. |
 | `IsVertical` | `bool` | Lists the steps down the side in place of across the top. |
+| `MinStepWidth` | `double` | The least room for one step across the top. When there is less, as on a phone, the steps go under each other. Set it to 0 to keep them across. The default is `110`. |
 | `NextCommand` | `ICommand` | Moves to the next step. Bind a Continue button to it. |
 
 ## Methods

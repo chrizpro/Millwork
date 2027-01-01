@@ -251,7 +251,27 @@ public class FieldAndChartOptionTests
         Assert.Equal(3d, rating.Value);
         rating.Value = 3.5;
         rating.AllowHalf = false;
+        Assert.Equal(3.5, rating.Value);
+        window.KeyPressQwerty(PhysicalKey.ArrowRight, RawInputModifiers.None);
         Assert.Equal(4d, rating.Value);
+        rating.Value = 3.5;
+        window.KeyPressQwerty(PhysicalKey.ArrowLeft, RawInputModifiers.None);
+        Assert.Equal(3d, rating.Value);
+        window.Close();
+    }
+
+    private sealed class Score { public double Average { get; set; } = 4.7; }
+
+    [AvaloniaFact]
+    public void An_average_is_shown_as_it_is_and_not_written_back_rounded()
+    {
+        var score = new Score();
+        var rating = new Rating { IsReadOnly = true, DataContext = score };
+        rating.Bind(Rating.ValueProperty, new Avalonia.Data.Binding(nameof(Score.Average)) { Mode = Avalonia.Data.BindingMode.TwoWay });
+        using var window = Show(rating);
+        Assert.Equal(4.7, rating.Value);
+        Assert.Equal(4.7, score.Average);
+        Assert.Equal("4.7 of 5", rating.ValueText);
         window.Close();
     }
 

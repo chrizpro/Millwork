@@ -9,6 +9,7 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Media.Transformation;
+using Avalonia.VisualTree;
 using Avalonia.Metadata;
 
 namespace Millwork.Controls;
@@ -114,25 +115,19 @@ public class NavigationStack : TemplatedControl
     }
 
     /// <summary>The page on top of the stack.</summary>
-    public object? CurrentPage
-    {
-        get => _currentPage;
-        private set => SetAndRaise(CurrentPageProperty, ref _currentPage, value);
-    }
+    public object? CurrentPage => _currentPage;
+
+    private void WriteCurrentPage(object? value) => SetAndRaise(CurrentPageProperty, ref _currentPage, value);
 
     /// <summary>How many pages are stacked, the root included.</summary>
-    public int Depth
-    {
-        get => _depth;
-        private set => SetAndRaise(DepthProperty, ref _depth, value);
-    }
+    public int Depth => _depth;
+
+    private void WriteDepth(int value) => SetAndRaise(DepthProperty, ref _depth, value);
 
     /// <summary>Whether there is a page under the current one.</summary>
-    public bool CanGoBack
-    {
-        get => _canGoBack;
-        private set => SetAndRaise(CanGoBackProperty, ref _canGoBack, value);
-    }
+    public bool CanGoBack => _canGoBack;
+
+    private void WriteCanGoBack(bool value) => SetAndRaise(CanGoBackProperty, ref _canGoBack, value);
 
     /// <summary>Decides whether a page can be pushed, popped or replaced. Return false to stay on the current page.</summary>
     public Func<NavigationStackEventArgs, bool>? NavigationGuard
@@ -313,9 +308,9 @@ public class NavigationStack : TemplatedControl
             _host.IsTransitionReversed = reversed;
         }
 
-        Depth = _pages.Count;
-        CanGoBack = _pages.Count > 1;
-        CurrentPage = _pages.Count > 0 ? _pages[^1] : null;
+        WriteDepth(_pages.Count);
+        WriteCanGoBack(_pages.Count > 1);
+        WriteCurrentPage(_pages.Count > 0 ? _pages[^1] : null);
         PseudoClasses.Set(":can-go-back", CanGoBack);
         _backCommand.RaiseCanExecuteChanged();
     }
@@ -565,7 +560,7 @@ public partial class Tabs : TabControl
     public Tabs()
     {
         AddHandler(Avalonia.Input.InputElement.KeyDownEvent, OnHeaderKeyDown, RoutingStrategies.Tunnel);
-        _ = new SwipeWatcher(this, direction => SelectIndex(SelectedIndex + direction));
+        _ = new SwipeWatcher(this, () => EnableSwipe, direction => SelectIndex(SelectedIndex + direction));
         SelectionPolicy.Install(this, () => CanSelectIndex);
         SelectionChanged += (_, _) =>
         {
@@ -582,6 +577,20 @@ public partial class Tabs : TabControl
     {
         get => GetValue(CanSelectIndexProperty);
         set => SetValue(CanSelectIndexProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="EnableSwipe"/> property.</summary>
+    public static readonly StyledProperty<bool> EnableSwipeProperty =
+        AvaloniaProperty.Register<Tabs, bool>(nameof(EnableSwipe), true);
+
+    /// <summary>
+    /// Whether dragging the content sideways, with a finger or the mouse, goes to the next tab. A drag that starts on
+    /// something with a use for it, such as a slider, a text field or a chart, never does.
+    /// </summary>
+    public bool EnableSwipe
+    {
+        get => GetValue(EnableSwipeProperty);
+        set => SetValue(EnableSwipeProperty, value);
     }
 
     /// <summary>Raised after the selected tab changes.</summary>
@@ -678,7 +687,7 @@ public partial class Carousel : Avalonia.Controls.Carousel
     /// <summary>Creates a <see cref="Carousel"/>.</summary>
     public Carousel()
     {
-        _ = new SwipeWatcher(this, direction =>
+        _ = new SwipeWatcher(this, () => EnableSwipe, direction =>
         {
             if (direction > 0) MoveNext(); else MovePrevious();
         });
@@ -710,6 +719,20 @@ public partial class Carousel : Avalonia.Controls.Carousel
     {
         get => GetValue(CanSelectIndexProperty);
         set => SetValue(CanSelectIndexProperty, value);
+    }
+
+    /// <summary>Defines the <see cref="EnableSwipe"/> property.</summary>
+    public static readonly StyledProperty<bool> EnableSwipeProperty =
+        AvaloniaProperty.Register<Carousel, bool>(nameof(EnableSwipe), true);
+
+    /// <summary>
+    /// Whether dragging a page sideways, with a finger or the mouse, goes to the next one. A drag that starts on
+    /// something with a use for it, such as a slider, a text field or a chart, never does.
+    /// </summary>
+    public bool EnableSwipe
+    {
+        get => GetValue(EnableSwipeProperty);
+        set => SetValue(EnableSwipeProperty, value);
     }
 
     /// <summary>Raised after the current page changes.</summary>
@@ -777,6 +800,7 @@ public partial class PageIndicator : Control
     static PageIndicator()
     {
         AffectsRender<PageIndicator>(ModeProperty, CountProperty, SelectedIndexProperty, DotSizeProperty, SpacingProperty);
+        Adaptive.MillworkAdaptive.TouchMinHeightProperty.OverrideDefaultValue<PageIndicator>(44);
         AffectsMeasure<PageIndicator>(ModeProperty, SelectedIndexProperty, CountProperty, DotSizeProperty, SpacingProperty);
     }
 
@@ -889,13 +913,15 @@ internal sealed class SwipeWatcher
     private const double CommitThreshold = 56;
 
     private readonly Control _owner;
+    private readonly Func<bool> _enabled;
     private readonly Action<int> _swiped;
     private Point? _origin;
     private bool _swiping;
 
-    public SwipeWatcher(Control owner, Action<int> swiped)
+    public SwipeWatcher(Control owner, Func<bool> enabled, Action<int> swiped)
     {
         _owner = owner;
+        _enabled = enabled;
         _swiped = swiped;
         owner.AddHandler(InputElement.PointerPressedEvent, OnPressed, RoutingStrategies.Bubble, handledEventsToo: true);
         owner.AddHandler(InputElement.PointerMovedEvent, OnMoved, RoutingStrategies.Bubble, handledEventsToo: true);
@@ -914,8 +940,20 @@ internal sealed class SwipeWatcher
 
     private void OnPressed(object? sender, PointerPressedEventArgs e)
     {
-        _origin = e.GetPosition(_owner);
+        _origin = _enabled() && !IsForSomethingElse(e) ? e.GetPosition(_owner) : null;
         _swiping = false;
+    }
+
+    // These follow the pointer without saying so in the event. Everything else that does marks the move as handled.
+    private bool IsForSomethingElse(PointerPressedEventArgs e)
+    {
+        for (var visual = e.Source as Visual; visual is not null && !ReferenceEquals(visual, _owner); visual = visual.GetVisualParent())
+        {
+            if (visual is Thumb or Track or TextBox or SelectableTextBlock or Avalonia.Controls.Slider) return true;
+            if (e.Pointer.Type != PointerType.Mouse && visual is ScrollViewer { HorizontalScrollBarVisibility: not ScrollBarVisibility.Disabled } scroller && scroller.Extent.Width > scroller.Viewport.Width + 1) return true;
+        }
+
+        return false;
     }
 
     private void OnMoved(object? sender, PointerEventArgs e)
@@ -925,12 +963,20 @@ internal sealed class SwipeWatcher
             return;
         }
 
+        // Something inside is being dragged: a row with actions, a chart, or pages within this page.
+        if (e.Handled)
+        {
+            Reset();
+            return;
+        }
+
         var delta = e.GetPosition(_owner) - origin;
 
         if (Math.Abs(delta.X) > StartThreshold && Math.Abs(delta.X) > Math.Abs(delta.Y) * 1.5)
         {
             _swiping = true;
             e.Pointer.Capture(_owner);
+            e.Handled = true;
         }
     }
 

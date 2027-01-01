@@ -2,7 +2,7 @@
   <Design.DataContext><vm:FormsPageViewModel /></Design.DataContext>
   <docs:Playground Xaml="{Binding Xaml}">
     <docs:Playground.Preview>
-      <StackPanel Width="320" Spacing="14">
+      <StackPanel docs:Fit.Width="320" Spacing="14">
         <mw:TextField IsVisible="{Binding ShowTextField}" Label="Name" Text="{Binding Name, Mode=TwoWay}" HelperText="Shown to your team" IsClearable="True" />
         <mw:TextArea IsVisible="{Binding ShowTextArea}" Label="Release notes" Text="{Binding Notes, Mode=TwoWay}" />
         <mw:TextField IsPassword="True" IsVisible="{Binding ShowPassword}" Label="Password" Text="{Binding Password, Mode=TwoWay}" />

@@ -39,7 +39,7 @@ public sealed record ProgressSegment(bool IsFilled);
 [TemplatePart("PART_Track", typeof(Border))]
 [TemplatePart("PART_Value", typeof(Border))]
 [TemplatePart("PART_Buffer", typeof(Border))]
-[PseudoClasses(":linear", ":circular", ":gauge", ":segmented", ":indeterminate", ":animated", ":spinning", ":has-header", ":show-center", ":show-track", ":striped", ":shape-rounded", ":shape-square")]
+[PseudoClasses(":linear", ":circular", ":gauge", ":segmented", ":indeterminate", ":animated", ":spinning", ":has-header", ":show-center", ":show-track", ":striped", ":shape-rounded", ":shape-square", ":custom-stroke", ":custom-track")]
 public partial class Progress : TemplatedControl
 {
     private const double CircleSweep = 359.99;
@@ -149,7 +149,7 @@ public partial class Progress : TemplatedControl
     private double _arcTrackSweep = CircleSweep;
     private double _effectiveStroke = 2;
     private double _centerFontSize = 12;
-    private IReadOnlyList<ProgressSegment> _segments = [];
+    private readonly System.Collections.ObjectModel.ObservableCollection<ProgressSegment> _segments = [];
 
     /// <summary>Creates a determinate linear progress indicator.</summary>
     public Progress() => Refresh();
@@ -190,32 +190,49 @@ public partial class Progress : TemplatedControl
     /// <summary>Outer size of a circular or gauge variant, in device-independent pixels.</summary>
     public double Diameter { get => GetValue(DiameterProperty); set => SetValue(DiameterProperty, value); }
 
-    /// <summary>Width of the ring or gauge stroke. NaN, the default, scales it with <see cref="Diameter"/>.</summary>
+    /// <summary>How thick the ring, gauge, bar or segments are. NaN, the default, scales a ring with <see cref="Diameter"/> and makes a bar as high as its <c>MinHeight</c>.</summary>
     public double StrokeThickness { get => GetValue(StrokeThicknessProperty); set => SetValue(StrokeThicknessProperty, value); }
 
     /// <summary>How many segments a segmented variant has, from 2 to 24. Five by default.</summary>
     public int SegmentCount { get => GetValue(SegmentCountProperty); set => SetValue(SegmentCountProperty, value); }
 
     /// <summary>The percentage as text, formatted with <see cref="ValueFormat"/>.</summary>
-    public string ValueText { get => _valueText; private set => SetAndRaise(ValueTextProperty, ref _valueText, value); }
+    public string ValueText => _valueText;
+    private void WriteValueText(string value) => SetAndRaise(ValueTextProperty, ref _valueText, value);
 
     /// <summary>Angle of the filled arc, as the ring and gauge templates draw it.</summary>
-    public double SweepAngle { get => _sweepAngle; private set => SetAndRaise(SweepAngleProperty, ref _sweepAngle, value); }
+    public double SweepAngle => _sweepAngle;
+    private void WriteSweepAngle(double value) => SetAndRaise(SweepAngleProperty, ref _sweepAngle, value);
 
     /// <summary>Where the arc starts, in degrees.</summary>
-    public double ArcStartAngle { get => _arcStart; private set => SetAndRaise(ArcStartAngleProperty, ref _arcStart, value); }
+    public double ArcStartAngle => _arcStart;
+    private void WriteArcStartAngle(double value) => SetAndRaise(ArcStartAngleProperty, ref _arcStart, value);
 
     /// <summary>The angle the unfilled track covers: a full circle, or three quarters for a gauge.</summary>
-    public double ArcTrackSweep { get => _arcTrackSweep; private set => SetAndRaise(ArcTrackSweepProperty, ref _arcTrackSweep, value); }
+    public double ArcTrackSweep => _arcTrackSweep;
+    private void WriteArcTrackSweep(double value) => SetAndRaise(ArcTrackSweepProperty, ref _arcTrackSweep, value);
 
     /// <summary>The stroke width actually used once <see cref="StrokeThickness"/> is resolved.</summary>
-    public double EffectiveStrokeThickness { get => _effectiveStroke; private set => SetAndRaise(EffectiveStrokeThicknessProperty, ref _effectiveStroke, value); }
+    public double EffectiveStrokeThickness => _effectiveStroke;
+    private void WriteEffectiveStrokeThickness(double value) => SetAndRaise(EffectiveStrokeThicknessProperty, ref _effectiveStroke, value);
 
     /// <summary>Text size for the value in the middle of a ring or gauge.</summary>
-    public double CenterFontSize { get => _centerFontSize; private set => SetAndRaise(CenterFontSizeProperty, ref _centerFontSize, value); }
+    public double CenterFontSize => _centerFontSize;
+    private void WriteCenterFontSize(double value) => SetAndRaise(CenterFontSizeProperty, ref _centerFontSize, value);
 
-    /// <summary>The segments of a segmented variant, each filled or not.</summary>
-    public IReadOnlyList<ProgressSegment> Segments { get => _segments; private set => SetAndRaise(SegmentsProperty, ref _segments, value); }
+    /// <summary>The segments of a segmented variant, each filled or not. The list stays the same one and says which segments change.</summary>
+    public IReadOnlyList<ProgressSegment> Segments => _segments;
+
+    /// <summary>Only a segment that changes is replaced, so a meter that moves many times a second does not rebuild them all.</summary>
+    private void WriteSegments(int count, int filled)
+    {
+        while (_segments.Count > count) _segments.RemoveAt(_segments.Count - 1);
+        for (var i = 0; i < count; i++)
+        {
+            if (i == _segments.Count) _segments.Add(new ProgressSegment(i < filled));
+            else if (_segments[i].IsFilled != i < filled) _segments[i] = new ProgressSegment(i < filled);
+        }
+    }
 
     /// <summary>The proportion done, from 0 to 1, whatever the units.</summary>
     public double Fraction => Maximum > Minimum ? Math.Clamp((Value - Minimum) / (Maximum - Minimum), 0, 1) : 0;
@@ -305,24 +322,24 @@ public partial class Progress : TemplatedControl
         PseudoClasses.Set(":shape-rounded", Shape == ProgressShape.Rounded);
         PseudoClasses.Set(":shape-square", Shape == ProgressShape.Square);
         PseudoClasses.Set(":custom-track", TrackBrush is not null);
+        PseudoClasses.Set(":custom-stroke", double.IsFinite(StrokeThickness) && StrokeThickness > 0);
 
-        try { ValueText = NumberText.Format(Fraction * 100, ValueFormat); }
-        catch (FormatException) { ValueText = Math.Round(Fraction * 100).ToString(CultureInfo.CurrentCulture) + "%"; }
+        try { WriteValueText(NumberText.Format(Fraction * 100, ValueFormat)); }
+        catch (FormatException) { WriteValueText(Math.Round(Fraction * 100).ToString(CultureInfo.CurrentCulture) + "%"); }
 
         // A gauge that is busy has no value to point at, so it spins as a ring.
         var dial = variant == ProgressVariant.Gauge && !IsIndeterminate;
-        ArcStartAngle = dial ? 135 : -90;
-        ArcTrackSweep = dial ? GaugeSweep : CircleSweep;
+        WriteArcStartAngle(dial ? 135 : -90);
+        WriteArcTrackSweep(dial ? GaugeSweep : CircleSweep);
         // A full circle is drawn as just short of 360 degrees, because an arc whose end meets its start
         // has no length to draw.
-        SweepAngle = IsIndeterminate ? 110 : Math.Min(Fraction * (dial ? GaugeSweep : 360), ArcTrackSweep);
-        EffectiveStrokeThickness = double.IsFinite(StrokeThickness) && StrokeThickness > 0
+        WriteSweepAngle(IsIndeterminate ? 110 : Math.Min(Fraction * (dial ? GaugeSweep : 360), ArcTrackSweep));
+        WriteEffectiveStrokeThickness(double.IsFinite(StrokeThickness) && StrokeThickness > 0
             ? StrokeThickness
-            : variant == ProgressVariant.Gauge ? Math.Max(4, Diameter / 9) : Math.Max(2, Diameter / 10);
-        CenterFontSize = Math.Clamp(Diameter * (variant == ProgressVariant.Gauge ? 0.24 : 0.26), 9, 40);
+            : variant == ProgressVariant.Gauge ? Math.Max(4, Diameter / 9) : Math.Max(2, Diameter / 10));
+        WriteCenterFontSize(Math.Clamp(Diameter * (variant == ProgressVariant.Gauge ? 0.24 : 0.26), 9, 40));
 
-        var filled = (int)Math.Round(Fraction * SegmentCount, MidpointRounding.AwayFromZero);
-        Segments = Enumerable.Range(0, SegmentCount).Select(i => new ProgressSegment(!IsIndeterminate && i < filled)).ToList();
+        WriteSegments(SegmentCount, IsIndeterminate ? 0 : (int)Math.Round(Fraction * SegmentCount, MidpointRounding.AwayFromZero));
 
         if (_buffer is not null)
         {

@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls"
                     xmlns:conv="clr-namespace:Millwork.Converters"
@@ -6,6 +6,8 @@
 
     <!-- Chip -->
     <ControlTheme x:Key="{x:Type mw:Chip}" TargetType="mw:Chip">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
@@ -25,13 +27,9 @@
                         CornerRadius="{TemplateBinding CornerRadius}"
                         Padding="{TemplateBinding Padding}"
                         MinHeight="{TemplateBinding MinHeight}">
-                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                        <ContentPresenter Name="PART_Icon" Content="{TemplateBinding Icon}" ContentTemplate="{TemplateBinding IconTemplate}" VerticalAlignment="Center" IsVisible="False" />
-                        <ContentPresenter Name="PART_ContentPresenter"
-                                          Content="{TemplateBinding Content}"
-                                          ContentTemplate="{TemplateBinding ContentTemplate}"
-                                          VerticalAlignment="Center" />
-                        <Button Name="PART_RemoveButton" Content="{TemplateBinding RemoveIcon}" ContentTemplate="{TemplateBinding RemoveIconTemplate}" Margin="0,0,-6,0" Cursor="Hand" IsVisible="False" AutomationProperties.Name="Remove">
+                    <DockPanel HorizontalSpacing="6" VerticalAlignment="Center">
+                        <ContentPresenter Name="PART_Icon" DockPanel.Dock="Left" Content="{TemplateBinding Icon}" ContentTemplate="{TemplateBinding IconTemplate}" VerticalAlignment="Center" IsVisible="False" />
+                        <Button Name="PART_RemoveButton" DockPanel.Dock="Right" Foreground="{TemplateBinding Foreground}" Content="{TemplateBinding RemoveIcon}" ContentTemplate="{TemplateBinding RemoveIconTemplate}" Margin="0,0,-6,0" Cursor="Hand" IsVisible="False" AutomationProperties.Name="Remove">
                             <Button.Template>
                                 <ControlTemplate>
                                     <Border Width="20" Height="20" CornerRadius="10" Background="{DynamicResource MillworkBrushHover}">
@@ -40,7 +38,13 @@
                                 </ControlTemplate>
                             </Button.Template>
                         </Button>
-                    </StackPanel>
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          TextTrimming="CharacterEllipsis"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="Center" />
+                    </DockPanel>
                 </Border>
             </ControlTemplate>
         </Setter>
@@ -53,6 +57,8 @@
         <Style Selector="^:solid"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /><Setter Property="BorderBrush" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" /></Style>
         <Style Selector="^:small"><Setter Property="MinHeight" Value="26" /><Setter Property="Padding" Value="8,0" /><Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" /></Style>
         <Style Selector="^:large"><Setter Property="MinHeight" Value="38" /><Setter Property="Padding" Value="16,0" /></Style>
+        <Style Selector="^:rounded"><Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" /></Style>
+        <Style Selector="^:square"><Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusNone}" /></Style>
         <Style Selector="^:not(:clickable)"><Setter Property="Cursor" Value="Arrow" /></Style>
         <Style Selector="^:checked">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
@@ -70,12 +76,14 @@
             <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" />
             <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDisabledOutline}" />
         </Style>
-        <Style Selector="^:touch"><Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" /></Style>
         <Style Selector="^:touch /template/ Button#PART_RemoveButton"><Setter Property="MinWidth" Value="32" /><Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" /></Style>
     </ControlTheme>
 
     <!-- SegmentedControl -->
     <ControlTheme x:Key="{x:Type mw:SegmentedControl}" TargetType="mw:SegmentedControl">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
+        <!-- Whole pixels for each segment can add up to one more than there is, which would cut off the last border. -->
+        <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
         <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
         <Setter Property="Padding" Value="3" />
@@ -93,13 +101,18 @@
                 </Border>
             </ControlTemplate>
         </Setter>
+        <!-- The segments reach the edge of the track for a finger, and are drawn inside it as before. -->
+        <Style Selector="^:touch"><Setter Property="Padding" Value="3,0" /></Style>
         <Style Selector="^:outlined">
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Padding" Value="0" />
+            <Setter Property="ItemsPanel"><ItemsPanelTemplate><UniformGrid Rows="1" ColumnSpacing="4" /></ItemsPanelTemplate></Setter>
         </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:SegmentedControlItem}" TargetType="mw:SegmentedControlItem">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <!-- Templated controls clip by default, which would cut the shadow off. -->
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
@@ -112,19 +125,21 @@
         <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Name="PART_Root"
-                        Background="{TemplateBinding Background}"
-                        CornerRadius="{TemplateBinding CornerRadius}"
-                        MinHeight="{TemplateBinding MinHeight}"
-                        Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
-                    <ContentPresenter Name="PART_ContentPresenter"
-                                      Content="{TemplateBinding Content}"
-                                      ContentTemplate="{TemplateBinding ContentTemplate}"
-                                      HorizontalAlignment="Center"
-                                      VerticalAlignment="Center" />
+                <Border Background="Transparent" MinHeight="{TemplateBinding MinHeight}">
+                    <Border Name="PART_Root"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center" />
+                    </Border>
                 </Border>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^:touch:not(:outlined) /template/ Border#PART_Root"><Setter Property="Margin" Value="0,3" /></Style>
 
         <Style Selector="^:small">
             <Setter Property="MinHeight" Value="28" />
@@ -146,7 +161,6 @@
 
         <!-- Outlined: each segment is its own bordered pill instead of sharing a track. -->
         <Style Selector="^:outlined">
-            <Setter Property="Margin" Value="0,0,4,0" />
             <Setter Property="MinWidth" Value="44" />
         </Style>
         <Style Selector="^:outlined">
@@ -175,9 +189,12 @@
 
     <!-- The minus and plus buttons of a NumericField with ShowStepButtons -->
     <ControlTheme x:Key="MillworkStepperButton" TargetType="Button">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeXl}" />
         <Setter Property="Width" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <!-- The buttons reach into the field's padding: a larger target, and the field stays as tall as any other. -->
+        <Setter Property="Margin" Value="0,-9" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
@@ -198,6 +215,7 @@
 
     <!-- SlideToConfirm -->
     <ControlTheme x:Key="{x:Type mw:SlideToConfirm}" TargetType="mw:SlideToConfirm">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="MinWidth" Value="220" />
@@ -272,6 +290,7 @@
 
     <!-- OtpField -->
     <ControlTheme x:Key="{x:Type mw:OtpField}" TargetType="mw:OtpField">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeXl}" />
@@ -367,10 +386,12 @@
                     <DatePicker Name="PART_Picker"
                                 HorizontalAlignment="Stretch"
                                 MaxWidth="Infinity"
-                                MinHeight="{DynamicResource MillworkTouchTargetMin}"
+                                MinHeight="{DynamicResource MillworkControlHeightMd}"
                                 CornerRadius="{DynamicResource MillworkRadiusMd}"
                                 MinYear="{TemplateBinding MinYear}"
                                 MaxYear="{TemplateBinding MaxYear}">
+                        <!-- The framework keeps it at least 296 wide, which a phone cuts off. -->
+                        <DatePicker.Resources><x:Double x:Key="DatePickerThemeMinWidth">0</x:Double></DatePicker.Resources>
                         <DatePicker.Styles>
                             <StyleInclude Source="avares://Millwork/Themes/Controls/PickerWheel.axaml" />
                             <Style Selector="DatePicker /template/ Grid#PART_ButtonContentGrid TextBlock">
@@ -380,7 +401,7 @@
                     </DatePicker>
                     <CalendarDatePicker Name="PART_Calendar" Foreground="{TemplateBinding Foreground}" IsVisible="False" Theme="{StaticResource MillworkCalendarPicker}"
                                         HorizontalAlignment="Stretch"
-                                        MinHeight="{DynamicResource MillworkTouchTargetMin}"
+                                        MinHeight="{DynamicResource MillworkControlHeightMd}"
                                         Watermark="{TemplateBinding Placeholder}"
                                         FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}"
                                         CustomDateFormatString="{TemplateBinding DateFormat}" />
@@ -425,6 +446,7 @@
             <Setter Property="IsHitTestVisible" Value="False" />
             <Setter Property="Focusable" Value="False" />
         </Style>
+        <Style Selector="^:touch /template/ DatePicker#PART_Picker, ^:touch /template/ CalendarDatePicker#PART_Calendar"><Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" /></Style>
         <Style Selector="^:calendar /template/ DatePicker#PART_Picker"><Setter Property="IsVisible" Value="False" /></Style>
         <Style Selector="^:calendar /template/ CalendarDatePicker#PART_Calendar"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:readonly /template/ CalendarDatePicker#PART_Calendar"><Setter Property="IsHitTestVisible" Value="False" /><Setter Property="Focusable" Value="False" /></Style>
@@ -443,14 +465,14 @@
                     <TimePicker Name="PART_Picker"
                                 HorizontalAlignment="Stretch"
                                 MaxWidth="Infinity"
-                                MinHeight="{DynamicResource MillworkTouchTargetMin}"
+                                MinHeight="{DynamicResource MillworkControlHeightMd}"
                                 CornerRadius="{DynamicResource MillworkRadiusMd}"
                                 MinuteIncrement="{TemplateBinding MinuteIncrement}"
                                 ClockIdentifier="{TemplateBinding ClockIdentifier}">
                         <!-- The framework's picker lays its hour, minute and period out in a row that is
                              as tall as the field but stretches each value's text block, which pins the text to the top.
-                             Centering them is
-                             what makes a 44px field look like one. -->
+                             Centering them is what makes the field look like one. -->
+                        <TimePicker.Resources><x:Double x:Key="TimePickerThemeMinWidth">0</x:Double></TimePicker.Resources>
                         <TimePicker.Styles>
                             <StyleInclude Source="avares://Millwork/Themes/Controls/PickerWheel.axaml" />
                             <Style Selector="TimePicker /template/ Grid#PART_FlyoutButtonContentGrid TextBlock">
@@ -498,12 +520,14 @@
         </Style>
         <Style Selector="^:text-entry /template/ mw|TextField#PART_TextEntry"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:confirmation:editing /template/ StackPanel#PART_Actions"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:touch /template/ TimePicker#PART_Picker"><Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" /></Style>
         <Style Selector="^:digital /template/ ListBox#PART_Digital"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:digital /template/ TimePicker#PART_Picker"><Setter Property="IsVisible" Value="False" /></Style>
     </ControlTheme>
 
     <!-- ActionSheetItem -->
     <ControlTheme x:Key="{x:Type mw:ActionSheetItem}" TargetType="mw:ActionSheetItem">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeLg}" />
         <Setter Property="MinHeight" Value="52" />
@@ -550,6 +574,7 @@
 
     <!-- SectionedList / ListSection / EmptyState -->
     <ControlTheme x:Key="{x:Type mw:SectionedList}" TargetType="mw:SectionedList">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Padding" Value="16,4,16,16" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
@@ -687,6 +712,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkToastButton" TargetType="Button">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushSurface}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="Cursor" Value="Hand" />

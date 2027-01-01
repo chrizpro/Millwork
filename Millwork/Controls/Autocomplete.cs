@@ -66,8 +66,17 @@ public class Autocomplete : UserControl
     public int MaximumSelections { get => GetValue(MaximumSelectionsProperty); set => SetValue(MaximumSelectionsProperty, value); }
     /// <summary>Custom option presentation, independently of labels used for filtering.</summary>
     public IDataTemplate? OptionTemplate { get => GetValue(OptionTemplateProperty); set => SetValue(OptionTemplateProperty, value); }
-    /// <summary>The chosen values, when <see cref="IsMultiple"/> is on.</summary>
-    public ObservableCollection<object> SelectedItems { get; } = [];
+    /// <summary>Defines the <see cref="SelectedItems"/> property.</summary>
+    public static readonly DirectProperty<Autocomplete, IList<object>> SelectedItemsProperty =
+        AvaloniaProperty.RegisterDirect<Autocomplete, IList<object>>(nameof(SelectedItems), owner => owner.SelectedItems, (owner, value) => owner.SelectedItems = value);
+    private readonly OwnedList<object> _selectedItems;
+    internal event Action? SelectedItemsEdited;
+    /// <summary>The chosen values, when <see cref="IsMultiple"/> is on. Edit this list, or bind one of your own.</summary>
+    public IList<object> SelectedItems
+    {
+        get => _selectedItems.Items;
+        set { var old = _selectedItems.Items; if (_selectedItems.Use(value)) RaisePropertyChanged(SelectedItemsProperty, old, _selectedItems.Items); }
+    }
     /// <summary>Defines the <see cref="ItemKeySelector"/> property.</summary>
     public static readonly StyledProperty<Func<object, object>?> ItemKeySelectorProperty =
         AvaloniaProperty.Register<Autocomplete, Func<object, object>?>(nameof(ItemKeySelector));
@@ -159,11 +168,14 @@ public class Autocomplete : UserControl
     /// <summary>What the list says while <see cref="LoadItemsAsync"/> is running.</summary>
     public string LoadingText { get => GetValue(LoadingTextProperty); set => SetValue(LoadingTextProperty, value); }
     /// <summary>Whether a request for suggestions is running.</summary>
-    public bool IsLoading { get => _isLoading; private set => SetAndRaise(IsLoadingProperty, ref _isLoading, value); }
+    public bool IsLoading => _isLoading;
+    private void WriteIsLoading(bool value) => SetAndRaise(IsLoadingProperty, ref _isLoading, value);
     /// <summary>What went wrong with the last request, or null.</summary>
-    public string? LoadError { get => _loadError; private set => SetAndRaise(LoadErrorProperty, ref _loadError, value); }
+    public string? LoadError => _loadError;
+    private void WriteLoadError(string? value) => SetAndRaise(LoadErrorProperty, ref _loadError, value);
     /// <summary>The suggestion the keyboard is on.</summary>
-    public object? HighlightedItem { get => _highlightedItem; private set => SetAndRaise(HighlightedItemProperty, ref _highlightedItem, value); }
+    public object? HighlightedItem => _highlightedItem;
+    private void WriteHighlightedItem(object? value) => SetAndRaise(HighlightedItemProperty, ref _highlightedItem, value);
     /// <summary>Raised after a value is chosen or removed.</summary>
     public event EventHandler<AutocompleteSelectionEventArgs>? SelectionCommitted;
     /// <summary>Raised when typed text could not become a value.</summary>
@@ -199,7 +211,9 @@ public class Autocomplete : UserControl
     {
         var options = new StackPanel();
         options.Children.Add(_results); options.Children.Add(_status); options.Children.Add(_retry);
-        _popup = new Popup { PlacementTarget = _input, Placement = PlacementMode.Bottom, IsLightDismissEnabled = true,
+        _popup = new Popup { PlacementTarget = _input, Placement = PlacementMode.BottomEdgeAlignedLeft, IsLightDismissEnabled = true,
+            // The list opens by itself when the field gets the focus, so it must not eat the next press, here or anywhere else.
+            OverlayInputPassThroughElement = this, OverlayDismissEventPassThrough = true,
             Child = new Border { Padding = new Thickness(4), Background = Avalonia.Media.Brushes.White, BorderBrush = Avalonia.Media.Brushes.Gray, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Child = options } };
         if (_popup.Child is Border surface)
         {
@@ -208,6 +222,8 @@ public class Autocomplete : UserControl
         }
         var body = new StackPanel { Spacing = 4 };
         body.Children.Add(_tokens); body.Children.Add(_input); body.Children.Add(_popup); Content = body;
+        // The list is as wide as the field, and starts where the field starts.
+        _popup.Bind(MinWidthProperty, _input.GetObservable(BoundsProperty, bounds => bounds.Width));
         _results.ItemsSource = _shown;
         _results.ItemTemplate = _defaultOptionTemplate = new FuncDataTemplate<object>((item, _) => item is null ? null : new TextBlock { Text = ItemGroupSelector?.Invoke(item) is { Length: > 0 } group ? $"{group} · {Label(item)}" : Label(item), Margin = new Thickness(8, 6) });
         _input.PropertyChanged += (_, change) => { if (!_syncing && change.Property == Avalonia.Controls.TextBox.TextProperty) SetCurrentValue(QueryTextProperty, _input.Text); };
@@ -218,13 +234,13 @@ public class Autocomplete : UserControl
         _input.AddHandler(PointerReleasedEvent, (_, _) => { if (pressed && SelectOnFocus && string.IsNullOrEmpty(_input.SelectedText)) _input.SelectAll(); pressed = false; }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _input.GotFocus += (_, _) => { if (SelectOnFocus && !pressed) _input.SelectAll(); };
         _input.AddHandler(KeyDownEvent, OnInputKeyDown, Avalonia.Interactivity.RoutingStrategies.Tunnel);
-        _results.SelectionChanged += (_, _) => HighlightedItem = _results.SelectedItem;
+        _results.SelectionChanged += (_, _) => WriteHighlightedItem(_results.SelectedItem);
         _results.ContainerPrepared += (_, args) => { if (args.Index >= 0 && args.Index < _results.ItemCount && _results.Items[args.Index] is { } item) args.Container.IsEnabled = CanSelectItem?.Invoke(item) != false; };
         // A row is selected on the press of a mouse but on the release of a finger, which the row then marks as handled.
         _results.AddHandler(PointerReleasedEvent, (_, e) => { if ((e.Source as Visual)?.GetSelfAndVisualAncestors().OfType<Avalonia.Controls.ListBoxItem>().Any() == true && _results.SelectedItem is { } item) Select(item); }, Avalonia.Interactivity.RoutingStrategies.Bubble, handledEventsToo: true);
         _results.KeyDown += (_, e) => { if (e.Key == Key.Enter && HighlightedItem is { } item) { Select(item); e.Handled = true; } else if (e.Key == Key.Escape) { _popup.IsOpen = false; _input.Focus(); e.Handled = true; } };
         _retry.Click += async (_, _) => await RefreshAsync();
-        SelectedItems.CollectionChanged += (_, _) => { RebuildTokens(); RefreshResults(); };
+        _selectedItems = new OwnedList<object>(() => { RebuildTokens(); RefreshResults(); SelectedItemsEdited?.Invoke(); }).Start();
         DetachedFromVisualTree += (_, _) => { _detached = true; _queryCancellation?.Cancel(); ++_queryVersion; _popup.IsOpen = false; };
         AttachedToVisualTree += (_, _) => { _detached = false; RefreshResults(); };
         Avalonia.Automation.AutomationProperties.SetName(_results, "Search results");
@@ -275,7 +291,7 @@ public class Autocomplete : UserControl
         // one of its rows is still being handled leaves its row bookkeeping out of step, and it throws.
         var shown = values.ToArray();
         _shown.Clear(); _shown.AddRange(shown);
-        HighlightedItem = null;
+        WriteHighlightedItem(null);
         if (AutoHighlight)
             for (var i = 0; i < _results.ItemCount; i++)
                 if (CanSelectItem?.Invoke(_results.Items[i]!) != false) { _results.SelectedIndex = i; break; }
@@ -288,7 +304,7 @@ public class Autocomplete : UserControl
         _queryCancellation?.Cancel(); _queryCancellation?.Dispose();
         var cancellation = _queryCancellation = new CancellationTokenSource(); var token = cancellation.Token;
         var version = ++_queryVersion; var query = QueryText ?? "";
-        IsLoading = true; LoadError = null; UpdateStatus();
+        WriteIsLoading(true); WriteLoadError(null); UpdateStatus();
         try
         {
             if (DebounceDelay > TimeSpan.Zero) await Task.Delay(DebounceDelay, token);
@@ -297,8 +313,8 @@ public class Autocomplete : UserControl
             _loadedItems = items; RefreshResults();
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception error) { if (version == _queryVersion) LoadError = error.Message; }
-        finally { if (version == _queryVersion) { IsLoading = false; UpdateStatus(); } }
+        catch (Exception error) { if (version == _queryVersion) WriteLoadError(error.Message); }
+        finally { if (version == _queryVersion) { WriteIsLoading(false); UpdateStatus(); } }
     }
     private void UpdateStatus()
     {
@@ -313,7 +329,7 @@ public class Autocomplete : UserControl
         if (IsReadOnly || !IsEffectivelyEnabled || CanSelectItem?.Invoke(item) == false || Chosen(item)) return false;
         if (IsMultiple && MaximumSelections > 0 && SelectedItems.Count >= MaximumSelections) return false;
         var previous = SelectedItem;
-        if (IsMultiple) SelectedItems.Add(item); else SetCurrentValue(SelectedItemProperty, item);
+        if (IsMultiple) { SelectedItems.Add(item); _selectedItems.Edited(); } else SetCurrentValue(SelectedItemProperty, item);
         SelectionCommitted?.Invoke(this, new(previous, item));
         if (ClearQueryOnSelection) SetCurrentValue(QueryTextProperty, IsMultiple ? "" : Label(item));
         _input.Focus(); _popup.IsOpen = IsMultiple || KeepOpenOnSelection; return true;
@@ -324,7 +340,7 @@ public class Autocomplete : UserControl
         if (IsReadOnly || !IsEffectivelyEnabled) return false;
         var actual = SelectedItems.FirstOrDefault(selected => Same(selected, item));
         if (actual is null) return false;
-        SelectedItems.Remove(actual); SelectionCommitted?.Invoke(this, new(actual, null)); return true;
+        SelectedItems.Remove(actual); _selectedItems.Edited(); SelectionCommitted?.Invoke(this, new(actual, null)); return true;
     }
     private void RebuildTokens()
     {

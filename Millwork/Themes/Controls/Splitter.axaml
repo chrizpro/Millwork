@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns:prim="clr-namespace:Millwork.Primitives" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
   <ControlTheme x:Key="{x:Type mw:Splitter}" TargetType="mw:Splitter">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="MinHeight" Value="120" />
     <Setter Property="MinWidth" Value="160" />
     <Setter Property="Template">
@@ -39,6 +40,10 @@
     <Style Selector="^:vertical:collapsible /template/ Border#PART_Grip"><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Margin" Value="0,0,10,0" /></Style>
     <Style Selector="^:vertical /template/ Border#PART_CollapseButton"><Setter Property="HorizontalAlignment" Value="Left" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="Margin" Value="10,0,0,0" /></Style>
 
+    <!-- A wider strip for a finger. -->
+    <Style Selector="^:touch:not(:vertical) /template/ Border#PART_Handle"><Setter Property="Width" Value="32" /></Style>
+    <Style Selector="^:touch:vertical /template/ Border#PART_Handle"><Setter Property="Height" Value="32" /></Style>
+    <Style Selector="^:touch /template/ Border#PART_CollapseButton"><Setter Property="Width" Value="30" /><Setter Property="Height" Value="30" /></Style>
     <Style Selector="^:not(:readonly) /template/ Border#PART_Handle:pointerover Border#PART_Grip"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
     <Style Selector="^:not(:readonly) /template/ Border#PART_Handle:pointerover Border#PART_Line"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /></Style>
     <Style Selector="^:dragging /template/ Border#PART_Grip"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" /></Style>

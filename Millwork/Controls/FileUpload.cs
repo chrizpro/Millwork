@@ -127,22 +127,19 @@ public sealed class FileUploadEntry(string name, long? size, IStorageFile? file 
     public string StatusText
     {
         get => _statusText.Length > 0 ? _statusText : SizeText;
-        private set => SetAndRaise(StatusTextProperty, ref _statusText, value);
     }
+
+    private void WriteStatusText(string value) => SetAndRaise(StatusTextProperty, ref _statusText, value);
 
     /// <summary>Whether <see cref="Status"/> is <see cref="FileUploadStatus.Uploading"/>.</summary>
-    public bool IsUploading
-    {
-        get => _isUploading;
-        private set => SetAndRaise(IsUploadingProperty, ref _isUploading, value);
-    }
+    public bool IsUploading => _isUploading;
+
+    private void WriteIsUploading(bool value) => SetAndRaise(IsUploadingProperty, ref _isUploading, value);
 
     /// <summary>Whether <see cref="Status"/> is <see cref="FileUploadStatus.Failed"/>.</summary>
-    public bool IsFailed
-    {
-        get => _isFailed;
-        private set => SetAndRaise(IsFailedProperty, ref _isFailed, value);
-    }
+    public bool IsFailed => _isFailed;
+
+    private void WriteIsFailed(bool value) => SetAndRaise(IsFailedProperty, ref _isFailed, value);
 
     /// <inheritdoc />
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -151,16 +148,16 @@ public sealed class FileUploadEntry(string name, long? size, IStorageFile? file 
 
         if (change.Property == StatusProperty || change.Property == ProgressProperty || change.Property == ErrorProperty)
         {
-            IsUploading = Status == FileUploadStatus.Uploading;
-            IsFailed = Status == FileUploadStatus.Failed;
+            WriteIsUploading(Status == FileUploadStatus.Uploading);
+            WriteIsFailed(Status == FileUploadStatus.Failed);
             var size = SizeText.Length > 0 ? SizeText + " · " : string.Empty;
-            StatusText = Status switch
+            WriteStatusText(Status switch
             {
                 FileUploadStatus.Uploading => size + Math.Round(Progress).ToString(CultureInfo.CurrentCulture) + "%",
                 FileUploadStatus.Complete => size + "Uploaded",
                 FileUploadStatus.Failed => Error ?? "Upload failed",
                 _ => SizeText,
-            };
+            });
         }
     }
 }
@@ -302,11 +299,9 @@ public partial class FileUpload : TemplatedControl
     }
 
     /// <summary>The second line of the drop zone: the description, or the limits in words.</summary>
-    public string Hint
-    {
-        get => _hint;
-        private set => SetAndRaise(HintProperty, ref _hint, value);
-    }
+    public string Hint => _hint;
+
+    private void WriteHint(string value) => SetAndRaise(HintProperty, ref _hint, value);
 
     /// <summary>Formats a size the way a row shows it.</summary>
     public static string FormatSize(long bytes)
@@ -513,7 +508,7 @@ public partial class FileUpload : TemplatedControl
     {
         if (!string.IsNullOrWhiteSpace(Description))
         {
-            Hint = Description;
+            WriteHint(Description);
             return;
         }
 
@@ -525,7 +520,7 @@ public partial class FileUpload : TemplatedControl
         if (MaxFileSize > 0) parts.Add("up to " + FormatSize(MaxFileSize));
         if (MaxFiles > 0) parts.Add(MaxFiles == 1 ? "one file" : $"{MaxFiles} files at most");
 
-        Hint = parts.Count > 0 ? string.Join(" · ", parts) : "or choose them from your device";
+        WriteHint(parts.Count > 0 ? string.Join(" · ", parts) : "or choose them from your device");
     }
 
     private sealed class ParameterCommand(Action<object?> execute) : ICommand

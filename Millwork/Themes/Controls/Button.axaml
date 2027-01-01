@@ -1,9 +1,11 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls"
                     xmlns:prim="clr-namespace:Millwork.Primitives">
 
     <ControlTheme x:Key="{x:Type mw:Button}" TargetType="mw:Button">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
@@ -45,14 +47,15 @@
                             </Transitions>
                         </Border.Transitions>
 
-                        <StackPanel Name="PART_Layout"
-                                    Orientation="Horizontal"
-                                    Spacing="8"
-                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                    VerticalAlignment="Center">
+                        <!-- The content comes last and gets what the icons leave, so it can stretch, and a
+                             label that is too long ends in an ellipsis. -->
+                        <DockPanel Name="PART_Layout"
+                                   HorizontalSpacing="8"
+                                   HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                   VerticalAlignment="Center">
 
                             <!-- The icon slot is duplicated on both sides and toggled by the
-                                 :icon-right pseudo-class. A StackPanel cannot reorder its children,
+                                 :icon-right pseudo-class. A style cannot reorder children,
                                  and two cheap presenters beat maintaining a second template. Button fills
                                  whichever side is in use, because an icon control has one parent. -->
                             <Panel Name="PART_IconLeft" IsVisible="False">
@@ -80,27 +83,28 @@
                                        Foreground="{TemplateBinding Foreground}"
                                        VerticalAlignment="Center" />
 
-                            <ContentPresenter Name="PART_ContentPresenter"
-                                              Content="{TemplateBinding Content}"
-                                              ContentTemplate="{TemplateBinding ContentTemplate}"
-                                              Foreground="{TemplateBinding Foreground}"
-                                              VerticalAlignment="Center"
-                                              RecognizesAccessKey="True" />
+                            <Panel DockPanel.Dock="Right" Name="PART_IconRight" IsVisible="False">
+                                <ContentPresenter Name="PART_IconRightPresenter"
+                                                  ContentTemplate="{TemplateBinding IconTemplate}"
+                                                  Foreground="{TemplateBinding Foreground}"
+                                                  VerticalAlignment="Center" />
+                            </Panel>
 
-                            <mw:Progress Variant="Circular" Name="PART_ProgressRingRight"
+                            <mw:Progress DockPanel.Dock="Right" Variant="Circular" Name="PART_ProgressRingRight"
                                          IsIndeterminate="{Binding $parent[mw:Button].LoadingProgress, Converter={x:Static ObjectConverters.IsNull}}"
                                          Value="{Binding $parent[mw:Button].LoadingProgress, FallbackValue=0, TargetNullValue=0}"
                                          IsVisible="False"
                                          Diameter="{DynamicResource MillworkIconSizeMd}"
                                          Foreground="{TemplateBinding Foreground}" />
 
-                            <Panel Name="PART_IconRight" IsVisible="False">
-                                <ContentPresenter Name="PART_IconRightPresenter"
-                                                  ContentTemplate="{TemplateBinding IconTemplate}"
-                                                  Foreground="{TemplateBinding Foreground}"
-                                                  VerticalAlignment="Center" />
-                            </Panel>
-                        </StackPanel>
+                            <ContentPresenter Name="PART_ContentPresenter"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              Foreground="{TemplateBinding Foreground}"
+                                              VerticalAlignment="Center"
+                                              TextTrimming="CharacterEllipsis"
+                                              RecognizesAccessKey="True" />
+                        </DockPanel>
                     </Border>
                     <prim:RipplePresenter Name="PART_Ripple"
                                           CornerRadius="{TemplateBinding CornerRadius}"
@@ -117,8 +121,8 @@
             <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" />
             <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
         </Style>
-        <Style Selector="^:small /template/ StackPanel#PART_Layout">
-            <Setter Property="Spacing" Value="6" />
+        <Style Selector="^:small /template/ DockPanel#PART_Layout">
+            <Setter Property="HorizontalSpacing" Value="6" />
         </Style>
         <Style Selector="^:small /template/ mw|Progress#PART_ProgressRing">
             <Setter Property="Diameter" Value="{DynamicResource MillworkIconSizeSm}" />
@@ -180,10 +184,10 @@
         </Style>
 
         <!-- ======================= Filled (the defaults above) ======================= -->
-        <Style Selector="^:pointer:filled:pointerover /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):pointer:filled:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimaryHover}" />
         </Style>
-        <Style Selector="^:filled:pressed /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):filled:pressed /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimaryPressed}" />
         </Style>
 
@@ -192,10 +196,10 @@
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
             <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
         </Style>
-        <Style Selector="^:pointer:tonal:pointerover /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):pointer:tonal:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtleHover}" />
         </Style>
-        <Style Selector="^:tonal:pressed /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):tonal:pressed /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtlePressed}" />
         </Style>
 
@@ -205,10 +209,10 @@
             <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
             <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         </Style>
-        <Style Selector="^:pointer:outlined:pointerover /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):pointer:outlined:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" />
         </Style>
-        <Style Selector="^:outlined:pressed /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):outlined:pressed /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPressed}" />
         </Style>
 
@@ -217,22 +221,26 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
         </Style>
-        <Style Selector="^:pointer:text:pointerover /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):pointer:text:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
         </Style>
-        <Style Selector="^:text:pressed /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):text:pressed /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtleHover}" />
         </Style>
+
+        <!-- A button that the application gave a background keeps it. Hover and press only make it lighter. -->
+        <Style Selector="^:custom-background:pointer:pointerover /template/ Border#PART_Root"><Setter Property="Opacity" Value="0.88" /></Style>
+        <Style Selector="^:custom-background:pressed /template/ Border#PART_Root"><Setter Property="Opacity" Value="0.76" /></Style>
 
         <!-- ======================= Danger ======================= -->
         <Style Selector="^:danger">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushDanger}" />
             <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnStatus}" />
         </Style>
-        <Style Selector="^:pointer:danger:pointerover /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):pointer:danger:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushDangerHover}" />
         </Style>
-        <Style Selector="^:danger:pressed /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):danger:pressed /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushDangerPressed}" />
         </Style>
 
@@ -241,7 +249,7 @@
             <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDanger}" />
             <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
         </Style>
-        <Style Selector="^:pointer:danger-outlined:pointerover /template/ Border#PART_Root">
+        <Style Selector="^:not(:custom-background):pointer:danger-outlined:pointerover /template/ Border#PART_Root">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushDangerSubtle}" />
         </Style>
 
@@ -272,17 +280,15 @@
         </Style>
         <Style Selector="^:text:disabled /template/ Border#PART_Root">
             <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
         </Style>
 
         <!-- ======================= adaptive ======================= -->
         <!-- Declared last so it outranks the size ramp above: a Small button in a dense toolbar is
              correct with a mouse and unusable with a finger, and the finger wins. Width is left
              alone - the floor is about the target, not the layout. -->
-        <Style Selector="^:touch">
-            <Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
-        </Style>
-        <Style Selector="^:touch:icon-only">
-            <Setter Property="MinWidth" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Style Selector="^:icon-only">
+            <Setter Property="adaptive:MillworkAdaptive.TouchMinWidth" Value="{DynamicResource MillworkTouchTargetMin}" />
         </Style>
 
         <!-- A single column has no room for a row of side-by-side buttons, so a compact window

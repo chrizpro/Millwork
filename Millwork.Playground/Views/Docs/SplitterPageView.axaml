@@ -2,7 +2,7 @@
   <Design.DataContext><vm:SplitterPageViewModel /></Design.DataContext>
   <docs:Playground Xaml="{Binding Xaml}">
     <docs:Playground.Preview>
-      <Border BorderThickness="1" BorderBrush="{DynamicResource MillworkBrushOutline}" CornerRadius="8" ClipToBounds="True" Width="480" Height="260">
+      <Border BorderThickness="1" BorderBrush="{DynamicResource MillworkBrushOutline}" CornerRadius="8" ClipToBounds="True" docs:Fit.Width="480" Height="260">
         <mw:Splitter Orientation="{Binding Orientation}" FirstSize="{Binding FirstSize, Mode=TwoWay}" FirstMinSize="{Binding FirstMinSize}" SecondMinSize="{Binding SecondMinSize}"
                      IsCollapsible="{Binding IsCollapsible}" IsFirstCollapsed="{Binding IsFirstCollapsed, Mode=TwoWay}" IsReadOnly="{Binding IsReadOnly}">
           <mw:Splitter.First>

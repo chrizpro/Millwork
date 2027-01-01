@@ -216,18 +216,14 @@ public class RichTextEditor : TemplatedControl
     }
 
     /// <summary>The rendered preview. Rebuilt shortly after typing stops.</summary>
-    public Control? Preview
-    {
-        get => _preview;
-        private set => SetAndRaise(PreviewProperty, ref _preview, value);
-    }
+    public Control? Preview => _preview;
+
+    private void WritePreview(Control? value) => SetAndRaise(PreviewProperty, ref _preview, value);
 
     /// <summary>Words in the source, for a character or word budget shown next to the editor.</summary>
-    public int WordCount
-    {
-        get => _wordCount;
-        private set => SetAndRaise(WordCountProperty, ref _wordCount, value);
-    }
+    public int WordCount => _wordCount;
+
+    private void WriteWordCount(int value) => SetAndRaise(WordCountProperty, ref _wordCount, value);
 
     /// <summary>Clears the document without replacing the text binding.</summary>
     public bool ClearDocument()
@@ -482,14 +478,14 @@ public class RichTextEditor : TemplatedControl
 
     private void RebuildPreview()
     {
-        Preview = MarkdownRenderer.Render(Text, this);
+        WritePreview(MarkdownRenderer.Render(Text, this));
         OnPreviewRebuilt();
     }
 
     private void UpdateWordCount() =>
-        WordCount = string.IsNullOrWhiteSpace(Text)
+        WriteWordCount(string.IsNullOrWhiteSpace(Text)
             ? 0
-            : Text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+            : Text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length);
 
     private RichTextEditorMode? _placedMode;
 

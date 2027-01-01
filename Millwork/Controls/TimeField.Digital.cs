@@ -56,6 +56,7 @@ public partial class TimeField
             _digitalList.ItemsSource = GetDigitalChoices();
         }
         finally { _syncingPicker = false; }
+        SyncTimePicker();
     }
     private void OnDigitalSelected(object? sender, SelectionChangedEventArgs e)
     { if (!_syncingPicker && _digitalList?.SelectedItem is TimeChoice { Value: var value, IsEnabled: true }) RequestTime(value); }

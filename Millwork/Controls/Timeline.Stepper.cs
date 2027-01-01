@@ -53,6 +53,18 @@ public partial class Timeline
     /// </summary>
     public Orientation Orientation { get => GetValue(OrientationProperty); set => SetValue(OrientationProperty, value); }
 
+    /// <summary>Defines the <see cref="MinStepWidth"/> property.</summary>
+    public static readonly StyledProperty<double> MinStepWidthProperty =
+        AvaloniaProperty.Register<Timeline, double>(nameof(MinStepWidth), 72);
+
+    /// <summary>
+    /// The least room for one step across the page. When there is less, as on a phone, the steps go down the page.
+    /// Set it to 0 to keep them across.
+    /// </summary>
+    public double MinStepWidth { get => GetValue(MinStepWidthProperty); set => SetValue(MinStepWidthProperty, value); }
+
+    internal bool IsAcross => Mode == TimelineMode.Stepper && Orientation == Orientation.Horizontal && !(ItemCount > 1 && Bounds.Width > 0 && Bounds.Width / ItemCount < MinStepWidth);
+
     /// <summary>
     /// The step the work has reached, counting from zero. Steps before it show as done and steps after it as upcoming.
     /// Minus one means none has started; a number past the last step means all are done. Binds two-way.
@@ -67,6 +79,24 @@ public partial class Timeline
 
     /// <summary>Raised after <see cref="CurrentIndex"/> changes, with the old and new index.</summary>
     public event EventHandler<IndexSelectionChangedEventArgs>? CurrentChanged;
+
+    /// <summary>Defines the <see cref="CanGoNext"/> property.</summary>
+    public static readonly DirectProperty<Timeline, bool> CanGoNextProperty = AvaloniaProperty.RegisterDirect<Timeline, bool>(nameof(CanGoNext), timeline => timeline.CanGoNext);
+
+    /// <summary>Defines the <see cref="CanGoBack"/> property.</summary>
+    public static readonly DirectProperty<Timeline, bool> CanGoBackProperty = AvaloniaProperty.RegisterDirect<Timeline, bool>(nameof(CanGoBack), timeline => timeline.CanGoBack);
+
+    private bool _couldGoNext;
+    private bool _couldGoBack;
+
+    // Buttons beside the timeline are bound to these, so a change has to be announced.
+    private void ReportMoves()
+    {
+        var next = CanGoNext;
+        var back = CanGoBack;
+        if (next != _couldGoNext) { _couldGoNext = next; RaisePropertyChanged(CanGoNextProperty, !next, next); }
+        if (back != _couldGoBack) { _couldGoBack = back; RaisePropertyChanged(CanGoBackProperty, !back, back); }
+    }
 
     /// <summary>True when <see cref="Next"/> can move on to another step.</summary>
     public bool CanGoNext => CurrentIndex < ItemCount - 1 && CanMoveTo?.Invoke(CurrentIndex + 1) != false;
@@ -99,7 +129,13 @@ public partial class Timeline
         if (change.Property == ModeProperty || change.Property == OrientationProperty)
         {
             PseudoClasses.Set(":stepper", Mode == TimelineMode.Stepper);
-            PseudoClasses.Set(":horizontal", Mode == TimelineMode.Stepper && Orientation == Orientation.Horizontal);
+            PseudoClasses.Set(":horizontal", IsAcross);
+        }
+        else if (change.Property == BoundsProperty || change.Property == ItemCountProperty || change.Property == MinStepWidthProperty)
+        {
+            if (Classes.Contains(":horizontal") == IsAcross) return;
+            PseudoClasses.Set(":horizontal", IsAcross);
+            SyncAll();
         }
 
         if (change.Property == CurrentIndexProperty)
@@ -140,15 +176,17 @@ public partial class TimelineItem
     public bool HasError { get => GetValue(HasErrorProperty); set => SetValue(HasErrorProperty, value); }
 
     /// <summary>What the marker shows in a stepper when there is no custom <see cref="Marker"/>: the step number, a check once done, or an exclamation mark for an error.</summary>
-    public string StepText { get => _stepText; private set => SetAndRaise(StepTextProperty, ref _stepText, value); }
+    public string StepText => _stepText;
+    private void WriteStepText(string value) => SetAndRaise(StepTextProperty, ref _stepText, value);
 
     /// <summary>
     /// The space around the title and details: a gap beside the marker column and the entry spacing below.
     /// A template binding rather than a converter, so the styles for left, last and horizontal entries can replace it.
     /// </summary>
-    public Thickness BodyMargin { get => _bodyMargin; private set => SetAndRaise(BodyMarginProperty, ref _bodyMargin, value); }
+    public Thickness BodyMargin => _bodyMargin;
+    private void WriteBodyMargin(Thickness value) => SetAndRaise(BodyMarginProperty, ref _bodyMargin, value);
 
-    internal void RefreshBodyMargin() => BodyMargin = new Thickness(12, 0, 0, ItemSpacing);
+    internal void RefreshBodyMargin() => WriteBodyMargin(new Thickness(12, 0, 0, ItemSpacing));
 
     internal void SyncStep(int index, int current, Timeline timeline)
     {
@@ -158,15 +196,15 @@ public partial class TimelineItem
         _stepInteractive = stepper && timeline.IsInteractive;
 
         PseudoClasses.Set(":stepper", stepper);
-        PseudoClasses.Set(":horizontal", stepper && timeline.Orientation == Orientation.Horizontal);
+        PseudoClasses.Set(":horizontal", timeline.IsAcross);
         PseudoClasses.Set(":interactive", _stepInteractive);
         PseudoClasses.Set(":error", stepper && HasError);
         PseudoClasses.Set(":completed", stepper && !HasError && index < current);
         PseudoClasses.Set(":current", stepper && !HasError && index == current);
         PseudoClasses.Set(":upcoming", stepper && !HasError && index > current);
 
-        StepText = !stepper ? "" : HasError ? "!" : index < current ? "✓" : (index + 1).ToString(System.Globalization.CultureInfo.CurrentCulture);
-        UpdateTimelineLayout(stepper && timeline.Orientation == Orientation.Horizontal);
+        WriteStepText(!stepper ? "" : HasError ? "!" : index < current ? "✓" : (index + 1).ToString(System.Globalization.CultureInfo.CurrentCulture));
+        UpdateTimelineLayout(timeline.IsAcross);
     }
 
     /// <inheritdoc />

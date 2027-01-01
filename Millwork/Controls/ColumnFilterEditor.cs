@@ -108,7 +108,7 @@ public class ColumnFilterEditor : UserControl
             _column = column; Spacing = 4;
             var choices = column.FilterChoices ?? (column.FilterValueKind == FilterValueKind.Boolean ? new[] { new FilterChoice("True", new(FilterValueKind.Boolean, Boolean: true)), new FilterChoice("False", new(FilterValueKind.Boolean, Boolean: false)) } : null);
             var operations = choices is not null ? new[] { FilterOperator.Equal, FilterOperator.NotEqual, FilterOperator.IsEmpty, FilterOperator.IsNotEmpty } : Enum.GetValues<FilterOperator>().Where(op => column.FilterValueKind == FilterValueKind.Text || op is not (FilterOperator.Contains or FilterOperator.StartsWith or FilterOperator.EndsWith)).ToArray();
-            _operation = new Dropdown { ItemsSource = operations, SelectedItem = rule?.Operator ?? (column.FilterValueKind == FilterValueKind.Text && choices is null ? FilterOperator.Contains : FilterOperator.Equal) };
+            _operation = new Dropdown { ItemsSource = operations, ItemTemplate = new FuncDataTemplate<FilterOperator>((op, _) => new TextBlock { Text = Words(op) }), SelectedItem = rule?.Operator ?? (column.FilterValueKind == FilterValueKind.Text && choices is null ? FilterOperator.Contains : FilterOperator.Equal) };
             _choices = new Dropdown { ItemsSource = choices, ItemTemplate = new FuncDataTemplate<FilterChoice>((choice, _) => new TextBlock { Text = choice?.Label }), IsVisible = choices is not null };
             _choices.SelectedItem = choices?.FirstOrDefault(choice => choice.Value == rule?.Value) ?? choices?.FirstOrDefault();
             _value.Watermark = column.FilterValueKind switch { FilterValueKind.Date => "yyyy-MM-dd", FilterValueKind.Timestamp => "ISO timestamp with offset", FilterValueKind.Time => "hh:mm:ss", FilterValueKind.Number => "Number (decimal point: .)", _ => "Value" };
@@ -125,6 +125,8 @@ public class ColumnFilterEditor : UserControl
             var needsValue = op is not (FilterOperator.IsEmpty or FilterOperator.IsNotEmpty);
             _value.IsVisible = needsValue && _choices.ItemsSource is null; _choices.IsVisible = needsValue && _choices.ItemsSource is not null; _upper.IsVisible = op == FilterOperator.Between;
         }
+        // "GreaterOrEqual" reads "Greater or equal".
+        private static string Words(FilterOperator op) => string.Concat(op.ToString().Select((letter, at) => at > 0 && char.IsUpper(letter) ? " " + char.ToLowerInvariant(letter) : letter.ToString()));
         private static string OperandText(FilterValue? value) => value?.Text ?? value?.Number?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? value?.Boolean?.ToString() ?? "";
         internal FilterRule Read()
         {

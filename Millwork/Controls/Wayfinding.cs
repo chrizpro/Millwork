@@ -223,22 +223,24 @@ public class BreadcrumbItem : Avalonia.Controls.Button
         AvaloniaProperty.RegisterDirect<BreadcrumbItem, bool>(nameof(IsCurrent), owner => owner.IsCurrent);
     private bool _isCurrent;
     /// <summary>Whether this crumb is the current page.</summary>
-    public bool IsCurrent { get => _isCurrent; private set => SetAndRaise(IsCurrentProperty, ref _isCurrent, value); }
+    public bool IsCurrent => _isCurrent;
+    private void WriteIsCurrent(bool value) => SetAndRaise(IsCurrentProperty, ref _isCurrent, value);
 
     /// <summary>Defines the <see cref="IsEllipsis"/> property.</summary>
     public static readonly DirectProperty<BreadcrumbItem, bool> IsEllipsisProperty =
         AvaloniaProperty.RegisterDirect<BreadcrumbItem, bool>(nameof(IsEllipsis), owner => owner.IsEllipsis);
     private bool _isEllipsis;
     /// <summary>Whether this crumb stands in for the collapsed middle of the path.</summary>
-    public bool IsEllipsis { get => _isEllipsis; private set => SetAndRaise(IsEllipsisProperty, ref _isEllipsis, value); }
+    public bool IsEllipsis => _isEllipsis;
+    private void WriteIsEllipsis(bool value) => SetAndRaise(IsEllipsisProperty, ref _isEllipsis, value);
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(BreadcrumbItem);
 
     internal void Sync(bool first, bool current, bool ellipsis, bool hidden, object? separator)
     {
-        IsCurrent = current;
-        IsEllipsis = ellipsis;
+        WriteIsCurrent(current);
+        WriteIsEllipsis(ellipsis);
         Separator = separator;
         PseudoClasses.Set(":first", first);
         PseudoClasses.Set(":current", current);
@@ -257,7 +259,7 @@ public class BreadcrumbItem : Avalonia.Controls.Button
 /// <remarks>
 /// A step is a tab with another header, so items, selection and the content come from Avalonia's TabControl. With <see cref="IsLinear"/>, people cannot skip a step.
 /// </remarks>
-[PseudoClasses(":first-step", ":last-step")]
+[PseudoClasses(":first-step", ":last-step", ":vertical", ":stacked")]
 public partial class Steps : TabControl
 {
     // Every item is in view already. The framework's own scrolling would also move the page, which then opens part way down.
@@ -323,25 +325,19 @@ public partial class Steps : TabControl
     }
 
     /// <summary>Whether there is a step before the current one.</summary>
-    public bool CanGoBack
-    {
-        get => _canGoBack;
-        private set => SetAndRaise(CanGoBackProperty, ref _canGoBack, value);
-    }
+    public bool CanGoBack => _canGoBack;
+
+    private void WriteCanGoBack(bool value) => SetAndRaise(CanGoBackProperty, ref _canGoBack, value);
 
     /// <summary>Whether there is a step after the current one.</summary>
-    public bool CanGoNext
-    {
-        get => _canGoNext;
-        private set => SetAndRaise(CanGoNextProperty, ref _canGoNext, value);
-    }
+    public bool CanGoNext => _canGoNext;
+
+    private void WriteCanGoNext(bool value) => SetAndRaise(CanGoNextProperty, ref _canGoNext, value);
 
     /// <summary>The furthest step reached so far. Steps before it show as complete.</summary>
-    public int FurthestIndex
-    {
-        get => _furthest;
-        private set => SetAndRaise(FurthestIndexProperty, ref _furthest, value);
-    }
+    public int FurthestIndex => _furthest;
+
+    private void WriteFurthestIndex(int value) => SetAndRaise(FurthestIndexProperty, ref _furthest, value);
 
     /// <summary>Moves to the next step. Bind a Continue button to it.</summary>
     public ICommand NextCommand => _next;
@@ -381,7 +377,7 @@ public partial class Steps : TabControl
     public void Reset()
     {
         SetCurrentValue(SelectedIndexProperty, 0);
-        if (SelectedIndex == 0) FurthestIndex = 0;
+        if (SelectedIndex == 0) WriteFurthestIndex(0);
         Sync();
     }
 
@@ -403,7 +399,9 @@ public partial class Steps : TabControl
 
         // Containers are prepared one by one as they are realized, before the rest are indexed, so
         // this one is given its own index rather than looked up.
-        (container as StepItem)?.Sync(index, ItemCount, SelectedIndex, FurthestIndex, IsLinear);
+        if (container is not StepItem step) return;
+        step.Sync(index, ItemCount, SelectedIndex, FurthestIndex, IsLinear);
+        TurnStep(step);
     }
 
     /// <inheritdoc />
@@ -411,7 +409,7 @@ public partial class Steps : TabControl
     {
         base.OnPropertyChanged(change);
 
-        if (change.Property == IsVerticalProperty) { PseudoClasses.Set(":vertical", IsVertical); UpdateStepLayout(); }
+        if (change.Property == IsVerticalProperty || change.Property == MinStepWidthProperty || change.Property == ItemCountProperty) UpdateStepLayout();
         if (change.Property == SelectedIndexProperty)
         {
             if (_rejecting) return;
@@ -430,7 +428,7 @@ public partial class Steps : TabControl
 
             if (index > FurthestIndex)
             {
-                FurthestIndex = index;
+                WriteFurthestIndex(index);
             }
 
             Sync();
@@ -443,8 +441,8 @@ public partial class Steps : TabControl
 
     private void Sync()
     {
-        CanGoBack = IsEffectivelyEnabled && SelectedIndex > 0 && OnCanMoveTo(SelectedIndex - 1);
-        CanGoNext = IsEffectivelyEnabled && SelectedIndex >= 0 && SelectedIndex < ItemCount - 1 && OnCanMoveTo(SelectedIndex + 1);
+        WriteCanGoBack(IsEffectivelyEnabled && SelectedIndex > 0 && OnCanMoveTo(SelectedIndex - 1));
+        WriteCanGoNext(IsEffectivelyEnabled && SelectedIndex >= 0 && SelectedIndex < ItemCount - 1 && OnCanMoveTo(SelectedIndex + 1));
         PseudoClasses.Set(":first-step", SelectedIndex <= 0);
         PseudoClasses.Set(":last-step", SelectedIndex == ItemCount - 1);
         _next.RaiseCanExecuteChanged();
@@ -491,11 +489,9 @@ public partial class StepItem : TabItem
     }
 
     /// <summary>The step's position, from one, as the marker shows it.</summary>
-    public string Number
-    {
-        get => _number;
-        private set => SetAndRaise(NumberProperty, ref _number, value);
-    }
+    public string Number => _number;
+
+    private void WriteNumber(string value) => SetAndRaise(NumberProperty, ref _number, value);
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(StepItem);
@@ -515,7 +511,7 @@ public partial class StepItem : TabItem
 
     internal void Sync(int index, int count, int selected, int furthest, bool linear)
     {
-        Number = (index + 1).ToString(System.Globalization.CultureInfo.CurrentCulture);
+        WriteNumber((index + 1).ToString(System.Globalization.CultureInfo.CurrentCulture));
         PseudoClasses.Set(":current", index == selected);
         _implicitComplete = index != selected && index < furthest;
         UpdateExplicitState();

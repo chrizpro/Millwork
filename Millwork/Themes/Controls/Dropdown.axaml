@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls"
                     xmlns:prim="clr-namespace:Millwork.Primitives">
@@ -6,6 +6,8 @@
     <!-- Item container for the popup list. Declared first so the dropdown theme below can pick it
          up with StaticResource. -->
     <ControlTheme x:Key="MillworkDropdownItemTheme" TargetType="ComboBoxItem">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Padding" Value="12,8" />
         <Setter Property="Margin" Value="4,1" />
         <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
@@ -44,6 +46,9 @@
 
     <!-- Small round button used for the clear affordance. -->
     <ControlTheme x:Key="MillworkDropdownClearTheme" TargetType="Button">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="^:touch /template/ Border#PART_TouchArea"><Setter Property="IsVisible" Value="True" /></Style>
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Width" Value="20" />
         <Setter Property="Height" Value="20" />
         <Setter Property="Padding" Value="0" />
@@ -53,6 +58,8 @@
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_TouchArea" Background="Transparent" Margin="-12" IsVisible="False" />
                 <Border Name="ClearRoot"
                         Background="{TemplateBinding Background}"
                         CornerRadius="{TemplateBinding CornerRadius}">
@@ -63,6 +70,7 @@
                           HorizontalAlignment="Center"
                           VerticalAlignment="Center" />
                 </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover /template/ Border#ClearRoot">
@@ -71,6 +79,8 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:Dropdown}" TargetType="mw:Dropdown">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
@@ -332,9 +342,6 @@
             <Setter Property="Transitions" Value="{x:Null}" />
         </Style>
 
-        <Style Selector="^:touch">
-            <Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
-        </Style>
 
         <!-- A field with a fixed 180px minimum is a stranded column on a phone. In a compact
              window it takes the width it is given. -->

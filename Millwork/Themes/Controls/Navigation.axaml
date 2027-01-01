@@ -3,6 +3,7 @@
                     xmlns:mw="clr-namespace:Millwork.Controls">
 
     <ControlTheme x:Key="{x:Type mw:NavigationStack}" TargetType="mw:NavigationStack">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushSurface}" />
         <Setter Property="Template">
             <ControlTemplate>
@@ -26,7 +27,7 @@
                 <!-- The background lets a swipe start on an empty part of the page. -->
                 <Panel ClipToBounds="True" Background="Transparent">
                     <ContentPresenter Name="PART_ContentPresenter"
-                                      Content="{TemplateBinding Content}"
+                                      TextWrapping="Wrap" Content="{TemplateBinding Content}"
                                       ContentTemplate="{TemplateBinding ContentTemplate}" />
                     <Border Name="PART_Scrim"
                             Background="{DynamicResource MillworkBrushScrim}"
@@ -64,6 +65,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:Tabs}" TargetType="mw:Tabs">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
@@ -87,7 +89,7 @@
                         </Border>
                         <ContentPresenter Name="PART_SelectedContentHost"
                                           Background="Transparent"
-                                          Content="{TemplateBinding SelectedContent}"
+                                          TextWrapping="Wrap" Content="{TemplateBinding SelectedContent}"
                                           ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
                     </DockPanel>
                 </Border>
@@ -128,6 +130,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:Tab}" TargetType="mw:Tab">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
@@ -215,6 +218,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:Carousel}" TargetType="mw:Carousel">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="PageTransition">
             <PageSlide Duration="0:0:0.25" Orientation="Horizontal" />
@@ -224,9 +228,10 @@
                 <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
                     <Grid RowDefinitions="*,Auto">
                         <Panel>
+                            <!-- The carousel moves a page at a time and never scrolls. A scroll viewer that could would take every finger for itself. -->
                             <ScrollViewer Name="PART_ScrollViewer"
-                                          HorizontalScrollBarVisibility="Hidden"
-                                          VerticalScrollBarVisibility="Hidden">
+                                          HorizontalScrollBarVisibility="Disabled"
+                                          VerticalScrollBarVisibility="Disabled">
                                 <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
                             </ScrollViewer>
                             <Button Name="PART_Previous" FontFamily="{x:Static prim:MillworkSymbols.Font}" Classes="carousel-arrow" Content="‹" IsVisible="False"
@@ -268,6 +273,8 @@
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
         </Style>
+        <Style Selector="^:touch /template/ Button.carousel-arrow"><Setter Property="Width" Value="44" /><Setter Property="Height" Value="44" /><Setter Property="CornerRadius" Value="22" /></Style>
+        <Style Selector="^:touch /template/ Button.carousel-playpause"><Setter Property="MinWidth" Value="44" /><Setter Property="MinHeight" Value="44" /></Style>
         <Style Selector="^ /template/ Button.carousel-arrow:disabled"><Setter Property="Opacity" Value="0.4" /></Style>
         <Style Selector="^ /template/ Button.carousel-playpause">
             <Setter Property="Background" Value="Transparent" />

@@ -29,7 +29,10 @@ public abstract partial class ChartBase : Control
     public static readonly StyledProperty<Thickness> PlotPaddingProperty = AvaloniaProperty.Register<ChartBase, Thickness>(nameof(PlotPadding), new Thickness(12));
     static ChartBase() => AffectsRender<ChartBase>(ValuesProperty, AccentProperty, PlotPaddingProperty, CategoryLabelsProperty);
     /// <summary>Creates a <see cref="ChartBase"/>.</summary>
-    protected ChartBase() { MinHeight = 180; InitializeChartDepth(); }
+    protected ChartBase() => InitializeChartDepth();
+
+    /// <summary>Asks for 180 pixels in height where the layout leaves it open. A <c>Height</c> of your own can be smaller.</summary>
+    protected override Size MeasureOverride(Size availableSize) => new(0, Math.Min(180, availableSize.Height));
     /// <summary>The numbers to draw. Replace the list to change them.</summary>
     public IReadOnlyList<double> Values { get => GetValue(ValuesProperty); set => SetValue(ValuesProperty, value); }
     /// <summary>The main color of the chart. When null, the theme's primary color.</summary>
@@ -191,15 +194,15 @@ public sealed class Histogram : CartesianChartBase
         return new Rect(p.X + index * slot + gap / 2, p.Bottom - height, Math.Max(1, slot - gap), height);
     }
     /// <summary>One item per bin, in the middle of its bar.</summary>
-    protected override IReadOnlyList<ChartDataItem> GetDataItems() => DataItemsProvider?.Invoke() ??
-        Enumerable.Range(0, Values.Count).Where(index => double.IsFinite(Values[index])).Select(index => new ChartDataItem("values", index, CategoryLabel(index), Values[index], BarAt(index).Center)).ToArray();
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(() =>
+        Enumerable.Range(0, Values.Count).Where(index => double.IsFinite(Values[index])).Select(index => new ChartDataItem("values", index, CategoryLabel(index), Values[index], BarAt(index).Center)).ToArray());
     /// <summary>Finds the bin whose bar is under the pointer.</summary>
     protected override ChartDataItem? HitTestItem(Point position, IReadOnlyList<ChartDataItem> points) =>
         (DataItemsProvider is null ? points.FirstOrDefault(point => BarAt(point.Index).Contains(position)) : null) ?? base.HitTestItem(position, points);
     /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
-        base.Render(c); using var plotClip = c.PushClip(ViewportPlot); DrawGrid(c);
+        base.Render(c); using var plotClip = c.PushClip(ViewportPlot.Inflate(OutlineThickness / 2)); DrawGrid(c);
         var pen = OutlineThickness > 0 ? new Pen(Outline ?? DefaultGrid, OutlineThickness) : null;
         for (var i = 0; i < Values.Count; i++) if (double.IsFinite(Values[i])) c.DrawRectangle(Primary, pen, BarAt(i));
         DrawInteractionOverlay(c);
@@ -241,24 +244,25 @@ public sealed class LineChart : TrendChartBase
     /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
-        base.Render(c); using var plotClip = c.PushClip(ViewportPlot);
+        base.Render(c);
         DrawGrid(c);
         var series = GetRenderedSeries();
         var count = series.Select(s => s.Values.Count).DefaultIfEmpty(0).Max();
         var (min, max) = GetRange(series);
         foreach (var s in series)
         {
-        var pen = CreateStroke(StrokeThickness, s.Brush);
-        foreach (var segment in GetSegments(s.Values, count, min, max))
-        {
-            if (segment.Count > 1 && pen is not null)
-                c.DrawGeometry(null, pen, CreatePath(segment));
-            if (!ShowMarkers || MarkerSize <= 0) continue;
-            var outline = MarkerOutlineThickness > 0 ? new Pen(MarkerOutline ?? s.Brush, MarkerOutlineThickness) : null;
-            foreach (var point in segment) DrawMarker(c, point, MarkerFill ?? s.Brush, outline);
+            var pen = CreateStroke(StrokeThickness, s.Brush);
+            foreach (var segment in GetSegments(s.Values, count, min, max))
+            {
+                if (segment.Count > 1 && pen is not null)
+                    using (c.PushClip(LineClip(StrokeThickness))) c.DrawGeometry(null, pen, CreatePath(segment));
+                if (!ShowMarkers || MarkerSize <= 0) continue;
+                var outline = MarkerOutlineThickness > 0 ? new Pen(MarkerOutline ?? s.Brush, MarkerOutlineThickness) : null;
+                foreach (var point in segment) if (IsInView(point)) DrawMarker(c, point, MarkerFill ?? s.Brush, outline);
+            }
         }
-        }
-     DrawInteractionOverlay(c); }
+        DrawInteractionOverlay(c);
+    }
 
     private void DrawMarker(DrawingContext c, Point point, IBrush fill, Pen? outline)
     {
@@ -307,9 +311,9 @@ public sealed class PieChart : ChartBase
     /// <summary>The width of the lines between slices. Zero draws none.</summary>
     public double SliceOutlineThickness { get => GetValue(SliceOutlineThicknessProperty); set => SetValue(SliceOutlineThicknessProperty, value); }
     /// <inheritdoc/>
-    protected override IReadOnlyList<ChartDataItem> GetDataItems()
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(OwnItems);
+    private IReadOnlyList<ChartDataItem> OwnItems()
     {
-        if (DataItemsProvider is { } provider) return provider();
         var total = Values.Where(double.IsFinite).Sum(value => Math.Max(0, value)); var angle = StartAngle;
         var items = new List<ChartDataItem>();
         for (var i = 0; i < Values.Count; i++)
@@ -332,8 +336,28 @@ public sealed class PieChart : ChartBase
         return base.HitTestItem(position, points);
     }
     /// <inheritdoc/>
-    public override void Render(DrawingContext c) { base.Render(c); var total = Values.Sum(v => Math.Max(0, v)); if (total <= 0) return; var p = Plot; var center = p.Center; var radius = Math.Min(p.Width, p.Height) / 2; var start = StartAngle; IReadOnlyList<IBrush> defaults = [Primary, ResourceBrush("MillworkBrushSuccess", Brushes.SeaGreen), ResourceBrush("MillworkBrushWarning", Brushes.Goldenrod), ResourceBrush("MillworkBrushDanger", Brushes.IndianRed), ResourceBrush("MillworkBrushInfo", Brushes.DeepSkyBlue)]; var colors = Palette.Count > 0 ? Palette : defaults; var pen = SliceOutlineThickness > 0 ? new Pen(SliceOutline ?? ResourceBrush("MillworkBrushSurface", Brushes.White), SliceOutlineThickness) : null; for (var i = 0; i < Values.Count; i++) { var sweep = Math.Max(0, Values[i]) / total * 360; if (sweep <= 0) continue; c.DrawGeometry(colors[i % colors.Count], pen, Wedge(center, radius, start, sweep)); start += sweep; } if (InnerRadiusRatio > 0) c.DrawEllipse(ResourceBrush("MillworkBrushSurfaceRaised", Brushes.White), null, center, radius * InnerRadiusRatio, radius * InnerRadiusRatio);  DrawInteractionOverlay(c); }
-    private static StreamGeometry Wedge(Point center, double radius, double start, double sweep) { var g = new StreamGeometry(); using var path = g.Open(); var first = Polar(center, radius, start); var last = Polar(center, radius, start + sweep); path.BeginFigure(center, true); path.LineTo(first); path.ArcTo(last, new Size(radius, radius), 0, sweep > 180, SweepDirection.Clockwise); path.EndFigure(true); return g; }
+    public override void Render(DrawingContext c) { base.Render(c); var total = Values.Sum(v => Math.Max(0, v)); if (total <= 0) return; var p = Plot; var center = p.Center; var radius = Math.Min(p.Width, p.Height) / 2; var start = StartAngle; IReadOnlyList<IBrush> defaults = [Primary, ResourceBrush("MillworkBrushSuccess", Brushes.SeaGreen), ResourceBrush("MillworkBrushWarning", Brushes.Goldenrod), ResourceBrush("MillworkBrushDanger", Brushes.IndianRed), ResourceBrush("MillworkBrushInfo", Brushes.DeepSkyBlue)]; var colors = Palette.Count > 0 ? Palette : defaults; var pen = SliceOutlineThickness > 0 ? new Pen(SliceOutline ?? ResourceBrush("MillworkBrushSurface", Brushes.White), SliceOutlineThickness) : null; for (var i = 0; i < Values.Count; i++) { var sweep = Math.Max(0, Values[i]) / total * 360; if (sweep <= 0) continue; c.DrawGeometry(colors[i % colors.Count], pen, Slice(center, radius, radius * InnerRadiusRatio, start, sweep)); start += sweep; }  DrawInteractionOverlay(c); }
+    /// <summary>One slice. With an inner radius it is a piece of a ring, so what is behind the chart shows through the hole.</summary>
+    private static StreamGeometry Slice(Point center, double radius, double inner, double start, double sweep)
+    {
+        var geometry = new StreamGeometry(); using var path = geometry.Open();
+        // An arc that ends where it began draws nothing, so a slice that is the whole chart is drawn in two halves.
+        if (sweep >= 359.999)
+        {
+            path.SetFillRule(FillRule.EvenOdd);
+            foreach (var r in inner > 0 ? new[] { radius, inner } : [radius])
+            {
+                path.BeginFigure(Polar(center, r, start), true);
+                path.ArcTo(Polar(center, r, start + 180), new Size(r, r), 0, false, SweepDirection.Clockwise);
+                path.ArcTo(Polar(center, r, start), new Size(r, r), 0, false, SweepDirection.Clockwise); path.EndFigure(true);
+            }
+            return geometry;
+        }
+        path.BeginFigure(inner > 0 ? Polar(center, inner, start) : center, true); path.LineTo(Polar(center, radius, start));
+        path.ArcTo(Polar(center, radius, start + sweep), new Size(radius, radius), 0, sweep > 180, SweepDirection.Clockwise);
+        if (inner > 0) { path.LineTo(Polar(center, inner, start + sweep)); path.ArcTo(Polar(center, inner, start), new Size(inner, inner), 0, sweep > 180, SweepDirection.CounterClockwise); }
+        path.EndFigure(true); return geometry;
+    }
     private static Point Polar(Point c, double r, double d) { var a = d * Math.PI / 180; return new Point(c.X + r * Math.Cos(a), c.Y + r * Math.Sin(a)); }
 }
 
@@ -356,7 +380,7 @@ public sealed class AreaChart : TrendChartBase
     /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
-        base.Render(c); using var plotClip = c.PushClip(ViewportPlot);
+        base.Render(c); using var plotClip = c.PushClip(LineClip(StrokeThickness));
         DrawGrid(c);
         var series = GetRenderedSeries();
         var count = series.Select(s => s.Values.Count).DefaultIfEmpty(0).Max();
@@ -427,14 +451,14 @@ public sealed class ScatterPlot : CartesianChartBase
         return new(p.X + p.Width * Math.Clamp((point.X - low) / (high - low), 0, 1), p.Bottom - p.Height * Normalize(point.Y));
     }
     /// <summary>One item per point, named by <see cref="ChartBase.CategoryLabels"/> when they are set.</summary>
-    protected override IReadOnlyList<ChartDataItem> GetDataItems() => DataItemsProvider?.Invoke() ??
-        Points.Select((v, i) => (v, i)).Where(item => double.IsFinite(item.v.X) && double.IsFinite(item.v.Y)).Select(item => new ChartDataItem("points", item.i, item.i < CategoryLabels.Count ? CategoryLabels[item.i] : $"{item.v.X:0.##}, {item.v.Y:0.##}", item.v.Y, PositionOf(item.v))).ToArray();
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(() =>
+        Points.Select((v, i) => (v, i)).Where(item => double.IsFinite(item.v.X) && double.IsFinite(item.v.Y)).Select(item => new ChartDataItem("points", item.i, item.i < CategoryLabels.Count ? CategoryLabels[item.i] : $"{item.v.X:0.##}, {item.v.Y:0.##}", item.v.Y, PositionOf(item.v))).ToArray());
     /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
-        base.Render(c); using var plotClip = c.PushClip(ViewportPlot); DrawGrid(c);
+        base.Render(c); DrawGrid(c);
         var pen = MarkerOutlineThickness > 0 ? new Pen(MarkerOutline ?? DefaultFill, MarkerOutlineThickness) : null;
-        foreach (var point in Finite) c.DrawEllipse(MarkerFill ?? Primary, pen, PositionOf(point), MarkerSize / 2, MarkerSize / 2);
+        foreach (var point in Finite) if (IsInView(PositionOf(point))) c.DrawEllipse(MarkerFill ?? Primary, pen, PositionOf(point), MarkerSize / 2, MarkerSize / 2);
         DrawInteractionOverlay(c);
     }
 }

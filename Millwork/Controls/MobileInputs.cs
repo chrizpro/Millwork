@@ -26,12 +26,23 @@ public enum ChipVariant
     Solid,
 }
 
+/// <summary>Corner treatment for a <see cref="Chip"/>.</summary>
+public enum ChipShape
+{
+    /// <summary>Fully rounded ends.</summary>
+    Pill,
+    /// <summary>Rounded corners from the <c>MillworkRadiusSm</c> token.</summary>
+    Rounded,
+    /// <summary>Square corners.</summary>
+    Square,
+}
+
 /// <summary>
 /// A compact pill for a filter, a choice or an entered value. Toggles like a filter chip by default;
 /// turn <see cref="IsSelectable"/> off and <see cref="IsRemovable"/> on for an input chip.
 /// </summary>
 [TemplatePart("PART_RemoveButton", typeof(Avalonia.Controls.Button))]
-[PseudoClasses(":has-icon", ":removable", ":filled", ":tonal", ":solid", ":small", ":large", ":clickable", ":touch")]
+[PseudoClasses(":has-icon", ":removable", ":filled", ":tonal", ":solid", ":small", ":large", ":rounded", ":square", ":clickable", ":touch")]
 public class Chip : ToggleButton
 {
     /// <summary>Defines the <see cref="Icon"/> property.</summary>
@@ -40,6 +51,8 @@ public class Chip : ToggleButton
 
     /// <summary>Defines the <see cref="Variant"/> property.</summary>
     public static readonly StyledProperty<ChipVariant> VariantProperty = AvaloniaProperty.Register<Chip, ChipVariant>(nameof(Variant));
+    /// <summary>Defines the <see cref="Shape"/> property.</summary>
+    public static readonly StyledProperty<ChipShape> ShapeProperty = AvaloniaProperty.Register<Chip, ChipShape>(nameof(Shape));
     /// <summary>Defines the <see cref="Size"/> property.</summary>
     public static readonly StyledProperty<ControlSize> SizeProperty = AvaloniaProperty.Register<Chip, ControlSize>(nameof(Size), ControlSize.Medium);
     /// <summary>Defines the <see cref="IsClickable"/> property.</summary>
@@ -53,6 +66,8 @@ public class Chip : ToggleButton
 
     /// <summary>Outlined or filled treatment. Defaults to Outlined.</summary>
     public ChipVariant Variant { get => GetValue(VariantProperty); set => SetValue(VariantProperty, value); }
+    /// <summary>Corner treatment. Defaults to <see cref="ChipShape.Pill"/>. Set <c>CornerRadius</c> for any other corner.</summary>
+    public ChipShape Shape { get => GetValue(ShapeProperty); set => SetValue(ShapeProperty, value); }
     /// <summary>Small, medium, or large sizing. Touch targets remain at least 44 pixels.</summary>
     public ControlSize Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
     /// <summary>Allows body activation and selection. Removal remains independent.</summary>
@@ -196,7 +211,7 @@ public class Chip : ToggleButton
 
         if (AdaptiveWatcher.IsAdaptiveProperty(change.Property)) _adaptive.Refresh();
         if (change.Property == IconProperty || change.Property == IsRemovableProperty ||
-            change.Property == VariantProperty || change.Property == SizeProperty || change.Property == IsClickableProperty)
+            change.Property == VariantProperty || change.Property == ShapeProperty || change.Property == SizeProperty || change.Property == IsClickableProperty)
         {
             UpdatePseudoClasses();
         }
@@ -219,6 +234,8 @@ public class Chip : ToggleButton
         PseudoClasses.Set(":solid", Variant == ChipVariant.Solid);
         PseudoClasses.Set(":small", Size == ControlSize.Small);
         PseudoClasses.Set(":large", Size == ControlSize.Large);
+        PseudoClasses.Set(":rounded", Shape == ChipShape.Rounded);
+        PseudoClasses.Set(":square", Shape == ChipShape.Square);
         PseudoClasses.Set(":clickable", IsClickable);
         PseudoClasses.Set(":touch", _adaptive.IsTouch);
     }
@@ -392,11 +409,15 @@ public partial class OtpField : TextBox
     }
 
     /// <summary>The boxes, as the template draws them.</summary>
-    public IReadOnlyList<OtpCell> Cells
-    {
-        get => _cells;
-        private set => SetAndRaise(CellsProperty, ref _cells, value);
-    }
+    public IReadOnlyList<OtpCell> Cells => _cells;
+
+    private void WriteCells(IReadOnlyList<OtpCell> value) => SetAndRaise(CellsProperty, ref _cells, value);
+
+    /// <summary>Defines the <see cref="IsComplete"/> property.</summary>
+    public static readonly DirectProperty<OtpField, bool> IsCompleteProperty =
+        AvaloniaProperty.RegisterDirect<OtpField, bool>(nameof(IsComplete), o => o.IsComplete);
+
+    private bool _reportedComplete;
 
     /// <summary>Whether every box is filled.</summary>
     public bool IsComplete => (Text?.Length ?? 0) == Length;
@@ -557,19 +578,25 @@ public partial class OtpField : TextBox
         var text = Text ?? string.Empty;
         var active = IsFocused ? Math.Min(text.Length, Length - 1) : -1;
 
-        Cells = Enumerable.Range(0, Length)
+        WriteCells(Enumerable.Range(0, Length)
             .Select(i => new OtpCell(
                 i < text.Length ? (IsMasked ? Primitives.MillworkSymbols.Mask : text[i].ToString()) : string.Empty,
                 i == active,
                 i < text.Length))
-            .ToList();
+            .ToList());
 
         PseudoClasses.Set(":complete", IsComplete);
+
+        if (IsComplete != _reportedComplete)
+        {
+            _reportedComplete = !_reportedComplete;
+            RaisePropertyChanged(IsCompleteProperty, !_reportedComplete, _reportedComplete);
+        }
     }
 }
 
 /// <summary>Shared surface of <see cref="DateTimeField"/> and <see cref="TimeField"/>: the field furniture around a picker.</summary>
-[PseudoClasses(":has-label", ":has-helper", ":error", ":readonly")]
+[PseudoClasses(":has-label", ":has-helper", ":error", ":readonly", ":touch")]
 public abstract partial class PickerField : TemplatedControl
 {
     /// <summary>Defines the <see cref="Label"/> property.</summary>
@@ -616,11 +643,9 @@ public abstract partial class PickerField : TemplatedControl
     }
 
     /// <summary>The line under the picker: the error if there is one, the helper text otherwise.</summary>
-    public string? SupportingText
-    {
-        get => _supportingText;
-        private set => SetAndRaise(SupportingTextProperty, ref _supportingText, value);
-    }
+    public string? SupportingText => _supportingText;
+
+    private void WriteSupportingText(string? value) => SetAndRaise(SupportingTextProperty, ref _supportingText, value);
 
     /// <inheritdoc />
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -628,6 +653,7 @@ public abstract partial class PickerField : TemplatedControl
         base.OnPropertyChanged(change);
 
         if (change.Property == IsReadOnlyProperty) PseudoClasses.Set(":readonly", IsReadOnly);
+        if (AdaptiveWatcher.IsAdaptiveProperty(change.Property)) UpdateInputMode();
         if (Array.IndexOf(BoxProperties, change.Property) >= 0) ForwardToBoxes(change.Property);
 
         if (change.Property == LabelProperty || change.Property == HelperTextProperty || change.Property == ErrorTextProperty)
@@ -636,10 +662,20 @@ public abstract partial class PickerField : TemplatedControl
         }
     }
 
+    // As tall as a text field with a mouse, and tall enough for a finger without one.
+    private void UpdateInputMode() => PseudoClasses.Set(":touch", MillworkAdaptive.ResolveInputMode(this) == InputMode.Touch);
+
+    /// <inheritdoc />
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        UpdateInputMode();
+    }
+
     private void UpdateFieldState()
     {
         var hasError = !string.IsNullOrWhiteSpace(ErrorText) || !string.IsNullOrWhiteSpace(_selectionError);
-        SupportingText = !string.IsNullOrWhiteSpace(ErrorText) ? ErrorText : _selectionError ?? HelperText;
+        WriteSupportingText(!string.IsNullOrWhiteSpace(ErrorText) ? ErrorText : _selectionError ?? HelperText);
         PseudoClasses.Set(":has-label", !string.IsNullOrWhiteSpace(Label));
         PseudoClasses.Set(":has-helper", !string.IsNullOrWhiteSpace(SupportingText));
         PseudoClasses.Set(":error", hasError);

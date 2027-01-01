@@ -68,7 +68,8 @@ There is no menu that lists the hidden tabs. With many destinations, a
 - **When a tab is slow to load**, set `ActivationMode="Manual"`. The arrow keys then only move the focus, and
   <kbd>Enter</kbd> or <kbd>Space</kbd> opens the tab.
 - Buttons and scrolling lists inside a page keep working. A swipe starts only when the drag is clearly horizontal, and the
-  page changes when the finger lifts.
+  page changes when the finger lifts. A drag on a slider, a chart, a text field or a row that can be swiped never changes the page.
+- **To turn swiping off**, set `EnableSwipe="False"`.
 
 ## API
 
@@ -80,6 +81,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- | --- |
 | `ActivationMode` | [`TabActivationMode`](/csharp/tab-activation-mode) | `Automatic` | Automatic activation selects on arrow navigation. Manual activation waits for Enter or Space. |
 | `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which tabs can be chosen by a tap, a key, a swipe or a method. |
+| `EnableSwipe` | `bool` | `true` | Whether dragging the content sideways, with a finger or the mouse, goes to the next tab. |
 | `IsFitted` | `bool` | `true` | Stretches headers to equal widths. False sizes each header to its content. |
 | `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |

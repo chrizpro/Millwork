@@ -1,8 +1,12 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
   <ControlTheme x:Key="{x:Type mw:Rating}" TargetType="mw:Rating">
+    <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
     <!-- Not empty: the gaps between the stars take the pointer too. -->
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Cursor" Value="Hand" />
+    <!-- As wide as its stars: the empty room behind them is not a score. -->
+    <Setter Property="HorizontalAlignment" Value="Left" />
     <Setter Property="MinHeight" Value="{DynamicResource MillworkControlHeightMd}" />
     <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
     <Setter Property="Padding" Value="2" />

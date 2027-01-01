@@ -25,7 +25,7 @@ namespace Millwork.Adaptive;
 /// device frame on a desktop browser.
 /// </para>
 /// </remarks>
-public static class MillworkAdaptive
+public static partial class MillworkAdaptive
 {
     /// <summary>
     /// Forces the form factor for a subtree, overriding the measured window width. Inherited.
@@ -48,10 +48,13 @@ public static class MillworkAdaptive
     /// </summary>
     internal static readonly AttachedProperty<InputMode> DetectedInputModeProperty =
         AvaloniaProperty.RegisterAttached<StyledElement, InputMode>(
-            "DetectedInputMode", typeof(MillworkAdaptive), InputMode.Pointer, inherits: true);
+            "DetectedInputMode", typeof(MillworkAdaptive), FirstGuess.InputMode, inherits: true);
 
     static MillworkAdaptive()
     {
+        WatchVisibility();
+        WatchTouch();
+
         // One handler per window, registered on the class rather than per control, tunnelling so it
         // sees the event before anything can mark it handled. handledEventsToo covers the rest:
         // knowing what the input was must not depend on who consumed it.

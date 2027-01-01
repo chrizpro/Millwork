@@ -271,6 +271,14 @@ The names follow the .NET pattern:
 | --- | --- |
 | `void OnRatingCommitted()` | Raises `RatingCommitted`. |
 
+### ResponsiveGrid
+
+[ResponsiveGrid](/csharp/responsive-grid).
+
+| Member | What the base does |
+| --- | --- |
+| `int GetColumnCount(double width)` | How many columns fit in a width. |
+
 ### RichTextEditor
 
 [RichTextEditor](/csharp/rich-text-editor).

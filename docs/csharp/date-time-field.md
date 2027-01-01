@@ -32,6 +32,7 @@ Uses the framework's touch-friendly DatePicker wheels by default. `UseCalendar` 
 | `DisablePastProperty` | `StyledProperty<bool>` | Identifies the `DisablePast` property. |
 | `DraftValueProperty` | `DirectProperty<DateTimeField, DateTimeOffset?>` | Identifies the `DraftValue` property. |
 | `ErrorTextProperty` | `StyledProperty<string?>` | Identifies the `ErrorText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ExcludedDatesProperty` | `DirectProperty<DateTimeField, IList<DateTimeOffset>>` | Identifies the `ExcludedDates` property. |
 | `FirstDayOfWeekProperty` | `StyledProperty<DayOfWeek>` | Identifies the `FirstDayOfWeek` property. |
 | `HelperTextProperty` | `StyledProperty<string?>` | Identifies the `HelperText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IncludeTimeProperty` | `StyledProperty<bool>` | Identifies the `IncludeTime` property. |
@@ -67,7 +68,7 @@ Uses the framework's touch-friendly DatePicker wheels by default. `UseCalendar` 
 | `DisablePast` | `bool` | Makes days before today unavailable. |
 | `DraftValue` | `DateTimeOffset?` | The date being chosen, before it is accepted. Read-only. |
 | `ErrorText` | `string?` | Validation message. Non-empty switches to the error appearance and replaces `HelperText`. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
-| `ExcludedDates` | `ObservableCollection<DateTimeOffset>` | Individual excluded dates; collection changes update the picker automatically. |
+| `ExcludedDates` | `IList<DateTimeOffset>` | Individual excluded dates; collection changes update the picker automatically. Edit this list, or bind one of your own. |
 | `FirstDayOfWeek` | `DayOfWeek` | First weekday in calendar mode. The default is `Sunday`. |
 | `HelperText` | `string?` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IncludeTime` | `bool` | Adds a time picker beside the date, so `SelectedDate` carries the time of day too. False, the default, picks a date only. |

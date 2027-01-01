@@ -102,6 +102,7 @@ public partial class Timeline : ItemsControl
     {
         base.OnPropertyChanged(change);
         UpdateStepperProperty(change);
+        if (change.Property == CurrentIndexProperty || change.Property == CanMoveToProperty || change.Property == ItemCountProperty) ReportMoves();
 
         if (change.Property == AlignmentProperty || change.Property == TimeWidthProperty || change.Property == ItemsSourceProperty)
         {
@@ -285,7 +286,7 @@ public class Tree : TreeView
 }
 
 /// <summary>One node of a <see cref="Tree"/>.</summary>
-[PseudoClasses(":has-icon")]
+[PseudoClasses(":has-icon", ":checkable", ":renaming", ":load-failed")]
 public partial class TreeNode : TreeViewItem
 {
     /// <summary>Defines the <see cref="Icon"/> property.</summary>
@@ -309,11 +310,9 @@ public partial class TreeNode : TreeViewItem
     }
 
     /// <summary>The indent for this node's depth in the tree.</summary>
-    public Thickness Indent
-    {
-        get => _indent;
-        private set => SetAndRaise(IndentProperty, ref _indent, value);
-    }
+    public Thickness Indent => _indent;
+
+    private void WriteIndent(Thickness value) => SetAndRaise(IndentProperty, ref _indent, value);
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(TreeNode);
@@ -333,7 +332,7 @@ public partial class TreeNode : TreeViewItem
         UpdateTreeDepth(change);
         if (change.Property == LevelProperty)
         {
-            Indent = new Thickness(Level * IndentPerLevel, 0, 0, 0);
+            WriteIndent(new Thickness(Level * IndentPerLevel, 0, 0, 0));
         }
         else if (change.Property == IconProperty)
         {
@@ -380,7 +379,7 @@ public sealed class PickListMovedEventArgs(IReadOnlyList<object> items, PickList
 [TemplatePart("PART_MoveAllToSource", typeof(Avalonia.Controls.Button))]
 [TemplatePart("PART_MoveUp", typeof(Avalonia.Controls.Button))]
 [TemplatePart("PART_MoveDown", typeof(Avalonia.Controls.Button))]
-[PseudoClasses(":reorderable")]
+[PseudoClasses(":reorderable", ":stacked")]
 public partial class PickList : TemplatedControl
 {
     /// <inheritdoc />
@@ -525,7 +524,8 @@ public partial class PickList : TemplatedControl
             }
         }
 
-        ApplyFilterTemplate(e); SyncButtons();
+        _layout = e.NameScope.Find<Grid>("PART_Layout");
+        UpdateLists(); ApplyFilterTemplate(e); SyncButtons();
     }
 
     /// <inheritdoc />
@@ -544,6 +544,25 @@ public partial class PickList : TemplatedControl
             PseudoClasses.Set(":reorderable", CanReorder);
         }
     }
+
+    /// <inheritdoc />
+    protected override void OnSizeChanged(SizeChangedEventArgs e)
+    {
+        base.OnSizeChanged(e);
+        if (e.WidthChanged) UpdateLists();
+    }
+
+    // Two lists beside each other, or under each other where they would be too narrow to read.
+    private void UpdateLists()
+    {
+        var stacked = Bounds.Width is > 0 and < 480;
+        PseudoClasses.Set(":stacked", stacked);
+        if (_layout is null) return;
+        _layout.ColumnDefinitions = new ColumnDefinitions(stacked ? "*" : "*,Auto,*,Auto");
+        _layout.RowDefinitions = new RowDefinitions(stacked ? "Auto,Auto,*,Auto,Auto,Auto,*,Auto" : "Auto,Auto,*");
+    }
+
+    private Grid? _layout;
 
     /// <summary>Creates a <see cref="PickList"/>.</summary>
     public PickList() => PseudoClasses.Set(":reorderable", true);

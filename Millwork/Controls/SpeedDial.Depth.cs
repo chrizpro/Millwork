@@ -19,11 +19,13 @@ public partial class SpeedDial
     public bool OpenOnHover { get => GetValue(OpenOnHoverProperty); set => SetValue(OpenOnHoverProperty, value); }
     /// <summary>Shows the actions when the button gets the keyboard focus.</summary>
     public bool OpenOnFocus { get => GetValue(OpenOnFocusProperty); set => SetValue(OpenOnFocusProperty, value); }
+    // A press also moves the focus; only somebody on the keyboard keeps the actions open without the pointer.
+    private bool _reachedByKeyboard;
     private void InitializeDialDepth()
     {
         PointerEntered += (_, _) => { if (OpenOnHover && IsEffectivelyEnabled) Open(); };
-        PointerExited += (_, _) => { if (OpenOnHover && !IsKeyboardFocusWithin) Close(); };
-        GotFocus += (_, _) => { if (OpenOnFocus && IsEffectivelyEnabled) Open(); };
+        PointerExited += (_, _) => { if (OpenOnHover && !(IsKeyboardFocusWithin && _reachedByKeyboard)) Close(); };
+        GotFocus += (_, e) => { _reachedByKeyboard = e.NavigationMethod is NavigationMethod.Tab or NavigationMethod.Directional; if (OpenOnFocus && IsEffectivelyEnabled) Open(); };
         LostFocus += (_, _) => Avalonia.Threading.Dispatcher.UIThread.Post(() => { if (OpenOnFocus && !IsKeyboardFocusWithin && !IsPointerOver) Close(); });
     }
     private void UpdateDialIcon()

@@ -139,5 +139,6 @@ Style the control through its type, `mw|FileUpload`. A name with a colon is a st
 | `MillworkBrushSurfaceRaised` | Background of the frame. |
 | `MillworkBrushSurfaceVariant` | Background of the frame. |
 | `MillworkFontSizeSm` | Text size of the hint; text size of the text. |
+| `MillworkRadiusLg` | Corners. |
 | `MillworkRadiusMd` | Corners of the frame. |
 | `MillworkRadiusSm` | Corners of the frame. |

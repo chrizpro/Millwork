@@ -49,6 +49,7 @@ chip.Removed += (_, _) => System.Diagnostics.Debug.WriteLine("Removed");
 | `RemovedEvent` | `RoutedEvent<RoutedEventArgs>` | Defines the `Removed` event. |
 | `RemoveIconProperty` | `StyledProperty<object?>` | Identifies the `RemoveIcon` property. |
 | `RemoveIconTemplateProperty` | `StyledProperty<IDataTemplate?>` | Identifies the `RemoveIconTemplate` property. |
+| `ShapeProperty` | `StyledProperty<ChipShape>` | Identifies the `Shape` property. |
 | `SizeProperty` | `StyledProperty<ControlSize>` | Identifies the `Size` property. |
 | `VariantProperty` | `StyledProperty<ChipVariant>` | Identifies the `Variant` property. |
 
@@ -65,6 +66,7 @@ chip.Removed += (_, _) => System.Diagnostics.Debug.WriteLine("Removed");
 | `RemoveCommandParameter` | `object?` | Passed to `RemoveCommand`. |
 | `RemoveIcon` | `object?` | What the remove button shows, × unless you change it. The default is `"×"`. |
 | `RemoveIconTemplate` | `IDataTemplate?` | Template used to render `RemoveIcon`. |
+| `Shape` | [`ChipShape`](/csharp/chip-shape) | Corner treatment. Defaults to `Pill`. Set `CornerRadius` for any other corner. |
 | `Size` | [`ControlSize`](/csharp/control-size) | Small, medium, or large sizing. Touch targets remain at least 44 pixels. The default is `Medium`. |
 | `Variant` | [`ChipVariant`](/csharp/chip-variant) | Outlined or filled treatment. Defaults to Outlined. |
 

@@ -6,6 +6,8 @@
     <!-- Chevron used by the expandable header. Kept as its own theme so the card template stays
          readable and so consumers can restyle just the chevron. -->
     <ControlTheme x:Key="MillworkCardChevronTheme" TargetType="Button">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="^:touch /template/ Border#PART_TouchArea"><Setter Property="IsVisible" Value="True" /></Style>
         <Setter Property="Width" Value="28" />
         <Setter Property="Height" Value="28" />
         <Setter Property="Padding" Value="0" />
@@ -21,6 +23,8 @@
         </Setter>
         <Setter Property="Template">
             <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_TouchArea" Background="Transparent" Margin="-8" IsVisible="False" />
                 <Border Name="ChevronRoot"
                         Background="{TemplateBinding Background}"
                         CornerRadius="{TemplateBinding CornerRadius}">
@@ -32,6 +36,7 @@
                           HorizontalAlignment="Center"
                           VerticalAlignment="Center" />
                 </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover /template/ Border#ChevronRoot">
@@ -40,6 +45,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:Card}" TargetType="mw:Card">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -108,7 +114,7 @@
                                         <ContentPresenter Name="PART_HeaderContent"
                                                           Grid.Column="1"
                                                           IsVisible="{TemplateBinding Header, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                                          Content="{TemplateBinding Header}"
+                                                          TextWrapping="Wrap" Content="{TemplateBinding Header}"
                                                           ContentTemplate="{TemplateBinding HeaderTemplate}" />
 
                                         <StackPanel Name="PART_TitleBlock"
@@ -140,14 +146,14 @@
 
                                     <!-- body -->
                                     <ContentPresenter Name="PART_ContentPresenter"
-                                                      Content="{TemplateBinding Content}"
+                                                      TextWrapping="Wrap" Content="{TemplateBinding Content}"
                                                       ContentTemplate="{TemplateBinding ContentTemplate}"
                                                       HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                                       VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
 
                                     <ContentPresenter Name="PART_Empty"
                                                       IsVisible="False"
-                                                      Content="{TemplateBinding EmptyContent}"
+                                                      TextWrapping="Wrap" Content="{TemplateBinding EmptyContent}"
                                                       HorizontalContentAlignment="Center" />
 
                                     <!-- expandable region -->
@@ -161,7 +167,7 @@
                                         </Border.Transitions>
                                         <StackPanel Spacing="12">
                                             <Border Height="1" Background="{DynamicResource MillworkBrushOutline}" />
-                                            <ContentPresenter Content="{TemplateBinding ExpandedContent}"
+                                            <ContentPresenter TextWrapping="Wrap" Content="{TemplateBinding ExpandedContent}"
                                                               ContentTemplate="{TemplateBinding ExpandedContentTemplate}" />
                                         </StackPanel>
                                     </Border>
@@ -169,7 +175,7 @@
                                     <!-- footer -->
                                     <StackPanel Name="PART_Footer" IsVisible="False" Spacing="12">
                                         <Border Height="1" Background="{DynamicResource MillworkBrushOutline}" />
-                                        <ContentPresenter Content="{TemplateBinding Footer}"
+                                        <ContentPresenter TextWrapping="Wrap" Content="{TemplateBinding Footer}"
                                                           ContentTemplate="{TemplateBinding FooterTemplate}" />
                                     </StackPanel>
 

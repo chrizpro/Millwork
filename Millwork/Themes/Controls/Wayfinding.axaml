@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls">
 
@@ -19,6 +19,8 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:BreadcrumbItem}" TargetType="mw:BreadcrumbItem">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
         <Setter Property="Cursor" Value="Hand" />
@@ -40,7 +42,7 @@
                                               ContentTemplate="{TemplateBinding ContentTemplate}"
                                               Foreground="{TemplateBinding Foreground}"
                                               VerticalAlignment="Center" />
-                            <TextBlock Name="PART_Ellipsis" Text="{TemplateBinding CollapsedLabel}" Foreground="{TemplateBinding Foreground}" FontWeight="SemiBold" IsVisible="False" />
+                            <TextBlock Name="PART_Ellipsis" Text="{TemplateBinding CollapsedLabel}" Foreground="{TemplateBinding Foreground}" FontWeight="SemiBold" VerticalAlignment="Center" IsVisible="False" />
                         </Panel>
                     </Border>
                 </StackPanel>
@@ -64,7 +66,7 @@
     <ControlTheme x:Key="{x:Type mw:Steps}" TargetType="mw:Steps">
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
-                <UniformGrid Rows="1" />
+                <mw:StepPanel />
             </ItemsPanelTemplate>
         </Setter>
         <Setter Property="Template">
@@ -74,18 +76,21 @@
                         <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="0,0,0,20" />
                         <ContentPresenter Name="PART_SelectedContentHost"
                                           Grid.Row="1"
-                                          Content="{TemplateBinding SelectedContent}"
+                                          TextWrapping="Wrap" Content="{TemplateBinding SelectedContent}"
                                           ContentTemplate="{TemplateBinding SelectedContentTemplate}" />
                     </Grid>
                 </Border>
             </ControlTemplate>
         </Setter>
-        <Style Selector="^:vertical"><Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel /></ItemsPanelTemplate></Setter></Style>
         <Style Selector="^:vertical /template/ ItemsPresenter#PART_ItemsPresenter"><Setter Property="Margin" Value="0,0,24,0" /></Style>
         <Style Selector="^:vertical /template/ ContentPresenter#PART_SelectedContentHost"><Setter Property="Grid.Row" Value="0" /><Setter Property="Grid.Column" Value="1" /></Style>
+        <Style Selector="^:stacked /template/ ItemsPresenter#PART_ItemsPresenter"><Setter Property="Margin" Value="0,0,0,12" /></Style>
+        <Style Selector="^:stacked /template/ ContentPresenter#PART_SelectedContentHost"><Setter Property="Grid.Row" Value="1" /><Setter Property="Grid.Column" Value="0" /></Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:StepItem}" TargetType="mw:StepItem">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
         <Setter Property="Cursor" Value="Hand" />
@@ -149,6 +154,8 @@
         <Style Selector="^:locked"><Setter Property="Cursor" Value="Arrow" /></Style>
         <Style Selector="^:focus-visible /template/ Border#PART_Marker"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /></Style>
         <Style Selector="^:vertical"><Setter Property="MinHeight" Value="64" /></Style>
+        <!-- The title stands beside the marker and the line under it, so a longer title makes the line longer. -->
+        <Style Selector="^:vertical /template/ StackPanel#PART_Title"><Setter Property="Grid.RowSpan" Value="2" /><Setter Property="Margin" Value="10,5,0,12" /></Style>
         <Style Selector="^:vertical /template/ Border#PART_Connector"><Setter Property="Grid.Column" Value="0" /><Setter Property="Grid.Row" Value="1" /><Setter Property="Width" Value="2" /><Setter Property="Height" Value="NaN" /><Setter Property="Margin" Value="0,4,0,4" /><Setter Property="VerticalAlignment" Value="Stretch" /></Style>
     </ControlTheme>
 

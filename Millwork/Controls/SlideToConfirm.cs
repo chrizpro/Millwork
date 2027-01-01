@@ -118,14 +118,12 @@ public class SlideToConfirm : ContentControl
     public object? CommandParameter { get => GetValue(CommandParameterProperty); set => SetValue(CommandParameterProperty, value); }
 
     /// <summary>How far the circle is along the track, from 0 at the start to 1 at the end.</summary>
-    public double Progress
+    public double Progress => _progress;
+
+    private void WriteProgress(double value)
     {
-        get => _progress;
-        private set
-        {
-            var clamped = Math.Clamp(value, 0, 1);
-            if (SetAndRaise(ProgressProperty, ref _progress, clamped)) UpdateVisuals();
-        }
+        var clamped = Math.Clamp(value, 0, 1);
+        if (SetAndRaise(ProgressProperty, ref _progress, clamped)) UpdateVisuals();
     }
 
     /// <summary>Raised once, after the circle has been held at the end for <see cref="HoldDuration"/>, or confirmed from the keyboard.</summary>
@@ -235,7 +233,7 @@ public class SlideToConfirm : ContentControl
             UpdateState();
             UpdateVisuals();
         }
-        else if (change.Property == SizeProperty || change.Property == IsReadOnlyProperty || change.Property == ConfirmedContentProperty)
+        else if (change.Property == SizeProperty || change.Property == IsReadOnlyProperty || change.Property == ConfirmedContentProperty || change.Property == ContentProperty)
         {
             UpdateState();
             UpdateVisuals();
@@ -265,7 +263,7 @@ public class SlideToConfirm : ContentControl
         if (!_dragging || _track is null || Travel <= 0) return;
 
         var x = e.GetPosition(_track).X - Inset - _grabOffset;
-        Progress = x / Travel;
+        WriteProgress(x / Travel);
 
         if (_progress >= AtEnd)
         {
@@ -328,14 +326,14 @@ public class SlideToConfirm : ContentControl
     {
         var t = Math.Clamp((DateTime.UtcNow - _settleStarted).TotalMilliseconds / 200d, 0, 1);
         var eased = 1 - Math.Pow(1 - t, 3);
-        Progress = _settleFrom + (_settleTo - _settleFrom) * eased;
+        WriteProgress(_settleFrom + (_settleTo - _settleFrom) * eased);
         if (t >= 1) FinishSettle();
     }
 
     private void FinishSettle()
     {
         _settleTimer.Stop();
-        Progress = _settleTo;
+        WriteProgress(_settleTo);
 
         // The circle may already be where it is going, as when a drag ends at the far end, so the
         // label's text and opacity are refreshed here rather than relying on Progress changing.

@@ -68,7 +68,7 @@ public partial class Rating : TemplatedControl
 
     /// <summary>Defines whether half ratings can be selected.</summary>
     public static readonly StyledProperty<bool> AllowHalfProperty = AvaloniaProperty.Register<Rating, bool>(nameof(AllowHalf));
-    /// <summary>Allows half-star values and half-step keyboard changes.</summary>
+    /// <summary>Lets people choose half stars.</summary>
     public bool AllowHalf { get => GetValue(AllowHalfProperty); set => SetValue(AllowHalfProperty, value); }
 
     private Panel? _stars;
@@ -86,7 +86,7 @@ public partial class Rating : TemplatedControl
     /// <summary>Requests a rating between zero and <see cref="Maximum"/>.</summary>
     public bool SetRating(double value)
     {
-        var requested = CoerceValue(this, value);
+        var requested = CoerceValue(this, Snap(value));
         if (IsReadOnly || !IsEffectivelyEnabled || (!AllowClear && requested == 0) || requested == Value || CanRate?.Invoke(requested) == false) return false;
         SetCurrentValue(ValueProperty, requested);
         OnRatingCommitted();
@@ -111,12 +111,12 @@ public partial class Rating : TemplatedControl
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
-        if (change.Property == AllowHalfProperty || change.Property == PrecisionProperty) CoerceValue(ValueProperty);
-        if (change.Property == IsReadOnlyProperty && IsReadOnly) HoverValue = null;
+        if (change.Property == IsReadOnlyProperty && IsReadOnly) WriteHoverValue(null);
         if (change.Property == MaximumProperty && Value > Maximum)
         {
             SetCurrentValue(ValueProperty, Maximum);
         }
+        if (change.Property == ValueProperty || change.Property == MaximumProperty || change.Property == ValueTextFormatterProperty) ReportText();
         if (change.Property == SizeProperty || change.Property == IsReadOnlyProperty)
         {
             UpdatePseudoClasses();
@@ -154,8 +154,8 @@ public partial class Rating : TemplatedControl
         var (less, more) = FlowDirection == FlowDirection.RightToLeft ? (Key.Right, Key.Left) : (Key.Left, Key.Right);
         var value = e.Key switch
         {
-            _ when e.Key == less || e.Key == Key.Down => Value - RatingStep,
-            _ when e.Key == more || e.Key == Key.Up => Value + RatingStep,
+            _ when e.Key == less || e.Key == Key.Down => StepsBelow(Value) * RatingStep,
+            _ when e.Key == more || e.Key == Key.Up => StepsAbove(Value) * RatingStep,
             Key.Home => 0,
             Key.End => Maximum,
             _ => Value,
@@ -171,9 +171,13 @@ public partial class Rating : TemplatedControl
     {
         var rating = (Rating)owner;
         if (!double.IsFinite(value)) return 0;
-        var step = rating.RatingStep;
-        return Math.Clamp(Math.Round(value / step, MidpointRounding.AwayFromZero) * step, 0, rating.Maximum);
+        return Math.Clamp(value, 0, rating.Maximum);
     }
+
+    // Only what people choose is rounded. A score that the app sets, such as an average of 4.7, is shown as it is.
+    private double Snap(double value) => double.IsFinite(value) ? Math.Round(Math.Round(value / RatingStep, MidpointRounding.AwayFromZero) * RatingStep, 6) : value;
+    private double StepsAbove(double value) => Math.Floor(value / RatingStep + 1e-6) + 1;
+    private double StepsBelow(double value) => Math.Ceiling(value / RatingStep - 1e-6) - 1;
     private void UpdateStars()
     {
         if (_stars is null)

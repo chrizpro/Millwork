@@ -60,7 +60,8 @@ window. The color changes while people choose, so there is nothing to confirm.
 ## Usage notes
 
 - `Color` changes all the time during a drag. If saving takes effort, wait until people press a button of yours.
-- The hex field takes `RGB`, `RRGGBB` and, with opacity, `AARRGGBB`.
+- The hex field takes `RGB`, `RRGGBB` and, with opacity, `AARRGGBB`. Anything else is refused when people leave the field, and the
+  color stays as it was.
 - The picker remembers the hue of a gray. Dragging a blue to gray and back gives blue again.
 - `Hue`, `Saturation`, `Brightness` and `Alpha` can be bound to controls of your own.
 
@@ -77,7 +78,7 @@ Number fields for RGB and HSL, an eyedropper, recent colors, and color names in 
   </div>
   <div class="millwork-platform">
     <span class="millwork-platform__name">Mobile</span>
-    <span><code>ColorField</code> opens its picker in a sheet. Swatches are 36px and touch one another, so there is no dead space between them to miss into.</span>
+    <span><code>ColorField</code> opens its picker in a sheet. Swatches are 44px to a finger and touch one another, so there is no dead space between them to miss into.</span>
   </div>
 </div>
 
@@ -162,6 +163,7 @@ Style the control through its type, `mw|ColorPicker`. A name that starts with `M
 | `ColorField:has-helper` | `HelperText` or `ErrorText` is set. |
 | `ColorField:has-label` | `Label` is set. |
 | `ColorField:readonly` | `IsReadOnly` is true. |
+| `ColorField:touch` | The last input was a finger. |
 
 #### Theme resources
 

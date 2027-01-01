@@ -1,6 +1,9 @@
 <ResourceDictionary xmlns:prim="clr-namespace:Millwork.Primitives" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mw="clr-namespace:Millwork.Controls">
   <!-- The previous, next and title buttons: flat, with a hover tint. -->
   <ControlTheme x:Key="MillworkCalendarNavButton" TargetType="Button">
+    <Setter Property="ClipToBounds" Value="False" />
+    <Style Selector="^:touch /template/ Border#PART_TouchArea"><Setter Property="IsVisible" Value="True" /></Style>
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
     <Setter Property="Padding" Value="10,6" />
@@ -11,9 +14,12 @@
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="PART_Chrome" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource MillworkRadiusSm}" Padding="{TemplateBinding Padding}">
-          <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-        </Border>
+        <Panel>
+          <Border Name="PART_TouchArea" Background="Transparent" Margin="-4" IsVisible="False" />
+          <Border Name="PART_Chrome" Background="{TemplateBinding Background}" CornerRadius="{DynamicResource MillworkRadiusSm}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </Panel>
       </ControlTemplate>
     </Setter>
     <Style Selector="^:pointerover /template/ Border#PART_Chrome"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
@@ -23,6 +29,7 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type mw:Calendar}" TargetType="mw:Calendar">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
     <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
     <Setter Property="HorizontalAlignment" Value="Left" />

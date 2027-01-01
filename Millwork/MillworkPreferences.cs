@@ -13,7 +13,8 @@ namespace Millwork;
 /// <param name="Optional">The note under a step that can be left out.</param>
 /// <param name="Skipped">The note under a step that was skipped.</param>
 /// <param name="Completed">What a screen reader says about a finished step.</param>
-public sealed record MillworkStrings(string Apply = "Apply", string Cancel = "Cancel", string Retry = "Retry", string Loading = "Loading…", string NoResults = "No results", string Remove = "Remove", string ExpandPath = "Show full path", string Optional = "Optional", string Skipped = "Skipped", string Completed = "Completed");
+/// <param name="TypeExample">The hint in a date or time field that can be typed in. {0} is replaced by an example in the right format.</param>
+public sealed record MillworkStrings(string Apply = "Apply", string Cancel = "Cancel", string Retry = "Retry", string Loading = "Loading…", string NoResults = "No results", string Remove = "Remove", string ExpandPath = "Show full path", string Optional = "Optional", string Skipped = "Skipped", string Completed = "Completed", string TypeExample = "Type it, such as {0}");
 
 /// <summary>Inherited application preferences shared by control subtrees.</summary>
 public static class MillworkPreferences

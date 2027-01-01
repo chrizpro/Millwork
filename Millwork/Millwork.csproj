@@ -4,6 +4,8 @@
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
         <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
         <IsAotCompatible>true</IsAotCompatible>
+        <!-- For the one question that is asked of a browser: whether it is used with a finger. -->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
     <PropertyGroup>

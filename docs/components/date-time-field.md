@@ -33,7 +33,7 @@ For a time without a date, use a [Time Field](/components/time-field). For a per
 ### Date and time
 
 With `IncludeTime="True"`, `SelectedDate` has the time as well. Changing the date keeps the time, and the other way round. When people
-choose a time first, the date becomes `ReferenceValue`, or today.
+choose a time first, the date becomes `ReferenceValue`, or today. When they choose a date first, the time is that of `ReferenceValue`, or 00:00.
 
 `Is24Hour` and `MinuteIncrement` change the choice of times.
 
@@ -94,7 +94,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `DisablePast` | `bool` | `false` | Makes days before today unavailable. |
 | `DraftValue` | `DateTimeOffset?` | `null` | The date being chosen, before it is accepted. Read-only. |
 | `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
-| `ExcludedDates` | `ObservableCollection<DateTimeOffset>` | empty | Unavailable calendar dates; collection changes refresh constraints. |
+| `ExcludedDates` | `IList<DateTimeOffset>` | empty | Unavailable calendar dates; collection changes refresh constraints. |
 | `FirstDayOfWeek` | `DayOfWeek` | `Sunday` | First weekday in calendar mode. |
 | `HelperText` | `string?` | `null` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `IncludeTime` | `bool` | `false` | Adds a time picker under the date, so `SelectedDate` carries the time of day too. |
@@ -163,6 +163,7 @@ Style the control through its type, `mw|DateTimeField`. A name with a colon is a
 | `:has-helper` | `HelperText` or `ErrorText` is set. |
 | `:has-label` | `Label` is set. |
 | `:readonly` | `IsReadOnly` is true. |
+| `:touch` | The last input was a finger. |
 
 #### Theme resources
 
@@ -174,6 +175,7 @@ Style the control through its type, `mw|DateTimeField`. A name with a colon is a
 | `MillworkBrushForegroundMuted` | Text of the label. |
 | `MillworkBrushForegroundSubtle` | Text of the helper. |
 | `MillworkBrushOutline` | Border of the picker. |
+| `MillworkControlHeightMd` | Minimum height of the picker; minimum height of the calendar. |
 | `MillworkFontSizeSm` | Text size of the label; text size of the helper. |
 | `MillworkRadiusMd` | Corners of the picker. |
-| `MillworkTouchTargetMin` | Minimum height of the picker; minimum height of the calendar. |
+| `MillworkTouchTargetMin` | Minimum height of the picker in `:touch`; minimum height of the calendar in `:touch`. |

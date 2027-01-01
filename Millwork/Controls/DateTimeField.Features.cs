@@ -36,8 +36,16 @@ public partial class DateTimeField
     public DateTimeOffset? MaxDate { get => GetValue(MaxDateProperty); set => SetValue(MaxDateProperty, value); }
     /// <summary>Returns true for a date that cannot be selected, such as a weekend. Call RefreshConstraints after external rule data changes.</summary>
     public Func<DateTimeOffset, bool>? IsDateUnavailable { get => GetValue(IsDateUnavailableProperty); set => SetValue(IsDateUnavailableProperty, value); }
-    /// <summary>Individual excluded dates; collection changes update the picker automatically.</summary>
-    public ObservableCollection<DateTimeOffset> ExcludedDates { get; } = [];
+    /// <summary>Defines the <see cref="ExcludedDates"/> property.</summary>
+    public static readonly DirectProperty<DateTimeField, IList<DateTimeOffset>> ExcludedDatesProperty =
+        AvaloniaProperty.RegisterDirect<DateTimeField, IList<DateTimeOffset>>(nameof(ExcludedDates), owner => owner.ExcludedDates, (owner, value) => owner.ExcludedDates = value);
+    private readonly OwnedList<DateTimeOffset> _excludedDates;
+    /// <summary>Individual excluded dates; collection changes update the picker automatically. Edit this list, or bind one of your own.</summary>
+    public IList<DateTimeOffset> ExcludedDates
+    {
+        get => _excludedDates.Items;
+        set { var old = _excludedDates.Items; if (_excludedDates.Use(value)) RaisePropertyChanged(ExcludedDatesProperty, old, _excludedDates.Items); }
+    }
     /// <summary>Shows a calendar with unavailable days disabled. False preserves the wheel picker.</summary>
     public bool UseCalendar { get => GetValue(UseCalendarProperty); set => SetValue(UseCalendarProperty, value); }
     /// <summary>Empty calendar field prompt.</summary>
@@ -68,7 +76,7 @@ public partial class DateTimeField
     /// <summary>Creates a date field with independent exclusions.</summary>
     public DateTimeField()
     {
-        ExcludedDates.CollectionChanged += (_, _) => RefreshConstraints();
+        _excludedDates = new OwnedList<DateTimeOffset>(RefreshConstraints).Start();
         Shortcuts.CollectionChanged += (_, _) => RebuildShortcuts();
     }
 
@@ -160,11 +168,11 @@ public partial class DateTimeField
     /// Carries the time of day already chosen over to a newly picked date. Without a time part the
     /// picked value passes through untouched.
     /// </summary>
-    private DateTimeOffset? WithTime(DateTimeOffset? picked)
+    private DateTimeOffset? WithTime(DateTimeOffset? picked, bool typed = false)
     {
         if (!IncludeTime || picked is not { } day) return picked;
         var current = IsEditing ? DraftValue : SelectedDate;
-        return InZoneOf(current ?? day, day.Date + (current?.TimeOfDay ?? TimeSpan.Zero));
+        return InZoneOf(current ?? day, day.Date + (typed && day.TimeOfDay != TimeSpan.Zero ? day.TimeOfDay : current?.TimeOfDay ?? ReferenceValue?.TimeOfDay ?? TimeSpan.Zero));
     }
 
     /// <summary>With no date chosen, the calendar opens on the reference month.</summary>
@@ -211,7 +219,7 @@ public partial class DateTimeField
         if (_syncingPicker) return;
         if (e.Property == CalendarDatePicker.DisplayDateProperty) { RefreshCalendar(); return; }
         if (e.Property != CalendarDatePicker.SelectedDateProperty) return;
-        RequestDate(WithTime(_calendar?.SelectedDate is { } date ? InZoneOf(IsEditing ? DraftValue : SelectedDate, date) : null));
+        RequestDate(WithTime(_calendar?.SelectedDate is { } date ? InZoneOf(IsEditing ? DraftValue : SelectedDate, date) : null, typed: true));
         SyncDatePicker();
     }
 

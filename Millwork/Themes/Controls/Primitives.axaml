@@ -3,6 +3,12 @@
                     xmlns:shapes="clr-namespace:Avalonia.Controls.Shapes;assembly=Avalonia.Controls"
                     xmlns:prim="clr-namespace:Millwork.Primitives">
 
+    <!-- The focus ring of controls whose own look does not change with focus. The others set FocusAdorner to null, or the
+         base theme would draw its frame on top of their ring. -->
+    <FocusAdornerTemplate x:Key="MillworkFocusAdorner">
+        <Border Name="MillworkFocusRing" BorderBrush="{DynamicResource MillworkBrushFocusRing}" BorderThickness="2" CornerRadius="{DynamicResource MillworkRadiusSm}" />
+    </FocusAdornerTemplate>
+
     <ControlTheme x:Key="{x:Type prim:Skeleton}" TargetType="prim:Skeleton">
         <Setter Property="Background" Value="{DynamicResource MillworkBrushSkeletonBase}" />
         <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusSm}" />
@@ -48,6 +54,9 @@
 
     <!-- A quiet button for the parts inside other controls: clear, close, scroll and select-all. -->
     <ControlTheme x:Key="MillworkQuietButton" TargetType="Button">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="^:touch /template/ Border#PART_TouchArea"><Setter Property="IsVisible" Value="True" /></Style>
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" />
@@ -63,6 +72,8 @@
         <Setter Property="Template">
             <ControlTemplate>
                 <Panel>
+                    <!-- Unseen: it takes a finger that lands just beside the button. -->
+                    <Border Name="PART_TouchArea" Background="Transparent" Margin="-8" IsVisible="False" />
                     <Border Background="{TemplateBinding Background}" CornerRadius="{TemplateBinding CornerRadius}" />
                     <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}"
                                       Margin="{TemplateBinding Padding}" Foreground="{TemplateBinding Foreground}"

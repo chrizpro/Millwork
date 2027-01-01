@@ -25,7 +25,7 @@ namespace Millwork.Controls;
 [PseudoClasses(":loading-text", ":loading-right", ":filled", ":tonal", ":outlined", ":text", ":danger", ":danger-outlined",
     ":elev-0", ":elev-1", ":elev-2", ":elev-3", ":elev-4", ":no-animation", ":custom-loading",
     ":small", ":medium", ":large", ":loading", ":icon-only", ":has-icon", ":icon-right", ":pill", ":square",
-    ":width-compact", ":width-medium", ":width-expanded", ":touch", ":pointer")]
+    ":width-compact", ":width-medium", ":width-expanded", ":touch", ":pointer", ":custom-background")]
 public class Button : Avalonia.Controls.Button
 {
     /// <summary>Defines the <see cref="Variant"/> property.</summary>
@@ -246,6 +246,7 @@ public class Button : Avalonia.Controls.Button
     {
         _ripple?.Stop();
         base.OnApplyTemplate(e);
+        UpdateCustomBackground();
         _ripple = e.NameScope.Find<RipplePresenter>("PART_Ripple");
         _iconLeft = e.NameScope.Find<ContentPresenter>("PART_IconLeftPresenter");
         _iconRight = e.NameScope.Find<ContentPresenter>("PART_IconRightPresenter");
@@ -293,6 +294,8 @@ public class Button : Avalonia.Controls.Button
             (change.Property == IsLoadingProperty && IsLoading) ||
             (change.Property == IsEnabledProperty && !IsEnabled)) _ripple?.Stop();
 
+        if (change.Property == BackgroundProperty || change.Property == VariantProperty) UpdateCustomBackground();
+
         if (change.Property == IconProperty || change.Property == IconPlacementProperty)
         {
             UpdateIconPresenters();
@@ -304,6 +307,16 @@ public class Button : Avalonia.Controls.Button
                 ? Avalonia.Layout.HorizontalAlignment.Stretch
                 : Avalonia.Layout.HorizontalAlignment.Left;
         }
+    }
+
+    /// <summary>Hover and press have colors of their own. They belong to the theme's background, not to one the application chose.</summary>
+    private void UpdateCustomBackground()
+    {
+        var key = Variant switch { ButtonVariant.Filled => "MillworkBrushPrimary", ButtonVariant.Tonal => "MillworkBrushPrimarySubtle", ButtonVariant.Danger => "MillworkBrushDanger", _ => null };
+        var own = Background is { } background && (key is null
+            ? background is not ISolidColorBrush { Color.A: 0 }
+            : this.TryFindResource(key, ActualThemeVariant, out var themed) && !Equals(themed, background) && !(themed is ISolidColorBrush a && background is ISolidColorBrush b && a.Color == b.Color && a.Opacity == b.Opacity));
+        PseudoClasses.Set(":custom-background", own);
     }
 
     /// <summary>

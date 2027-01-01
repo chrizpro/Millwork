@@ -65,7 +65,7 @@ good number.
 
 ## Usage notes
 
-- <kbd>↑</kbd> and <kbd>↓</kbd> change the value by `Step`, and with <kbd>Shift</kbd> by `LargeStep`. Turn this off with
+- <kbd>↑</kbd> and <kbd>↓</kbd> change the value by `Step`, and with <kbd>Shift</kbd> by `LargeStep`. <kbd>Page Up</kbd> and <kbd>Page Down</kbd> do the same as with <kbd>Shift</kbd>. Turn this off with
   `IsSpinEnabled="False"`.
 - **To use the mouse wheel**, set `AllowMouseWheel="True"`. It works while the field has focus.
 - **To refuse some values**, set `CanChangeValue`, or handle `ValueChanging` and set `e.Cancel`. Both apply to the buttons and to
@@ -95,7 +95,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsSpinEnabled` | `bool` | `true` | Enables keyboard arrow stepping. |
 | `IsTextEditable` | `bool` | `true` | Whether the number can be typed. Turn it off with `ShowStepButtons` for a counter. |
 | `Label` | `string?` | `null` | Caption displayed above the entry surface. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
-| `LargeStep` | `double` | `10` | Shift+Up/Down step, finite and positive. |
+| `LargeStep` | `double` | `10` | Step of Shift+Up/Down and of Page Up/Down, finite and positive. |
 | `LeadingContent` | `object?` | `null` | Content before the editor, such as a search icon or currency symbol. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `LeadingContentTemplate` | `IDataTemplate?` | `null` | How the content at the start is drawn. <span class="millwork-from">(Inherited from [TextField](/csharp/text-field))</span> |
 | `Maximum` | `double` | `100` | Largest accepted value. |
@@ -172,7 +172,7 @@ Style the control through its type, `mw|NumericField`. A name with a colon is a 
 | `MillworkBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
 | `MillworkBrushForeground` | Text. |
 | `MillworkBrushForegroundMuted` | Text of the label. |
-| `MillworkBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
+| `MillworkBrushForegroundSubtle` | Text of the helper; text of the counter; text of the watermark; border of the field in `:field-flushed:pointerover`. |
 | `MillworkBrushOutline` | Border. |
 | `MillworkBrushOutlineStrong` | Border in `:field-flushed`. |
 | `MillworkBrushPrimaryText` | Text of the reveal button. |
@@ -183,5 +183,6 @@ Style the control through its type, `mw|NumericField`. A name with a colon is a 
 | `MillworkControlHeightSm` | Minimum height in `:small`. |
 | `MillworkFontSizeLg` | Text size in `:large`. |
 | `MillworkFontSizeMd` | Text size. |
-| `MillworkFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the required; text size of the helper; text size of the counter; and 2 more. |
 | `MillworkRadiusMd` | Corners. |
+| `MillworkTouchTargetMin` | Touch min height. |

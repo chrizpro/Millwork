@@ -27,6 +27,7 @@ public class TimeField : PickerField
 | `DigitalIncrementProperty` | `StyledProperty<TimeSpan>` | Identifies the `DigitalIncrement` property. |
 | `DraftValueProperty` | `DirectProperty<TimeField, TimeSpan?>` | Identifies the `DraftValue` property. |
 | `ErrorTextProperty` | `StyledProperty<string?>` | Identifies the `ErrorText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
+| `ExcludedTimesProperty` | `DirectProperty<TimeField, IList<TimeSpan>>` | Identifies the `ExcludedTimes` property. |
 | `HelperTextProperty` | `StyledProperty<string?>` | Identifies the `HelperText` property. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `HideUnavailableTimesProperty` | `StyledProperty<bool>` | Identifies the `HideUnavailableTimes` property. |
 | `Is24HourProperty` | `StyledProperty<bool>` | Identifies the `Is24Hour` property. |
@@ -56,7 +57,7 @@ public class TimeField : PickerField
 | `DigitalIncrement` | `TimeSpan` | The gap between the times in the list. The default is `00:30:00`. |
 | `DraftValue` | `TimeSpan?` | The time being chosen, before it is accepted. Read-only. |
 | `ErrorText` | `string?` | Validation message. Non-empty switches to the error appearance and replaces `HelperText`. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
-| `ExcludedTimes` | `ObservableCollection<TimeSpan>` | Individual excluded times. Changes recheck the selected value. |
+| `ExcludedTimes` | `IList<TimeSpan>` | Individual excluded times. Changes recheck the selected value. Edit this list, or bind one of your own. |
 | `HelperText` | `string?` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `HideUnavailableTimes` | `bool` | Leaves unavailable times out of the list, rather than showing them disabled. |
 | `Is24Hour` | `bool` | Uses a 24-hour clock instead of AM and PM. |

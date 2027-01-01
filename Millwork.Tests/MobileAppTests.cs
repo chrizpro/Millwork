@@ -346,6 +346,22 @@ public class MobileAppTests
     }
 
     [AvaloniaFact]
+    public void Chip_shape_sets_the_corners_and_a_corner_radius_of_your_own_wins()
+    {
+        var chip = new Chip { Content = "Draft" };
+        var window = Show(chip);
+        CornerRadius Drawn() => chip.GetVisualDescendants().OfType<Border>().First(b => b.Name == "PART_Root").CornerRadius;
+        Assert.Equal(new CornerRadius(999), Drawn());
+        chip.Shape = ChipShape.Rounded;
+        Assert.Equal(new CornerRadius(6), Drawn());
+        chip.Shape = ChipShape.Square;
+        Assert.Equal(new CornerRadius(0), Drawn());
+        chip.CornerRadius = new CornerRadius(3);
+        Assert.Equal(new CornerRadius(3), Drawn());
+        window.Close();
+    }
+
+    [AvaloniaFact]
     public void Chip_toggles_only_when_selectable_and_removing_is_not_a_toggle()
     {
         var removed = 0;

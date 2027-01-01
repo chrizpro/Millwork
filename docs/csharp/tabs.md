@@ -46,6 +46,7 @@ tabs.SelectNext();
 | --- | --- | --- |
 | `ActivationModeProperty` | `StyledProperty<TabActivationMode>` | Identifies the `ActivationMode` property. |
 | `CanSelectIndexProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `CanSelectIndex` property. |
+| `EnableSwipeProperty` | `StyledProperty<bool>` | Identifies the `EnableSwipe` property. |
 | `IsFittedProperty` | `StyledProperty<bool>` | Identifies the `IsFitted` property. |
 | `LoopFocusProperty` | `StyledProperty<bool>` | Identifies the `LoopFocus` property. |
 | `ScrollButtonsProperty` | `StyledProperty<OverflowButtonVisibility>` | Identifies the `ScrollButtons` property. |
@@ -58,6 +59,7 @@ tabs.SelectNext();
 | --- | --- | --- |
 | `ActivationMode` | [`TabActivationMode`](/csharp/tab-activation-mode) | Automatic activation selects on arrow navigation. Manual activation waits for Enter or Space. The default is `Automatic`. |
 | `CanSelectIndex` | `Func<int, bool>?` | Decides which tabs can be chosen by a tap, a key, a swipe or a method. |
+| `EnableSwipe` | `bool` | Whether dragging the content sideways, with a finger or the mouse, goes to the next tab. A drag that starts on something with a use for it, such as a slider, a text field or a chart, never does. The default is `true`. |
 | `IsFitted` | `bool` | Stretches headers to equal widths. False sizes each header to its content. The default is `true`. |
 | `LoopFocus` | `bool` | Arrow navigation wraps when true and skips disabled tabs. The default is `true`. |
 | `ScrollButtons` | [`OverflowButtonVisibility`](/csharp/overflow-button-visibility) | When to show buttons that scroll the headers. The default is `Auto`. |

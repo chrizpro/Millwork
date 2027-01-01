@@ -331,6 +331,5 @@ It uses Avalonia public APIs and does not depend on Avalonia's developer-tools
 package. It is an independent project with no Avalonia affiliation.
 
 No data is uploaded. Keep the project reference and initialization Debug-only
-when you do not want inspection available in a shipped application. The project
-currently inherits this repository's MIT license; pricing, commercial licensing,
-and any donation arrangement have not been implemented or announced.
+when you do not want inspection available in a shipped application. It is released under
+the MIT license, like the rest of the repository.

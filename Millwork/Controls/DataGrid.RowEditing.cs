@@ -47,7 +47,7 @@ public partial class DataGrid
         session.SaveDraftAsync = async (draft, token) =>
         {
             if (IsSaving || !CanUserEdit || !IsEffectivelyEnabled || draft.Values.Keys.Any(column => !Columns.Contains(column) || column.IsReadOnly || column.ValueSetter is null)) return "The row is no longer writable.";
-            IsSaving = true;
+            WriteIsSaving(true);
             try {
             if (SaveRowAsync is { } save) { var error = await save(draft, token); if (error is not null) return error; }
             else
@@ -57,7 +57,7 @@ public partial class DataGrid
             }
             token.ThrowIfCancellationRequested();
             InvalidateRemoteCache(); Refresh(); return null;
-            } finally { IsSaving = false; }
+            } finally { WriteIsSaving(false); }
         };
         return new RecordEditor
         {

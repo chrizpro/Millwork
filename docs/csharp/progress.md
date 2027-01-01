@@ -83,11 +83,11 @@ One control with several looks, so the same `Value`, `Minimum`, `Maximum` and `I
 | `Maximum` | `double` | The value at which progress is full. One hundred by default. |
 | `Minimum` | `double` | The value at which progress is empty. Zero by default. |
 | `SegmentCount` | `int` | How many segments a segmented variant has, from 2 to 24. Five by default. |
-| `Segments` | `IReadOnlyList<ProgressSegment>` | The segments of a segmented variant, each filled or not. Read-only. |
+| `Segments` | `IReadOnlyList<ProgressSegment>` | The segments of a segmented variant, each filled or not. The list stays the same one and says which segments change. Read-only. |
 | `Shape` | [`ProgressShape`](/csharp/progress-shape) | The corners of a linear bar: fully rounded, the default, gently rounded, or square. |
 | `ShowTrack` | `bool` | Whether the faint unfilled part of a circular or gauge variant is drawn. Turn it off on a busy background. The default is `true`. |
 | `ShowValue` | `bool` | Shows the value as text: above a bar, opposite the label, or in the middle of a ring or gauge. |
-| `StrokeThickness` | `double` | Width of the ring or gauge stroke. NaN, the default, scales it with `Diameter`. |
+| `StrokeThickness` | `double` | How thick the ring, gauge, bar or segments are. NaN, the default, scales a ring with `Diameter` and makes a bar as high as its `MinHeight`. |
 | `SweepAngle` | `double` | Angle of the filled arc, as the ring and gauge templates draw it. Read-only. |
 | `TrackBrush` | `IBrush?` | Brush for the unfilled part. Null uses the theme's track color. |
 | `Value` | `double` | How far along it is, kept between `Minimum` and `Maximum`. |

@@ -180,10 +180,9 @@ public class Calendar : TemplatedControl
     /// <summary>Creates a calendar.</summary>
     public Calendar()
     {
-        SelectedDates.CollectionChanged += OnCollectionChanged;
-        DisabledDates.CollectionChanged += OnCollectionChanged;
-        Markers.CollectionChanged += OnCollectionChanged;
-        Markers.TrackItemPropertyChanged(_ => Refresh());
+        _selectedDates = new OwnedList<DateTimeOffset>(OnDatesChanged).Start();
+        _disabledDates = new OwnedList<DateTimeOffset>(Refresh).Start();
+        _markers = new OwnedList<CalendarMarker>(Refresh, watchItems: true).Start();
         UpdateState();
     }
 
@@ -199,8 +198,16 @@ public class Calendar : TemplatedControl
     /// <summary>The last day of the range. It is empty while the first day has been chosen and the last has not. Binds two-way.</summary>
     public DateTimeOffset? RangeEnd { get => GetValue(RangeEndProperty); set => SetValue(RangeEndProperty, value); }
 
-    /// <summary>The days chosen in <see cref="DateSelectionMode.Multiple"/> mode.</summary>
-    public AvaloniaList<DateTimeOffset> SelectedDates { get; } = [];
+    /// <summary>Defines the <see cref="SelectedDates"/> property.</summary>
+    public static readonly DirectProperty<Calendar, IList<DateTimeOffset>> SelectedDatesProperty =
+        AvaloniaProperty.RegisterDirect<Calendar, IList<DateTimeOffset>>(nameof(SelectedDates), owner => owner.SelectedDates, (owner, value) => owner.SelectedDates = value);
+    private readonly OwnedList<DateTimeOffset> _selectedDates;
+    /// <summary>The days chosen in <see cref="DateSelectionMode.Multiple"/> mode. Edit this list, or bind one of your own.</summary>
+    public IList<DateTimeOffset> SelectedDates
+    {
+        get => _selectedDates.Items;
+        set { var old = _selectedDates.Items; if (_selectedDates.Use(value)) RaisePropertyChanged(SelectedDatesProperty, old, _selectedDates.Items); }
+    }
 
     /// <summary>Any date in the month being shown. Unset, the calendar shows the month of the chosen day, or this month. Binds two-way.</summary>
     public DateTimeOffset? DisplayDate { get => GetValue(DisplayDateProperty); set => SetValue(DisplayDateProperty, value); }
@@ -211,8 +218,16 @@ public class Calendar : TemplatedControl
     /// <summary>The latest day that can be chosen. Later days are shown dimmed.</summary>
     public DateTimeOffset? Maximum { get => GetValue(MaximumProperty); set => SetValue(MaximumProperty, value); }
 
-    /// <summary>Days that cannot be chosen, such as holidays or days that are fully booked.</summary>
-    public AvaloniaList<DateTimeOffset> DisabledDates { get; } = [];
+    /// <summary>Defines the <see cref="DisabledDates"/> property.</summary>
+    public static readonly DirectProperty<Calendar, IList<DateTimeOffset>> DisabledDatesProperty =
+        AvaloniaProperty.RegisterDirect<Calendar, IList<DateTimeOffset>>(nameof(DisabledDates), owner => owner.DisabledDates, (owner, value) => owner.DisabledDates = value);
+    private readonly OwnedList<DateTimeOffset> _disabledDates;
+    /// <summary>Days that cannot be chosen, such as holidays or days that are fully booked. Edit this list, or bind one of your own.</summary>
+    public IList<DateTimeOffset> DisabledDates
+    {
+        get => _disabledDates.Items;
+        set { var old = _disabledDates.Items; if (_disabledDates.Use(value)) RaisePropertyChanged(DisabledDatesProperty, old, _disabledDates.Items); }
+    }
 
     /// <summary>A rule for the days that can be chosen: return false for a day that cannot, such as every weekend. It is asked once for each shown day.</summary>
     public Func<DateTimeOffset, bool>? DateFilter { get => GetValue(DateFilterProperty); set => SetValue(DateFilterProperty, value); }
@@ -235,8 +250,16 @@ public class Calendar : TemplatedControl
     /// <summary>Size of the day cells and their text.</summary>
     public ControlSize Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
 
-    /// <summary>Days that have something on them. Each shows up to three dots under its number.</summary>
-    public AvaloniaList<CalendarMarker> Markers { get; } = [];
+    /// <summary>Defines the <see cref="Markers"/> property.</summary>
+    public static readonly DirectProperty<Calendar, IList<CalendarMarker>> MarkersProperty =
+        AvaloniaProperty.RegisterDirect<Calendar, IList<CalendarMarker>>(nameof(Markers), owner => owner.Markers, (owner, value) => owner.Markers = value);
+    private readonly OwnedList<CalendarMarker> _markers;
+    /// <summary>Days that have something on them. Each shows up to three dots under its number. Edit this list, or bind one of your own.</summary>
+    public IList<CalendarMarker> Markers
+    {
+        get => _markers.Items;
+        set { var old = _markers.Items; if (_markers.Use(value)) RaisePropertyChanged(MarkersProperty, old, _markers.Items); }
+    }
 
     /// <summary>Raised when the chosen day, days or range changes, by the person or by code.</summary>
     public event EventHandler? SelectionChanged;
@@ -258,7 +281,7 @@ public class Calendar : TemplatedControl
         SetCurrentValue(SelectedDateProperty, null);
         SetCurrentValue(RangeStartProperty, null);
         SetCurrentValue(RangeEndProperty, null);
-        SelectedDates.Clear();
+        SelectedDates.Clear(); _selectedDates.Edited();
     }
 
     /// <summary>Whether a day can be chosen: inside <see cref="Minimum"/> and <see cref="Maximum"/>, not disabled, and allowed by <see cref="DateFilter"/>.</summary>
@@ -409,11 +432,7 @@ public class Calendar : TemplatedControl
 
     private int WeekdayIndex(DateTime date) => ((int)date.DayOfWeek - (int)FirstDayOfWeek + 7) % 7;
 
-    private void OnCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-    {
-        if (ReferenceEquals(sender, SelectedDates)) SelectionChanged?.Invoke(this, EventArgs.Empty);
-        Refresh();
-    }
+    private void OnDatesChanged() { SelectionChanged?.Invoke(this, EventArgs.Empty); Refresh(); }
 
     private void UpdateState()
     {
@@ -515,6 +534,7 @@ public class Calendar : TemplatedControl
                 var existing = SelectedDates.FirstOrDefault(selected => selected.Date == date.Date);
                 if (existing != default) SelectedDates.Remove(existing);
                 else SelectedDates.Add(chosen);
+                _selectedDates.Edited();
                 break;
 
             case DateSelectionMode.Range:
@@ -670,7 +690,8 @@ public class Calendar : TemplatedControl
         {
             var weekStart = first.AddDays(row * 7);
 
-            if (weeks)
+            // Without the days of the months around it, the last row can be empty. It then has no number either.
+            if (weeks && (ShowOutsideDays || weekStart.Month == month.Month || weekStart.AddDays(6).Month == month.Month))
             {
                 var number = new TextBlock { Text = ISOWeek.GetWeekOfYear(weekStart.AddDays(3)).ToString(culture), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
                 number.Classes.Add("weeknumber");

@@ -76,7 +76,8 @@ surface:
 ```
 
 A variant or a size only chooses defaults, so your own value wins over it and stays when `Variant`
-changes. Hover, pressed, focused, selected and error states still show on top of your colors.
+changes. Focused, selected and error states still show on top of your colors. A `Button` with a `Background` of its own keeps
+that color under the pointer and when it is pressed, and only gets a little lighter.
 
 `Divider`, `TimeField` and `DateTimeField` ignore `Padding`: a line has nothing to pad, and the
 pickers inside those two fields set their own spacing.
@@ -148,6 +149,28 @@ and keeps the selected state distinct:
 Avalonia properties inherited through `TemplatedControl`; `MillworkBrushDanger…` values are resources,
 not property names. Use a `ControlTheme` only when the chip's visual structure must change—for
 example, to replace its icon or remove-button layout.
+
+A chip is a pill. For a rectangle, set `CornerRadius="0"` on it, or in a style for all of them:
+
+```xml
+<Style Selector="mw|Chip">
+    <Setter Property="CornerRadius" Value="2" />
+</Style>
+```
+
+## Change the focus ring
+
+A control that is reached with the keyboard has a ring around it. Give `MillworkBrushFocusRing` another color to change it everywhere.
+
+Controls of your own can use the same ring. Set it in their control theme:
+
+```xml
+<ControlTheme x:Key="Tile" TargetType="Button">
+    <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
+</ControlTheme>
+```
+
+When your template draws its own ring, set `FocusAdorner` to `{x:Null}`. Otherwise Avalonia draws a second one over it.
 
 ## Change colors with design tokens
 

@@ -63,7 +63,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 | Property | Type | Default | Description |
 | --- | --- | --- | --- |
-| `Items` | `AvaloniaList<`[`MeterItem`](/csharp/meter-item)`>` | empty | The segments, in the order they run along the bar. This is the content property. |
+| `Items` | `IList<`[`MeterItem`](/csharp/meter-item)`>` | empty | The segments, in the order they run along the bar. This is the content property. |
 | `LegendPlacement` | [`MeterLegendPlacement`](/csharp/meter-legend-placement) | `Bottom` | `Bottom`, `Top`, `Start`, `End` or `None`. |
 | `Maximum` | `double` | `100` | The whole the segments are shares of. Zero uses the total of the items. |
 | `MeterItem.Brush` | `IBrush?` | `null` | The segment and legend color. Unset takes the next palette color. |

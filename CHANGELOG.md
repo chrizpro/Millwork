@@ -14,15 +14,17 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - Design token set with light and dark theme dictionaries, and `MillworkTheme` as the entry point.
 - Adaptive axis — `MillworkAdaptive` with the `FormFactor` (Compact/Medium/Expanded) and `InputMode`
   (Pointer/Touch) inherited attached properties, plus the `:width-compact`, `:width-medium`,
-  `:width-expanded`, `:touch` and `:pointer` pseudo-classes on every control. Layout switches on
-  window width and input modality, never on the operating system.
-- On touch, every interactive control is raised to the `MillworkTouchTargetMin` (44px) floor and hover
-  styles are suppressed rather than fired by a tap.
+  `:width-expanded`, `:touch` and `:pointer` pseudo-classes on the controls whose look depends on them.
+  Layout switches on window width and input modality, never on the operating system.
+- With a finger, the controls people tap are at least `MillworkTouchTargetMin` (44px) high and hover
+  styles are suppressed rather than fired by a tap. `MillworkAdaptive.TouchMinHeight` and `TouchMinWidth` change the floor of
+  one control. The state `:touch` is on every control of the window.
 - `Skeleton` and `SelectionSheet` primitives.
 - `MillworkSymbols` — a small font with the arrows and marks the templates draw, so they also appear in a browser,
   which has no other font to borrow them from.
 
 **Layout and display**
+- `ResponsiveGrid`, `SidebarLayout`, and `MillworkAdaptive.VisibleFrom` and `VisibleUpTo` — for pages that also fit a phone.
 - `Calendar` — an inline month with `SelectionMode` (single, multiple, range, none), `SelectedDate`,
   `SelectedDates`, `RangeStart`/`RangeEnd`, `Minimum`/`Maximum`, `DisabledDates`, `DateFilter`, `Markers`,
   `FirstDayOfWeek`, `ShowWeekNumbers`, `ShowOutsideDays`, `ShowTodayButton`, month and year grids, and full
@@ -99,7 +101,8 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
 - `FieldVariant.Flushed` (a line under the text) on `TextField`, `Dropdown`, `Autocomplete` and `OtpField`.
 - `Tabs.Variant` (Line, Pills, Enclosed) and a strip on any side; `Accordion.Variant` (Outlined, Plain, Filled).
 - `Dialog.Size` and `Dialog.Placement`; `Alert` neutral severity and `IsLoading`.
-- `TextField.ShowCharacterCount` and `Mask`; `Slider.Origin`; `ChipVariant.Tonal` and `Solid`.
+- `TextField.ShowCharacterCount` and `Mask`; `Slider.Origin`; `ChipVariant.Tonal` and `Solid`; `Chip.Shape`.
+- `EnableSwipe` on `Tabs` and `Carousel`.
 - `Avatar.Diameter` and `AutoColor`; `Button.LoadingText` and `LoadingPlacement`; `Progress.IsStriped` and `Shape`; `Card.Size`.
 
 **Documentation**
@@ -111,8 +114,31 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
   playground at real phone and tablet dimensions with the mobile code path forced.
 - One-component figures for every component page, rendered by the test suite from the real controls.
 - Guides, recipes, a C# API reference, a Validation section, release notes and a blog.
+- A showcase of seven apps that run in the page: a shop, a social network, a search ranking tool, a hiking app, a pocket money app, a
+  drum machine and a photo editor.
 
 ### Changed
+- Lists of a control, such as `Calendar.SelectedDates`, `DateTimeField.ExcludedDates`, `Autocomplete.SelectedItems` and
+  `CommandPalette.Commands`, can be bound to a list of your view model. They are `IList<T>` now.
+- Every control that the keyboard reaches has the same focus ring, `MillworkFocusAdorner`, and only one.
+- A vertical `Steps` puts the content under the list when there is no room beside it.
+- `Switch` shows `OnContent` or `OffContent` beside its track when you set them.
+- A `Button` with a `Background` of its own keeps it under the pointer and when pressed. It has the state `:custom-background`.
+- The content of a `Button` can stretch, and a label that does not fit ends in an ellipsis.
+- A `TextArea` fills the `Height` it is given, and its placeholder starts at the top and wraps.
+- `Chip` follows `HorizontalContentAlignment`.
+- On a phone, controls have the size for a finger from the start, and not only after the first tap.
+- A finger never makes a control smaller. A button with a `MinHeight` of 56 in a style became 44 high.
+- Text fields, switches, ratings, split buttons, segments, breadcrumbs, steps, tree nodes, menu items, pick lists, swatches and the small buttons
+  inside controls also have a target of 44 pixels for a finger. They were smaller.
+- `Steps` and a horizontal `Timeline` go down the page where they have no room, which `MinStepWidth` sets, and the lists of a
+  `PickList` go under each other.
+- `Steps` keeps the current step when `IsVertical` changes. It went back to the first one.
+- `DateTimeField` and `TimeField` with wheels can be as narrow as a phone needs. They were cut off below 296 and 242 pixels.
+- The "…" of a collapsed `Breadcrumb` is on the same line as its items.
+- A chart can be lower than 180 pixels. That height is now only what a chart asks for when nothing sets one.
+- `Progress` with `ShowTrack="False"` hides the track of a straight bar too.
+- `ColumnFilterEditor` writes its comparisons in words: "Greater or equal", not `GreaterOrEqual`.
 - `Background`, `BorderBrush`, `BorderThickness`, `CornerRadius` and `Padding` now work on every
   control that has a box. Variants and sizes only set defaults, so an application's own value wins. A
   test holds every control to this, set before or after loading.
@@ -128,6 +154,26 @@ which is cut by pushing a `v0.1.0` tag; until then it is listed under *Unrelease
   (`ModalFocusProperties`). Custom fields adopt them with `AddOwner`.
 
 ### Fixed
+- `DataGrid`: dragging the edge of a column without a fixed width made it jump; a row that came from a `DataSource` could not be
+  opened; a cell whose save was refused refused every correction as well; and a button in `EmptyContent` could not be pressed.
+- A `Popover` that was once kept open by `CloseRequested` could not be closed any more.
+- Text typed into a `TextField` with a `Mask` came out in the wrong order when the mask began with a sign, as in `(000) 000-0000`.
+- The buttons inside a `TextField` or a `NumericField` moved away from under the pointer when the press scrolled the page.
+- `RadioButton` did not follow the arrow keys.
+- `TreeNode` showed nothing when its children could not be loaded. It says what went wrong and offers to try again.
+- A swipe over a slider, a chart or a swipeable row also changed the page of the `Tabs` or the `Carousel` around it.
+- A day chosen from the calendar of a `DateTimeField` set the time to midnight.
+- `SpeedDial` with `OpenOnHover` stayed open after one of its actions was pressed, closed on the way from its button to an action,
+  and at the left of a page opened and closed without end.
+- The buttons of `RichTextEditor` had no names for a screen reader and no tooltips.
+- Dots of a chart were cut off at the edge of the plot, and a pie with one value was not drawn.
+- An unchecked `CheckBox` or `RadioButton` with the `Subtle` appearance was hard to see. It has an outline now.
+- A segmented `Progress` rebuilt all of its segments whenever its value changed, which made a page with a few live meters slow.
+- `Rating` rounded a value from the app to whole stars, so 4.3 with a `Precision` of 1 was stored as 4. Only choices snap now.
+- A narrow `NumericField` with step buttons had no room for its number.
+- The bars of a `Sparkline` started at the lowest value, so the smallest bar was not visible. They start at zero.
+- The label of `SlideToConfirm` did not follow a changed `Content`.
+- Icons in a `BottomNavigation` without labels were not in the middle, and a long subtitle of an `AccordionItem` was cut off.
 - The gap beside a part that is not there: a `Card` title without an icon sat 12 pixels further in than the text below
   it, and a `CheckBox`, `RadioButton` or `Switch` without a label kept the room for one.
 - `ButtonGroup` drew a double line between outlined buttons, and stacked buttons had different widths.

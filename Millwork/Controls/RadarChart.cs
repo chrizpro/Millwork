@@ -139,7 +139,7 @@ public sealed class RadarChart : CategoryChartBase
         foreach (var reference in ReferenceLines)
         {
             if (!double.IsFinite(reference.Value) || reference.Value < minimum || reference.Value > maximum) continue;
-            var brush = reference.Brush ?? Primary; var pen = new Pen(brush, 1, new DashStyle([4, 3], 0));
+            var brush = reference.Brush ?? ResourceBrush("MillworkBrushForegroundMuted", Brushes.Gray); var pen = new Pen(brush, 1, new DashStyle([4, 3], 0));
             var ring = radius * NormalizeValue(reference.Value, minimum, maximum);
             if (GridShape == RadarGridShape.Circle) context.DrawEllipse(null, pen, Plot.Center, ring, ring);
             else context.DrawGeometry(null, pen, Polygon(Enumerable.Range(0, count).Select(index => Position(index, count, ring)).ToArray()));

@@ -327,25 +327,19 @@ public partial class DataGrid : TemplatedControl
     }
 
     /// <summary>The number of pages. One when paging is off.</summary>
-    public int PageCount
-    {
-        get => _pageCount;
-        private set => SetAndRaise(PageCountProperty, ref _pageCount, value);
-    }
+    public int PageCount => _pageCount;
+
+    private void WritePageCount(int value) => SetAndRaise(PageCountProperty, ref _pageCount, value);
 
     /// <summary>The number of rows after filtering, across every page.</summary>
-    public int ItemCount
-    {
-        get => _itemCount;
-        private set => SetAndRaise(ItemCountProperty, ref _itemCount, value);
-    }
+    public int ItemCount => _itemCount;
+
+    private void WriteItemCount(int value) => SetAndRaise(ItemCountProperty, ref _itemCount, value);
 
     /// <summary>The range on the current page, as the footer words it: <c>11–20 of 42</c>.</summary>
-    public string PageSummary
-    {
-        get => _pageSummary;
-        private set => SetAndRaise(PageSummaryProperty, ref _pageSummary, value);
-    }
+    public string PageSummary => _pageSummary;
+
+    private void WritePageSummary(string value) => SetAndRaise(PageSummaryProperty, ref _pageSummary, value);
 
     /// <summary>The rows currently shown: filtered, sorted, and cut to the current page.</summary>
     public IReadOnlyList<object> View => _view;
@@ -366,14 +360,14 @@ public partial class DataGrid : TemplatedControl
     {
         if (!append)
         {
-            foreach (var other in Columns) other.SortDirection = DataGridSortDirection.None;
+            foreach (var other in Columns) other.WriteSortDirection(DataGridSortDirection.None);
             _sortDescriptions.Clear();
         }
 
         if (column is not null)
         {
             _sortDescriptions.RemoveAll(sort => ReferenceEquals(sort.Column, column));
-            column.SortDirection = direction;
+            column.WriteSortDirection(direction);
 
             if (direction != DataGridSortDirection.None)
             {
@@ -397,12 +391,12 @@ public partial class DataGrid : TemplatedControl
             .Select(group => group.Last())
             .ToList();
 
-        foreach (var column in Columns) column.SortDirection = DataGridSortDirection.None;
+        foreach (var column in Columns) column.WriteSortDirection(DataGridSortDirection.None);
         _sortDescriptions.Clear();
 
         foreach (var sort in requested)
         {
-            sort.Column.SortDirection = sort.Direction;
+            sort.Column.WriteSortDirection(sort.Direction);
             _sortDescriptions.Add(sort);
         }
 
@@ -450,10 +444,10 @@ public partial class DataGrid : TemplatedControl
 
             var rows = DataSource is not null ? (_serverPage?.Items.ToList() ?? []) : GroupRows(BuildRows());
             _filteredRows = rows;
-            ItemCount = DataSource is not null ? _serverPage?.TotalCount ?? -1 : rows.Count;
+            WriteItemCount(DataSource is not null ? _serverPage?.TotalCount ?? -1 : rows.Count);
 
             var size = PageSize;
-            PageCount = size > 0 ? Math.Max(1, (int)Math.Ceiling((DataSource is not null ? _serverPage?.TotalCount ?? ((PageIndex + (_serverPage?.HasNextPage == true ? 2 : 1)) * size) : rows.Count) / (double)size)) : 1;
+            WritePageCount(size > 0 ? Math.Max(1, (int)Math.Ceiling((DataSource is not null ? _serverPage?.TotalCount ?? ((PageIndex + (_serverPage?.HasNextPage == true ? 2 : 1)) * size) : rows.Count) / (double)size)) : 1);
             var page = Math.Clamp(PageIndex, 0, PageCount - 1);
             SetCurrentValue(PageIndexProperty, page);
 
@@ -461,9 +455,9 @@ public partial class DataGrid : TemplatedControl
             _view = DataSource is not null ? rows : size > 0 ? rows.Skip(first).Take(size).ToList() : rows;
             UpdateGroupBoundaries();
             ReconcileFeatures();
-            PageSummary = rows.Count == 0
+            WritePageSummary(rows.Count == 0
                 ? "0 of 0"
-                : $"{first + 1}–{first + _view.Count} of {rows.Count}";
+                : $"{first + 1}–{first + _view.Count} of {rows.Count}");
 
             if (_rows is not null)
             {
@@ -472,7 +466,7 @@ public partial class DataGrid : TemplatedControl
                 RestoreKeySelection();
             }
 
-            if (DataSource is not null) PageSummary = $"{first + (rows.Count > 0 ? 1 : 0)}–{first + rows.Count} of {(_serverPage?.TotalCount is { } count ? count.ToString() : "many")}";
+            if (DataSource is not null) WritePageSummary($"{first + (rows.Count > 0 ? 1 : 0)}–{first + rows.Count} of {(_serverPage?.TotalCount is { } count ? count.ToString() : "many")}");
             if (_previous is not null) _previous.IsEnabled = page > 0;
             if (_next is not null) _next.IsEnabled = page < PageCount - 1;
 
@@ -744,7 +738,7 @@ public partial class DataGrid : TemplatedControl
 
             if (Math.Abs(column.ActualWidth - width) > 0.01)
             {
-                column.ActualWidth = width;
+                column.WriteActualWidth(width);
                 changed = true;
             }
         }
@@ -1190,18 +1184,14 @@ public partial class DataGridColumn : AvaloniaObject
     }
 
     /// <summary>The width the grid settled on.</summary>
-    public double ActualWidth
-    {
-        get => _actualWidth;
-        internal set => SetAndRaise(ActualWidthProperty, ref _actualWidth, value);
-    }
+    public double ActualWidth => _actualWidth;
+
+    internal void WriteActualWidth(double value) => SetAndRaise(ActualWidthProperty, ref _actualWidth, value);
 
     /// <summary>How the grid is sorted by this column. Set through <see cref="DataGrid.Sort"/>.</summary>
-    public DataGridSortDirection SortDirection
-    {
-        get => _sortDirection;
-        internal set => SetAndRaise(SortDirectionProperty, ref _sortDirection, value);
-    }
+    public DataGridSortDirection SortDirection => _sortDirection;
+
+    internal void WriteSortDirection(DataGridSortDirection value) => SetAndRaise(SortDirectionProperty, ref _sortDirection, value);
 
     internal static IComparer DefaultComparer { get; } = Comparer<object?>.Create(CompareValues);
 
@@ -1356,10 +1346,30 @@ public class DataGridRow : ListBoxItem
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(DataGridRow);
 
+    private Control? _cells;
+    private double _rowHeight = double.NaN;
+
+    /// <inheritdoc />
+    protected override void OnApplyTemplate(TemplateAppliedEventArgs e) { base.OnApplyTemplate(e); _cells = e.NameScope.Find<Control>("PART_Cells"); SizeCells(); }
+
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    { base.OnPropertyChanged(change); if (change.Property == MinHeightProperty || change.Property == PaddingProperty || change.Property == BorderThicknessProperty) SizeCells(); }
+
+    // The height of a row is that of its cells. A group header above them or details under them come on top of it.
+    private void SizeCells()
+    {
+        if (_cells is null) return;
+        var chrome = BorderThickness.Top + BorderThickness.Bottom + Padding.Top + Padding.Bottom;
+        _cells.MinHeight = Math.Max(0, MinHeight - chrome);
+        _cells.Height = double.IsNaN(_rowHeight) ? double.NaN : Math.Max(0, _rowHeight - chrome);
+    }
+
     internal void Sync(DataGrid? grid, int index)
     {
         var height = DataContext is { } item ? grid?.RowHeightSelector?.Invoke(item) ?? double.NaN : double.NaN;
-        SetCurrentValue(HeightProperty, double.IsFinite(height) && height > 0 ? height : double.NaN);
+        _rowHeight = double.IsFinite(height) && height > 0 ? height : double.NaN;
+        SizeCells();
         PseudoClasses.Set(":alt", grid is { IsStriped: true } && index % 2 == 1);
         PseudoClasses.Set(":lines", grid is { GridLines: not DataGridLines.None });
         PseudoClasses.Set(":small", grid?.Size == ControlSize.Small);
@@ -1522,7 +1532,7 @@ public sealed partial class DataGridHeadersPresenter : DataGridCellsPanel
 }
 
 /// <summary>One cell of a <see cref="DataGrid"/>.</summary>
-[PseudoClasses(":divided")]
+[PseudoClasses(":divided", ":row-control", ":row-expander")]
 public partial class DataGridCell : ContentControl
 {
     /// <summary>Defines the <see cref="Value"/> property.</summary>
@@ -1545,6 +1555,10 @@ public partial class DataGridCell : ContentControl
         if (column.IsRowExpander || column.SelectionControl != DataGridSelectionControl.None)
         {
             Content = new DataGridRowControl(column);
+            // A control fills the height of the row, so that Size alone decides how tall a row is.
+            PseudoClasses.Set(":row-control", true);
+            PseudoClasses.Set(":row-expander", column.IsRowExpander);
+            if (column.IsRowExpander) HorizontalContentAlignment = Avalonia.Layout.HorizontalAlignment.Center;
         }
         else if (column.CellTemplate is { } template)
         {
@@ -1603,7 +1617,7 @@ public partial class DataGridCell : ContentControl
 
 /// <summary>The header of one <see cref="DataGridColumn"/>: its caption, sort state and resize grip.</summary>
 [TemplatePart("PART_Resize", typeof(Thumb))]
-[PseudoClasses(":sortable", ":resizable", ":asc", ":desc", ":divided", ":touch")]
+[PseudoClasses(":sortable", ":resizable", ":grip-left", ":asc", ":desc", ":divided", ":touch")]
 public class DataGridColumnHeader : ContentControl
 {
     private Thumb? _grip;
@@ -1657,6 +1671,7 @@ public class DataGridColumnHeader : ContentControl
         if (_grip is not null)
         {
             _grip.DragDelta += OnGripDragDelta;
+            PlaceGrip();
         }
     }
 
@@ -1764,11 +1779,23 @@ public class DataGridColumnHeader : ContentControl
 
     private void OnGripDragDelta(object? sender, VectorEventArgs e)
     {
-        // The grip rides the edge it is moving, so each delta is already relative to the last.
-        if (Column is not null)
-        {
-            Column.Width = Column.Clamp(Column.ActualWidth + e.Vector.X);
-        }
+        if (Column is null || this.FindAncestorOfType<DataGrid>() is not { } grid) return;
+
+        // The grip rides the edge it is moving, so each delta is already relative to the last. That
+        // only holds while the other edge stays where it is: the columns before this one must not
+        // take or give room, so the ones that share the leftover room keep the width they have.
+        var fromRight = Column.FrozenPosition == DataGridFrozenPosition.Right;
+        foreach (var other in grid.Columns.Where(c => c.IsVisible && c != Column && double.IsNaN(c.Width) && !fromRight && ComesBefore(grid, c)).ToArray())
+            other.Width = other.ActualWidth;
+
+        // A column held at the right is dragged by its left edge.
+        Column.Width = Column.Clamp(Column.ActualWidth + (fromRight ? -e.Vector.X : e.Vector.X));
+    }
+
+    private bool ComesBefore(DataGrid grid, DataGridColumn other)
+    {
+        static int Zone(DataGridColumn c) => c.FrozenPosition == DataGridFrozenPosition.Left ? 0 : c.FrozenPosition == DataGridFrozenPosition.Right ? 2 : 1;
+        return Zone(other) != Zone(Column!) ? Zone(other) < Zone(Column!) : grid.Columns.IndexOf(other) < grid.Columns.IndexOf(Column!);
     }
 
     private void OnColumnPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
@@ -1777,7 +1804,13 @@ public class DataGridColumnHeader : ContentControl
         {
             UpdateSortState();
         }
+        else if (e.Property == DataGridColumn.FrozenPositionProperty)
+        {
+            PlaceGrip();
+        }
     }
+
+    private void PlaceGrip() => PseudoClasses.Set(":grip-left", Column?.FrozenPosition == DataGridFrozenPosition.Right);
 
     private void UpdateSortState()
     {

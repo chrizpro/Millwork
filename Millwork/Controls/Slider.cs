@@ -110,11 +110,15 @@ public partial class Slider : Avalonia.Controls.Slider
         return true;
     }
 
-    /// <summary>Adds <see cref="RangeBase.SmallChange"/>.</summary>
-    public bool Increase() => SetSliderValue(Value + SmallChange);
+    /// <summary>Adds one step: <see cref="RangeBase.SmallChange"/>, or one tick when the slider snaps and <see cref="RangeBase.SmallChange"/> is not set.</summary>
+    public bool Increase() => SetSliderValue(Value + Step);
 
-    /// <summary>Subtracts <see cref="RangeBase.SmallChange"/>.</summary>
-    public bool Decrease() => SetSliderValue(Value - SmallChange);
+    /// <summary>Subtracts one step: <see cref="RangeBase.SmallChange"/>, or one tick when the slider snaps and <see cref="RangeBase.SmallChange"/> is not set.</summary>
+    public bool Decrease() => SetSliderValue(Value - Step);
+
+    // SmallChange is 1 unless somebody sets it. On a slider that snaps to halves, that would step over every other tick.
+    private bool StepsByTick => IsSnapToTickEnabled && TickFrequency > 0 && Ticks is not { Count: > 0 } && !SnapToMarksOnly && !IsSet(SmallChangeProperty);
+    private double Step => StepsByTick ? TickFrequency : SmallChange;
 
     /// <summary>Raises <see cref="ValueCommitted"/>.</summary>
     protected virtual void OnValueCommitted(RangeValueCommittedEventArgs e) => ValueCommitted?.Invoke(this, e);
@@ -202,11 +206,9 @@ public partial class Slider : Avalonia.Controls.Slider
     /// <see cref="ValueSuffix"/> appended. Read by the readout and the drag bubble so the two can
     /// never disagree.
     /// </summary>
-    public string DisplayValue
-    {
-        get => _displayValue;
-        private set => SetAndRaise(DisplayValueProperty, ref _displayValue, value);
-    }
+    public string DisplayValue => _displayValue;
+
+    private void WriteDisplayValue(string value) => SetAndRaise(DisplayValueProperty, ref _displayValue, value);
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Slider);
@@ -296,11 +298,11 @@ public partial class Slider : Avalonia.Controls.Slider
     {
         // "0.##" rather than the round-trip default: a slider from 0 to 100 should read "42", not
         // "42.000000000000004" after a drag lands between two floating-point steps.
-        if (IsRange) { DisplayValue = RangeDisplayText(); return; }
+        if (IsRange) { WriteDisplayValue(RangeDisplayText()); return; }
 
         var scaled = Scale?.Invoke(Value) ?? Value;
         var text = ValueTextFormatter?.Invoke(scaled) ?? NumberText.Format(scaled, ValueFormat);
-        DisplayValue = string.IsNullOrEmpty(ValueSuffix) ? text : text + ValueSuffix;
+        WriteDisplayValue(string.IsNullOrEmpty(ValueSuffix) ? text : text + ValueSuffix);
     }
 
     private void UpdatePseudoClasses()

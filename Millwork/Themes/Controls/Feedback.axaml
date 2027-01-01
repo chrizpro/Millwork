@@ -117,7 +117,10 @@
     <Style Selector="^:gauge"><Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
 
     <!-- A track brush set by the application replaces the theme default. -->
+    <Style Selector="^:custom-stroke /template/ Border#PART_Track"><Setter Property="Height" Value="{Binding $parent[mw:Progress].StrokeThickness}" /></Style>
+    <Style Selector="^:custom-stroke /template/ ItemsControl#PART_Segments"><Setter Property="Height" Value="{Binding $parent[mw:Progress].StrokeThickness}" /></Style>
     <Style Selector="^:custom-track /template/ Border#PART_Track"><Setter Property="Background" Value="{Binding $parent[mw:Progress].TrackBrush}" /></Style>
+    <Style Selector="^:linear:not(:show-track) /template/ Border#PART_Track"><Setter Property="Background" Value="Transparent" /></Style>
     <Style Selector="^:custom-track /template/ shapes|Arc#PART_ArcTrack"><Setter Property="Stroke" Value="{Binding $parent[mw:Progress].TrackBrush}" /><Setter Property="Opacity" Value="1" /></Style>
 
     <!-- Indeterminate bar: a segment sweeping the track, translated rather than resized, which is cheap and
@@ -172,14 +175,14 @@
                 <TextBlock Name="PART_Title" Text="{TemplateBinding Title}" FontWeight="SemiBold" FontSize="{DynamicResource MillworkFontSizeLg}" VerticalAlignment="Center" IsVisible="False" />
                 <Button Name="PART_CloseButton" Grid.Column="1" Theme="{StaticResource MillworkQuietButton}" FontSize="18" Padding="6,2" VerticalAlignment="Top" AutomationProperties.Name="Close" Content="×" IsVisible="False" />
               </Grid>
-              <ContentPresenter Name="PART_Header" Grid.Row="1" Margin="0,12,0,0" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" IsVisible="False" />
+              <ContentPresenter Name="PART_Header" Grid.Row="1" Margin="0,12,0,0" TextWrapping="Wrap" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" IsVisible="False" />
               <!-- The scroll bar runs in the padding on the right, so it does not cover the content. -->
               <prim:ScrollGutter Grid.Row="2" Margin="0,16,0,0" Outset="{TemplateBinding Padding, Converter={x:Static conv:MillworkConverters.PaddingToScrollInset}}">
                 <ScrollViewer Name="PART_BodyScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                  <ContentPresenter Margin="{TemplateBinding Padding, Converter={x:Static conv:MillworkConverters.PaddingToScrollInset}}" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                  <ContentPresenter Margin="{TemplateBinding Padding, Converter={x:Static conv:MillworkConverters.PaddingToScrollInset}}" TextWrapping="Wrap" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
                 </ScrollViewer>
               </prim:ScrollGutter>
-              <ContentPresenter Name="PART_Footer" Grid.Row="3" Margin="0,20,0,0" Content="{TemplateBinding Footer}" ContentTemplate="{TemplateBinding FooterTemplate}" IsVisible="False" />
+              <ContentPresenter Name="PART_Footer" Grid.Row="3" Margin="0,20,0,0" TextWrapping="Wrap" Content="{TemplateBinding Footer}" ContentTemplate="{TemplateBinding FooterTemplate}" IsVisible="False" />
             </Grid>
           </Border>
         </Border>

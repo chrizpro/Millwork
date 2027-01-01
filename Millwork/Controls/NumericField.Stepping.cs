@@ -92,6 +92,11 @@ public partial class NumericField
             if (ReferenceEquals(TrailingContent, _increaseButton)) SetCurrentValue(TrailingContentProperty, null);
         }
 
+        // The buttons take the place of the field's padding, so that a narrow field has room left for the number.
+        var room = Padding;
+        _decreaseButton.Margin = new Thickness(-room.Left, -room.Top, -6, -room.Bottom);
+        _increaseButton.Margin = new Thickness(-6, -room.Top, -room.Right, -room.Bottom);
+
         _decreaseButton.IsEnabled = !IsReadOnly && Value > Minimum;
         _increaseButton.IsEnabled = !IsReadOnly && Value < Maximum;
     }

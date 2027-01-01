@@ -43,14 +43,17 @@ calendar.SelectionChanged += (_, _) => Update(calendar.RangeStart, calendar.Rang
 | Name | Type | Description |
 | --- | --- | --- |
 | `DateFilterProperty` | `StyledProperty<Func<DateTimeOffset, bool>?>` | Identifies the `DateFilter` property. |
+| `DisabledDatesProperty` | `DirectProperty<Calendar, IList<DateTimeOffset>>` | Identifies the `DisabledDates` property. |
 | `DisplayDateProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `DisplayDate` property. |
 | `FirstDayOfWeekProperty` | `StyledProperty<DayOfWeek>` | Identifies the `FirstDayOfWeek` property. |
 | `IsReadOnlyProperty` | `StyledProperty<bool>` | Identifies the `IsReadOnly` property. |
+| `MarkersProperty` | `DirectProperty<Calendar, IList<CalendarMarker>>` | Identifies the `Markers` property. |
 | `MaximumProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `Maximum` property. |
 | `MinimumProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `Minimum` property. |
 | `RangeEndProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `RangeEnd` property. |
 | `RangeStartProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `RangeStart` property. |
 | `SelectedDateProperty` | `StyledProperty<DateTimeOffset?>` | Identifies the `SelectedDate` property. |
+| `SelectedDatesProperty` | `DirectProperty<Calendar, IList<DateTimeOffset>>` | Identifies the `SelectedDates` property. |
 | `SelectionModeProperty` | `StyledProperty<DateSelectionMode>` | Identifies the `SelectionMode` property. |
 | `ShowOutsideDaysProperty` | `StyledProperty<bool>` | Identifies the `ShowOutsideDays` property. |
 | `ShowTodayButtonProperty` | `StyledProperty<bool>` | Identifies the `ShowTodayButton` property. |
@@ -62,17 +65,17 @@ calendar.SelectionChanged += (_, _) => Update(calendar.RangeStart, calendar.Rang
 | Name | Type | Description |
 | --- | --- | --- |
 | `DateFilter` | `Func<DateTimeOffset, bool>?` | A rule for the days that can be chosen: return false for a day that cannot, such as every weekend. It is asked once for each shown day. |
-| `DisabledDates` | `AvaloniaList<DateTimeOffset>` | Days that cannot be chosen, such as holidays or days that are fully booked. |
+| `DisabledDates` | `IList<DateTimeOffset>` | Days that cannot be chosen, such as holidays or days that are fully booked. Edit this list, or bind one of your own. |
 | `DisplayDate` | `DateTimeOffset?` | Any date in the month being shown. Unset, the calendar shows the month of the chosen day, or this month. Binds two-way. |
 | `FirstDayOfWeek` | `DayOfWeek` | The day each week starts on. It defaults to the current culture's. |
 | `IsReadOnly` | `bool` | Shows the dates and the current choice but ignores the pointer and keyboard. Bindings and code can still change it. |
-| `Markers` | `AvaloniaList<CalendarMarker>` | Days that have something on them. Each shows up to three dots under its number. |
+| `Markers` | `IList<CalendarMarker>` | Days that have something on them. Each shows up to three dots under its number. Edit this list, or bind one of your own. |
 | `Maximum` | `DateTimeOffset?` | The latest day that can be chosen. Later days are shown dimmed. |
 | `Minimum` | `DateTimeOffset?` | The earliest day that can be chosen. Earlier days are shown dimmed. |
 | `RangeEnd` | `DateTimeOffset?` | The last day of the range. It is empty while the first day has been chosen and the last has not. Binds two-way. |
 | `RangeStart` | `DateTimeOffset?` | The first day of the range in `Range` mode. Binds two-way. |
 | `SelectedDate` | `DateTimeOffset?` | The chosen day in `Single` mode. Binds two-way. Any time of day it carries is kept. |
-| `SelectedDates` | `AvaloniaList<DateTimeOffset>` | The days chosen in `Multiple` mode. |
+| `SelectedDates` | `IList<DateTimeOffset>` | The days chosen in `Multiple` mode. Edit this list, or bind one of your own. |
 | `SelectionMode` | [`DateSelectionMode`](/csharp/date-selection-mode) | How days are chosen: one, several, a range, or none. The default is `Single`. |
 | `ShowOutsideDays` | `bool` | Shows the last days of the month before and the first days of the month after, dimmed, to fill the first and last weeks. The default is `true`. |
 | `ShowTodayButton` | `bool` | Adds a Today button below the days that shows this month and, when it can be chosen, chooses today in single mode. |

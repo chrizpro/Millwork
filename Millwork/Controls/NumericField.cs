@@ -101,10 +101,13 @@ public partial class NumericField : TextField
     }
 
     /// <summary>Adds <see cref="Step"/>.</summary>
-    public bool Increase() => SetNumericValue(Value + Step);
+    public bool Increase() => SetNumericValue(StepFrom + Step);
 
     /// <summary>Subtracts <see cref="Step"/>.</summary>
-    public bool Decrease() => SetNumericValue(Value - Step);
+    public bool Decrease() => SetNumericValue(StepFrom - Step);
+
+    // A number that was typed and not yet taken over is what somebody sees, so a step counts from there.
+    private double StepFrom => _typed && TryParse(out var typed) ? typed : Value;
 
     /// <summary>Parses and commits the current text.</summary>
     public bool CommitText()
@@ -157,10 +160,10 @@ public partial class NumericField : TextField
 
         if (!e.Handled && IsEffectivelyEnabled && !IsReadOnly)
         {
-            if (IsSpinEnabled && (e.Key == Key.Up || e.Key == Key.Down))
+            if (IsSpinEnabled && e.Key is Key.Up or Key.Down or Key.PageUp or Key.PageDown)
             {
-                var step = e.KeyModifiers.HasFlag(KeyModifiers.Shift) ? LargeStep : Step;
-                SetNumericValue(Value + (e.Key == Key.Up ? step : -step));
+                var step = e.KeyModifiers.HasFlag(KeyModifiers.Shift) || e.Key is Key.PageUp or Key.PageDown ? LargeStep : Step;
+                SetNumericValue(StepFrom + (e.Key is Key.Up or Key.PageUp ? step : -step));
                 UpdateText(); e.Handled = true; return;
             }
             if (e.Key == Key.Escape) { UpdateText(); e.Handled = true; return; }
@@ -175,7 +178,7 @@ public partial class NumericField : TextField
         base.OnPropertyChanged(change);
 
         if (change.Property == ShowStepButtonsProperty || change.Property == ValueProperty || change.Property == MinimumProperty ||
-            change.Property == MaximumProperty || change.Property == IsReadOnlyProperty)
+            change.Property == MaximumProperty || change.Property == IsReadOnlyProperty || change.Property == PaddingProperty)
         {
             UpdateStepButtons();
         }
@@ -212,5 +215,6 @@ public partial class NumericField : TextField
         _updatingText = true;
         try { SetCurrentValue(TextProperty, Value.ToString(FormatString, Culture ?? CultureInfo.CurrentCulture)); }
         finally { _updatingText = false; }
+        _typed = false;
     }
 }

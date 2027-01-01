@@ -42,7 +42,7 @@ public abstract class ChartBase : Control
 | --- | --- | --- |
 | `Accent` | `IBrush?` | The main color of the chart. When null, the theme's primary color. |
 | `CategoryLabels` | `IReadOnlyList<string>` | Names of the values, by index. Used in tooltips, by assistive technology and along the category axis. |
-| `DataItemsProvider` | `Func<IReadOnlyList<ChartDataItem>>?` | Supplies the items that tooltips, highlighting and assistive technology describe, for a chart whose data does not come from its own properties. |
+| `DataItemsProvider` | `Func<IReadOnlyList<ChartDataItem>>?` | Supplies the items that tooltips, highlighting and assistive technology describe, in place of the ones the chart works out from its data. An item without a position stands where the chart draws the item with the same index. |
 | `DefaultFill` <span class="millwork-access">protected</span> | `IBrush` | The soft fill used under lines and behind boxes when no fill is set. |
 | `HighlightedItem` | [`ChartDataItem`](/csharp/chart-data-item)`?` | The value the pointer, the keyboard or `Highlight()` is on, or null. Read-only. |
 | `IsInteractive` | `bool` | Whether pointer and keyboard input can highlight and activate values. |

@@ -55,6 +55,7 @@ rating.RatingCommitted += (_, _) => System.Diagnostics.Debug.WriteLine(rating.Va
 | `ToggleOnClickProperty` | `StyledProperty<bool>` | Identifies the `ToggleOnClick` property. |
 | `ValueProperty` | `StyledProperty<double>` | Identifies the `Value` property. |
 | `ValueTextFormatterProperty` | `StyledProperty<Func<double, string>?>` | Identifies the `ValueTextFormatter` property. |
+| `ValueTextProperty` | `DirectProperty<Rating, string>` | Identifies the `ValueText` property. |
 
 ## Properties
 
@@ -62,7 +63,7 @@ rating.RatingCommitted += (_, _) => System.Diagnostics.Debug.WriteLine(rating.Va
 | --- | --- | --- |
 | `ActiveBrush` | `IBrush?` | Custom brush for selected symbols. |
 | `AllowClear` | `bool` | Allows interaction to clear the rating to zero. The default is `true`. |
-| `AllowHalf` | `bool` | Allows half-star values and half-step keyboard changes. |
+| `AllowHalf` | `bool` | Lets people choose half stars. |
 | `CanRate` | `Func<double, bool>?` | Decides whether a rating can be given. |
 | `EmptySymbolGeometry` | `Geometry?` | The shape of an empty star. When null, the same shape as a filled one. |
 | `HighlightSelectedOnly` | `bool` | Fills only the chosen star, not the ones before it. |
@@ -70,12 +71,12 @@ rating.RatingCommitted += (_, _) => System.Diagnostics.Debug.WriteLine(rating.Va
 | `InactiveBrush` | `IBrush?` | Custom brush for unselected symbols. |
 | `IsReadOnly` | `bool` | Whether the control is display-only. |
 | `Maximum` | `int` | Number of available rating steps. Defaults to five. |
-| `Precision` | `double` | Smallest rating step, between zero and one. AllowHalf remains a compatibility shortcut when Precision is one. The default is `1`. |
+| `Precision` | `double` | The smallest step people can choose, between zero and one. A value set by the app is not rounded to it. The default is `1`. |
 | `Size` | [`ControlSize`](/csharp/control-size) | Visual size of the stars. Defaults to `Medium`. |
 | `SymbolGeometry` | `Geometry?` | Custom vector geometry replacing the star. |
 | `ToggleOnClick` | `bool` | Clicking the selected rating clears it when AllowClear is enabled. |
 | `Value` | `double` | The selected value, constrained from zero through `Maximum`. |
-| `ValueText` | `string` | The score as text, such as "4 of 5". |
+| `ValueText` | `string` | The score as text, such as "4 of 5". Read-only. |
 | `ValueTextFormatter` | `Func<double, string>?` | Writes the score as words, such as "Good", for the label and for screen readers. |
 
 ## Methods

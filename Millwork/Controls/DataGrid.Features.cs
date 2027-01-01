@@ -29,7 +29,8 @@ public partial class DataGrid
     /// <summary>Expanded items retained across sorting/filtering/paging. Removed source items are pruned.</summary>
     public AvaloniaList<object> ExpandedItems { get; } = [];
     /// <summary>The active cell draft, or null.</summary>
-    public DataGridEditContext? EditContext { get => _editContext; private set => SetAndRaise(EditContextProperty, ref _editContext, value); }
+    public DataGridEditContext? EditContext => _editContext;
+    private void WriteEditContext(DataGridEditContext? value) => SetAndRaise(EditContextProperty, ref _editContext, value);
     /// <summary>Raised when a row expands.</summary>
     public event EventHandler<DataGridRowEventArgs>? RowExpanded;
     /// <summary>Raised when a row collapses.</summary>
@@ -62,7 +63,7 @@ public partial class DataGrid
     /// <summary>Expands a source row when a details template exists.</summary>
     public bool ExpandRow(object item)
     {
-        if (RowDetailsTemplate is null || IsRowExpanded(item) || !(ItemsSource?.Cast<object>().Any(row => ReferenceEquals(row, item)) ?? false)) return false;
+        if (RowDetailsTemplate is null || IsRowExpanded(item) || !RowSource().Any(row => ReferenceEquals(row, item))) return false;
         ExpandedItems.Add(item); return true;
     }
     /// <summary>Collapses a row by identity.</summary>
@@ -90,7 +91,7 @@ public partial class DataGrid
         var args = new DataGridCellEditEventArgs(context);
         CellEditStarting?.Invoke(this, args);
         if (args.Cancel) return false;
-        EditContext = context; NotifyFeatureState(); return true;
+        WriteEditContext(context); NotifyFeatureState(); return true;
     }
     /// <summary>Validates and writes the active draft. Rejection leaves it open with feedback.</summary>
     public bool CommitEdit()
@@ -115,7 +116,7 @@ public partial class DataGrid
         }
         catch (Exception error) when (error is ArgumentException or FormatException or InvalidOperationException or OverflowException)
         { context.ErrorText = error.Message; return false; }
-        EditContext = null; NotifyFeatureState(); Refresh();
+        WriteEditContext(null); NotifyFeatureState(); Refresh();
         CellEditCommitted?.Invoke(this, args); return true;
     }
     /// <summary>Discards the draft without invoking the setter.</summary>
@@ -123,7 +124,7 @@ public partial class DataGrid
     {
         _saveCancellation?.Cancel();
         if (_committingEdit || EditContext is not { } context) return false;
-        EditContext = null; NotifyFeatureState();
+        WriteEditContext(null); NotifyFeatureState();
         CellEditCanceled?.Invoke(this, new(context)); return true;
     }
     /// <summary>Selects/deselects a current-page row respecting SelectionMode.</summary>
@@ -154,10 +155,12 @@ public partial class DataGrid
     public void ClearRowSelection() { if (!IsEffectivelyEnabled) return; ClearPersistentSelection(); _rows?.SelectedItems?.Clear(); NotifyFeatureState(); }
     internal bool IsRowSelected(object item) => RowKeySelector is not null ? KeySelected(item) : _rows?.SelectedItems?.Cast<object>().Any(row => ReferenceEquals(row, item)) == true;
     internal void NotifyFeatureState() => FeatureStateChanged?.Invoke(this, EventArgs.Empty);
+    // With a DataSource the only rows the grid knows are the ones on the page it has.
+    private IEnumerable<object> RowSource() => DataSource is not null ? _view : ItemsSource?.OfType<object>() ?? [];
     private void ReconcileFeatures()
     {
         if (!_committingEdit && EditContext is { } edit && (!_view.Any(row => ReferenceEquals(row, edit.Item)) || !Columns.Contains(edit.Column) || !edit.Column.IsVisible || edit.Column.IsReadOnly || !CanUserEdit)) CancelEdit();
-        var source = new HashSet<object>(ItemsSource?.Cast<object>() ?? [], ReferenceEqualityComparer.Instance);
+        var source = new HashSet<object>(RowSource(), ReferenceEqualityComparer.Instance);
         foreach (var item in ExpandedItems.Where(item => !source.Contains(item)).ToArray()) CollapseRow(item);
     }
     private void ExpandedItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)

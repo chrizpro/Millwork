@@ -32,6 +32,7 @@ It is one text box that draws its text in boxes. Pasting and the keyboard of a p
 | `CellsProperty` | `DirectProperty<OtpField, IReadOnlyList<OtpCell>>` | Identifies the `Cells` property. |
 | `DigitsOnlyProperty` | `StyledProperty<bool>` | Identifies the `DigitsOnly` property. |
 | `HasErrorProperty` | `StyledProperty<bool>` | Identifies the `HasError` property. |
+| `IsCompleteProperty` | `DirectProperty<OtpField, bool>` | Identifies the `IsComplete` property. |
 | `IsMaskedProperty` | `StyledProperty<bool>` | Identifies the `IsMasked` property. |
 | `LengthProperty` | `StyledProperty<int>` | Identifies the `Length` property. |
 | `VariantProperty` | `StyledProperty<FieldVariant>` | Identifies the `Variant` property. |
@@ -45,7 +46,7 @@ It is one text box that draws its text in boxes. Pasting and the keyboard of a p
 | `Cells` | `IReadOnlyList<OtpCell>` | The boxes, as the template draws them. Read-only. |
 | `DigitsOnly` | `bool` | Accepts digits alone, and asks the platform for its numeric keyboard. The default is `true`. |
 | `HasError` | `bool` | Switches the boxes to their error appearance, for a code that was rejected. |
-| `IsComplete` | `bool` | Whether every box is filled. |
+| `IsComplete` | `bool` | Whether every box is filled. Read-only. |
 | `IsMasked` | `bool` | Shows a dot in place of each character. |
 | `Length` | `int` | How many characters the code has. The default is `6`. |
 | `Variant` | [`FieldVariant`](/csharp/field-variant) | How the boxes are drawn: outlined, the default; filled with a tint; or flushed, a line under each character with no box around it. |

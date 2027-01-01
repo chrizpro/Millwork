@@ -6,6 +6,7 @@
     <!-- Rows in a sheet are chosen with a thumb, so they are taller and roomier than the popup rows
          in Dropdown.axaml, and they run the full width rather than sitting inset. -->
     <ControlTheme x:Key="MillworkSheetItemTheme" TargetType="ListBoxItem">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Padding" Value="20,0" />
         <Setter Property="MinHeight" Value="52" />
         <Setter Property="Background" Value="Transparent" />

@@ -16,6 +16,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkValidationLink" TargetType="Button">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushDangerText}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="HorizontalAlignment" Value="Left" />

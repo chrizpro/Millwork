@@ -1,6 +1,6 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:mw="urn:millwork"
+             xmlns:mw="urn:millwork" xmlns:docs="using:Millwork.Playground.Docs"
              xmlns:vm="clr-namespace:Millwork.Playground.ViewModels.Docs"
              x:Class="Millwork.Playground.Views.Docs.PickersPageView"
              x:DataType="vm:PickersPageViewModel">
@@ -19,57 +19,60 @@
   </UserControl.Styles>
 
   <StackPanel Margin="24" Spacing="16">
-    <TextBlock Text="{Binding Heading}" FontSize="28" FontWeight="SemiBold"/>
+    <TextBlock Text="{Binding Heading}" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap"/>
     <WrapPanel>
 
       <!-- Instrument dial -->
       <Border Classes="surface" IsVisible="{Binding ShowDial}">
         <StackPanel Spacing="20">
-          <StackPanel Orientation="Horizontal" Spacing="28">
+          <WrapPanel ItemSpacing="28" LineSpacing="16">
             <mw:Dial Label="Heating" Minimum="10" Maximum="30" TickFrequency="2" FormatString="{}{0:0}°"
                      IsSnapToTickEnabled="{Binding Snap}" Size="{Binding DialSize}"
                      SweepAngle="{Binding Sweep}" Value="{Binding Temperature}" VerticalAlignment="Bottom"/>
             <mw:Dial Label="Bearing" Maximum="360" StartAngle="0" SweepAngle="360" TickFrequency="45"
                      FormatString="{}{0:0}°" Size="{Binding DialSize}" Value="{Binding Bearing}" VerticalAlignment="Bottom"/>
             <mw:Dial Label="Disabled" Maximum="10" Value="4" IsEnabled="False" Size="{Binding DialSize}" VerticalAlignment="Bottom"/>
-          </StackPanel>
+          </WrapPanel>
           <TextBlock Classes="muted" MaxWidth="520" HorizontalAlignment="Left"
                      Text="Read the needle against the scale. Drag round the face, or focus it and use the arrow keys, Home and End."/>
-          <Grid ColumnDefinitions="Auto,160,Auto,Auto,Auto,160" ColumnSpacing="12">
-            <TextBlock Text="Size" VerticalAlignment="Center"/>
-            <ComboBox Grid.Column="1" ItemsSource="{Binding Sizes}" SelectedItem="{Binding DialSize}" HorizontalAlignment="Stretch"/>
-            <TextBlock Grid.Column="2" Text="Snap heating to ticks" VerticalAlignment="Center" Margin="12,0,0,0"/>
-            <mw:Switch Grid.Column="3" IsChecked="{Binding Snap}"/>
-            <TextBlock Grid.Column="4" Text="Sweep" VerticalAlignment="Center" Margin="12,0,0,0"/>
-            <Slider Grid.Column="5" Minimum="90" Maximum="330" Value="{Binding Sweep}"/>
-          </Grid>
+          <WrapPanel ItemSpacing="28" LineSpacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="Size" VerticalAlignment="Center"/>
+              <ComboBox Width="160" ItemsSource="{Binding Sizes}" SelectedItem="{Binding DialSize}"/>
+            </StackPanel>
+            <mw:Switch Content="Snap heating to ticks" IsChecked="{Binding Snap}"/>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="Sweep" VerticalAlignment="Center"/>
+              <Slider Width="160" Minimum="90" Maximum="330" Value="{Binding Sweep}"/>
+            </StackPanel>
+          </WrapPanel>
         </StackPanel>
       </Border>
 
       <!-- Rotary knob -->
       <Border Classes="surface" IsVisible="{Binding ShowKnob}">
         <StackPanel Spacing="20">
-          <StackPanel Orientation="Horizontal" Spacing="28">
+          <WrapPanel ItemSpacing="28" LineSpacing="16">
             <mw:Knob Label="Volume" Maximum="100" FormatString="{}{0:0}%" Size="{Binding DialSize}"
                      SweepAngle="{Binding Sweep}" Value="{Binding Volume}" VerticalAlignment="Bottom"/>
             <mw:Knob Label="Heating" Minimum="10" Maximum="30" TickFrequency="2" FormatString="{}{0:0}°"
                      IsSnapToTickEnabled="{Binding Snap}" Size="{Binding DialSize}"
                      Value="{Binding Temperature}" VerticalAlignment="Bottom"/>
             <mw:Knob Label="Disabled" Maximum="10" Value="4" IsEnabled="False" Size="{Binding DialSize}" VerticalAlignment="Bottom"/>
-          </StackPanel>
+          </WrapPanel>
           <TextBlock Classes="muted" MaxWidth="520" HorizontalAlignment="Left"
                      Text="Turn the raised face to set a value. The short line shows its position on the arc."/>
         </StackPanel>
       </Border>
 
       <!-- ColorPicker -->
-      <Border Classes="surface" Width="300" IsVisible="{Binding ShowColorPicker}">
+      <Border Classes="surface" docs:Fit.Width="300" IsVisible="{Binding ShowColorPicker}">
         <mw:ColorPicker Color="{Binding Accent}" IsAlphaEnabled="{Binding IsAlphaEnabled}"
                         ShowPalette="{Binding ShowPalette}" ShowHex="{Binding ShowHex}"/>
       </Border>
 
       <!-- ColorField -->
-      <Border Classes="surface" Width="300" IsVisible="{Binding ShowColorField}">
+      <Border Classes="surface" docs:Fit.Width="300" IsVisible="{Binding ShowColorField}">
         <StackPanel Spacing="16">
           <mw:ColorField Label="Accent" HelperText="Used for buttons and links." Color="{Binding Accent}" IsAlphaEnabled="{Binding IsAlphaEnabled}"/>
           <mw:ColorField Label="Highlight" Color="{Binding Background}"/>

@@ -45,7 +45,7 @@ bytes in total. `Foreground` changes the color.
 | `Segmented` | A bar split into equal pieces, filled a whole piece at a time. For steps completed, password strength or a rating. |
 
 `ShowValue` writes the percentage, and `ValueFormat` how, such as `"{0:0.0}% complete"`. `Diameter` sizes a ring or a gauge, and
-`MinHeight` is the height of a bar.
+`StrokeThickness` is the height of a bar. Without it, a bar is as high as its `MinHeight`.
 
 ### When you do not know how long it takes
 
@@ -141,9 +141,9 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `SegmentCount` | `int` | `5` | Number of segments, from 2 to 24. |
 | `Segments` | `IReadOnlyList<`[`ProgressSegment`](/csharp/progress-segment)`>` | `—` | The segments of a segmented variant, each filled or not. Read-only. |
 | `Shape` | [`ProgressShape`](/csharp/progress-shape) | `Full` | Full, Rounded or Square ends. |
-| `ShowTrack` | `bool` | `true` | Draws the faint unfilled part of a ring or gauge. |
+| `ShowTrack` | `bool` | `true` | Draws the faint unfilled part. |
 | `ShowValue` | `bool` | `false` | Shows the percentage above a bar, or in the middle of a ring or gauge. |
-| `StrokeThickness` | `double` | `NaN` | Stroke width of a ring or gauge. NaN scales it with Diameter. |
+| `StrokeThickness` | `double` | `NaN` | How thick the ring, gauge, bar or segments are. NaN scales a ring with `Diameter` and makes a bar as high as its `MinHeight`. |
 | `SweepAngle` | `double` | `0` | Angle of the filled arc, as the ring and gauge templates draw it. Read-only. |
 | `TrackBrush` | `IBrush?` | `null` | Brush for the unfilled part. |
 | `Value` | `double` | `0` | How far along it is, kept between Minimum and Maximum. |
@@ -185,6 +185,8 @@ Style the control through its type, `mw|Progress`. A name with a colon is a stat
 | --- | --- |
 | `:animated` | `IsAnimationEnabled` is true and motion is not reduced. |
 | `:circular`, `:gauge`, `:linear`, `:segmented` | `Variant` has this value. |
+| `:custom-stroke` | `StrokeThickness` is set. |
+| `:custom-track` | `TrackBrush` is set. |
 | `:has-header` | A bar has a `Label` or shows its value. |
 | `:indeterminate` | `IsIndeterminate` is true. |
 | `:shape-rounded`, `:shape-square` | `Shape` has this value. |

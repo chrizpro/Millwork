@@ -44,15 +44,6 @@ public sealed class MeterItem : AvaloniaObject
     /// <summary>Defines the <see cref="Brush"/> property.</summary>
     public static readonly StyledProperty<IBrush?> BrushProperty = AvaloniaProperty.Register<MeterItem, IBrush?>(nameof(Brush));
 
-    internal event EventHandler? Changed;
-
-    static MeterItem()
-    {
-        LabelProperty.Changed.AddClassHandler<MeterItem>((item, _) => item.Changed?.Invoke(item, EventArgs.Empty));
-        ValueProperty.Changed.AddClassHandler<MeterItem>((item, _) => item.Changed?.Invoke(item, EventArgs.Empty));
-        BrushProperty.Changed.AddClassHandler<MeterItem>((item, _) => item.Changed?.Invoke(item, EventArgs.Empty));
-    }
-
     /// <summary>Creates an empty item.</summary>
     public MeterItem() { }
 
@@ -138,12 +129,20 @@ public class MeterGroup : TemplatedControl
     /// <summary>Creates a meter group.</summary>
     public MeterGroup()
     {
-        Items.CollectionChanged += OnItemsChanged;
+        _items = new OwnedList<MeterItem>(OnItemsChanged, watchItems: true).Start();
     }
 
-    /// <summary>The segments, in the order they run along the bar.</summary>
+    /// <summary>Defines the <see cref="Items"/> property.</summary>
+    public static readonly DirectProperty<MeterGroup, IList<MeterItem>> ItemsProperty =
+        AvaloniaProperty.RegisterDirect<MeterGroup, IList<MeterItem>>(nameof(Items), owner => owner.Items, (owner, value) => owner.Items = value);
+    private readonly OwnedList<MeterItem> _items;
+    /// <summary>The segments, in the order they run along the bar. Edit this list, or bind one of your own.</summary>
     [Content]
-    public AvaloniaList<MeterItem> Items { get; } = [];
+    public IList<MeterItem> Items
+    {
+        get => _items.Items;
+        set { var old = _items.Items; if (_items.Use(value)) RaisePropertyChanged(ItemsProperty, old, _items.Items); }
+    }
 
     /// <summary>
     /// The whole the segments are shares of. When the segments add up to less, the rest of the bar stays empty;
@@ -172,8 +171,12 @@ public class MeterGroup : TemplatedControl
     /// <summary>The space between segments.</summary>
     public double SegmentGap { get => GetValue(SegmentGapProperty); set => SetValue(SegmentGapProperty, value); }
 
+    /// <summary>Defines the <see cref="Total"/> property.</summary>
+    public static readonly DirectProperty<MeterGroup, double> TotalProperty =
+        AvaloniaProperty.RegisterDirect<MeterGroup, double>(nameof(Total), owner => owner.Total);
+    private double _total;
     /// <summary>The total of all segment values.</summary>
-    public double Total => Items.Sum(item => Math.Max(0, item.Value));
+    public double Total => _total;
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
@@ -200,14 +203,11 @@ public class MeterGroup : TemplatedControl
     /// <inheritdoc />
     protected override AutomationPeer OnCreateAutomationPeer() => new MeterGroupPeer(this);
 
-    private void OnItemsChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    private void OnItemsChanged()
     {
-        if (e.OldItems is not null) foreach (MeterItem item in e.OldItems) item.Changed -= OnItemChanged;
-        if (e.NewItems is not null) foreach (MeterItem item in e.NewItems) item.Changed += OnItemChanged;
+        SetAndRaise(TotalProperty, ref _total, Items.Sum(item => Math.Max(0, item.Value)));
         Refresh();
     }
-
-    private void OnItemChanged(object? sender, EventArgs e) => Refresh();
 
     private string FormatValue(double value) =>
         NumberText.Format(value, ValueFormat) + ValueSuffix;
@@ -256,6 +256,13 @@ public class MeterGroup : TemplatedControl
             _ => Dock.Bottom,
         };
         DockPanel.SetDock(_legend, dock);
+        // A vertical bar is narrow. It goes first when the legend follows it, or the legend would stand at the far side.
+        if (_bar?.Parent is Panel panel && _legend.Parent == panel)
+        {
+            var barFirst = vertical && placement == MeterLegendPlacement.End;
+            DockPanel.SetDock(_bar, Dock.Left);
+            if (panel.Children.IndexOf(_bar) < panel.Children.IndexOf(_legend) != barFirst) panel.Children.Move(panel.Children.IndexOf(_bar), panel.Children.IndexOf(_legend));
+        }
         _legend.Margin = dock switch
         {
             Dock.Top => new Thickness(0, 0, 0, 10),

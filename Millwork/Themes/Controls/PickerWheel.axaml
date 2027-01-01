@@ -4,6 +4,9 @@
          surface, type and accent. Included by both fields, so other pickers in the app are left alone.
          [IsEnabled=True] is there for its rank: a plain style loses to a value written in the framework's template,
          a conditional one wins. -->
+    <Style Selector=":is(TemplatedControl) /template/ Button#PART_FlyoutButton">
+        <Setter Property="FocusAdorner" Value="{DynamicResource MillworkFocusAdorner}" />
+    </Style>
     <Style Selector="TimePickerPresenter">
         <Setter Property="Background" Value="{DynamicResource MillworkBrushPopupBackground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushPopupBorder}" />

@@ -18,7 +18,8 @@ public partial class ColorField
     /// <summary>Decides which colors can be chosen. A refused color shows an error.</summary>
     public Func<Color, bool>? CanSelectColor { get => GetValue(CanSelectColorProperty); set => SetValue(CanSelectColorProperty, value); }
     /// <summary>The color being tried out while the picker is open.</summary>
-    public Color DraftColor { get => _draftColor; private set => SetAndRaise(DraftColorProperty, ref _draftColor, value); }
+    public Color DraftColor => _draftColor;
+    private void WriteDraftColor(Color value) => SetAndRaise(DraftColorProperty, ref _draftColor, value);
     /// <summary>Raised while a color is being tried out.</summary>
     public event EventHandler<PickerValueEventArgs<Color>>? PreviewChanged;
     /// <summary>Raised when a color is kept.</summary>
@@ -29,13 +30,13 @@ public partial class ColorField
     private InputChangeSource _colorSource;
     private bool _colorSession, _syncingFieldPicker;
     private Avalonia.Controls.Button? _colorAccept, _colorCancel;
-    private void BeginColorSession() { _sessionStart = Color; DraftColor = Color; _colorSession = true; }
+    private void BeginColorSession() { _sessionStart = Color; WriteDraftColor(Color); _colorSession = true; }
     /// <summary>Tries out a color. Without <see cref="RequireConfirmation"/>, the field takes it straight away.</summary>
     public bool PreviewColor(Color color, InputChangeSource source = InputChangeSource.Programmatic)
     {
         if (IsReadOnly || !IsEffectivelyEnabled) return false;
         if (!_colorSession) BeginColorSession();
-        var previous = DraftColor; DraftColor = color; _colorSource = source;
+        var previous = DraftColor; WriteDraftColor(color); _colorSource = source;
         if (CanSelectColor?.Invoke(color) == false) { ReportSelectionError("This color is unavailable."); return false; }
         ReportSelectionError(null);
         if (!RequireConfirmation) SetCurrentValue(ColorProperty, color);
@@ -53,7 +54,7 @@ public partial class ColorField
     public bool CancelColor()
     {
         if (!_colorSession) return false;
-        _colorSession = false; DraftColor = _sessionStart;
+        _colorSession = false; WriteDraftColor(_sessionStart);
         if (!RequireConfirmation) SetCurrentValue(ColorProperty, _sessionStart);
         ReportSelectionError(null); Canceled?.Invoke(this, EventArgs.Empty); Close(); return true;
     }

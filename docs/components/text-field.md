@@ -196,7 +196,7 @@ Style the control through its type, `mw|TextField`. A name with a colon is a sta
 | `MillworkBrushFocusRing` | Border of the field in `:focus-visible`, `:field-flushed:focus-visible`. |
 | `MillworkBrushForeground` | Text. |
 | `MillworkBrushForegroundMuted` | Text of the label. |
-| `MillworkBrushForegroundSubtle` | Text of the watermark; text of the helper; text of the counter; border of the field in `:field-flushed:pointerover`. |
+| `MillworkBrushForegroundSubtle` | Text of the helper; text of the counter; text of the watermark; border of the field in `:field-flushed:pointerover`. |
 | `MillworkBrushOutline` | Border. |
 | `MillworkBrushOutlineStrong` | Border in `:field-flushed`. |
 | `MillworkBrushPrimaryText` | Text of the reveal button. |
@@ -207,5 +207,6 @@ Style the control through its type, `mw|TextField`. A name with a colon is a sta
 | `MillworkControlHeightSm` | Minimum height in `:small`. |
 | `MillworkFontSizeLg` | Text size in `:large`. |
 | `MillworkFontSizeMd` | Text size. |
-| `MillworkFontSizeSm` | Text size of the label; text size of the required; text size of the reveal button; text size of the helper; and 2 more. |
+| `MillworkFontSizeSm` | Text size of the label; text size of the required; text size of the helper; text size of the counter; and 2 more. |
 | `MillworkRadiusMd` | Corners. |
+| `MillworkTouchTargetMin` | Touch min height. |

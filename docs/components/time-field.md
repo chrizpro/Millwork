@@ -80,7 +80,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `DigitalIncrement` | `TimeSpan` | `00:30:00` | Gap between the times in the list. |
 | `DraftValue` | `TimeSpan?` | `null` | The time being chosen, before it is accepted. Read-only. |
 | `ErrorText` | `string?` | `null` | Validation message. Non-empty switches to the error appearance and replaces HelperText. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
-| `ExcludedTimes` | `ObservableCollection<TimeSpan>` | empty | Unavailable times of day; collection changes refresh constraints. |
+| `ExcludedTimes` | `IList<TimeSpan>` | empty | Unavailable times of day; collection changes refresh constraints. |
 | `HelperText` | `string?` | `null` | Guidance below the picker. <span class="millwork-from">(Inherited from [PickerField](/csharp/picker-field))</span> |
 | `HideUnavailableTimes` | `bool` | `false` | Leaves unavailable times out of the list. |
 | `Is24Hour` | `bool` | `false` | Uses a 24-hour clock instead of AM and PM. |
@@ -145,6 +145,7 @@ Style the control through its type, `mw|TimeField`. A name with a colon is a sta
 | `:has-helper` | `HelperText` or `ErrorText` is set. |
 | `:has-label` | `Label` is set. |
 | `:readonly` | `IsReadOnly` is true. |
+| `:touch` | The last input was a finger. |
 
 #### Theme resources
 
@@ -156,6 +157,7 @@ Style the control through its type, `mw|TimeField`. A name with a colon is a sta
 | `MillworkBrushForegroundMuted` | Text of the label. |
 | `MillworkBrushForegroundSubtle` | Text of the helper. |
 | `MillworkBrushOutline` | Border of the picker. |
+| `MillworkControlHeightMd` | Minimum height of the picker. |
 | `MillworkFontSizeSm` | Text size of the label; text size of the helper. |
 | `MillworkRadiusMd` | Corners of the picker. |
-| `MillworkTouchTargetMin` | Minimum height of the picker. |
+| `MillworkTouchTargetMin` | Minimum height of the picker in `:touch`. |

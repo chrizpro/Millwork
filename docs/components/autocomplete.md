@@ -131,7 +131,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `Placeholder` | `string?` | `null` | Prompt shown while the field is empty. |
 | `QueryText` | `string?` | empty | What is typed in the field. Binds two-way. |
 | `SelectedItem` | `object?` | `null` | The chosen value, when one is allowed. Binds two-way. |
-| `SelectedItems` | `ObservableCollection<object>` | empty | The chosen values when `IsMultiple`. |
+| `SelectedItems` | `IList<object>` | empty | The chosen values when `IsMultiple`. |
 | `SelectOnFocus` | `bool` | `false` | Select the typing when focus arrives. |
 | `SelectOnTab` | `bool` | `false` | Choose the highlighted match on Tab. |
 | `TokenLimit` | `int` | `0` | Tokens shown before the rest collapse. Zero shows all. |

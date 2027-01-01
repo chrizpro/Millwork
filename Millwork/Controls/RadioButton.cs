@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
+using Avalonia.LogicalTree;
+using Avalonia.VisualTree;
 using Millwork.Adaptive;
 
 namespace Millwork.Controls;
@@ -75,6 +77,46 @@ public partial class RadioButton : Avalonia.Controls.RadioButton
         {
             UpdatePseudoClasses();
         }
+    }
+
+    /// <inheritdoc />
+    protected override void OnKeyDown(Avalonia.Input.KeyEventArgs e)
+    {
+        // The arrow keys choose the next or previous button of the group, and start again at the other end.
+        var step = e.KeyModifiers != Avalonia.Input.KeyModifiers.None ? 0 : e.Key switch
+        {
+            Avalonia.Input.Key.Down => 1,
+            Avalonia.Input.Key.Up => -1,
+            Avalonia.Input.Key.Right => FlowDirection == Avalonia.Media.FlowDirection.RightToLeft ? -1 : 1,
+            Avalonia.Input.Key.Left => FlowDirection == Avalonia.Media.FlowDirection.RightToLeft ? 1 : -1,
+            _ => 0,
+        };
+
+        if (step != 0)
+        {
+            var group = Group();
+            var at = group.IndexOf(this);
+
+            if (at >= 0 && group.Count > 1)
+            {
+                var next = group[(at + step + group.Count) % group.Count];
+                next.Focus(Avalonia.Input.NavigationMethod.Directional);
+                next.OnClick();
+                e.Handled = true;
+                return;
+            }
+        }
+
+        base.OnKeyDown(e);
+    }
+
+    // The buttons that unselect each other: those with the same group name in the window, or else those beside this one.
+    private List<RadioButton> Group()
+    {
+        IEnumerable<object> near = string.IsNullOrEmpty(GroupName)
+            ? ((ILogical)this).LogicalParent?.LogicalChildren.AsEnumerable<object>() ?? []
+            : TopLevel.GetTopLevel(this)?.GetVisualDescendants() ?? [];
+        return near.OfType<RadioButton>().Where(other => other.GroupName == GroupName && other.IsEffectivelyEnabled && other.IsEffectivelyVisible).ToList();
     }
 
     private void UpdatePseudoClasses()

@@ -103,7 +103,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `CommandEntry.Keywords` | `string?` | `—` | Other words that find the entry. |
 | `CommandEntry.Label` | `string` | `—` | What the entry is called. Searching looks here first. |
 | `CommandEntry.Parameter` | `object?` | `—` | What is passed to the command or to `ExecuteAsync`. |
-| `Commands` | `ObservableCollection<`[`CommandEntry`](/csharp/command-entry)`>` | `empty` | The commands and pages to choose from. |
+| `Commands` | `IList<`[`CommandEntry`](/csharp/command-entry)`>` | `empty` | The commands and pages to choose from. |
 | `Error` | `string?` | `null` | Why the last command failed, or null. Read-only. |
 | `IsExecuting` | `bool` | `false` | Whether a chosen command is still running. Read-only. |
 | `QueryText` | `string` | `empty` | What is typed in the search field. |

@@ -55,8 +55,16 @@ public abstract partial class CartesianChartBase : ChartBase
     public static readonly StyledProperty<bool> EnableBrushSelectionProperty = AvaloniaProperty.Register<CartesianChartBase, bool>(nameof(EnableBrushSelection));
     /// <summary>Whether Shift+drag selects a region.</summary>
     public bool EnableBrushSelection { get => GetValue(EnableBrushSelectionProperty); set => SetValue(EnableBrushSelectionProperty, value); }
-    /// <summary>Horizontal lines marking values of interest.</summary>
-    public ObservableCollection<ChartReferenceLine> ReferenceLines { get; } = [];
+    /// <summary>Defines the <see cref="ReferenceLines"/> property.</summary>
+    public static readonly DirectProperty<CartesianChartBase, IList<ChartReferenceLine>> ReferenceLinesProperty =
+        AvaloniaProperty.RegisterDirect<CartesianChartBase, IList<ChartReferenceLine>>(nameof(ReferenceLines), owner => owner.ReferenceLines, (owner, value) => owner.ReferenceLines = value);
+    private readonly OwnedList<ChartReferenceLine> _referenceLines;
+    /// <summary>Horizontal lines marking values of interest. Edit this list, or bind one of your own.</summary>
+    public IList<ChartReferenceLine> ReferenceLines
+    {
+        get => _referenceLines.Items;
+        set { var old = _referenceLines.Items; if (_referenceLines.Use(value)) RaisePropertyChanged(ReferenceLinesProperty, old, _referenceLines.Items); }
+    }
     /// <summary>Raised when the visible part of the category axis changes.</summary>
     public event EventHandler? ViewChanged;
     private double _viewStart, _viewEnd = 1;
@@ -68,7 +76,7 @@ public abstract partial class CartesianChartBase : ChartBase
         MinimumProperty, MaximumProperty, ValueAxisProperty, ShowAxisLabelsProperty, EnableZoomProperty);
 
     /// <summary>Creates a chart with axes.</summary>
-    protected CartesianChartBase() => ReferenceLines.CollectionChanged += (_, _) => InvalidateVisual();
+    protected CartesianChartBase() => _referenceLines = new OwnedList<ChartReferenceLine>(InvalidateVisual).Start();
 
     /// <summary>Whether this chart can zoom, pan and select regions.</summary>
     protected virtual bool SupportsZoom => true;
@@ -100,8 +108,8 @@ public abstract partial class CartesianChartBase : ChartBase
     protected void DrawGrid(DrawingContext c, bool vertical = false) { if (!ShowGridLines || GridLineThickness <= 0) return; var p = Plot; var pen = new Pen(DefaultGrid, GridLineThickness); for (var i = 0; i < GridLineCount; i++) { var r = i / (double)(GridLineCount - 1); if (vertical) { var x = p.X + p.Width * r; c.DrawLine(pen, new Point(x, p.Y), new Point(x, p.Bottom)); } else { var y = p.Y + p.Height * r; c.DrawLine(pen, new Point(p.X, y), new Point(p.Right, y)); } } }
 
     /// <inheritdoc />
-    protected override IReadOnlyList<ChartDataItem> GetDataItems() => DataItemsProvider?.Invoke() ??
-        Values.Select((value, index) => new ChartDataItem("values", index, CategoryLabel(index), value, PointAt(index, value))).Where(item => double.IsFinite(item.Value)).ToArray();
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(() =>
+        Values.Select((value, index) => new ChartDataItem("values", index, CategoryLabel(index), value, PointAt(index, value))).Where(item => double.IsFinite(item.Value)).ToArray());
     /// <inheritdoc />
     protected override string FormatValue(double value) => ValueAxis?.Format(value) ?? base.FormatValue(value);
 
@@ -234,14 +242,20 @@ public abstract partial class CartesianChartBase : ChartBase
             var ratio = ValueAxis?.Normalize(reference.Value, minimum, maximum) ?? (reference.Value - minimum) / (maximum - minimum);
             if (!double.IsFinite(ratio) || ratio < 0 || ratio > 1) continue;
             var y = plot.Bottom - plot.Height * ratio;
-            context.DrawLine(new Pen(reference.Brush ?? Primary, 1, new DashStyle([4, 3], 0)), new(plot.X, y), new(plot.Right, y));
+            context.DrawLine(new Pen(reference.Brush ?? ResourceBrush("MillworkBrushForegroundMuted", Brushes.Gray), 1, new DashStyle([4, 3], 0)), new(plot.X, y), new(plot.Right, y));
             if (!string.IsNullOrEmpty(reference.Label))
             {
-                var label = new FormattedText(reference.Label, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, reference.Brush ?? Primary);
+                var label = new FormattedText(reference.Label, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Typeface.Default, 11, reference.Brush ?? ResourceBrush("MillworkBrushForegroundMuted", Brushes.Gray));
                 context.DrawText(label, new(Math.Max(plot.X, plot.Right - label.Width - 4), Math.Max(plot.Y, y - label.Height - 2)));
             }
         }
     }
+
+    /// <summary>The plot with room for half a line above and below, so that a line along an edge keeps its thickness.</summary>
+    internal Rect LineClip(double thickness) => ViewportPlot.Inflate(new Thickness(0, thickness / 2));
+
+    /// <summary>Whether a mark is drawn. It is drawn whole or not at all, also when it stands on the edge of the plot.</summary>
+    internal bool IsInView(Point point) => ViewportPlot.Inflate(.5).Contains(point);
 
     /// <summary>One label is drawn in this many, so that neighbors never run into each other.</summary>
     private static int LabelStep(double widest, double spacing) => spacing > 0 ? Math.Max(1, (int)Math.Ceiling((widest + 3) / spacing)) : 1;

@@ -48,6 +48,11 @@ buttons are enabled.
 
 `HasError` on a `StepItem` marks it in the danger color, for example when a payment was refused after the person moved on.
 
+### On a phone
+
+Four steps do not fit across a phone. When a step would get less than `MinStepWidth`, the steps go under each other, as with `IsVertical`, and the
+content goes under the list. Set `MinStepWidth="0"` to keep them across the top.
+
 ## Usage notes
 
 - The control has no buttons of its own. Bind yours to `NextCommand` and `BackCommand`, which disable them when there is
@@ -71,6 +76,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `IsVertical` | `bool` | `false` | Lists the steps down the side in place of across the top. |
 | `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MinStepWidth` | `double` | `110` | The least room for one step across the top. With less, the steps go under each other. 0 keeps them across. |
 | `NextCommand` | `ICommand` | `—` | Moves to the next step. Bind a Continue button to it. |
 | `SelectedIndex` | `int` | `—` | The position of the selected item, counting from 0. It is -1 when nothing is selected. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
 | `SelectedItem` | `object?` | `—` | The selected item, or null. Binds two-way. <span class="millwork-from millwork-from--avalonia">(Inherited from [SelectingItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_Primitives_SelectingItemsControl))</span> |
@@ -112,6 +118,8 @@ Style the control through its type, `mw|Steps`. A name with a colon is a state: 
 | --- | --- |
 | `Steps:first-step` | The first step is selected. |
 | `Steps:last-step` | The last step is selected. |
+| `Steps:stacked` | The steps are vertical and too narrow for the content beside them, so it is below them. |
+| `Steps:vertical` | `IsVertical` is true. |
 | `StepItem:complete` | The step is done. |
 | `StepItem:current` | It is the selected step. |
 | `StepItem:error` | `HasError` is true. |
@@ -140,3 +148,4 @@ Style the control through its type, `mw|Steps`. A name with a colon is a state: 
 | `MillworkBrushSurface` | Background of the marker in `StepItem`. |
 | `MillworkFontSizeMd` | Text size of `StepItem`. |
 | `MillworkFontSizeSm` | Text size of the number in `StepItem`; text size of the description in `StepItem`; text size of the note in `StepItem`. |
+| `MillworkTouchTargetMin` | Touch min height of `StepItem`. |

@@ -1,7 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Millwork.Playground.ViewModels.Docs" xmlns:docs="using:Millwork.Playground.Docs" xmlns:mw="urn:millwork" x:Class="Millwork.Playground.Views.Docs.AlertPageView" x:DataType="vm:AlertPageViewModel">
   <Design.DataContext><vm:AlertPageViewModel /></Design.DataContext>
   <docs:Playground Xaml="{Binding Xaml}">
-    <docs:Playground.Preview><mw:Alert Severity="{Binding Severity}" Title="{Binding Title}" IsClosable="{Binding IsClosable}" IsOpen="{Binding IsOpen, Mode=TwoWay}">{Binding Message}</mw:Alert></docs:Playground.Preview>
+    <docs:Playground.Preview><mw:Alert Severity="{Binding Severity}" Title="{Binding Title}" IsClosable="{Binding IsClosable}" IsOpen="{Binding IsOpen, Mode=TwoWay}" Content="{Binding Message}" /></docs:Playground.Preview>
     <docs:Playground.Options><StackPanel Spacing="16">
       <docs:PropRow Label="Severity"><ComboBox ItemsSource="{Binding Severities}" SelectedItem="{Binding Severity}" /></docs:PropRow>
       <docs:PropRow Label="Title"><TextBox Text="{Binding Title}" /></docs:PropRow>

@@ -18,7 +18,7 @@ For values that people need to read, use a [Line Chart](/components/line-chart).
 
 <Example example="sparkline" poster="/snapshots/fig-sparkline-graphs-light.png" posterDark="/snapshots/fig-sparkline-graphs-dark.png" :height="510" caption="Choose line, area, or bar treatment for a compact trend beside a metric." />
 
-`Kind` is `Line`, `Area` or `Bar`. The scale follows the values, so two sparklines beside each other cannot be compared by height.
+`Kind` is `Line`, `Area` or `Bar`. Bars start at zero. The scale follows the values, so two sparklines beside each other cannot be compared by height.
 
 ## Usage notes
 

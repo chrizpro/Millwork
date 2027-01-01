@@ -31,7 +31,11 @@ public enum SliderTrackMode
 /// <summary>A named stop on a <see cref="Slider"/>.</summary>
 /// <param name="Value">Where the mark is.</param>
 /// <param name="Label">Text under the mark.</param>
-public sealed record SliderMark(double Value, string? Label = null);
+public sealed record SliderMark(double Value, string? Label = null)
+{
+    /// <summary>Creates a mark at zero, for XAML, where the properties are set next.</summary>
+    public SliderMark() : this(0) { }
+}
 
 public partial class Slider
 {
@@ -62,6 +66,16 @@ public partial class Slider
     /// <inheritdoc />
     protected override void OnKeyDown(KeyEventArgs e)
     {
+        if (!e.Handled && StepsByTick && Mapping is null && !IsReadOnly && e.Key is Key.Left or Key.Right or Key.Up or Key.Down)
+        {
+            var mirroredRow = FlowDirection == Avalonia.Media.FlowDirection.RightToLeft && Orientation == Avalonia.Layout.Orientation.Horizontal;
+            var more = e.Key == Key.Up || (e.Key == Key.Right && !mirroredRow) || (e.Key == Key.Left && mirroredRow);
+            var ticks = Math.Round((Value - Minimum) / TickFrequency) + (more != IsDirectionReversed ? 1 : -1);
+            SetCurrentValue(ValueProperty, Math.Clamp(Math.Round(Minimum + ticks * TickFrequency, 10), Minimum, Maximum));
+            e.Handled = true;
+            return;
+        }
+
         // Avalonia's slider always takes the right arrow for more. Read from the right, more is on the left.
         if (e.Handled || e.Key is not (Key.Left or Key.Right) || FlowDirection != Avalonia.Media.FlowDirection.RightToLeft || Orientation != Avalonia.Layout.Orientation.Horizontal)
         {

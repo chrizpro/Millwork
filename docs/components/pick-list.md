@@ -21,6 +21,9 @@ The control edits both supplied `IList` instances in place, so use mutable colle
 also moves an item. `ItemTemplate` is shared by both sides. Set `CanReorder="False"` when target
 order has no meaning.
 
+In less than 480 pixels the lists go under each other, and the arrows turn with them. That takes more height, so use
+`MinHeight` rather than `Height` when the page is also for phones.
+
 ## API
 
 What the control adds, with the inherited members you are most likely to use. The class page for [`PickList`](/csharp/pick-list) lists everything. A default of `—` is worked out while the app runs.
@@ -74,6 +77,7 @@ Style the control through its type, `mw|PickList`. A name with a colon is a stat
 | State | When |
 | --- | --- |
 | `:reorderable` | `CanReorder` is true. |
+| `:stacked` | The control is less than 480 wide, so its lists are under each other. |
 
 #### Theme resources
 

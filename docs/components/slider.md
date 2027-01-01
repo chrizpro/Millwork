@@ -139,7 +139,7 @@ suits a range such as 1 to 10,000. The minimum then has to be above zero. You ca
 ## Usage notes
 
 - **Save on `ValueCommitted`**, which is raised once when a change is finished. `Value` changes all through a drag.
-- **Keyboard:** the arrow keys move by `SmallChange`, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> by a larger step, and
+- **Keyboard:** the arrow keys move by `SmallChange`, or by one tick when the slider snaps to ticks and `SmallChange` is not set; <kbd>Page Up</kbd> and <kbd>Page Down</kbd> by a larger step, and
   <kbd>Home</kbd> and <kbd>End</kbd> go to the ends. In a range, <kbd>F6</kbd> changes to the other thumb and <kbd>Esc</kbd>
   undoes the drag.
 - **Touch:** the thumb grows from 18 to 26 pixels, and the area around it to 44.

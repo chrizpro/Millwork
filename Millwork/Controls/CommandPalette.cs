@@ -37,8 +37,16 @@ public class CommandPalette : UserControl
     public static readonly StyledProperty<string> QueryTextProperty = AvaloniaProperty.Register<CommandPalette, string>(nameof(QueryText), "", defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
     /// <summary>What is typed in the search field.</summary>
     public string QueryText { get => GetValue(QueryTextProperty); set => SetValue(QueryTextProperty, value); }
-    /// <summary>The commands and pages to choose from.</summary>
-    public ObservableCollection<CommandEntry> Commands { get; } = [];
+    /// <summary>Defines the <see cref="Commands"/> property.</summary>
+    public static readonly DirectProperty<CommandPalette, IList<CommandEntry>> CommandsProperty =
+        AvaloniaProperty.RegisterDirect<CommandPalette, IList<CommandEntry>>(nameof(Commands), owner => owner.Commands, (owner, value) => owner.Commands = value);
+    private readonly OwnedList<CommandEntry> _commands;
+    /// <summary>The commands and pages to choose from. Edit this list, or bind one of your own.</summary>
+    public IList<CommandEntry> Commands
+    {
+        get => _commands.Items;
+        set { var old = _commands.Items; if (_commands.Use(value)) RaisePropertyChanged(CommandsProperty, old, _commands.Items); }
+    }
     /// <summary>Defines the <see cref="Score"/> property.</summary>
     public static readonly StyledProperty<Func<CommandEntry, string, double>?> ScoreProperty =
         AvaloniaProperty.Register<CommandPalette, Func<CommandEntry, string, double>?>(nameof(Score));
@@ -53,13 +61,15 @@ public class CommandPalette : UserControl
         AvaloniaProperty.RegisterDirect<CommandPalette, bool>(nameof(IsExecuting), owner => owner.IsExecuting);
     private bool _isExecuting;
     /// <summary>Whether a chosen command is still running.</summary>
-    public bool IsExecuting { get => _isExecuting; private set => SetAndRaise(IsExecutingProperty, ref _isExecuting, value); }
+    public bool IsExecuting => _isExecuting;
+    private void WriteIsExecuting(bool value) => SetAndRaise(IsExecutingProperty, ref _isExecuting, value);
     /// <summary>Defines the <see cref="Error"/> property.</summary>
     public static readonly DirectProperty<CommandPalette, string?> ErrorProperty =
         AvaloniaProperty.RegisterDirect<CommandPalette, string?>(nameof(Error), owner => owner.Error);
     private string? _error;
     /// <summary>Why the last command failed, or null.</summary>
-    public string? Error { get => _error; private set => SetAndRaise(ErrorProperty, ref _error, value); }
+    public string? Error => _error;
+    private void WriteError(string? value) => SetAndRaise(ErrorProperty, ref _error, value);
     private readonly TextField _query = new() { Watermark = "Search actions and pages", IsClearable = true };
     private readonly List _results = new() { MinHeight = 160, MaxHeight = 400 };
     private readonly TextBlock _status = new() { TextWrapping = Avalonia.Media.TextWrapping.Wrap };
@@ -73,7 +83,7 @@ public class CommandPalette : UserControl
     {
         var body = new StackPanel { Spacing = 8 }; body.Children.Add(_query); body.Children.Add(_results); body.Children.Add(_status); Content = body;
         _query.PropertyChanged += (_, e) => { if (!_syncing && e.Property == TextField.TextProperty) SetCurrentValue(QueryTextProperty, _query.Text ?? ""); };
-        Commands.CollectionChanged += (_, _) => { ObserveCommands(); RefreshResults(); };
+        _commands = new OwnedList<CommandEntry>(() => { ObserveCommands(); RefreshResults(); }).Start();
         _results.ItemTemplate = new FuncDataTemplate<Result>((result, _) => result?.Entry is { } entry ? new TextBlock { Text = entry.Label, Margin = new Thickness(6), TextWrapping = Avalonia.Media.TextWrapping.Wrap } : new TextBlock { Text = result?.Group, FontWeight = Avalonia.Media.FontWeight.SemiBold, Margin = new Thickness(6, 10, 6, 2) });
         _results.ContainerPrepared += (_, args) => { if (_results.Items[args.Index] is Result row) args.Container.IsEnabled = row.Entry is { } entry && Available(entry); };
         _results.DoubleTapped += async (_, _) => { if (_results.SelectedItem is Result { Entry: { } entry }) await ExecuteAsync(entry); };
@@ -126,7 +136,7 @@ public class CommandPalette : UserControl
     public async Task<bool> ExecuteAsync(CommandEntry entry)
     {
         if (!IsEffectivelyEnabled || !Commands.Contains(entry) || !Available(entry)) return false;
-        _execution?.Dispose(); var token = (_execution = new()).Token; var version = ++_version; IsExecuting = true; Error = null; RefreshResults();
+        _execution?.Dispose(); var token = (_execution = new()).Token; var version = ++_version; WriteIsExecuting(true); WriteError(null); RefreshResults();
         try
         {
             if (entry.ExecuteAsync is { } action) await action(entry.Parameter, token); else entry.Command!.Execute(entry.Parameter);
@@ -134,11 +144,11 @@ public class CommandPalette : UserControl
             Executed?.Invoke(this, new(entry)); return true;
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { return false; }
-        catch (Exception error) { if (version == _version) Error = error.Message; return false; }
-        finally { if (version == _version) { IsExecuting = false; RefreshResults(); } }
+        catch (Exception error) { if (version == _version) WriteError(error.Message); return false; }
+        finally { if (version == _version) { WriteIsExecuting(false); RefreshResults(); } }
     }
     /// <summary>Cancels the entry that is running, if it supports that.</summary>
-    public void CancelExecution() { ++_version; _execution?.Cancel(); IsExecuting = false; RefreshResults(); }
+    public void CancelExecution() { ++_version; _execution?.Cancel(); WriteIsExecuting(false); RefreshResults(); }
     /// <summary>Puts the cursor in the search field.</summary>
     public void FocusQuery() => Dispatcher.UIThread.Post(() => _query.Focus(), DispatcherPriority.Loaded);
     /// <summary>Add the returned dialog to the host visual tree; Open/Close retain the existing dialog focus contract.</summary>

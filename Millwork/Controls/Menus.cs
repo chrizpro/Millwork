@@ -148,11 +148,9 @@ public class MenuItem : Avalonia.Controls.MenuItem
     }
 
     /// <summary><c>InputGesture</c> as the menu writes it, such as <c>Ctrl+S</c>.</summary>
-    public string? GestureText
-    {
-        get => _gestureText;
-        private set => SetAndRaise(GestureTextProperty, ref _gestureText, value);
-    }
+    public string? GestureText => _gestureText;
+
+    private void WriteGestureText(string? value) => SetAndRaise(GestureTextProperty, ref _gestureText, value);
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(MenuItem);
@@ -175,7 +173,7 @@ public class MenuItem : Avalonia.Controls.MenuItem
         }
         else if (change.Property == InputGestureProperty)
         {
-            GestureText = InputGesture?.ToString(null, System.Globalization.CultureInfo.CurrentCulture);
+            WriteGestureText(InputGesture?.ToString(null, System.Globalization.CultureInfo.CurrentCulture));
         }
     }
 
@@ -216,7 +214,7 @@ public enum SpeedDialDirection
 /// Document and Folder behind it.
 /// </summary>
 [TemplatePart("PART_Trigger", typeof(Avalonia.Controls.Button))]
-[PseudoClasses(":open", ":up", ":down", ":left", ":right", ":horizontal")]
+[PseudoClasses(":open", ":up", ":down", ":left", ":right", ":horizontal", ":at-left")]
 public partial class SpeedDial : ItemsControl
 {
     /// <summary>Defines the <see cref="IsOpen"/> property.</summary>
@@ -293,7 +291,7 @@ public partial class SpeedDial : ItemsControl
     protected override void PrepareContainerForItemOverride(Control container, object? item, int index)
     {
         base.PrepareContainerForItemOverride(container, item, index);
-        (container as SpeedDialAction)?.Sync(Direction);
+        (container as SpeedDialAction)?.Sync(Direction, IsAtLeft);
     }
 
     /// <inheritdoc />
@@ -324,7 +322,7 @@ public partial class SpeedDial : ItemsControl
         base.OnPropertyChanged(change);
 
         if (change.Property == IconProperty || change.Property == OpenIconProperty || change.Property == IsOpenProperty) UpdateDialIcon();
-        if (change.Property == IsOpenProperty || change.Property == DirectionProperty)
+        if (change.Property == IsOpenProperty || change.Property == DirectionProperty || change.Property == HorizontalAlignmentProperty)
         {
             Sync();
         }
@@ -342,8 +340,11 @@ public partial class SpeedDial : ItemsControl
         }
     }
 
+    private bool IsAtLeft => HorizontalAlignment == Avalonia.Layout.HorizontalAlignment.Left && (Direction is SpeedDialDirection.Up or SpeedDialDirection.Down);
+
     private void Sync()
     {
+        PseudoClasses.Set(":at-left", IsAtLeft);
         PseudoClasses.Set(":open", IsOpen);
         PseudoClasses.Set(":up", Direction == SpeedDialDirection.Up);
         PseudoClasses.Set(":down", Direction == SpeedDialDirection.Down);
@@ -353,13 +354,13 @@ public partial class SpeedDial : ItemsControl
 
         foreach (var action in GetRealizedContainers().OfType<SpeedDialAction>().Concat(Items.OfType<SpeedDialAction>()).Distinct())
         {
-            action.Sync(Direction);
+            action.Sync(Direction, IsAtLeft);
         }
     }
 }
 
 /// <summary>One action of a <see cref="SpeedDial"/>: a small round button with a label beside it.</summary>
-[PseudoClasses(":labeled")]
+[PseudoClasses(":labeled", ":at-left")]
 public class SpeedDialAction : Avalonia.Controls.Button
 {
     /// <summary>Defines the <see cref="Icon"/> property.</summary>
@@ -378,6 +379,9 @@ public class SpeedDialAction : Avalonia.Controls.Button
 
     // A label beside each button reads well in a column; in a row the labels would collide, so the
     // content is left to be a tooltip.
-    internal void Sync(SpeedDialDirection direction) =>
+    internal void Sync(SpeedDialDirection direction, bool atLeft)
+    {
         PseudoClasses.Set(":labeled", direction is SpeedDialDirection.Up or SpeedDialDirection.Down && Content is not null);
+        PseudoClasses.Set(":at-left", atLeft);
+    }
 }

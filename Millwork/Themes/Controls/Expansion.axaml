@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls">
   <ControlTheme x:Key="MillworkExpansionHeader" TargetType="Button">
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
     <Setter Property="MinHeight" Value="48" />
@@ -39,9 +40,9 @@
             <Button Name="PART_HeaderButton" Theme="{StaticResource MillworkExpansionHeader}" Padding="{TemplateBinding HeaderPadding}" IsEnabled="{TemplateBinding IsHeaderEnabled}">
               <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                 <StackPanel Spacing="2">
-                  <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                  <ContentPresenter TextWrapping="Wrap" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
                                     Foreground="{TemplateBinding Foreground}" TextElement.FontWeight="SemiBold" />
-                  <TextBlock Name="PART_Subtitle" Text="{TemplateBinding Subtitle}"
+                  <TextBlock Name="PART_Subtitle" Text="{TemplateBinding Subtitle}" TextWrapping="Wrap"
                              FontSize="{DynamicResource MillworkFontSizeSm}" Foreground="{DynamicResource MillworkBrushForegroundMuted}"
                              IsVisible="False" />
                 </StackPanel>
@@ -54,7 +55,7 @@
             </Button>
             <Border Name="PART_Body" IsVisible="{TemplateBinding IsExpanded}" Padding="{TemplateBinding ContentPadding}"
                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,1,0,0">
-              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+              <ContentPresenter TextWrapping="Wrap" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
             </Border>
           </StackPanel>
         </Border>
@@ -84,6 +85,7 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type mw:Accordion}" TargetType="mw:Accordion">
+    <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
     <Setter Property="ItemsPanel">
       <ItemsPanelTemplate><StackPanel Spacing="{Binding $parent[mw:Accordion].ItemSpacing}" /></ItemsPanelTemplate>
     </Setter>

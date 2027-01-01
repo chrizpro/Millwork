@@ -161,7 +161,9 @@ public class Compare : TemplatedControl
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (_dragging) MoveTo(e.GetPosition(this));
+        if (!_dragging) return;
+        MoveTo(e.GetPosition(this));
+        e.Handled = true;
     }
 
     /// <inheritdoc />

@@ -57,7 +57,8 @@ public class DateRangeField : UserControl
         AvaloniaProperty.RegisterDirect<DateRangeField, string?>(nameof(ValidationMessage), owner => owner.ValidationMessage);
     private string? _validationMessage;
     /// <summary>Why the last attempt to apply the range was refused, or null.</summary>
-    public string? ValidationMessage { get => _validationMessage; private set => SetAndRaise(ValidationMessageProperty, ref _validationMessage, value); }
+    public string? ValidationMessage => _validationMessage;
+    private void WriteValidationMessage(string? value) => SetAndRaise(ValidationMessageProperty, ref _validationMessage, value);
     private readonly TextBlock _error = FieldMessage.Create();
     /// <summary>Creates a <see cref="DateRangeField"/>.</summary>
     public DateRangeField()
@@ -84,13 +85,13 @@ public class DateRangeField : UserControl
         if (IsReadOnly || !IsEffectivelyEnabled || Start.ValidationReason != SelectionValidationReason.None || End.ValidationReason != SelectionValidationReason.None) return false;
         var candidate = new DateRange(Start.IsEditing ? Start.DraftValue : Start.SelectedDate, End.IsEditing ? End.DraftValue : End.SelectedDate);
         if (candidate.Start is { } first && !Start.IsDateSelectable(first) || candidate.End is { } last && !End.IsDateSelectable(last))
-        { ValidationMessage = _error.Text = "An endpoint is unavailable."; return false; }
+        { WriteValidationMessage(_error.Text = "An endpoint is unavailable."); return false; }
         if (candidate.Start is { } from && candidate.End is { } to && (MinimumDuration is { } minimum && to.Date - from.Date < minimum || MaximumDuration is { } maximum && to.Date - from.Date > maximum))
-        { ValidationMessage = _error.Text = "The range duration is outside the allowed bounds."; return false; }
+        { WriteValidationMessage(_error.Text = "The range duration is outside the allowed bounds."); return false; }
         if (!AllowOpenEnded && (candidate.Start is null) != (candidate.End is null) || candidate.Start is { } start && candidate.End is { } end && start.Date > end.Date || IsRangeUnavailable?.Invoke(candidate) == true)
-        { ValidationMessage = _error.Text = "Choose an ordered, available range."; return false; }
-        SetCurrentValue(ValueProperty, candidate); Synchronize(); ValidationMessage = _error.Text = null; Accepted?.Invoke(this, EventArgs.Empty); return true;
+        { WriteValidationMessage(_error.Text = "Choose an ordered, available range."); return false; }
+        SetCurrentValue(ValueProperty, candidate); Synchronize(); WriteValidationMessage(_error.Text = null); Accepted?.Invoke(this, EventArgs.Empty); return true;
     }
     /// <summary>Puts both ends back to the last accepted range.</summary>
-    public void Cancel() { Synchronize(); ValidationMessage = _error.Text = null; Canceled?.Invoke(this, EventArgs.Empty); }
+    public void Cancel() { Synchronize(); WriteValidationMessage(_error.Text = null); Canceled?.Invoke(this, EventArgs.Empty); }
 }

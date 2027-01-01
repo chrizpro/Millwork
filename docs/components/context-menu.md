@@ -132,3 +132,4 @@ Style the control through its type, `mw|ContextMenu`. A name that starts with `M
 | `MillworkRadiusMd` | Corners of `ContextMenu`; corners of `MenuFlyoutPresenter`; corners of the frame in `MenuItem`. |
 | `MillworkRadiusSm` | Corners of `MenuItem`. |
 | `MillworkShadow3` | Shadow of the frame in `ContextMenu`; shadow of the frame in `MenuFlyoutPresenter`; shadow of the frame in `MenuItem`. |
+| `MillworkTouchTargetMin` | Touch min height of `MenuItem`. |

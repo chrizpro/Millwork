@@ -173,25 +173,19 @@ public class Dial : RangeBase
     protected virtual void OnValueCommitted(RangeValueCommittedEventArgs e) => ValueCommitted?.Invoke(this, e);
 
     /// <summary>How far along the arc the value is, from 0 to 1.</summary>
-    public double Fraction
-    {
-        get => _fraction;
-        private set => SetAndRaise(FractionProperty, ref _fraction, value);
-    }
+    public double Fraction => _fraction;
+
+    private void WriteFraction(double value) => SetAndRaise(FractionProperty, ref _fraction, value);
 
     /// <summary>How many tick marks <see cref="TickFrequency"/> produces.</summary>
-    public int TickCount
-    {
-        get => _tickCount;
-        private set => SetAndRaise(TickCountProperty, ref _tickCount, value);
-    }
+    public int TickCount => _tickCount;
+
+    private void WriteTickCount(int value) => SetAndRaise(TickCountProperty, ref _tickCount, value);
 
     /// <summary>The value as the dial shows it.</summary>
-    public string ValueText
-    {
-        get => _valueText;
-        private set => SetAndRaise(ValueTextProperty, ref _valueText, value);
-    }
+    public string ValueText => _valueText;
+
+    private void WriteValueText(string value) => SetAndRaise(ValueTextProperty, ref _valueText, value);
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(Dial);
@@ -237,7 +231,7 @@ public class Dial : RangeBase
 
         if (target is { } value)
         {
-            e.Handled = Commit(value);
+            e.Handled = Commit(value, InputChangeSource.Keyboard);
         }
     }
 
@@ -250,7 +244,7 @@ public class Dial : RangeBase
         // nobody meant to change.
         if (IsFocused && e.Delta.Y != 0)
         {
-            e.Handled = Commit(Value + Math.Sign(e.Delta.Y) * Step);
+            e.Handled = Commit(Value + Math.Sign(e.Delta.Y) * Step, InputChangeSource.Wheel);
         }
     }
 
@@ -338,11 +332,11 @@ public class Dial : RangeBase
         return Minimum + fraction * (Maximum - Minimum);
     }
 
-    private bool Commit(double value)
+    private bool Commit(double value, InputChangeSource source = InputChangeSource.Programmatic)
     {
         var previous = Value;
         if (!Request(value)) return false;
-        OnValueCommitted(new RangeValueCommittedEventArgs(previous, Value));
+        OnValueCommitted(new RangeValueCommittedEventArgs(previous, Value, source));
         return true;
     }
 
@@ -362,13 +356,13 @@ public class Dial : RangeBase
     private void Sync()
     {
         var range = Maximum - Minimum;
-        Fraction = range > 0 ? Math.Clamp((Value - Minimum) / range, 0, 1) : 0;
-        TickCount = TickFrequency > 0 && range > 0 ? Math.Min(121, (int)Math.Floor(range / TickFrequency + 1e-9) + 1) : 0;
+        WriteFraction(range > 0 ? Math.Clamp((Value - Minimum) / range, 0, 1) : 0);
+        WriteTickCount(TickFrequency > 0 && range > 0 ? Math.Min(121, (int)Math.Floor(range / TickFrequency + 1e-9) + 1) : 0);
 
         var format = FormatString;
-        ValueText = format.Contains('{')
+        WriteValueText(format.Contains('{')
             ? string.Format(CultureInfo.CurrentCulture, format, Value)
-            : Value.ToString(format, CultureInfo.CurrentCulture);
+            : Value.ToString(format, CultureInfo.CurrentCulture));
 
         PseudoClasses.Set(":small", Size == ControlSize.Small);
         PseudoClasses.Set(":medium", Size == ControlSize.Medium);

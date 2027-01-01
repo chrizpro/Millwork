@@ -167,4 +167,4 @@ Style the control through its type, `mw|CheckBox`. A name with a colon is a stat
 | `MillworkFontSizeMd` | Text size. |
 | `MillworkFontSizeSm` | Text size in `:small`. |
 | `MillworkRadiusSm` | Corners of the indicator. |
-| `MillworkTouchTargetMin` | Minimum height in `:touch`. |
+| `MillworkTouchTargetMin` | Touch min height. |

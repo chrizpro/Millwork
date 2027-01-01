@@ -4,15 +4,21 @@
                     xmlns:conv="clr-namespace:Millwork.Converters">
 
     <ControlTheme x:Key="MillworkFileRemoveButton" TargetType="Button">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="^:touch /template/ Border#PART_TouchArea"><Setter Property="IsVisible" Value="True" /></Style>
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Width" Value="32" />
         <Setter Property="Height" Value="32" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundMuted}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_TouchArea" Background="Transparent" Margin="-6" IsVisible="False" />
                 <Border Name="PART_Root" Background="Transparent" CornerRadius="16">
                     <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
@@ -20,10 +26,11 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:FileUpload}" TargetType="mw:FileUpload">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
         <Setter Property="BorderThickness" Value="1.5" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusLg}" />
         <Setter Property="Padding" Value="24,28" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="Template">

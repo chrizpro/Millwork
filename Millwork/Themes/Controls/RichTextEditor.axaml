@@ -6,6 +6,7 @@
          are chrome inside another control, and should not inherit an emphasis ramp meant for the
          actions on a page. -->
     <ControlTheme x:Key="MillworkEditorToolTheme" TargetType="Button">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Width" Value="30" />
         <Setter Property="Height" Value="30" />
         <Setter Property="Padding" Value="0" />
@@ -81,23 +82,23 @@
                                     BorderThickness="0,0,0,1"
                                     Background="{DynamicResource MillworkBrushSurfaceSunken}">
                                 <WrapPanel ItemSpacing="2" LineSpacing="2">
-                                    <Button Name="PART_Bold" Content="B" FontWeight="Bold"
+                                    <Button Name="PART_Bold" AutomationProperties.Name="Bold" ToolTip.Tip="Bold" Content="B" FontWeight="Bold"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_Italic" Content="I" FontStyle="Italic"
+                                    <Button Name="PART_Italic" AutomationProperties.Name="Italic" ToolTip.Tip="Italic" Content="I" FontStyle="Italic"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_Strikethrough" Content="S"
+                                    <Button Name="PART_Strikethrough" AutomationProperties.Name="Strikethrough" ToolTip.Tip="Strikethrough" Content="S"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_Code" Content="&#60;&#62;" FontSize="11"
+                                    <Button Name="PART_Code" AutomationProperties.Name="Code" ToolTip.Tip="Code" Content="&#60;&#62;" FontSize="11"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_Heading" Content="H"
+                                    <Button Name="PART_Heading" AutomationProperties.Name="Heading" ToolTip.Tip="Heading" Content="H"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_Quote" Content="&#8221;"
+                                    <Button Name="PART_Quote" AutomationProperties.Name="Quote" ToolTip.Tip="Quote" Content="&#8221;"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_BulletList" Content="&#8226;&#8212;"  FontSize="11"
+                                    <Button Name="PART_BulletList" AutomationProperties.Name="Bulleted list" ToolTip.Tip="Bulleted list" Content="&#8226;&#8212;"  FontSize="11"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_NumberedList" Content="1." FontSize="11"
+                                    <Button Name="PART_NumberedList" AutomationProperties.Name="Numbered list" ToolTip.Tip="Numbered list" Content="1." FontSize="11"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
-                                    <Button Name="PART_Link" Content="&#128279;" FontSize="13"
+                                    <Button Name="PART_Link" AutomationProperties.Name="Link" ToolTip.Tip="Link" Content="&#128279;" FontSize="13"
                                             Theme="{StaticResource MillworkEditorToolTheme}" />
                                 </WrapPanel>
                             </Border>

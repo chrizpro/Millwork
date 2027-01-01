@@ -1,5 +1,6 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mw="clr-namespace:Millwork.Controls"
         x:Class="Millwork.Themes.MillworkTheme">
     <Styles.Resources>
         <ResourceDictionary>
@@ -48,4 +49,12 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
+
+    <!-- Controls that draw themselves have no control theme to set this in. -->
+    <Style Selector=":is(mw|ChartBase), mw|PageIndicator, mw|ColorSpectrum, mw|ColorTrack">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
+    </Style>
+    <Style Selector="mw|SliderRangeTrack">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+    </Style>
 </Styles>

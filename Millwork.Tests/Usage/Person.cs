@@ -88,14 +88,14 @@ internal sealed class Person : IDisposable
         Press(All<TextBlock>().LastOrDefault(x => x.Text == text) ?? throw new InvalidOperationException(
             $"Nothing says '{text}'. There is: {string.Join(", ", All<TextBlock>().Select(x => x.Text))}"));
 
-    public void Drag(Point from, Point to, int steps = 8, int hold = 0)
+    public void Drag(Point from, Point to, int steps = 8, int hold = 0, KeyModifiers held = KeyModifiers.None)
     {
         var id = ++_touch;
         if (_finger) Touch("TouchBegin", from, id);
         else
         {
-            Window.MouseMove(from);
-            Window.MouseDown(from, MouseButton.Left);
+            Window.MouseMove(from, (RawInputModifiers)held);
+            Window.MouseDown(from, MouseButton.Left, (RawInputModifiers)held);
         }
 
         Settle();
@@ -103,13 +103,13 @@ internal sealed class Person : IDisposable
         {
             var at = from + (to - from) * ((double)i / steps);
             if (_finger) Touch("TouchUpdate", at, id);
-            else Window.MouseMove(at, RawInputModifiers.LeftMouseButton);
+            else Window.MouseMove(at, RawInputModifiers.LeftMouseButton | (RawInputModifiers)held);
             Settle();
         }
 
         if (hold > 0) Wait(hold);
         if (_finger) Touch("TouchEnd", to, id);
-        else Window.MouseUp(to, MouseButton.Left);
+        else Window.MouseUp(to, MouseButton.Left, (RawInputModifiers)held);
         Settle();
     }
 

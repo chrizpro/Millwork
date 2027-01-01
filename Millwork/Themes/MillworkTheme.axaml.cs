@@ -16,4 +16,5 @@ namespace Millwork.Themes;
 /// </summary>
 public class MillworkTheme : Styles
 {
+    static MillworkTheme() => Adaptive.MillworkAdaptive.Start();
 }

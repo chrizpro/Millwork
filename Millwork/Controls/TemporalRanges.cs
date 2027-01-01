@@ -56,7 +56,8 @@ public class TimeRangeField : UserControl
         AvaloniaProperty.RegisterDirect<TimeRangeField, string?>(nameof(ValidationMessage), owner => owner.ValidationMessage);
     private string? _validationMessage;
     /// <summary>Why the last attempt to apply the range was refused, or null.</summary>
-    public string? ValidationMessage { get => _validationMessage; private set => SetAndRaise(ValidationMessageProperty, ref _validationMessage, value); }
+    public string? ValidationMessage => _validationMessage;
+    private void WriteValidationMessage(string? value) => SetAndRaise(ValidationMessageProperty, ref _validationMessage, value);
     private readonly TextBlock _error = FieldMessage.Create();
     /// <summary>Creates a <see cref="TimeRangeField"/>.</summary>
     public TimeRangeField()
@@ -82,11 +83,11 @@ public class TimeRangeField : UserControl
             var duration = end - start; if (duration < TimeSpan.Zero) { if (!AllowOvernight) return Reject("The end must follow the start."); duration += TimeSpan.FromDays(1); }
             if (MinimumDuration is { } min && duration < min || MaximumDuration is { } max && duration > max) return Reject("The duration is outside the allowed bounds.");
         }
-        SetCurrentValue(ValueProperty, candidate); Synchronize(); ValidationMessage = _error.Text = null; Accepted?.Invoke(this, EventArgs.Empty); return true;
+        SetCurrentValue(ValueProperty, candidate); Synchronize(); WriteValidationMessage(_error.Text = null); Accepted?.Invoke(this, EventArgs.Empty); return true;
     }
-    private bool Reject(string message) { ValidationMessage = _error.Text = message; return false; }
+    private bool Reject(string message) { WriteValidationMessage(_error.Text = message); return false; }
     /// <summary>Puts both ends back to the last accepted range.</summary>
-    public void Cancel() { Synchronize(); ValidationMessage = _error.Text = null; Canceled?.Invoke(this, EventArgs.Empty); }
+    public void Cancel() { Synchronize(); WriteValidationMessage(_error.Text = null); Canceled?.Invoke(this, EventArgs.Empty); }
 }
 /// <summary>An interval of instants. Each endpoint is a date field that includes the time of day.</summary>
 public class DateTimeRangeField : UserControl
@@ -128,7 +129,8 @@ public class DateTimeRangeField : UserControl
         AvaloniaProperty.RegisterDirect<DateTimeRangeField, string?>(nameof(ValidationMessage), owner => owner.ValidationMessage);
     private string? _validationMessage;
     /// <summary>Why the last attempt to apply the range was refused, or null.</summary>
-    public string? ValidationMessage { get => _validationMessage; private set => SetAndRaise(ValidationMessageProperty, ref _validationMessage, value); }
+    public string? ValidationMessage => _validationMessage;
+    private void WriteValidationMessage(string? value) => SetAndRaise(ValidationMessageProperty, ref _validationMessage, value);
     private readonly TextBlock _error = FieldMessage.Create();
     /// <summary>Creates a <see cref="DateTimeRangeField"/>.</summary>
     public DateTimeRangeField()
@@ -149,11 +151,11 @@ public class DateTimeRangeField : UserControl
         var start = Start.IsEditing ? Start.DraftValue : Start.SelectedDate;
         var end = End.IsEditing ? End.DraftValue : End.SelectedDate;
         if (start is { } first && !Start.IsDateSelectable(first) || end is { } last && !End.IsDateSelectable(last))
-        { ValidationMessage = _error.Text = "An endpoint is unavailable."; return false; }
+        { WriteValidationMessage(_error.Text = "An endpoint is unavailable."); return false; }
         if ((start is null) != (end is null) || start is { } from && end is { } to && (to < from || MinimumDuration is { } min && to - from < min || MaximumDuration is { } max && to - from > max))
-        { ValidationMessage = _error.Text = "Choose an ordered interval within the duration bounds."; return false; }
-        SetCurrentValue(ValueProperty, new(start, end)); Synchronize(); ValidationMessage = _error.Text = null; Accepted?.Invoke(this, EventArgs.Empty); return true;
+        { WriteValidationMessage(_error.Text = "Choose an ordered interval within the duration bounds."); return false; }
+        SetCurrentValue(ValueProperty, new(start, end)); Synchronize(); WriteValidationMessage(_error.Text = null); Accepted?.Invoke(this, EventArgs.Empty); return true;
     }
     /// <summary>Puts both ends back to the last accepted range.</summary>
-    public void Cancel() { Synchronize(); ValidationMessage = _error.Text = null; Canceled?.Invoke(this, EventArgs.Empty); }
+    public void Cancel() { Synchronize(); WriteValidationMessage(_error.Text = null); Canceled?.Invoke(this, EventArgs.Empty); }
 }

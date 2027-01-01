@@ -33,7 +33,7 @@
     <!-- One view for every Card example; the view model decides which rows appear. -->
     <docs:Playground Xaml="{Binding Xaml}">
         <docs:Playground.Preview>
-            <mw:Card Width="330"
+            <mw:Card docs:Fit.Width="330"
                      Title="{Binding Title}"
                      Subtitle="{Binding Subtitle}"
                      Icon="{Binding Icon}"

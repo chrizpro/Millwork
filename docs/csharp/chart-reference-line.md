@@ -15,10 +15,12 @@ public sealed record ChartReferenceLine
 
 | Name | Description |
 | --- | --- |
+| `ChartReferenceLine()` | Creates a line at zero, for XAML, where the properties are set next. |
 | `ChartReferenceLine(double, string?, IBrush?)` | A line across the plot at a fixed value, such as a target or a limit. |
 
 ::: details Declarations
 ```csharp
+public ChartReferenceLine();
 public ChartReferenceLine(double Value, string? Label = null, IBrush? Brush = null);
 ```
 :::

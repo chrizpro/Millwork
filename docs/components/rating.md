@@ -27,7 +27,10 @@ press <kbd>Home</kbd> for none and <kbd>End</kbd> for the most.
 <mw:Rating Value="3.5" AllowHalf="True" />
 ```
 
-With `AllowHalf`, the left half of a star is worth half. When it is off, the value is rounded to a whole star.
+With `AllowHalf`, the left half of a star is worth half. `Precision` sets any other step, such as `0.25`.
+
+Both are about what people can choose. A value you set yourself is never rounded, so a read-only average of 4.7 fills the
+last star for seven tenths.
 
 ### Clearing and colors
 
@@ -57,7 +60,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | --- | --- | --- | --- |
 | `ActiveBrush` | `IBrush?` | `null` | Custom brush for selected symbols. |
 | `AllowClear` | `bool` | `true` | Allows interaction to clear the rating to zero. |
-| `AllowHalf` | `bool` | `false` | Enables half-star values and half-step keyboard changes. |
+| `AllowHalf` | `bool` | `false` | Lets people choose half stars. |
 | `CanRate` | `Func<double, bool>?` | `null` | Decides whether a rating can be given. |
 | `EmptySymbolGeometry` | `Geometry?` | `null` | The shape of an empty star. When null, the same shape as a filled one. |
 | `HighlightSelectedOnly` | `bool` | `false` | Fills only the chosen star, not the ones before it. |
@@ -65,7 +68,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `InactiveBrush` | `IBrush?` | `null` | Custom brush for unselected symbols. |
 | `IsReadOnly` | `bool` | `false` | Keeps the current value visible while disabling pointer and keyboard changes. |
 | `Maximum` | `int` | `5` | Number of rating steps; coerced to at least one. |
-| `Precision` | `double` | `1` | Smallest rating step, between zero and one. AllowHalf remains a compatibility shortcut when Precision is one. |
+| `Precision` | `double` | `1` | The smallest step people can choose, between zero and one. A value set by the app is not rounded to it. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium or Large star scale. |
 | `SymbolGeometry` | `Geometry?` | `null` | Custom vector geometry replacing the star. |
 | `ToggleOnClick` | `bool` | `false` | Clicking the selected rating clears it when AllowClear is enabled. |
@@ -117,3 +120,4 @@ Filled stars use `MillworkBrushPrimary`; empty stars use `MillworkBrushOutlineSt
 | `MillworkControlHeightMd` | Minimum height. |
 | `MillworkControlHeightSm` | Minimum height in `:small`. |
 | `MillworkRadiusSm` | Corners. |
+| `MillworkTouchTargetMin` | Touch min height. |

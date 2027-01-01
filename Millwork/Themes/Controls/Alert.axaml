@@ -23,8 +23,8 @@
               <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextWrapping="Wrap" TextElement.Foreground="{TemplateBinding Foreground}" />
             </StackPanel>
             <ContentPresenter Name="PART_Action" Grid.Column="2" Content="{TemplateBinding ActionContent}" ContentTemplate="{TemplateBinding ActionContentTemplate}" VerticalAlignment="Center" IsVisible="False" />
-            <Button Name="PART_ActionButton" Grid.Column="2" Content="{TemplateBinding ActionText}" IsVisible="False" Foreground="{TemplateBinding Foreground}" FontWeight="SemiBold" Cursor="Hand" VerticalAlignment="Center">
-              <Button.Template><ControlTemplate><Border Background="Transparent" CornerRadius="{DynamicResource MillworkRadiusSm}" Padding="8,4"><ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" /></Border></ControlTemplate></Button.Template>
+            <Button Name="PART_ActionButton" Grid.Column="2" Padding="8,4" Content="{TemplateBinding ActionText}" IsVisible="False" Foreground="{TemplateBinding Foreground}" FontWeight="SemiBold" Cursor="Hand" VerticalAlignment="Center">
+              <Button.Template><ControlTemplate><Border Background="Transparent" CornerRadius="{DynamicResource MillworkRadiusSm}" Padding="{TemplateBinding Padding}"><ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" /></Border></ControlTemplate></Button.Template>
             </Button>
             <Button Name="PART_CloseButton" Grid.Column="3" Content="×" AutomationProperties.Name="{TemplateBinding CloseButtonText}" Padding="4,0" Background="Transparent" BorderThickness="0" IsVisible="False" />
           </Grid>
@@ -70,6 +70,9 @@
     <!-- Hidden icons take no room, and the action and close button keep their distance from the text. -->
     <Style Selector="^:no-icon /template/ Panel#PART_IconHost, ^:snackbar:info:not(:custom-icon) /template/ Panel#PART_IconHost"><Setter Property="Margin" Value="0" /></Style>
     <Style Selector="^:has-action /template/ Button#PART_ActionButton, ^:custom-action /template/ ContentPresenter#PART_Action, ^:closable /template/ Button#PART_CloseButton"><Setter Property="Margin" Value="10,0,0,0" /></Style>
+    <!-- Larger for a finger. The margins take the extra back, so the alert keeps its height. -->
+    <Style Selector="^:touch /template/ Button#PART_ActionButton"><Setter Property="Padding" Value="8,14" /><Setter Property="Margin" Value="10,-10,0,-10" /></Style>
+    <Style Selector="^:touch /template/ Button#PART_CloseButton"><Setter Property="Padding" Value="14" /><Setter Property="Margin" Value="0,-14,-12,-14" /></Style>
     <Style Selector="^:snackbar /template/ StackPanel#PART_Body"><Setter Property="VerticalAlignment" Value="Center" /></Style>
 
     <!-- Snackbar presentation: an inverted bar that floats at the bottom of the space it is given. The

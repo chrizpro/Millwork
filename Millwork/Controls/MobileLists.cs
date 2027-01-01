@@ -227,6 +227,13 @@ public class SectionedList : ItemsControl
     protected override Type StyleKeyOverride => typeof(SectionedList);
 
     /// <inheritdoc />
+    protected override Control CreateContainerForItemOverride(object? item, int index, object? recycleKey) => new ListSection();
+
+    /// <inheritdoc />
+    protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey) =>
+        NeedsContainer<ListSection>(item, out recycleKey);
+
+    /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
     {
         if (_scroll is not null) _scroll.ScrollChanged -= OnScrollChanged;

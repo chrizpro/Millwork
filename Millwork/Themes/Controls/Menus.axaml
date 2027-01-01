@@ -1,9 +1,10 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls">
 
     <!-- SplitButton -->
     <ControlTheme x:Key="MillworkSplitButtonPart" TargetType="Button">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
@@ -26,6 +27,8 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:SplitButton}" TargetType="mw:SplitButton">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" />
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -102,6 +105,7 @@
 
     <!-- ContextMenu / MenuFlyoutPresenter / MenuItem -->
     <ControlTheme x:Key="{x:Type mw:ContextMenu}" TargetType="mw:ContextMenu">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <!-- Templated controls clip by default, which would cut the shadow off. -->
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushPopupBackground}" />
@@ -178,7 +182,7 @@
                     <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
                                   VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
                         <ContentPresenter Name="PART_ContentPresenter"
-                                          Content="{TemplateBinding Content}"
+                                          TextWrapping="Wrap" Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
                                           Padding="{TemplateBinding Padding}"
                                           TextElement.Foreground="{TemplateBinding Foreground}"
@@ -191,6 +195,8 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:MenuItem}" TargetType="mw:MenuItem">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
@@ -272,6 +278,7 @@
 
     <!-- SpeedDial -->
     <ControlTheme x:Key="MillworkSpeedDialTrigger" TargetType="Button">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Width" Value="56" />
         <Setter Property="Height" Value="56" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForegroundOnAccent}" />
@@ -310,7 +317,7 @@
         <Setter Property="CornerRadius" Value="28" />
         <Setter Property="Template">
             <ControlTemplate>
-                <DockPanel>
+                <DockPanel Name="PART_Area">
                     <Button Name="PART_Trigger" DockPanel.Dock="Bottom" Theme="{StaticResource MillworkSpeedDialTrigger}" Content="{TemplateBinding Icon}" HorizontalAlignment="Right" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}" />
                     <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Margin="0,0,8,14" HorizontalAlignment="Right" IsVisible="False" />
                 </DockPanel>
@@ -330,11 +337,18 @@
         </Style>
         <Style Selector="^:left /template/ Button#PART_Trigger"><Setter Property="DockPanel.Dock" Value="Right" /></Style>
         <Style Selector="^:left /template/ ItemsPresenter#PART_ItemsPresenter"><Setter Property="Margin" Value="0,0,14,0" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+        <!-- The way from the button to an action crosses gaps. They count as the dial, or it would close on the way. -->
+        <Style Selector="^:open[OpenOnHover=True] /template/ DockPanel#PART_Area"><Setter Property="Background" Value="Transparent" /></Style>
+        <!-- At the left of a page the dial grows to the right, so that its button stays under the pointer. -->
+        <Style Selector="^:at-left /template/ Button#PART_Trigger"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+        <Style Selector="^:at-left /template/ ItemsPresenter#PART_ItemsPresenter"><Setter Property="Margin" Value="8,0,0,14" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+        <Style Selector="^:at-left:down /template/ ItemsPresenter#PART_ItemsPresenter"><Setter Property="Margin" Value="8,14,0,0" /></Style>
         <Style Selector="^:right /template/ Button#PART_Trigger"><Setter Property="DockPanel.Dock" Value="Left" /></Style>
         <Style Selector="^:right /template/ ItemsPresenter#PART_ItemsPresenter"><Setter Property="Margin" Value="14,0,0,0" /><Setter Property="VerticalAlignment" Value="Center" /><Setter Property="HorizontalAlignment" Value="Left" /></Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:SpeedDialAction}" TargetType="mw:SpeedDialAction">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <!-- Templated controls clip by default, which would cut the shadow off. -->
         <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
@@ -344,8 +358,15 @@
         <Setter Property="CornerRadius" Value="20" />
         <Setter Property="Template">
             <ControlTemplate>
-                <StackPanel Orientation="Horizontal" Spacing="12" Background="Transparent">
+                <DockPanel Background="Transparent">
+                    <Border Name="PART_Round" DockPanel.Dock="Right" Width="40" Height="40" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" BoxShadow="{DynamicResource MillworkShadow2}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                        <Panel>
+                            <Border Name="PART_State" CornerRadius="{TemplateBinding CornerRadius}" Background="Transparent" />
+                            <ContentPresenter Content="{TemplateBinding Icon}" FontSize="17" Foreground="{DynamicResource MillworkBrushPrimaryText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Panel>
+                    </Border>
                     <Border Name="PART_Label"
+                            Margin="0,0,12,0"
                             Background="{DynamicResource MillworkBrushSurfaceRaised}"
                             CornerRadius="{DynamicResource MillworkRadiusSm}"
                             Padding="10,5"
@@ -354,16 +375,13 @@
                             IsVisible="False">
                         <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" FontSize="{DynamicResource MillworkFontSizeSm}" FontWeight="SemiBold" />
                     </Border>
-                    <Border Name="PART_Round" Width="40" Height="40" CornerRadius="{TemplateBinding CornerRadius}" Background="{TemplateBinding Background}" BoxShadow="{DynamicResource MillworkShadow2}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-                        <Panel>
-                            <Border Name="PART_State" CornerRadius="{TemplateBinding CornerRadius}" Background="Transparent" />
-                            <ContentPresenter Content="{TemplateBinding Icon}" FontSize="17" Foreground="{DynamicResource MillworkBrushPrimaryText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Panel>
-                    </Border>
-                </StackPanel>
+                </DockPanel>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:labeled /template/ Border#PART_Label"><Setter Property="IsVisible" Value="True" /></Style>
+        <Style Selector="^:at-left"><Setter Property="HorizontalAlignment" Value="Left" /></Style>
+        <Style Selector="^:at-left /template/ Border#PART_Round"><Setter Property="DockPanel.Dock" Value="Left" /></Style>
+        <Style Selector="^:at-left /template/ Border#PART_Label"><Setter Property="Margin" Value="12,0,0,0" /></Style>
         <Style Selector="^:pointerover /template/ Border#PART_State"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
         <Style Selector="^:pressed /template/ Border#PART_State"><Setter Property="Background" Value="{DynamicResource MillworkBrushPressed}" /></Style>
         <Style Selector="^:focus-visible /template/ Border#PART_Round"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /><Setter Property="BorderThickness" Value="2" /></Style>

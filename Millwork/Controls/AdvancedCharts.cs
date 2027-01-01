@@ -57,9 +57,9 @@ public sealed class BoxPlot : CartesianChartBase
     /// <inheritdoc/>
     protected override double EffectiveMaximum { get { var high = double.IsFinite(Maximum) ? Maximum : Boxes.Where(IsValid).Select(b => b.Maximum).DefaultIfEmpty(1).Max(); var low = EffectiveMinimum; return high <= low ? low + 1 : high; } }
     /// <summary>One item per box, at its median.</summary>
-    protected override IReadOnlyList<ChartDataItem> GetDataItems()
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(OwnItems);
+    private IReadOnlyList<ChartDataItem> OwnItems()
     {
-        if (DataItemsProvider is { } provider) return provider();
         var p = Plot;
         return Boxes.Select((b, i) => (b, i)).Where(v => IsValid(v.b)).Select(v => new ChartDataItem("boxes", v.i, CategoryLabel(v.i), v.b.Median,
             new(p.X + p.Width / Boxes.Count * (v.i + .5), p.Bottom - p.Height * Normalize(v.b.Median)))).ToArray();
@@ -134,9 +134,9 @@ public sealed class HeatMap : ChartBase
         return (cells, Rows > 0 ? Rows : cells.Select(v => v.Row).DefaultIfEmpty(-1).Max() + 1, Columns > 0 ? Columns : cells.Select(v => v.Column).DefaultIfEmpty(-1).Max() + 1);
     }
     /// <summary>One item per cell, at its center. The column names it when <see cref="ChartBase.CategoryLabels"/> are set.</summary>
-    protected override IReadOnlyList<ChartDataItem> GetDataItems()
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(OwnItems);
+    private IReadOnlyList<ChartDataItem> OwnItems()
     {
-        if (DataItemsProvider is { } provider) return provider();
         var (cells, rows, columns) = GetGrid(); var p = Plot;
         return cells.Where(v => v.Row < rows && v.Column < columns).Select(v => new ChartDataItem("row " + (v.Row + 1), v.Column, $"{v.Row + 1} · {CategoryLabel(v.Column)}", v.Value,
             new(p.X + p.Width / columns * (v.Column + .5), p.Y + p.Height / rows * (v.Row + .5)))).ToArray();
@@ -227,8 +227,20 @@ public sealed class BubbleMap : CartesianChartBase
         return new(p.X + p.Width * Math.Clamp((point.X - minX) / (maxX - minX), 0, 1), p.Bottom - p.Height * Normalize(point.Y));
     }
     /// <summary>One item per bubble, at its center.</summary>
-    protected override IReadOnlyList<ChartDataItem> GetDataItems() => DataItemsProvider?.Invoke() ??
-        Points.Select((v, i) => (v, i)).Where(item => IsValid(item.v)).Select(item => new ChartDataItem("points", item.i, item.i < CategoryLabels.Count ? CategoryLabels[item.i] : $"{item.v.X:0.##}, {item.v.Y:0.##}", item.v.Value, PositionOf(item.v))).ToArray();
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(() =>
+        Points.Select((v, i) => (v, i)).Where(item => IsValid(item.v)).Select(item => new ChartDataItem("points", item.i, item.i < CategoryLabels.Count ? CategoryLabels[item.i] : $"{item.v.X:0.##}, {item.v.Y:0.##}", item.v.Value, PositionOf(item.v))).ToArray());
+    /// <summary>Finds the bubble under the pointer. Where bubbles overlap, the one drawn last is on top.</summary>
+    protected override ChartDataItem? HitTestItem(Point position, IReadOnlyList<ChartDataItem> points)
+    {
+        for (var i = Points.Count - 1; i >= 0; i--)
+        {
+            if (!IsValid(Points[i])) continue;
+            var away = PositionOf(Points[i]) - position; var radius = DiameterOf(Points[i], Points.Where(IsValid).Max(v => v.Value)) / 2;
+            if (away.X * away.X + away.Y * away.Y <= radius * radius && points.FirstOrDefault(item => item.Index == i) is { } hit) return hit;
+        }
+        return base.HitTestItem(position, points);
+    }
+    private double DiameterOf(BubbleMapPoint point, double largest) => Math.Max(0, MinimumBubbleSize + (Math.Max(MinimumBubbleSize, MaximumBubbleSize) - MinimumBubbleSize) * (largest <= 0 ? 0 : Math.Sqrt(point.Value / largest)));
     /// <inheritdoc/>
     public override void Render(DrawingContext c)
     {
@@ -241,9 +253,9 @@ public sealed class BubbleMap : CartesianChartBase
         var penBubble = new Pen(BubbleOutline ?? ResourceBrush("MillworkBrushSurface", Brushes.White), 2);
         foreach (var point in valid)
         {
-            var diameter = MinimumBubbleSize + (Math.Max(MinimumBubbleSize, MaximumBubbleSize) - MinimumBubbleSize) * (maxValue <= 0 ? 0 : Math.Sqrt(point.Value / maxValue));
+            var diameter = DiameterOf(point, maxValue);
             var center = PositionOf(point);
-            c.DrawEllipse(BubbleFill ?? Primary, penBubble, center, Math.Max(0, diameter) / 2, Math.Max(0, diameter) / 2);
+            c.DrawEllipse(BubbleFill ?? Primary, penBubble, center, diameter / 2, diameter / 2);
         }
         DrawInteractionOverlay(c);
     }

@@ -646,8 +646,11 @@ Style the control through its type, `mw|DataGrid`. A name with a colon is a stat
 | `DataGridCell:active-cell` | It is the cell the keyboard is on. |
 | `DataGridCell:cell-selected` | It is in the selected range of cells. |
 | `DataGridCell:divided` | The grid draws lines between columns. |
+| `DataGridCell:row-control` | It holds the checkbox or the radio button that selects the row. |
+| `DataGridCell:row-expander` | It holds the arrow that opens the details of the row. |
 | `DataGridColumnHeader:asc`, `DataGridColumnHeader:desc` | The rows are sorted by this column. |
 | `DataGridColumnHeader:divided` | The grid draws lines between columns. |
+| `DataGridColumnHeader:grip-left` | The column stays at the right, so it is resized by its left edge. |
 | `DataGridColumnHeader:resizable` | The column can be resized. |
 | `DataGridColumnHeader:sortable` | The column can be sorted. |
 | `DataGridColumnHeader:touch` | The last input was a finger. |

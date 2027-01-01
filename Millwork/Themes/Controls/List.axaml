@@ -1,7 +1,8 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls">
   <ControlTheme x:Key="{x:Type mw:List}" TargetType="mw:List">
+    <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
     <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceRaised}" />
     <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
     <Setter Property="BorderThickness" Value="1" />
@@ -28,6 +29,8 @@
   </ControlTheme>
 
   <ControlTheme x:Key="{x:Type mw:ListItem}" TargetType="mw:ListItem">
+    <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+    <Setter Property="FocusAdorner" Value="{x:Null}" />
     <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
     <Setter Property="MinHeight" Value="52" />
     <Setter Property="Padding" Value="14,10" />
@@ -42,7 +45,7 @@
             <ContentPresenter Name="PART_Leading" Content="{TemplateBinding LeadingContent}" ContentTemplate="{TemplateBinding LeadingContentTemplate}"
                               Margin="0,0,12,0" VerticalAlignment="Center" IsVisible="False" />
             <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-              <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+              <ContentPresenter TextWrapping="Wrap" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
               <TextBlock Name="PART_Supporting" Text="{TemplateBinding SupportingText}"
                          Foreground="{DynamicResource MillworkBrushForegroundMuted}"
                          FontSize="{DynamicResource MillworkFontSizeSm}" IsVisible="False" />
@@ -62,7 +65,6 @@
     <Style Selector="^:dense"><Setter Property="MinHeight" Value="40" /><Setter Property="Padding" Value="14,6" /></Style>
     <Style Selector="^:no-gutters"><Setter Property="Padding" Value="0,10" /></Style>
     <Style Selector="^:dense:no-gutters"><Setter Property="Padding" Value="0,6" /></Style>
-    <Style Selector="^:dense:touch"><Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" /></Style>
     <Style Selector="^:has-leading /template/ ContentPresenter#PART_Leading, ^:has-trailing /template/ ContentPresenter#PART_Trailing, ^:has-supporting /template/ TextBlock#PART_Supporting, ^:divided /template/ Border#PART_Divider">
       <Setter Property="IsVisible" Value="True" />
     </Style>

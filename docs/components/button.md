@@ -173,7 +173,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `mw|Button`. A name with a colon is a state: add it to the type, as in `mw|Button:custom-loading`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|Button`. A name with a colon is a state: add it to the type, as in `mw|Button:custom-background`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 Every color the button draws resolves through a token. To restyle every button in your app,
 override the tokens rather than the template — see [Theming](/guide/theming).
@@ -196,6 +196,7 @@ override the tokens rather than the template — see [Theming](/guide/theming).
 
 | State | When |
 | --- | --- |
+| `:custom-background` | `Background` is not the one of the theme. |
 | `:custom-loading` | `LoadingContent` is set. |
 | `:danger`, `:danger-outlined`, `:filled`, `:outlined`, `:text`, `:tonal` | `Variant` has this value. |
 | `:elev-0`, `:elev-1`, `:elev-2`, `:elev-3`, `:elev-4` | `Elevation` has this value. |
@@ -263,4 +264,4 @@ override the tokens rather than the template — see [Theming](/guide/theming).
 | `MillworkShadow2` | Shadow in `:elev-2`. |
 | `MillworkShadow3` | Shadow in `:elev-3`. |
 | `MillworkShadow4` | Shadow in `:elev-4`. |
-| `MillworkTouchTargetMin` | Minimum height in `:touch`; minimum width in `:touch:icon-only`. |
+| `MillworkTouchTargetMin` | Touch min height; touch min width in `:icon-only`. |

@@ -23,6 +23,7 @@ public class CommandPalette : UserControl
 
 | Name | Type | Description |
 | --- | --- | --- |
+| `CommandsProperty` | `DirectProperty<CommandPalette, IList<CommandEntry>>` | Identifies the `Commands` property. |
 | `ErrorProperty` | `DirectProperty<CommandPalette, string?>` | Identifies the `Error` property. |
 | `IsExecutingProperty` | `DirectProperty<CommandPalette, bool>` | Identifies the `IsExecuting` property. |
 | `QueryTextProperty` | `StyledProperty<string>` | Identifies the `QueryText` property. |
@@ -32,7 +33,7 @@ public class CommandPalette : UserControl
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `Commands` | `ObservableCollection<CommandEntry>` | The commands and pages to choose from. |
+| `Commands` | `IList<CommandEntry>` | The commands and pages to choose from. Edit this list, or bind one of your own. |
 | `Error` | `string?` | Why the last command failed, or null. Read-only. |
 | `IsExecuting` | `bool` | Whether a chosen command is still running. Read-only. |
 | `QueryText` | `string` | What is typed in the search field. |

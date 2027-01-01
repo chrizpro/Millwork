@@ -2,7 +2,7 @@
   <Design.DataContext><vm:MeterGroupPageViewModel /></Design.DataContext>
   <docs:Playground Xaml="{Binding Xaml}">
     <docs:Playground.Preview>
-      <mw:MeterGroup Width="440" ValueSuffix=" GB" Maximum="{Binding Maximum}" Orientation="{Binding Orientation}" LegendPlacement="{Binding LegendPlacement}"
+      <mw:MeterGroup docs:Fit.Width="440" ValueSuffix=" GB" Maximum="{Binding Maximum}" Orientation="{Binding Orientation}" LegendPlacement="{Binding LegendPlacement}"
                      ShowValues="{Binding ShowValues}" Thickness="{Binding Thickness}" SegmentGap="{Binding SegmentGap}">
         <mw:MeterItem Label="Apps" Value="{Binding Apps}" />
         <mw:MeterItem Label="Photos" Value="{Binding Photos}" />

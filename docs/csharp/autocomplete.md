@@ -53,6 +53,7 @@ public class Autocomplete : UserControl
 | `PlaceholderProperty` | `StyledProperty<string?>` | Identifies the `Placeholder` property. |
 | `QueryTextProperty` | `StyledProperty<string?>` | Identifies the `QueryText` property. |
 | `SelectedItemProperty` | `StyledProperty<object?>` | Identifies the `SelectedItem` property. |
+| `SelectedItemsProperty` | `DirectProperty<Autocomplete, IList<object>>` | Identifies the `SelectedItems` property. |
 | `SelectOnFocusProperty` | `StyledProperty<bool>` | Identifies the `SelectOnFocus` property. |
 | `SelectOnTabProperty` | `StyledProperty<bool>` | Identifies the `SelectOnTab` property. |
 | `TokenLimitProperty` | `StyledProperty<int>` | Identifies the `TokenLimit` property. |
@@ -91,7 +92,7 @@ public class Autocomplete : UserControl
 | `Placeholder` | `string?` | The prompt shown while the field is empty. |
 | `QueryText` | `string?` | What is typed in the field. |
 | `SelectedItem` | `object?` | The chosen value, when one is allowed. |
-| `SelectedItems` | `ObservableCollection<object>` | The chosen values, when `IsMultiple` is on. |
+| `SelectedItems` | `IList<object>` | The chosen values, when `IsMultiple` is on. Edit this list, or bind one of your own. |
 | `SelectOnFocus` | `bool` | Selects all query text on focus. |
 | `SelectOnTab` | `bool` | Whether Tab chooses the highlighted result, as Enter does. |
 | `TokenLimit` | `int` | How many tokens are shown before the rest collapse into a count. Zero shows them all. |

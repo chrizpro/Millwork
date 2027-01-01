@@ -213,4 +213,4 @@ Style the control through its type, `mw|Dropdown`. A name with a colon is a stat
 | `MillworkRadiusMd` | Corners; corners of the frame. |
 | `MillworkRadiusSm` | Corners in `:small`. |
 | `MillworkShadow3` | Shadow of the frame. |
-| `MillworkTouchTargetMin` | Minimum height in `:touch`. |
+| `MillworkTouchTargetMin` | Touch min height. |

@@ -1,9 +1,10 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls">
 
     <!-- Dial -->
     <ControlTheme x:Key="{x:Type mw:Dial}" TargetType="mw:Dial">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
         <Setter Property="Background" Value="Transparent" />
@@ -73,6 +74,7 @@
 
     <!-- Knob shares Dial's range API but has its own tangible rotary face. -->
     <ControlTheme x:Key="{x:Type mw:Knob}" TargetType="mw:Knob">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="FontWeight" Value="SemiBold" />
         <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
         <Setter Property="Background" Value="Transparent" />
@@ -141,6 +143,7 @@
 
     <!-- ColorPalette / ColorSwatch -->
     <ControlTheme x:Key="{x:Type mw:ColorPalette}" TargetType="mw:ColorPalette">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
@@ -157,6 +160,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:ColorSwatch}" TargetType="mw:ColorSwatch">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Cursor" Value="Hand" />
@@ -165,7 +169,7 @@
                 <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
                     <!-- 36px with nothing between neighbors: the ring is the gap, and the whole square
                          takes the press. -->
-                    <Panel Width="36" Height="36" Background="Transparent">
+                    <Panel Name="PART_Swatch" Width="36" Height="36" Background="Transparent">
                         <Ellipse Name="PART_Ring" StrokeThickness="2" Stroke="Transparent" />
                         <Ellipse Margin="5"
                                  Fill="{TemplateBinding Fill}"
@@ -176,6 +180,7 @@
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^:touch /template/ Panel#PART_Swatch"><Setter Property="Width" Value="44" /><Setter Property="Height" Value="44" /></Style>
         <Style Selector="^:selected /template/ Ellipse#PART_Ring">
             <Setter Property="Stroke" Value="{DynamicResource MillworkBrushPrimary}" />
         </Style>
@@ -205,10 +210,9 @@
                                     Background="{TemplateBinding PreviewBrush}"
                                     BorderBrush="{DynamicResource MillworkBrushOutlineStrong}"
                                     BorderThickness="1" />
-                            <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
-                                <mw:ColorTrack Kind="Hue" Height="22" Maximum="360" Value="{TemplateBinding Hue, Mode=TwoWay}" />
+                            <StackPanel Name="PART_Tracks" Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+                                <mw:ColorTrack Kind="Hue" Maximum="360" Value="{TemplateBinding Hue, Mode=TwoWay}" />
                                 <mw:ColorTrack Kind="Alpha"
-                                               Height="22"
                                                Color="{TemplateBinding OpaqueColor}"
                                                Value="{TemplateBinding Alpha, Mode=TwoWay}"
                                                IsVisible="{TemplateBinding IsAlphaEnabled}" />
@@ -224,10 +228,13 @@
                 </Border>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^:touch /template/ StackPanel#PART_Tracks"><Setter Property="Spacing" Value="0" /></Style>
     </ControlTheme>
 
     <!-- ColorField -->
     <ControlTheme x:Key="MillworkColorFieldButton" TargetType="Button">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
@@ -300,7 +307,7 @@
                             <StackPanel Spacing="8">
                                 <mw:ColorPicker Name="PART_Picker" />
                                 <StackPanel Name="PART_ColorActions" IsVisible="False" Orientation="Horizontal" Spacing="8">
-                                    <mw:Button Name="PART_ColorAccept" Content="Apply" /><mw:Button Name="PART_ColorCancel" Content="Cancel" />
+                                    <mw:Button Name="PART_ColorAccept" Content="Apply" /><mw:Button Name="PART_ColorCancel" Variant="Text" Content="Cancel" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>

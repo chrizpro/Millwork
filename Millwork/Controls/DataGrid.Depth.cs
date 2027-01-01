@@ -78,9 +78,11 @@ public partial class DataGrid
     /// <summary>Loads one page of rows at a time. The grid calls it with the page, search, sorts and filters to use.</summary>
     public Func<DataGridQuery, CancellationToken, Task<DataGridPage>>? DataSource { get => GetValue(DataSourceProperty); set => SetValue(DataSourceProperty, value); }
     /// <summary>What went wrong with the last load, or null.</summary>
-    public string? LoadError { get => _loadError; private set => SetAndRaise(LoadErrorProperty, ref _loadError, value); }
+    public string? LoadError => _loadError;
+    private void WriteLoadError(string? value) => SetAndRaise(LoadErrorProperty, ref _loadError, value);
     /// <summary>Whether an edit is being saved.</summary>
-    public bool IsSaving { get => _isSaving; private set => SetAndRaise(IsSavingProperty, ref _isSaving, value); }
+    public bool IsSaving => _isSaving;
+    private void WriteIsSaving(bool value) => SetAndRaise(IsSavingProperty, ref _isSaving, value);
     /// <summary>Defines the <see cref="RowKeySelector"/> property.</summary>
     public static readonly StyledProperty<Func<object, object>?> RowKeySelectorProperty =
         AvaloniaProperty.Register<DataGrid, Func<object, object>?>(nameof(RowKeySelector));
@@ -100,7 +102,8 @@ public partial class DataGrid
         AvaloniaProperty.RegisterDirect<DataGrid, bool>(nameof(AreAllMatchingRowsSelected), owner => owner.AreAllMatchingRowsSelected);
     private bool _areAllMatchingRowsSelected;
     /// <summary>Whether every row that passes the filters is selected, including rows on pages that are not loaded.</summary>
-    public bool AreAllMatchingRowsSelected { get => _areAllMatchingRowsSelected; private set => SetAndRaise(AreAllMatchingRowsSelectedProperty, ref _areAllMatchingRowsSelected, value); }
+    public bool AreAllMatchingRowsSelected => _areAllMatchingRowsSelected;
+    private void WriteAreAllMatchingRowsSelected(bool value) => SetAndRaise(AreAllMatchingRowsSelectedProperty, ref _areAllMatchingRowsSelected, value);
     /// <summary>Defines the <see cref="CacheRemotePages"/> property.</summary>
     public static readonly StyledProperty<bool> CacheRemotePagesProperty =
         AvaloniaProperty.Register<DataGrid, bool>(nameof(CacheRemotePages), true);
@@ -118,13 +121,15 @@ public partial class DataGrid
         AvaloniaProperty.RegisterDirect<DataGrid, DataGridCellAddress?>(nameof(ActiveCell), owner => owner.ActiveCell);
     private DataGridCellAddress? _activeCell;
     /// <summary>The cell the keyboard is on, or null before one is chosen.</summary>
-    public DataGridCellAddress? ActiveCell { get => _activeCell; private set => SetAndRaise(ActiveCellProperty, ref _activeCell, value); }
+    public DataGridCellAddress? ActiveCell => _activeCell;
+    private void WriteActiveCell(DataGridCellAddress? value) => SetAndRaise(ActiveCellProperty, ref _activeCell, value);
     /// <summary>Defines the <see cref="SelectionAnchor"/> property.</summary>
     public static readonly DirectProperty<DataGrid, DataGridCellAddress?> SelectionAnchorProperty =
         AvaloniaProperty.RegisterDirect<DataGrid, DataGridCellAddress?>(nameof(SelectionAnchor), owner => owner.SelectionAnchor);
     private DataGridCellAddress? _selectionAnchor;
     /// <summary>Where a Shift selection started, or null.</summary>
-    public DataGridCellAddress? SelectionAnchor { get => _selectionAnchor; private set => SetAndRaise(SelectionAnchorProperty, ref _selectionAnchor, value); }
+    public DataGridCellAddress? SelectionAnchor => _selectionAnchor;
+    private void WriteSelectionAnchor(DataGridCellAddress? value) => SetAndRaise(SelectionAnchorProperty, ref _selectionAnchor, value);
     private string? _loadError, _requestedQuery;
     private bool _isSaving, _applyingServerResult, _synchronizingKeys;
     private CancellationTokenSource? _loadCancellation, _saveCancellation;
@@ -151,7 +156,7 @@ public partial class DataGrid
         _requestedQuery = key; _loadCancellation?.Cancel(); _loadCancellation?.Dispose();
         var token = (_loadCancellation = new CancellationTokenSource()).Token; var version = ++_loadVersion;
         if (invalidateCache) _pageCache.Clear();
-        SetCurrentValue(IsLoadingProperty, true); LoadError = null;
+        SetCurrentValue(IsLoadingProperty, true); WriteLoadError(null);
         try
         {
             var result = CacheRemotePages && _pageCache.TryGetValue(key, out var cached) ? cached : await loader(query, token);
@@ -162,7 +167,7 @@ public partial class DataGrid
             try { Refresh(); } finally { _applyingServerResult = false; }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception error) { if (version == _loadVersion) LoadError = error.Message; }
+        catch (Exception error) { if (version == _loadVersion) WriteLoadError(error.Message); }
         finally { if (version == _loadVersion) SetCurrentValue(IsLoadingProperty, false); }
     }
     /// <summary>Forgets the pages already loaded, so they are fetched again when they are next needed.</summary>
@@ -209,21 +214,23 @@ public partial class DataGrid
     public bool SelectAllMatchingRows()
     {
         if (RowKeySelector is null || !IsEffectivelyEnabled || SelectionMode is not (DataGridSelectionMode.Multiple or DataGridSelectionMode.Toggle)) return false;
-        AreAllMatchingRowsSelected = true; SelectedRowKeys.Clear(); ExcludedRowKeys.Clear(); RestoreKeySelection(); NotifyFeatureState(); PersistentSelectionChanged?.Invoke(this, EventArgs.Empty); return true;
+        WriteAreAllMatchingRowsSelected(true); SelectedRowKeys.Clear(); ExcludedRowKeys.Clear(); RestoreKeySelection(); NotifyFeatureState(); PersistentSelectionChanged?.Invoke(this, EventArgs.Empty); return true;
     }
-    private void ClearPersistentSelection() { AreAllMatchingRowsSelected = false; SelectedRowKeys.Clear(); ExcludedRowKeys.Clear(); PersistentSelectionChanged?.Invoke(this, EventArgs.Empty); }
+    private void ClearPersistentSelection() { WriteAreAllMatchingRowsSelected(false); SelectedRowKeys.Clear(); ExcludedRowKeys.Clear(); PersistentSelectionChanged?.Invoke(this, EventArgs.Empty); }
     /// <summary>Saves the cell being edited, waiting for <see cref="SaveEditAsync"/>. Returns false when it is refused or fails.</summary>
     public async Task<bool> CommitEditAsync(CancellationToken cancellationToken = default)
     {
         if (SaveEditAsync is not { } save) return CommitEdit();
         if (IsSaving || EditContext is not { } context || !CanUserEdit || !IsEffectivelyEnabled || context.Column.IsReadOnly) return false;
+        // The editor shows the last refusal as its own error, which would refuse every correction too.
+        context.ErrorText = null;
         foreach (var cell in this.GetVisualDescendants().OfType<DataGridCell>()) if (!cell.FlushEditor(context)) return false;
         var args = new DataGridCellEditEventArgs(context); CellEditCommitting?.Invoke(this, args);
         if (args.Cancel || !ReferenceEquals(EditContext, context)) return false;
         context.ErrorText = context.Column.EditValidator?.Invoke(context.Item, context.Value);
         if (!string.IsNullOrEmpty(context.ErrorText)) return false;
         _saveCancellation?.Dispose(); _saveCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        IsSaving = true;
+        WriteIsSaving(true);
         var draft = context.Value;
         try
         {
@@ -231,11 +238,11 @@ public partial class DataGrid
             if (!ReferenceEquals(EditContext, context) || _saveCancellation.IsCancellationRequested || !Equals(context.Value, draft)) return false;
             if (!string.IsNullOrEmpty(error)) { context.ErrorText = error; return false; }
             // The callback owns persistence, including updating the row after a successful save.
-            EditContext = null; InvalidateRemoteCache(); Refresh(); NotifyFeatureState(); CellEditCommitted?.Invoke(this, args); return true;
+            WriteEditContext(null); InvalidateRemoteCache(); Refresh(); NotifyFeatureState(); CellEditCommitted?.Invoke(this, args); return true;
         }
         catch (OperationCanceledException) when (_saveCancellation.IsCancellationRequested) { return false; }
         catch (Exception error) { if (ReferenceEquals(EditContext, context)) context.ErrorText = error.Message; return false; }
-        finally { IsSaving = false; }
+        finally { WriteIsSaving(false); }
     }
     /// <summary>Captures the columns, sorts, filters and page, so you can store them.</summary>
     public DataGridViewState SaveViewState() => new(Columns.Select(column => new DataGridColumnState(ColumnKey(column), double.IsFinite(column.Width) ? column.Width : null, column.IsVisible, column.FrozenPosition, column.FilterText, column.FilterCriteria)).ToArray(), CreateQuery().Sorts, FilterText, PageSize, PageIndex);
@@ -304,7 +311,7 @@ public partial class DataGrid
     public bool SetActiveCell(int row, int column, bool extendSelection = false)
     {
         if (!IsEffectivelyEnabled || row < 0 || row >= _view.Count || column < 0 || column >= Columns.Count(column => column.IsVisible)) return false;
-        ActiveCell = new(row, column); if (!extendSelection || SelectionAnchor is null) SelectionAnchor = ActiveCell;
+        WriteActiveCell(new(row, column)); if (!extendSelection || SelectionAnchor is null) WriteSelectionAnchor(ActiveCell);
         ScrollIntoView(_view[row]); NotifyFeatureState();
         var targetColumn = DisplayColumns()[column];
         var cell = this.GetVisualDescendants().OfType<DataGridCell>().FirstOrDefault(cell => ReferenceEquals(cell.DataContext, _view[row]) && ReferenceEquals(cell.Column, targetColumn));
@@ -315,14 +322,15 @@ public partial class DataGrid
     { var row = _view.ToList().FindIndex(row => ReferenceEquals(row, item)); var col = Array.IndexOf(DisplayColumns(), column); return row < 0 || col < 0 ? null : new(row, col); }
     internal bool IsCellSelected(DataGridCellAddress address) => ActiveCell is { } active && SelectionAnchor is { } anchor && address.Row >= Math.Min(active.Row, anchor.Row) && address.Row <= Math.Max(active.Row, anchor.Row) && address.Column >= Math.Min(active.Column, anchor.Column) && address.Column <= Math.Max(active.Column, anchor.Column);
     /// <summary>Feedback from clipboard reads or rejected pasted cells.</summary>
-    public string? LastClipboardError { get => _lastClipboardError; private set => SetAndRaise(LastClipboardErrorProperty, ref _lastClipboardError, value); }
+    public string? LastClipboardError => _lastClipboardError;
+    private void WriteLastClipboardError(string? value) => SetAndRaise(LastClipboardErrorProperty, ref _lastClipboardError, value);
     /// <summary>Identifies the LastClipboardError property.</summary>
     public static readonly DirectProperty<DataGrid, string?> LastClipboardErrorProperty = AvaloniaProperty.RegisterDirect<DataGrid, string?>(nameof(LastClipboardError), grid => grid.LastClipboardError);
     private string? _lastClipboardError;
     private async void HandleCellKeyDown(object? sender, KeyEventArgs e)
     {
         try { await HandleCellKeyDownAsync(e); }
-        catch (Exception error) { LastClipboardError = error.Message; }
+        catch (Exception error) { WriteLastClipboardError(error.Message); }
     }
     private async Task HandleCellKeyDownAsync(KeyEventArgs e)
     {
@@ -332,7 +340,7 @@ public partial class DataGrid
         if (primary && e.Key == Key.C)
         { e.Handled = true; if (TopLevel.GetTopLevel(this)?.Clipboard is { } clipboard) await clipboard.SetTextAsync(CopySelectedCells()); }
         else if (primary && e.Key == Key.V)
-        { e.Handled = true; if (TopLevel.GetTopLevel(this)?.Clipboard is { } clipboard && await clipboard.TryGetTextAsync() is { } text && ActiveCell == active) LastClipboardError = await PasteCellsAsync(text); }
+        { e.Handled = true; if (TopLevel.GetTopLevel(this)?.Clipboard is { } clipboard && await clipboard.TryGetTextAsync() is { } text && ActiveCell == active) WriteLastClipboardError(await PasteCellsAsync(text)); }
         else if (e.Key is Key.Left or Key.Right or Key.Up or Key.Down or Key.Home or Key.End)
         {
             var row = active.Row + (e.Key == Key.Up ? -1 : e.Key == Key.Down ? 1 : 0);
@@ -371,8 +379,11 @@ public partial class DataGrid
     }
     /// <summary>Writes tab-separated text into the cells from the active cell on. Returns why it was refused, which
     /// <see cref="LastClipboardError"/> then also reports, or null when every cell was written.</summary>
-    public string? PasteCells(string text) =>
-        LastClipboardError = SaveEditAsync is not null ? "Use PasteCellsAsync with an asynchronous persistence callback." : PreparePaste(text, true, out _);
+    public string? PasteCells(string text)
+    {
+        WriteLastClipboardError(SaveEditAsync is not null ? "Use PasteCellsAsync with an asynchronous persistence callback." : PreparePaste(text, true, out _));
+        return LastClipboardError;
+    }
     private string? PreparePaste(string text, bool persist, out List<(object Row, DataGridColumn Column, object? Value)> writes)
     {
         writes = [];
@@ -401,15 +412,18 @@ public partial class DataGrid
         catch (Exception error) { Refresh(); return error.Message; }
     }
     /// <summary>Validates the entire block before saving cells. Saves are sequential and are not a server transaction.</summary>
-    public async Task<string?> PasteCellsAsync(string text, CancellationToken cancellationToken = default) =>
-        LastClipboardError = SaveEditAsync is { } save ? await SavePasteAsync(text, save, cancellationToken) : PasteCells(text);
+    public async Task<string?> PasteCellsAsync(string text, CancellationToken cancellationToken = default)
+    {
+        WriteLastClipboardError(SaveEditAsync is { } save ? await SavePasteAsync(text, save, cancellationToken) : PasteCells(text));
+        return LastClipboardError;
+    }
 
     private async Task<string?> SavePasteAsync(string text, Func<DataGridEditContext, CancellationToken, Task<string?>> save, CancellationToken cancellationToken)
     {
         if (IsSaving) return "A save is already in progress.";
         var error = PreparePaste(text, false, out var writes); if (error is not null) return error;
         _saveCancellation?.Dispose(); _saveCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-        var token = _saveCancellation.Token; var version = _loadVersion; IsSaving = true;
+        var token = _saveCancellation.Token; var version = _loadVersion; WriteIsSaving(true);
         try
         {
             foreach (var write in writes)
@@ -425,7 +439,7 @@ public partial class DataGrid
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { return "Paste was canceled."; }
         catch (Exception exception) { return exception.Message; }
-        finally { IsSaving = false; InvalidateRemoteCache(); Refresh(); NotifyFeatureState(); }
+        finally { WriteIsSaving(false); InvalidateRemoteCache(); Refresh(); NotifyFeatureState(); }
     }
 
 }

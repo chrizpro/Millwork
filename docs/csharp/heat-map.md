@@ -50,7 +50,7 @@ public sealed class HeatMap : ChartBase
 | `CellGap` | `double` | The space between cells, in device-independent pixels. The default is `3`. |
 | `Cells` | `IReadOnlyList<HeatMapCell>` | The cells to color. Replace the list to change them. |
 | `Columns` | `int` | How many columns there are. Zero works it out from the cells. |
-| `DataItemsProvider` | `Func<IReadOnlyList<ChartDataItem>>?` | Supplies the items that tooltips, highlighting and assistive technology describe, for a chart whose data does not come from its own properties. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
+| `DataItemsProvider` | `Func<IReadOnlyList<ChartDataItem>>?` | Supplies the items that tooltips, highlighting and assistive technology describe, in place of the ones the chart works out from its data. An item without a position stands where the chart draws the item with the same index. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 | `DefaultFill` <span class="millwork-access">protected</span> | `IBrush` | The soft fill used under lines and behind boxes when no fill is set. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
 | `HighBrush` | `IBrush?` | The color of the highest value. |
 | `HighlightedItem` | [`ChartDataItem`](/csharp/chart-data-item)`?` | The value the pointer, the keyboard or `Highlight()` is on, or null. Read-only. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |

@@ -2,7 +2,7 @@
   <Design.DataContext><vm:ComparePageViewModel /></Design.DataContext>
   <docs:Playground Xaml="{Binding Xaml}">
     <docs:Playground.Preview>
-      <mw:Compare Width="440" Height="260" Position="{Binding Position, Mode=TwoWay}" Orientation="{Binding Orientation}" ShowHandle="{Binding ShowHandle}"
+      <mw:Compare docs:Fit.Width="440" Height="260" Position="{Binding Position, Mode=TwoWay}" Orientation="{Binding Orientation}" ShowHandle="{Binding ShowHandle}"
                   FirstLabel="{Binding FirstLabel}" SecondLabel="{Binding SecondLabel}" IsReadOnly="{Binding IsReadOnly}" IsEnabled="{Binding IsEnabled}">
         <mw:Compare.First>
           <Panel>

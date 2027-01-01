@@ -115,60 +115,46 @@ public class Form : ContentControl
     }
 
     /// <summary>Whether any field shows a message.</summary>
-    public bool HasErrors
-    {
-        get => _hasErrors;
-        private set => SetAndRaise(HasErrorsProperty, ref _hasErrors, value);
-    }
+    public bool HasErrors => _hasErrors;
+
+    private void WriteHasErrors(bool value) => SetAndRaise(HasErrorsProperty, ref _hasErrors, value);
 
     /// <summary>How many fields show a message.</summary>
-    public int ErrorCount
-    {
-        get => _errorCount;
-        private set => SetAndRaise(ErrorCountProperty, ref _errorCount, value);
-    }
+    public int ErrorCount => _errorCount;
+
+    private void WriteErrorCount(int value) => SetAndRaise(ErrorCountProperty, ref _errorCount, value);
 
     /// <summary>Whether a submit has been attempted. After one, every field re-checks as it changes.</summary>
-    public bool HasSubmitted
-    {
-        get => _hasSubmitted;
-        private set => SetAndRaise(HasSubmittedProperty, ref _hasSubmitted, value);
-    }
+    public bool HasSubmitted => _hasSubmitted;
+
+    private void WriteHasSubmitted(bool value) => SetAndRaise(HasSubmittedProperty, ref _hasSubmitted, value);
 
     /// <summary>Whether any field's value has changed: the cue to ask before leaving.</summary>
-    public bool IsDirty
-    {
-        get => _isDirty;
-        private set => SetAndRaise(IsDirtyProperty, ref _isDirty, value);
-    }
+    public bool IsDirty => _isDirty;
+
+    private void WriteIsDirty(bool value) => SetAndRaise(IsDirtyProperty, ref _isDirty, value);
 
     /// <summary>Whether a submit is waiting on asynchronous rules.</summary>
-    public bool IsSubmitting
-    {
-        get => _isSubmitting;
-        private set => SetAndRaise(IsSubmittingProperty, ref _isSubmitting, value);
-    }
+    public bool IsSubmitting => _isSubmitting;
+
+    private void WriteIsSubmitting(bool value) => SetAndRaise(IsSubmittingProperty, ref _isSubmitting, value);
 
     /// <summary>
     /// Whether every field passes its synchronous rules right now, whether or not any message is showing. Unlike
     /// <see cref="HasErrors"/>, it is false for a form whose required fields are still empty: bind a Submit button's
     /// <c>IsEnabled</c> to it. Asynchronous rules are not counted; a message from <see cref="SetError"/> is.
     /// </summary>
-    public bool IsValid
-    {
-        get => _isValid;
-        private set => SetAndRaise(IsValidProperty, ref _isValid, value);
-    }
+    public bool IsValid => _isValid;
+
+    private void WriteIsValid(bool value) => SetAndRaise(IsValidProperty, ref _isValid, value);
 
     /// <summary>
     /// Everything wrong right now, in the order the fields appear, including the problems no field is showing yet. <see cref="Errors"/>
     /// is only what is on screen.
     /// </summary>
-    public IReadOnlyList<ValidationError> Problems
-    {
-        get => _problems;
-        private set => SetAndRaise(ProblemsProperty, ref _problems, value);
-    }
+    public IReadOnlyList<ValidationError> Problems => _problems;
+
+    private void WriteProblems(IReadOnlyList<ValidationError> value) => SetAndRaise(ProblemsProperty, ref _problems, value);
 
     /// <summary>The fields whose value differs from what it was when the form was loaded, or last <see cref="Reset()"/>.</summary>
     public IReadOnlyList<Control> DirtyFields => _fields.Where(f => Validation.Validation.GetIsDirty(f.Control)).Select(f => f.Control).ToList();
@@ -209,8 +195,8 @@ public class Form : ContentControl
             return false;
         }
 
-        HasSubmitted = true;
-        IsSubmitting = true;
+        WriteHasSubmitted(true);
+        WriteIsSubmitting(true);
         UpdatePseudoClasses();
 
         try
@@ -238,7 +224,7 @@ public class Form : ContentControl
         }
         finally
         {
-            IsSubmitting = false;
+            WriteIsSubmitting(false);
             UpdatePseudoClasses();
         }
     }
@@ -392,8 +378,8 @@ public class Form : ContentControl
             field.Restore();
         }
 
-        HasSubmitted = false;
-        IsDirty = false;
+        WriteHasSubmitted(false);
+        WriteIsDirty(false);
         Rebuild();
     }
 
@@ -408,7 +394,7 @@ public class Form : ContentControl
             }
         }
 
-        IsDirty = _fields.Any(f => Validation.Validation.GetIsDirty(f.Control));
+        WriteIsDirty(_fields.Any(f => Validation.Validation.GetIsDirty(f.Control)));
         Rebuild();
     }
 
@@ -420,7 +406,7 @@ public class Form : ContentControl
             field.Restore();
         }
 
-        IsDirty = false;
+        WriteIsDirty(false);
         Rebuild();
     }
 
@@ -435,8 +421,8 @@ public class Form : ContentControl
             field.Reset();
         }
 
-        HasSubmitted = false;
-        IsDirty = false;
+        WriteHasSubmitted(false);
+        WriteIsDirty(false);
         Rebuild();
     }
 
@@ -466,7 +452,7 @@ public class Form : ContentControl
 
     internal void OnFieldValueChanged(FieldValidator field)
     {
-        IsDirty = _fields.Any(f => Validation.Validation.GetIsDirty(f.Control));
+        WriteIsDirty(_fields.Any(f => Validation.Validation.GetIsDirty(f.Control)));
 
         // A field that refers to another (a confirmation to its password, an end date to its start) has to be
         // re-checked when the other one changes, or it keeps a message that is no longer true.
@@ -488,8 +474,8 @@ public class Form : ContentControl
             }
         }
 
-        Problems = problems;
-        IsValid = problems.Count == 0;
+        WriteProblems(problems);
+        WriteIsValid(problems.Count == 0);
     }
 
     private static string? LabelOf(Control control) =>
@@ -510,8 +496,8 @@ public class Form : ContentControl
             }
         }
 
-        ErrorCount = Errors.Count;
-        HasErrors = Errors.Count > 0;
+        WriteErrorCount(Errors.Count);
+        WriteHasErrors(Errors.Count > 0);
         RefreshValidity();
         UpdatePseudoClasses();
     }
@@ -587,15 +573,16 @@ public class ValidationSummary : TemplatedControl
         AvaloniaProperty.Register<ValidationSummary, bool>(nameof(ShowBeforeSubmit));
 
     /// <summary>Defines the <see cref="Title"/> property.</summary>
-    public static readonly DirectProperty<ValidationSummary, string> TitleProperty =
-        AvaloniaProperty.RegisterDirect<ValidationSummary, string>(nameof(Title), o => o.Title);
+    public static readonly StyledProperty<string?> TitleProperty =
+        AvaloniaProperty.Register<ValidationSummary, string?>(nameof(Title));
 
     /// <summary>Defines the <see cref="Errors"/> property.</summary>
     public static readonly DirectProperty<ValidationSummary, IReadOnlyList<ValidationError>> ErrorsProperty =
         AvaloniaProperty.RegisterDirect<ValidationSummary, IReadOnlyList<ValidationError>>(nameof(Errors), o => o.Errors);
 
     private Form? _watched;
-    private string _title = string.Empty;
+    private bool _hasOwnTitle;
+    private bool _isCounting;
     private IReadOnlyList<ValidationError> _errors = [];
 
     /// <summary>Creates a <see cref="ValidationSummary"/>.</summary>
@@ -615,19 +602,17 @@ public class ValidationSummary : TemplatedControl
         set => SetValue(ShowBeforeSubmitProperty, value);
     }
 
-    /// <summary>The heading: how many things need fixing.</summary>
-    public string Title
+    /// <summary>The heading. Unset, it says how many things need fixing.</summary>
+    public string? Title
     {
-        get => _title;
-        private set => SetAndRaise(TitleProperty, ref _title, value);
+        get => GetValue(TitleProperty);
+        set => SetValue(TitleProperty, value);
     }
 
     /// <summary>The problems listed.</summary>
-    public IReadOnlyList<ValidationError> Errors
-    {
-        get => _errors;
-        private set => SetAndRaise(ErrorsProperty, ref _errors, value);
-    }
+    public IReadOnlyList<ValidationError> Errors => _errors;
+
+    private void WriteErrors(IReadOnlyList<ValidationError> value) => SetAndRaise(ErrorsProperty, ref _errors, value);
 
     /// <inheritdoc />
     protected override void OnAttachedToLogicalTree(LogicalTreeAttachmentEventArgs e)
@@ -654,6 +639,11 @@ public class ValidationSummary : TemplatedControl
         }
         else if (change.Property == ShowBeforeSubmitProperty)
         {
+            Sync();
+        }
+        else if (change.Property == TitleProperty && !_isCounting)
+        {
+            _hasOwnTitle = !string.IsNullOrEmpty(Title);
             Sync();
         }
     }
@@ -689,8 +679,15 @@ public class ValidationSummary : TemplatedControl
 
     private void Sync()
     {
-        Errors = _watched?.Errors.ToList() ?? [];
-        Title = Errors.Count == 1 ? "1 thing needs fixing" : $"{Errors.Count} things need fixing";
+        WriteErrors(_watched?.Errors.ToList() ?? []);
+
+        if (!_hasOwnTitle)
+        {
+            _isCounting = true;
+            SetCurrentValue(TitleProperty, Errors.Count == 1 ? "1 thing needs fixing" : $"{Errors.Count} things need fixing");
+            _isCounting = false;
+        }
+
         PseudoClasses.Set(":shown", Errors.Count > 0 && (ShowBeforeSubmit || _watched?.HasSubmitted == true));
     }
 
@@ -731,11 +728,9 @@ public class ValidationMessage : TemplatedControl
     }
 
     /// <summary>The message shown.</summary>
-    public string? Text
-    {
-        get => _text;
-        private set => SetAndRaise(TextProperty, ref _text, value);
-    }
+    public string? Text => _text;
+
+    private void WriteText(string? value) => SetAndRaise(TextProperty, ref _text, value);
 
     /// <inheritdoc />
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
@@ -761,7 +756,7 @@ public class ValidationMessage : TemplatedControl
 
     private void Sync()
     {
-        Text = _watched is null ? null : Validation.Validation.GetError(_watched);
+        WriteText(_watched is null ? null : Validation.Validation.GetError(_watched));
         PseudoClasses.Set(":shown", Text is not null);
     }
 }

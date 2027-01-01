@@ -7,6 +7,7 @@
          The decrease side carries the accent fill; the increase side is invisible and exists only so
          a press on the empty part of the track still steps the value. -->
     <ControlTheme x:Key="MillworkSliderDecreaseTheme" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimary}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
@@ -19,6 +20,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkSliderIncreaseTheme" TargetType="RepeatButton">
+        <Setter Property="Focusable" Value="False" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Template">
@@ -62,6 +64,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:Slider}" TargetType="mw:Slider">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeSm}" />

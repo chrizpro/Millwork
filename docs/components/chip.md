@@ -44,6 +44,16 @@ switches the chip on or off.
 `RemoveIcon` changes the character on the remove button, and `Size` the height. With touch the chip is always at least 44
 pixels tall.
 
+### Shape
+
+```xml
+<mw:Chip Content="Draft" Shape="Rounded" />
+<mw:Chip Content="Draft" Shape="Square" />
+```
+
+`Pill` is the default. `Rounded` has the small corners of a field, and `Square` has none. For any other corner, set
+`CornerRadius`.
+
 ### Stronger surfaces
 
 ```xml
@@ -81,8 +91,9 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `RemoveCommandParameter` | `object?` | `null` | Passed to RemoveCommand. |
 | `RemoveIcon` | `object?` | `"×"` | What the remove button shows, × unless you change it. |
 | `RemoveIconTemplate` | `IDataTemplate?` | `null` | Template used to render `RemoveIcon`. |
+| `Shape` | [`ChipShape`](/csharp/chip-shape) | `Pill` | Pill, Rounded or Square corners. |
 | `Size` | [`ControlSize`](/csharp/control-size) | `Medium` | Small, Medium, or Large. Touch mode preserves a 44px minimum hit target. |
-| `Variant` | [`ChipVariant`](/csharp/chip-variant) | `Outlined` | Outlined or Filled surface. |
+| `Variant` | [`ChipVariant`](/csharp/chip-variant) | `Outlined` | Outlined, Filled, Tonal or Solid surface. |
 
 ### Methods
 
@@ -121,6 +132,7 @@ Style the control through its type, `mw|Chip`. A name with a colon is a state: a
 | `:has-icon` | `Icon` is set. |
 | `:large`, `:small` | `Size` has this value. |
 | `:removable` | `IsRemovable` is true. |
+| `:rounded`, `:square` | `Shape` has this value. |
 | `:touch` | The last input was a finger. |
 
 #### Theme resources
@@ -143,5 +155,7 @@ Style the control through its type, `mw|Chip`. A name with a colon is a state: a
 | `MillworkBorderThin` | Border thickness. |
 | `MillworkFontSizeMd` | Text size. |
 | `MillworkFontSizeSm` | Text size in `:small`. |
+| `MillworkRadiusNone` | Corners in `:square`. |
 | `MillworkRadiusPill` | Corners. |
-| `MillworkTouchTargetMin` | Minimum height in `:touch`; minimum height of the remove button in `:touch`. |
+| `MillworkRadiusSm` | Corners in `:rounded`. |
+| `MillworkTouchTargetMin` | Touch min height; minimum height of the remove button in `:touch`. |

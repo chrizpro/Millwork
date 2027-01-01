@@ -1,7 +1,9 @@
-<ResourceDictionary xmlns="https://github.com/avaloniaui"
+<ResourceDictionary xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:mw="clr-namespace:Millwork.Controls">
     <ControlTheme x:Key="{x:Type mw:RadioButton}" TargetType="mw:RadioButton">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <!-- Drawn, though unseen: only what is drawn takes the pointer. -->
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Cursor" Value="Hand" />
@@ -39,7 +41,7 @@
                         <ContentPresenter Grid.Column="1"
                                           Margin="8,0,0,0"
                                           IsVisible="{TemplateBinding Content, Converter={x:Static ObjectConverters.IsNotNull}}"
-                                          Content="{TemplateBinding Content}"
+                                          TextWrapping="Wrap" Content="{TemplateBinding Content}"
                                           ContentTemplate="{TemplateBinding ContentTemplate}"
                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                           Foreground="{TemplateBinding Foreground}"
@@ -127,7 +129,7 @@
 
         <Style Selector="^:subtle /template/ Border#PART_Indicator">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushSurfaceVariant}" />
-            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutlineStrong}" />
         </Style>
         <Style Selector="^:subtle:checked /template/ Border#PART_Indicator">
             <Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" />
@@ -148,9 +150,6 @@
             <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushDisabledOutline}" />
         </Style>
         <Style Selector="^:outline:disabled /template/ Ellipse#PART_Dot, ^:subtle:disabled /template/ Ellipse#PART_Dot"><Setter Property="Fill" Value="{DynamicResource MillworkBrushDisabledForeground}" /></Style>
-        <Style Selector="^:touch">
-            <Setter Property="MinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
-        </Style>
     </ControlTheme>
 </ResourceDictionary>
 

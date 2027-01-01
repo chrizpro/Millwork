@@ -39,7 +39,7 @@ public sealed class ComposedChart : CategoryChartBase
     /// <inheritdoc/>
     public override void Render(DrawingContext context)
     {
-        base.Render(context); using var clip = context.PushClip(ViewportPlot); DrawGrid(context);
+        base.Render(context); using var clip = context.PushClip(LineClip(StrokeThickness)); DrawGrid(context);
         var series = GetRenderedSeries(); var shared = GetRange(series);
         var count = series.Select(series => series.Values.Count).DefaultIfEmpty(0).Max(); if (count == 0) return;
         var bars = series.Where(series => Series.Count > series.Index && Series[series.Index].Kind == ChartSeriesKind.Bar).ToArray();

@@ -158,7 +158,11 @@ public partial class DocsFigures
             Example("Input chips can be removed", Row(8,
                 new Chip { Content = "mara@example.com", IsSelectable = false, IsRemovable = true },
                 new Chip { Content = "anton@example.com", IsSelectable = false, IsRemovable = true },
-                new Chip { Content = "Design", Icon = "#", IsSelectable = false, IsRemovable = true }))));
+                new Chip { Content = "Design", Icon = "#", IsSelectable = false, IsRemovable = true })),
+            Example("Pill, rounded and square", Row(8,
+                new Chip { Content = "Pill" },
+                new Chip { Content = "Rounded", Shape = ChipShape.Rounded },
+                new Chip { Content = "Square", Shape = ChipShape.Square }))));
 
         Figure("segmented-control", theme, 720, () => Column(
             Example("Two segments", new SegmentedControl { ItemsSource = new[] { "Map", "List" }, SelectedIndex = 0, Width = 240, HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Left }),

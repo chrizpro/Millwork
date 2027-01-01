@@ -24,7 +24,7 @@ A token changes every control in its scope. Put it in the application's resource
 
 ```xml
 <SolidColorBrush x:Key="MillworkBrushPrimary" Color="#FF006C67" />
-<x:Double x:Key="MillworkRadiusMd">4</x:Double>
+<CornerRadius x:Key="MillworkRadiusMd">4</CornerRadius>
 ```
 
 [Theming](/guide/theming) lists the tokens, and [Styling](/guide/styling) explains which scope to choose.

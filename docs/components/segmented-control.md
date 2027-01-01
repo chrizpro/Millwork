@@ -128,3 +128,4 @@ Style the control through its type, `mw|SegmentedControl`. A name with a colon i
 | `MillworkRadiusMd` | Corners of `SegmentedControl`. |
 | `MillworkRadiusSm` | Corners of `SegmentedControlItem`. |
 | `MillworkShadow1` | Shadow of `SegmentedControlItem:selected`. |
+| `MillworkTouchTargetMin` | Touch min height of `SegmentedControlItem`. |

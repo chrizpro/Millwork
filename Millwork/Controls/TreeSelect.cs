@@ -63,7 +63,11 @@ public class HierarchicalTree : UserControl
     private async void OnTreeKeyDown(object? sender, KeyEventArgs e)
     {
         if (!IsEffectivelyEnabled || _list.SelectedItem is not HierarchyRow row) return;
-        if (e.Key is Key.Space or Key.Enter) { Invoke(row.Node); e.Handled = true; }
+        if (e.Key is Key.Space or Key.Enter)
+        {
+            e.Handled = true;
+            if (row.Node.IsSelectable) Invoke(row.Node); else if (row.Node.CanExpand) await Model.SetExpandedAsync(row.Node, !Model.IsExpanded(row.Node));
+        }
         else if (e.Key == Key.Right)
         {
             e.Handled = true;
@@ -121,6 +125,12 @@ public class TreeSelect : UserControl
     private readonly HierarchyModel _defaultModel = new();
     private readonly Button _open = new() { HorizontalAlignment = HorizontalAlignment.Stretch, HorizontalContentAlignment = HorizontalAlignment.Left, Variant = ButtonVariant.Outlined };
     private readonly Button _clear = new() { Content = "Clear", Variant = ButtonVariant.Text, Margin = new Thickness(6, 0, 0, 0) };
+    // Without the arrow the field looks like a button that does something else.
+    private readonly Avalonia.Controls.Shapes.Path _arrow = new()
+    {
+        Data = Avalonia.Media.Geometry.Parse("M 0,0 L 5,5 L 10,0"), StrokeThickness = 1.8, StrokeLineCap = Avalonia.Media.PenLineCap.Round, StrokeJoin = Avalonia.Media.PenLineJoin.Round,
+        HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 13, 0), IsHitTestVisible = false,
+    };
     private readonly HierarchicalTree _tree = new() { Width = 360, Height = 360 };
     private readonly TextBlock _error = FieldMessage.Create();
     private readonly Popup _popup;
@@ -130,10 +140,11 @@ public class TreeSelect : UserControl
     /// <summary>Creates a <see cref="TreeSelect"/>.</summary>
     public TreeSelect()
     {
-        var line = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") }; line.Children.Add(_open); Grid.SetColumn(_clear, 1); line.Children.Add(_clear);
+        var line = new Grid { ColumnDefinitions = new ColumnDefinitions("*,Auto") }; line.Children.Add(_open); line.Children.Add(_arrow); Grid.SetColumn(_clear, 1); line.Children.Add(_clear);
         var panel = new Border { Child = _tree, Padding = new Thickness(10), CornerRadius = new CornerRadius(8), BorderThickness = new Thickness(1) };
         panel.Bind(Border.BackgroundProperty, this.GetResourceObservable("MillworkBrushSurfaceRaised")); panel.Bind(Border.BorderBrushProperty, this.GetResourceObservable("MillworkBrushOutline"));
-        _popup = new Popup { PlacementTarget = _open, Placement = PlacementMode.Bottom, IsLightDismissEnabled = true, Child = panel };
+        _arrow.Bind(Avalonia.Controls.Shapes.Shape.StrokeProperty, this.GetResourceObservable("MillworkBrushForegroundMuted")); _open.Padding = new Thickness(14, 0, 34, 0);
+        _popup = new Popup { PlacementTarget = _open, Placement = PlacementMode.BottomEdgeAlignedLeft, IsLightDismissEnabled = true, Child = panel };
         var body = new StackPanel { Spacing = 4 }; body.Children.Add(line); body.Children.Add(_error); body.Children.Add(_popup); Content = body;
         _open.Click += (_, _) => { if (!IsReadOnly) { _popup.IsOpen = !_popup.IsOpen; if (_popup.IsOpen) _tree.FocusSearch(); } };
         _clear.Click += (_, _) => { if (IsReadOnly) return; Model.SelectedKeys.Clear(); Model.ExcludedKeys.Clear(); SetCurrentValue(SelectedKeyProperty, null); };
@@ -215,7 +226,7 @@ internal sealed class HierarchyRowPresenter : UserControl
         var body = new StackPanel(); body.Children.Add(line); body.Children.Add(_error); Content = body;
         _expand.Click += async (_, _) => await model.SetExpandedAsync(row.Node, row.Node.HasUnloadedChildren || !model.IsExpanded(row.Node));
         _retry.Click += async (_, _) => await model.LoadChildrenAsync(row.Node);
-        _label.Click += (_, _) => { if (invoke is not null) invoke(row.Node); else model.Select(row.Node, model.SelectionMode == HierarchySelectionMode.Single || model.CheckState(row.Node) != true); };
+        _label.Click += async (_, _) => { if (!row.Node.IsSelectable) await model.SetExpandedAsync(row.Node, row.Node.HasUnloadedChildren || !model.IsExpanded(row.Node)); else if (invoke is not null) invoke(row.Node); else model.Select(row.Node, model.SelectionMode == HierarchySelectionMode.Single || model.CheckState(row.Node) != true); };
         _check.IsCheckedChanged += (_, _) => { if (!_syncing) model.Select(row.Node, _check.IsChecked == true); };
         Update();
     }
@@ -234,7 +245,8 @@ internal sealed class HierarchyRowPresenter : UserControl
             _expand.IsVisible = _row.Node.CanExpand; _expand.IsEnabled = !_row.Node.IsLoading;
             _check.IsVisible = _model.SelectionMode != HierarchySelectionMode.Single; _check.IsThreeState = true; _check.IsChecked = _model.CheckState(_row.Node);
             _check.IsEnabled = !_model.IsReadOnly && _row.Node.IsSelectable && (_model.SelectionMode != HierarchySelectionMode.Leaf || !_row.Node.CanExpand);
-            _label.IsEnabled = !_model.IsReadOnly && _row.Node.IsSelectable;
+            // A branch that cannot be chosen still opens when its name is pressed.
+            _label.IsEnabled = !_model.IsReadOnly && (_row.Node.IsSelectable || _row.Node.CanExpand);
             // With one choice there are no check boxes, so the chosen row says so itself.
             var chosen = _model.SelectionMode == HierarchySelectionMode.Single && _model.IsSelected(_row.Node);
             _label.FontWeight = chosen ? Avalonia.Media.FontWeight.SemiBold : Avalonia.Media.FontWeight.Normal;

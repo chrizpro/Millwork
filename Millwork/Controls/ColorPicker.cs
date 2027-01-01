@@ -182,18 +182,14 @@ public partial class ColorPicker : TemplatedControl
     }
 
     /// <summary>A brush of the current color, for the preview.</summary>
-    public IBrush PreviewBrush
-    {
-        get => _previewBrush;
-        private set => SetAndRaise(PreviewBrushProperty, ref _previewBrush, value);
-    }
+    public IBrush PreviewBrush => _previewBrush;
+
+    private void WritePreviewBrush(IBrush value) => SetAndRaise(PreviewBrushProperty, ref _previewBrush, value);
 
     /// <summary>The current color at full opacity: what the opacity strip fades from.</summary>
-    public Color OpaqueColor
-    {
-        get => _opaqueColor;
-        private set => SetAndRaise(OpaqueColorProperty, ref _opaqueColor, value);
-    }
+    public Color OpaqueColor => _opaqueColor;
+
+    private void WriteOpaqueColor(Color value) => SetAndRaise(OpaqueColorProperty, ref _opaqueColor, value);
 
     /// <summary>Decides whether a color can be chosen in the hex field, or set with <see cref="SetColor"/>.</summary>
     public Func<Color, bool>? CanSelectColor
@@ -237,6 +233,8 @@ public partial class ColorPicker : TemplatedControl
     {
         if (!_hexTyped) return;
         _hexTyped = false;
+        // What was refused or never finished gives way to the color there is.
+        if (!TryParseHex(_hex?.Text, out var typed) || typed != Color) Publish(Color, writeHex: true);
         FinishChange();
     }
 
@@ -410,8 +408,8 @@ public partial class ColorPicker : TemplatedControl
 
     private void Publish(Color color, bool writeHex)
     {
-        PreviewBrush = new ImmutableSolidColorBrush(color);
-        OpaqueColor = Color.FromRgb(color.R, color.G, color.B);
+        WritePreviewBrush(new ImmutableSolidColorBrush(color));
+        WriteOpaqueColor(Color.FromRgb(color.R, color.G, color.B));
 
         if (writeHex)
         {
@@ -438,6 +436,14 @@ public partial class ColorPicker : TemplatedControl
             {
                 _hexTyped = true;
                 SetCurrentValue(HexTextProperty, _hex.Text);
+            }
+            else if (_hexTyped && Color != _settledColor)
+            {
+                // "#FFE" on the way to "#FFE000" is a color as well. When the whole of it is refused, that one was never meant.
+                _syncing = true;
+                SetCurrentValue(ColorProperty, _settledColor);
+                _syncing = false;
+                FromColor(writeHex: false);
             }
         }
     }
@@ -530,18 +536,14 @@ public partial class ColorField : PickerField
     }
 
     /// <summary>A brush of the current color, for the swatch in the field.</summary>
-    public IBrush PreviewBrush
-    {
-        get => _previewBrush;
-        private set => SetAndRaise(PreviewBrushProperty, ref _previewBrush, value);
-    }
+    public IBrush PreviewBrush => _previewBrush;
+
+    private void WritePreviewBrush(IBrush value) => SetAndRaise(PreviewBrushProperty, ref _previewBrush, value);
 
     /// <summary>The current color as the field writes it.</summary>
-    public string HexText
-    {
-        get => _hexText;
-        private set => SetAndRaise(HexTextProperty, ref _hexText, value);
-    }
+    public string HexText => _hexText;
+
+    private void WriteHexText(string value) => SetAndRaise(HexTextProperty, ref _hexText, value);
 
     /// <summary>Whether the picker would open in a sheet rather than a popup right now.</summary>
     public bool UsesSheet => MillworkAdaptive.ResolveFormFactor(this) == FormFactor.Compact;
@@ -622,6 +624,17 @@ public partial class ColorField : PickerField
 
     private void OnButtonClick(object? sender, RoutedEventArgs e) { if (IsOpen) Close(); else Open(); }
 
+    /// <inheritdoc />
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        // Keys pressed inside the popup arrive here too.
+        if (e.Handled || e.Key != Key.Escape || !IsOpen) return;
+        if (!CancelColor()) Close();
+        _button?.Focus();
+        e.Handled = true;
+    }
+
     private void OnPopupClosed(object? sender, EventArgs e) => SetCurrentValue(IsOpenProperty, false);
 
     private void OnPickerColorChanged(object? sender, EventArgs e)
@@ -646,7 +659,7 @@ public partial class ColorField : PickerField
             if (RequireConfirmation)
             {
                 var actions = new StackPanel { Orientation = Avalonia.Layout.Orientation.Horizontal, Spacing = 8, Margin = new Thickness(16) };
-                var accept = new Button { Content = MillworkPreferences.GetStrings(this).Apply }; var cancel = new Button { Content = MillworkPreferences.GetStrings(this).Cancel };
+                var accept = new Button { Content = MillworkPreferences.GetStrings(this).Apply }; var cancel = new Button { Content = MillworkPreferences.GetStrings(this).Cancel, Variant = ButtonVariant.Text };
                 accept.Click += ColorAcceptClick; cancel.Click += ColorCancelClick; actions.Children.Add(accept); actions.Children.Add(cancel); sheetContent.Children.Add(actions);
             }
             var sheet = new Sheet { Title = Label ?? "Color", Content = sheetContent };
@@ -692,8 +705,8 @@ public partial class ColorField : PickerField
     private void Publish()
     {
         var color = Color;
-        PreviewBrush = new ImmutableSolidColorBrush(color);
-        HexText = ColorPicker.ToHex(color, IsAlphaEnabled);
+        WritePreviewBrush(new ImmutableSolidColorBrush(color));
+        WriteHexText(ColorPicker.ToHex(color, IsAlphaEnabled));
 
         if (_picker is not null && _picker.Color != color)
         {
@@ -801,11 +814,9 @@ public class ColorSwatch : ListBoxItem
     }
 
     /// <summary>A brush of <see cref="Color"/>.</summary>
-    public IBrush Fill
-    {
-        get => _fill;
-        private set => SetAndRaise(FillProperty, ref _fill, value);
-    }
+    public IBrush Fill => _fill;
+
+    private void WriteFill(IBrush value) => SetAndRaise(FillProperty, ref _fill, value);
 
     /// <inheritdoc />
     protected override Type StyleKeyOverride => typeof(ColorSwatch);
@@ -817,7 +828,7 @@ public class ColorSwatch : ListBoxItem
 
         if (change.Property == ColorProperty)
         {
-            Fill = new ImmutableSolidColorBrush(Color);
+            WriteFill(new ImmutableSolidColorBrush(Color));
         }
     }
 }
@@ -853,6 +864,9 @@ public class ColorSpectrum : Control
         startPoint: new RelativePoint(0, 0, RelativeUnit.Relative), endPoint: new RelativePoint(0, 1, RelativeUnit.Relative));
 
     private bool _dragging;
+
+    /// <summary>As wide as there is room for, and 160 high unless a height is set.</summary>
+    protected override Size MeasureOverride(Size availableSize) => new(double.IsFinite(availableSize.Width) ? availableSize.Width : 160, Math.Min(160, availableSize.Height));
 
     static ColorSpectrum()
     {
@@ -1015,8 +1029,12 @@ public class ColorTrack : Control
 
     private bool _dragging;
 
+    /// <summary>As wide as there is room for, and 22 high unless a height is set.</summary>
+    protected override Size MeasureOverride(Size availableSize) => new(double.IsFinite(availableSize.Width) ? availableSize.Width : 160, Math.Min(22, availableSize.Height));
+
     static ColorTrack()
     {
+        MillworkAdaptive.TouchMinHeightProperty.OverrideDefaultValue<ColorTrack>(44);
         AffectsRender<ColorTrack>(KindProperty, ValueProperty, MaximumProperty, ColorProperty);
         FocusableProperty.OverrideDefaultValue<ColorTrack>(true);
     }
@@ -1052,7 +1070,10 @@ public class ColorTrack : Control
     /// <inheritdoc />
     public override void Render(DrawingContext context)
     {
-        var height = Bounds.Height;
+        // All of it takes the pointer. For a finger that is more than the strip that is drawn.
+        context.FillRectangle(Brushes.Transparent, new Rect(Bounds.Size));
+        var height = Math.Min(Bounds.Height, double.IsNaN(Height) ? 22 : Height);
+        using var middle = context.PushTransform(Matrix.CreateTranslation(0, (Bounds.Height - height) / 2));
         var radius = height / 2;
         var bar = new Rect(0, 3, Bounds.Width, Math.Max(0, height - 6));
         var corner = bar.Height / 2;

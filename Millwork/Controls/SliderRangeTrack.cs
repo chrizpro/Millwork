@@ -169,7 +169,7 @@ internal sealed partial class SliderRangeTrack : Control
     }
     /// <inheritdoc/>
     protected override void OnPointerMoved(PointerEventArgs e)
-    { base.OnPointerMoved(e); if (_dragging) Move(Domain(Math.Clamp((e.GetPosition(this).X - 12) / Math.Max(1, Bounds.Width - 24), 0, 1))); }
+    { base.OnPointerMoved(e); if (!_dragging) return; Move(Domain(Math.Clamp((e.GetPosition(this).X - 12) / Math.Max(1, Bounds.Width - 24), 0, 1))); e.Handled = true; }
     /// <inheritdoc/>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     { base.OnPointerReleased(e); if (_dragging) { _dragging = false; Complete(); e.Pointer.Capture(null); e.Handled = true; } }

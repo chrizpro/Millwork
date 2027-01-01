@@ -134,10 +134,11 @@ public sealed class DataGridRowControl : ContentControl
     {
         base.OnAttachedToVisualTree(e);
         _grid = this.FindAncestorOfType<DataGrid>();
-        if (_grid is not null) _grid.FeatureStateChanged += StateChanged;
+        if (_grid is not null) { _grid.FeatureStateChanged += StateChanged; _grid.PropertyChanged += GridPropertyChanged; }
         if (_column?.IsRowExpander == true)
         {
-            var button = new Button { Variant = ButtonVariant.Text, Size = ControlSize.Small, FontFamily = Primitives.MillworkSymbols.Font, Content = "›" };
+            // The template is set here, to nothing, because an app can have a style that gives every button one for its own icons.
+            var button = new Button { Variant = ButtonVariant.Text, Size = ControlSize.Small, FontFamily = Primitives.MillworkSymbols.Font, Icon = "›", IconTemplate = null };
             Avalonia.Automation.AutomationProperties.SetName(button, "Toggle row details");
             button.Click += (_, e) => { if (DataContext is { } item) _grid?.ToggleRowExpansion(item); e.Handled = true; };
             Content = button;
@@ -162,7 +163,7 @@ public sealed class DataGridRowControl : ContentControl
     /// <inheritdoc />
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
     {
-        if (_grid is not null) _grid.FeatureStateChanged -= StateChanged;
+        if (_grid is not null) { _grid.FeatureStateChanged -= StateChanged; _grid.PropertyChanged -= GridPropertyChanged; }
         _grid = null; Content = null;
         base.OnDetachedFromVisualTree(e);
     }
@@ -173,11 +174,15 @@ public sealed class DataGridRowControl : ContentControl
         if (change.Property == DataContextProperty) UpdateState();
     }
     private void StateChanged(object? sender, EventArgs e) => UpdateState();
+    private void GridPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e) { if (e.Property == DataGrid.SizeProperty) UpdateState(); }
     private void UpdateState()
     {
         _syncing = true;
         try
         {
+            var size = _grid?.Size == ControlSize.Small ? ControlSize.Small : ControlSize.Medium;
+            if (Content is CheckBox check) check.Size = size;
+            else if (Content is RadioButton radio) radio.Size = size;
             if (Content is ToggleButton toggle)
             {
                 toggle.IsEnabled = _grid is { SelectionMode: not DataGridSelectionMode.None };
@@ -186,7 +191,7 @@ public sealed class DataGridRowControl : ContentControl
             else if (Content is Button button)
             {
                 button.IsEnabled = _grid?.RowDetailsTemplate is not null;
-                button.Content = DataContext is { } item && _grid?.IsRowExpanded(item) == true ? "⌄" : "›";
+                button.Icon = DataContext is { } item && _grid?.IsRowExpanded(item) == true ? "⌄" : "›";
             }
         }
         finally { _syncing = false; }

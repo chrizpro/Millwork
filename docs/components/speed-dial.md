@@ -70,7 +70,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 
 <!-- styling-reference-note -->
 
-Style the control through its type, `mw|SpeedDial`. A name with a colon is a state: add it to the type, as in `mw|SpeedDial:down`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
+Style the control through its type, `mw|SpeedDial`. A name with a colon is a state: add it to the type, as in `mw|SpeedDial:at-left`. A name that starts with `Millwork` is a theme resource: give it a new value in your resources to change it everywhere below them, or read it with `{DynamicResource …}`. The [Styling guide](/guide/styling) has complete examples.
 
 <!-- styling-tables: written from the control themes by the documentation tests (UPDATE_DOCS=1) -->
 
@@ -78,9 +78,11 @@ Style the control through its type, `mw|SpeedDial`. A name with a colon is a sta
 
 | State | When |
 | --- | --- |
+| `SpeedDial:at-left` | It is at the left (`HorizontalAlignment`) and opens up or down. |
 | `SpeedDial:down`, `SpeedDial:left`, `SpeedDial:right`, `SpeedDial:up` | `Direction` has this value. |
 | `SpeedDial:horizontal` | `Direction` is `Left` or `Right`. |
 | `SpeedDial:open` | `IsOpen` is true. |
+| `SpeedDialAction:at-left` | The dial is at the left, so the label comes after the round button. |
 | `SpeedDialAction:labeled` | It has a label beside it. |
 
 #### Theme resources

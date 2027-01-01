@@ -18,7 +18,9 @@ public partial class Rating
     public static readonly StyledProperty<Func<double, string>?> ValueTextFormatterProperty = AvaloniaProperty.Register<Rating, Func<double, string>?>(nameof(ValueTextFormatter));
     /// <summary>Identifies the HoverValue property.</summary>
     public static readonly DirectProperty<Rating, double?> HoverValueProperty = AvaloniaProperty.RegisterDirect<Rating, double?>(nameof(HoverValue), owner => owner.HoverValue);
-    /// <summary>Smallest rating step, between zero and one. AllowHalf remains a compatibility shortcut when Precision is one.</summary>
+    /// <summary>Identifies the ValueText property.</summary>
+    public static readonly DirectProperty<Rating, string> ValueTextProperty = AvaloniaProperty.RegisterDirect<Rating, string>(nameof(ValueText), owner => owner.ValueText);
+    /// <summary>The smallest step people can choose, between zero and one. A value set by the app is not rounded to it.</summary>
     public double Precision { get => GetValue(PrecisionProperty); set => SetValue(PrecisionProperty, value); }
     /// <summary>Fills only the chosen star, not the ones before it.</summary>
     public bool HighlightSelectedOnly { get => GetValue(HighlightSelectedOnlyProperty); set => SetValue(HighlightSelectedOnlyProperty, value); }
@@ -27,9 +29,16 @@ public partial class Rating
     /// <summary>Writes the score as words, such as "Good", for the label and for screen readers.</summary>
     public Func<double, string>? ValueTextFormatter { get => GetValue(ValueTextFormatterProperty); set => SetValue(ValueTextFormatterProperty, value); }
     /// <summary>The score under the pointer, or null.</summary>
-    public double? HoverValue { get => _hoverValue; private set { if (SetAndRaise(HoverValueProperty, ref _hoverValue, value)) { HoverChanged?.Invoke(this, EventArgs.Empty); UpdateStars(); } } }
+    public double? HoverValue => _hoverValue;
+    private void WriteHoverValue(double? value) { if (SetAndRaise(HoverValueProperty, ref _hoverValue, value)) { HoverChanged?.Invoke(this, EventArgs.Empty); UpdateStars(); } }
     /// <summary>The score as text, such as "4 of 5".</summary>
     public string ValueText => ValueTextFormatter?.Invoke(Value) ?? $"{Value.ToString("0.##", CultureInfo.CurrentCulture)} of {Maximum}";
+    private string? _reportedText;
+    private void ReportText()
+    {
+        var text = ValueText; if (text == _reportedText) return;
+        var before = _reportedText ?? ""; _reportedText = text; RaisePropertyChanged(ValueTextProperty, before, text);
+    }
     /// <summary>Raised when the pointer moves to another score.</summary>
     public event EventHandler? HoverChanged;
     private double? _hoverValue;
@@ -61,8 +70,8 @@ public partial class Rating
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (!IsReadOnly && IsEffectivelyEnabled && _stars is not null) HoverValue = RatingAt(e.GetPosition(_stars));
+        if (!IsReadOnly && IsEffectivelyEnabled && _stars is not null) WriteHoverValue(RatingAt(e.GetPosition(_stars)));
     }
     /// <inheritdoc/>
-    protected override void OnPointerExited(PointerEventArgs e) { base.OnPointerExited(e); HoverValue = null; }
+    protected override void OnPointerExited(PointerEventArgs e) { base.OnPointerExited(e); WriteHoverValue(null); }
 }

@@ -185,4 +185,4 @@ Style the control through its type, `mw|List`. A name with a colon is a state: a
 | `MillworkBrushSurfaceRaised` | Background of `List`. |
 | `MillworkFontSizeSm` | Text size of the supporting in `ListItem`. |
 | `MillworkRadiusMd` | Corners of `List`. |
-| `MillworkTouchTargetMin` | Minimum height of `ListItem:dense:touch`. |
+| `MillworkTouchTargetMin` | Touch min height of `ListItem`. |

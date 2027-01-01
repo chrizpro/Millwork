@@ -45,6 +45,7 @@ Items, selection and the transition come from Avalonia's Carousel. Millwork adds
 | `AutoPlayIntervalProperty` | `StyledProperty<TimeSpan>` | Identifies the `AutoPlayInterval` property. |
 | `AutoPlayProperty` | `StyledProperty<bool>` | Identifies the `AutoPlay` property. |
 | `CanSelectIndexProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `CanSelectIndex` property. |
+| `EnableSwipeProperty` | `StyledProperty<bool>` | Identifies the `EnableSwipe` property. |
 | `IndicatorModeProperty` | `StyledProperty<PageIndicatorMode>` | Identifies the `IndicatorMode` property. |
 | `IsLoopingProperty` | `StyledProperty<bool>` | Identifies the `IsLooping` property. |
 | `IsPausedProperty` | `StyledProperty<bool>` | Identifies the `IsPaused` property. |
@@ -59,6 +60,7 @@ Items, selection and the transition come from Avalonia's Carousel. Millwork adds
 | `AutoPlay` | `bool` | Moves to the next page on a timer, wrapping from the last page to the first. It waits while the pointer is over the carousel, focus is inside it, or a finger is down, and it does not run at all when `MillworkPreferences.ReduceMotion` is set. |
 | `AutoPlayInterval` | `TimeSpan` | Time each page is shown during `AutoPlay`. At least 200 milliseconds. The default is `5 s`. |
 | `CanSelectIndex` | `Func<int, bool>?` | Decides which pages people can go to. |
+| `EnableSwipe` | `bool` | Whether dragging a page sideways, with a finger or the mouse, goes to the next one. A drag that starts on something with a use for it, such as a slider, a text field or a chart, never does. The default is `true`. |
 | `IndicatorMode` | [`PageIndicatorMode`](/csharp/page-indicator-mode) | Presentation used by the page indicator. The default is `Dots`. |
 | `IsLooping` | `bool` | Whether next/previous navigation wraps at either end. |
 | `IsPaused` | `bool` | Holds `AutoPlay` still. The pause button in the template toggles it, which keeps an automatically moving carousel stoppable by the people it would otherwise distract. |

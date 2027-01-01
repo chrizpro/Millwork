@@ -12,7 +12,7 @@
     <!-- One view for every RichTextEditor example; the view model decides which rows appear. -->
     <docs:Playground Xaml="{Binding Xaml}">
         <docs:Playground.Preview>
-            <mw:RichTextEditor Width="440"
+            <mw:RichTextEditor docs:Fit.Width="440"
                                MinLines="10"
                                Text="{Binding Text, Mode=TwoWay}"
                                Mode="{Binding Mode}"

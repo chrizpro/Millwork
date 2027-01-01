@@ -349,7 +349,7 @@ internal sealed class FieldValidator
         }
         else if (control is Autocomplete select)
         {
-            select.SelectedItems.CollectionChanged += (_, _) => { if (select.IsMultiple) OnValueChanged(); };
+            select.SelectedItemsEdited += () => { if (select.IsMultiple) OnValueChanged(); };
         }
         else if (control is TreeSelect tree)
         {

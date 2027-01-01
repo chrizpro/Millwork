@@ -148,7 +148,7 @@ public sealed class AdvancedExamplesPageView : UserControl
         body.Children.Add(new K.DataPaginator { TotalCount = 47, PageSize = 10 });
         body.Children.Add(new K.PageIndicator { Count = 8, SelectedIndex = 2, Mode = K.PageIndicatorMode.Text });
         body.Children.Add(new K.PageIndicator { Count = 8, SelectedIndex = 2, Mode = K.PageIndicatorMode.Progress });
-        body.Children.Add(new K.PickList { ShowFilters = true, SourceItems = new System.Collections.ObjectModel.ObservableCollection<string> { "Design", "Engineering", "Support", "Operations" }, TargetItems = new System.Collections.ObjectModel.ObservableCollection<string> { "Product" }, Height = 320 });
+        body.Children.Add(new K.PickList { ShowFilters = true, SourceItems = new System.Collections.ObjectModel.ObservableCollection<string> { "Design", "Engineering", "Support", "Operations" }, TargetItems = new System.Collections.ObjectModel.ObservableCollection<string> { "Product" }, MinHeight = 320 });
     }
     private sealed class Person(int id, string name, int age)
     {

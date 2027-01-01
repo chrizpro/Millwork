@@ -82,7 +82,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `MarkerSize` | `double` | `6` | Marker diameter in pixels. |
 | `Minimum / Maximum` | `double` | `NaN` | Explicit shared radial scale bounds; NaN chooses automatic bounds. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `PlotPadding` | `Thickness` | `12` | Space around the chart, before label reservation. <span class="millwork-from">(Inherited from [ChartBase](/csharp/chart-base))</span> |
-| `ReferenceLines` | `ObservableCollection<`[`ChartReferenceLine`](/csharp/chart-reference-line)`>` | `empty` | Horizontal lines marking values of interest, such as a target. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
+| `ReferenceLines` | `IList<`[`ChartReferenceLine`](/csharp/chart-reference-line)`>` | `empty` | Horizontal lines marking values of interest, such as a target. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `Series` | `IList<`[`ChartSeries`](/csharp/chart-series)`>` | `empty` | Named, styled, visible/hidden profiles sharing the scale. <span class="millwork-from">(Inherited from [CategoryChartBase](/csharp/category-chart-base))</span> |
 | `ShowAxisLabels` | `bool` | `false` | Whether tick and category labels are drawn. Leave room for them with `PlotPadding`. <span class="millwork-from">(Inherited from [CartesianChartBase](/csharp/cartesian-chart-base))</span> |
 | `ShowAxisLines` | `bool` | `true` | Spoke visibility, independently of rings. |

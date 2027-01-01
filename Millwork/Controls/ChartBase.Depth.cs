@@ -54,8 +54,8 @@ public enum ChartTooltipMode
 /// <param name="Index">The item's position in its series.</param>
 /// <param name="Label">The name of the item, usually its category.</param>
 /// <param name="Value">The item's number.</param>
-/// <param name="Position">Where the item is drawn, in the chart's coordinates.</param>
-public sealed record ChartDataItem(string SeriesId, int Index, string Label, double Value, Point Position);
+/// <param name="Position">Where the item is drawn, in the chart's coordinates. An item from <see cref="ChartBase.DataItemsProvider"/> can leave it out.</param>
+public sealed record ChartDataItem(string SeriesId, int Index, string Label, double Value, Point Position = default);
 /// <summary>Which item a chart event is about.</summary>
 public sealed class ChartItemEventArgs(ChartDataItem? item) : EventArgs
 {
@@ -66,7 +66,11 @@ public sealed class ChartItemEventArgs(ChartDataItem? item) : EventArgs
 /// <param name="Value">The value the line marks.</param>
 /// <param name="Label">Text at the end of the line.</param>
 /// <param name="Brush">The color of the line. When null, a muted theme color.</param>
-public sealed record ChartReferenceLine(double Value, string? Label = null, IBrush? Brush = null);
+public sealed record ChartReferenceLine(double Value, string? Label = null, IBrush? Brush = null)
+{
+    /// <summary>Creates a line at zero, for XAML, where the properties are set next.</summary>
+    public ChartReferenceLine() : this(0) { }
+}
 
 /// <summary>Data, highlighting, tooltips and keyboard access shared by every chart.</summary>
 public abstract partial class ChartBase
@@ -91,14 +95,15 @@ public abstract partial class ChartBase
     /// <summary>Defines the <see cref="DataItemsProvider"/> property.</summary>
     public static readonly StyledProperty<Func<IReadOnlyList<ChartDataItem>>?> DataItemsProviderProperty =
         AvaloniaProperty.Register<ChartBase, Func<IReadOnlyList<ChartDataItem>>?>(nameof(DataItemsProvider));
-    /// <summary>Supplies the items that tooltips, highlighting and assistive technology describe, for a chart whose data does not come from its own properties.</summary>
+    /// <summary>Supplies the items that tooltips, highlighting and assistive technology describe, in place of the ones the chart works out from its data. An item without a position stands where the chart draws the item with the same index.</summary>
     public Func<IReadOnlyList<ChartDataItem>>? DataItemsProvider { get => GetValue(DataItemsProviderProperty); set => SetValue(DataItemsProviderProperty, value); }
     /// <summary>Defines the <see cref="HighlightedItem"/> property.</summary>
     public static readonly DirectProperty<ChartBase, ChartDataItem?> HighlightedItemProperty =
         AvaloniaProperty.RegisterDirect<ChartBase, ChartDataItem?>(nameof(HighlightedItem), owner => owner.HighlightedItem);
     private ChartDataItem? _highlightedItem;
     /// <summary>The value the pointer, the keyboard or <see cref="Highlight"/> is on, or null.</summary>
-    public ChartDataItem? HighlightedItem { get => _highlightedItem; private set => SetAndRaise(HighlightedItemProperty, ref _highlightedItem, value); }
+    public ChartDataItem? HighlightedItem => _highlightedItem;
+    private void WriteHighlightedItem(ChartDataItem? value) => SetAndRaise(HighlightedItemProperty, ref _highlightedItem, value);
     /// <summary>Raised when another item is highlighted by the pointer, a key or <see cref="Highlight"/>.</summary>
     public event EventHandler<ChartItemEventArgs>? HighlightChanged;
     /// <summary>Raised when an item is clicked, tapped, or chosen with Enter.</summary>
@@ -122,6 +127,15 @@ public abstract partial class ChartBase
     }
     /// <summary>The values a person can point at, with their positions.</summary>
     protected virtual IReadOnlyList<ChartDataItem> GetDataItems() => DataItemsProvider?.Invoke() ?? [];
+    // Whoever writes a provider knows the names and the numbers, but not where on the screen the chart put them.
+    private protected IReadOnlyList<ChartDataItem> Provided(Func<IReadOnlyList<ChartDataItem>> own)
+    {
+        if (DataItemsProvider is not { } provider) return own();
+        var items = provider();
+        if (items.All(item => item.Position != default)) return items;
+        var drawn = own(); var one = drawn.Select(item => item.SeriesId).Distinct().Count() == 1;
+        return items.Select(item => item.Position == default && drawn.FirstOrDefault(place => place.Index == item.Index && (one || place.SeriesId == item.SeriesId)) is { } place ? item with { Position = place.Position } : item).ToArray();
+    }
     /// <summary>Finds the value under a position: by default the nearest one, within reach.</summary>
     protected virtual ChartDataItem? HitTestItem(Point position, IReadOnlyList<ChartDataItem> points)
     {
@@ -149,7 +163,7 @@ public abstract partial class ChartBase
     private protected void SetHighlight(ChartDataItem? item)
     {
         if (HighlightedItem == item) return;
-        HighlightedItem = item;
+        WriteHighlightedItem(item);
         var content = item is null ? null : TooltipMode == ChartTooltipMode.Axis ? string.Join(Environment.NewLine, GetDataItems().Where(point => point.Index == item.Index).Select(Describe)) : Describe(item);
         ToolTip.SetTip(this, content);
         ToolTip.SetIsOpen(this, content is not null && this.IsAttachedToVisualTree());
@@ -167,7 +181,7 @@ public abstract partial class ChartBase
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (ContinueDrag(e)) return;
+        if (ContinueDrag(e)) { e.Handled = true; return; }
         if (IsInteractive) { TryHitTest(e.GetPosition(this), out var point); SetHighlight(point); }
     }
     /// <inheritdoc/>
@@ -223,9 +237,9 @@ public abstract partial class CategoryChartBase
     /// <summary>The name of a category in tooltips and for assistive technology.</summary>
     private protected virtual string CategoryName(int index) => CategoryLabel(index);
     /// <inheritdoc/>
-    protected override IReadOnlyList<ChartDataItem> GetDataItems()
+    protected override IReadOnlyList<ChartDataItem> GetDataItems() => Provided(OwnItems);
+    private IReadOnlyList<ChartDataItem> OwnItems()
     {
-        if (DataItemsProvider is { } provider) return provider();
         var series = GetRenderedSeries(); var (min, max) = GetRange(series); var count = series.Select(series => series.Values.Count).DefaultIfEmpty(0).Max();
         var items = new List<ChartDataItem>();
         foreach (var data in series)

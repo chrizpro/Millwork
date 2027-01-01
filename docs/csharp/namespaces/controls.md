@@ -170,6 +170,7 @@ Contains the Millwork controls, their item containers, and the enumerations, eve
 | [RangeValueCommittedEventArgs](/csharp/range-value-committed-event-args) | Arguments raised after an imperative range value commits. |
 | [Rating](/csharp/rating) | An accessible, keyboard-operable rating selector rendered as a row of stars. |
 | [RecordEditor](/csharp/record-editor) | Template-driven record editing actions for any IEditSession. |
+| [ResponsiveGrid](/csharp/responsive-grid) | Puts its children in equal columns, as many as fit: four beside each other in a wide window, one on a phone. |
 | [RichTextConverters](/csharp/rich-text-converters) | One converter per toolbar button, each answering "is my flag set?". |
 | [RichTextEditor](/csharp/rich-text-editor) | A text editor with a formatting toolbar, keyboard shortcuts and a live preview. |
 | [ScatterPlot](/csharp/scatter-plot) | Points placed by two values, to show how the two relate. |
@@ -182,6 +183,7 @@ Contains the Millwork controls, their item containers, and the enumerations, eve
 | [SheetClosedEventArgs](/csharp/sheet-closed-event-args) | Arguments raised after a sheet closes. |
 | [SheetClosingEventArgs](/csharp/sheet-closing-event-args) | Cancelable arguments for sheet closing. |
 | [SheetConverters](/csharp/sheet-converters) | Detent heights, derived from the space the sheet has to work with. |
+| [SidebarLayout](/csharp/sidebar-layout) | Content with something beside it, such as filters or a summary. When there is no room for both, one goes under the other. |
 | [Slider](/csharp/slider) | A themed slider with an optional label, a live value readout, helper and error text, tick marks and a value bubble while dragging. |
 | [SliderMark](/csharp/slider-mark) | A named stop on a `Slider`. |
 | [SliderMarksPresenter](/csharp/slider-marks-presenter) | Renders labeled marks below a horizontal slider without handling input. |
@@ -266,6 +268,7 @@ Contains the Millwork controls, their item containers, and the enumerations, eve
 | [ChartOrientation](/csharp/chart-orientation) | Which way a chart's bars run. |
 | [ChartSeriesKind](/csharp/chart-series-kind) | How a series is drawn in a `ComposedChart`. |
 | [ChartTooltipMode](/csharp/chart-tooltip-mode) | What a chart's tooltip describes. |
+| [ChipShape](/csharp/chip-shape) | Corner treatment for a `Chip`. |
 | [ChipVariant](/csharp/chip-variant) | The surface treatment of a chip. |
 | [ColorTrackKind](/csharp/color-track-kind) | What a `ColorTrack` draws along its length. |
 | [ControlSize](/csharp/control-size) | Size ramp shared by the interactive controls. |
@@ -306,6 +309,7 @@ Contains the Millwork controls, their item containers, and the enumerations, eve
 | [SelectionValidationReason](/csharp/selection-validation-reason) | Machine-readable reason a picker request cannot be accepted. |
 | [SheetCloseReason](/csharp/sheet-close-reason) | Why a `Sheet` was asked to close. |
 | [SheetDetent](/csharp/sheet-detent) | How tall a `Sheet` rests when it is open. |
+| [SidebarPlacement](/csharp/sidebar-placement) | The side of a `SidebarLayout` that the sidebar is on. |
 | [SliderOrigin](/csharp/slider-origin) | Where the fill of a `Slider` starts. |
 | [SliderTrackMode](/csharp/slider-track-mode) | Which part of a `Slider`'s track is filled. |
 | [SliderValueLabelMode](/csharp/slider-value-label-mode) | When a `Slider` shows its value in a bubble over the thumb. |

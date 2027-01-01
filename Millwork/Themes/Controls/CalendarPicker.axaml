@@ -39,6 +39,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkCalendarPickerDay" TargetType="CalendarDayButton">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="ClickMode" Value="Release" />
         <Setter Property="Width" Value="40" />
         <Setter Property="Height" Value="40" />
@@ -77,6 +78,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkCalendarPickerMonth" TargetType="CalendarButton">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="ClickMode" Value="Release" />
         <Setter Property="MinHeight" Value="40" />
         <Setter Property="CornerRadius" Value="{DynamicResource MillworkRadiusMd}" />
@@ -128,6 +130,7 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkCalendarPicker" TargetType="CalendarDatePicker">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushOutline}" />
@@ -171,7 +174,7 @@
                                 <Border Width="1.5" Height="4" Margin="0,0,4,0" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{Binding $parent[Button].Foreground}" />
                             </Panel>
                         </Button>
-                        <Popup Name="PART_Popup" PlacementTarget="{TemplateBinding}" IsLightDismissEnabled="True" VerticalOffset="4">
+                        <Popup Name="PART_Popup" PlacementTarget="{TemplateBinding}" Placement="BottomEdgeAlignedLeft" IsLightDismissEnabled="True" VerticalOffset="4">
                             <Calendar Name="PART_Calendar" Theme="{StaticResource MillworkCalendarPickerCalendar}"
                                       FirstDayOfWeek="{TemplateBinding FirstDayOfWeek}" IsTodayHighlighted="{TemplateBinding IsTodayHighlighted}"
                                       SelectedDate="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedDate, Mode=TwoWay}"

@@ -3,6 +3,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
+using Avalonia.VisualTree;
 
 namespace Millwork.Controls;
 
@@ -53,7 +55,17 @@ public partial class TextField : TextBox
     protected override Type StyleKeyOverride => typeof(TextField);
 
     /// <summary>Creates a single-line text field.</summary>
-    public TextField() => UpdatePseudoClasses();
+    public TextField()
+    {
+        UpdatePseudoClasses();
+        // Pressing a button inside the field gives the field the focus. If the field is partly out of view, the page would
+        // then scroll it into view, and the button would be gone from under the pointer before it is let go.
+        var pressing = false;
+        AddHandler(PointerPressedEvent, (_, e) => pressing = e.Source is Visual source && source.FindAncestorOfType<Avalonia.Controls.Button>(includeSelf: true) is { } button && this.IsVisualAncestorOf(button), RoutingStrategies.Tunnel, handledEventsToo: true);
+        AddHandler(PointerReleasedEvent, (_, _) => pressing = false, RoutingStrategies.Bubble, handledEventsToo: true);
+        AddHandler(PointerCaptureLostEvent, (_, _) => pressing = false, RoutingStrategies.Bubble, handledEventsToo: true);
+        AddHandler(RequestBringIntoViewEvent, (_, e) => { if (pressing) e.Handled = true; });
+    }
 
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)

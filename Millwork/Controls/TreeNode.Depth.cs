@@ -41,8 +41,12 @@ public partial class TreeNode
     private void LoaderChanged()
     {
         _childrenLoaded = false;
-        if (LoadChildrenAsync is not null && Items.Count == 0 && ItemsSource is null) Items.Add(new TreeNode { Header = "Loading…", IsEnabled = false });
+        if (LoadChildrenAsync is not null && Items.Count == 0 && ItemsSource is null) Items.Add(_placeholder = new TreeNode { Header = MillworkPreferences.GetStrings(this).Loading, IsEnabled = false });
     }
+    // Stands in for the children until they are there, so that the node can be opened.
+    private TreeNode? _placeholder;
+    private Avalonia.Controls.Button? _retryButton;
+    private void OnRetry(object? sender, Avalonia.Interactivity.RoutedEventArgs e) { e.Handled = true; _ = LoadChildren(true); }
     /// <summary>Defines the <see cref="RenameValidator"/> property.</summary>
     public static readonly StyledProperty<Func<string, string?>?> RenameValidatorProperty =
         AvaloniaProperty.Register<TreeNode, Func<string, string?>?>(nameof(RenameValidator));
@@ -59,15 +63,22 @@ public partial class TreeNode
     /// <summary>Decides whether a dragged or moved node can be placed in this one, at the given position.</summary>
     public Func<TreeNode, int, bool>? CanReceiveNode { get => GetValue(CanReceiveNodeProperty); set => SetValue(CanReceiveNodeProperty, value); }
     /// <summary>Whether the children are being loaded.</summary>
-    public bool IsLoading { get => _isLoading; private set => SetAndRaise(IsLoadingProperty, ref _isLoading, value); }
+    public bool IsLoading => _isLoading;
+    private void WriteIsLoading(bool value) => SetAndRaise(IsLoadingProperty, ref _isLoading, value);
     /// <summary>Why loading the children failed, or null.</summary>
-    public string? LoadError { get => _loadError; private set => SetAndRaise(LoadErrorProperty, ref _loadError, value); }
+    public string? LoadError => _loadError;
+    private void WriteLoadError(string? value)
+    {
+        SetAndRaise(LoadErrorProperty, ref _loadError, value);
+        PseudoClasses.Set(":load-failed", value is not null); if (_placeholder is not null) _placeholder.IsVisible = value is null;
+    }
     /// <summary>Defines the <see cref="IsRenaming"/> property.</summary>
     public static readonly DirectProperty<TreeNode, bool> IsRenamingProperty =
         AvaloniaProperty.RegisterDirect<TreeNode, bool>(nameof(IsRenaming), owner => owner.IsRenaming);
     private bool _isRenaming;
     /// <summary>Whether the label is being edited.</summary>
-    public bool IsRenaming { get => _isRenaming; private set => SetAndRaise(IsRenamingProperty, ref _isRenaming, value); }
+    public bool IsRenaming => _isRenaming;
+    private void WriteIsRenaming(bool value) => SetAndRaise(IsRenamingProperty, ref _isRenaming, value);
     /// <summary>Raised when the checkbox changes.</summary>
     public event EventHandler? CheckChanged;
     /// <summary>Raised after the node is renamed.</summary>
@@ -86,23 +97,24 @@ public partial class TreeNode
         if (IsLoading || _childrenLoaded && !reload || LoadChildrenAsync is not { } loader) return;
         _childrenCancellation?.Cancel(); _childrenCancellation?.Dispose();
         var token = (_childrenCancellation = new CancellationTokenSource()).Token;
-        IsLoading = true; LoadError = null;
+        WriteIsLoading(true); WriteLoadError(null);
         try
         {
             var items = await loader(this, token);
             if (token.IsCancellationRequested) return;
-            if (ItemsSource is null) Items.Clear();
+            if (ItemsSource is null) Items.Clear(); _placeholder = null;
             SetCurrentValue(ItemsSourceProperty, items); _childrenLoaded = true;
             if (PropagateChecks && IsChecked is { } value) foreach (var child in ChildNodes) child.SetCurrentValue(IsCheckedProperty, value);
             ChildrenLoaded?.Invoke(this, EventArgs.Empty);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { }
-        catch (Exception error) { LoadError = error.Message; }
-        finally { IsLoading = false; }
+        catch (Exception error) { WriteLoadError(error.Message); }
+        finally { WriteIsLoading(false); }
     }
     private void UpdateTreeDepth(AvaloniaPropertyChangedEventArgs change)
     {
         if (change.Property == LoadChildrenAsyncProperty) LoaderChanged();
+        if (change.Property == MillworkPreferences.StringsProperty && _placeholder is not null) _placeholder.Header = MillworkPreferences.GetStrings(this).Loading;
         if ((change.Property == IsExpandedProperty || change.Property == LoadChildrenAsyncProperty) && IsExpanded) _ = LoadChildren();
         if (change.Property == ShowCheckBoxProperty) PseudoClasses.Set(":checkable", ShowCheckBox);
         if (change.Property != IsCheckedProperty || _syncingChecks) return;
@@ -131,13 +143,16 @@ public partial class TreeNode
         if (_renameEntry is not null) _renameEntry.KeyDown -= OnRenameKeyDown;
         _renameEntry = e.NameScope.Find<TextField>("PART_Rename");
         if (_renameEntry is not null) _renameEntry.KeyDown += OnRenameKeyDown;
+        if (_retryButton is not null) _retryButton.Click -= OnRetry;
+        _retryButton = e.NameScope.Find<Avalonia.Controls.Button>("PART_Retry");
+        if (_retryButton is not null) _retryButton.Click += OnRetry;
         PseudoClasses.Set(":checkable", ShowCheckBox);
     }
     /// <summary>Turns the label into a text field. Returns false when the node cannot be renamed.</summary>
     public bool BeginRename()
     {
         if (!CanRename || !IsEffectivelyEnabled || _renameEntry is null) return false;
-        IsRenaming = true; PseudoClasses.Set(":renaming", true);
+        WriteIsRenaming(true); PseudoClasses.Set(":renaming", true);
         _renameEntry.Text = Header?.ToString(); _renameEntry.ErrorText = null; _renameEntry.Focus(); _renameEntry.SelectAll(); return true;
     }
     /// <summary>Keeps the new label. Returns false when it is refused.</summary>
@@ -159,7 +174,7 @@ public partial class TreeNode
         catch (Exception exception) { _renameEntry.ErrorText = exception.Message; return false; }
     }
     /// <summary>Puts the old label back.</summary>
-    public void CancelRename() { _renameCancellation?.Cancel(); IsRenaming = false; PseudoClasses.Set(":renaming", false); Focus(); }
+    public void CancelRename() { _renameCancellation?.Cancel(); WriteIsRenaming(false); PseudoClasses.Set(":renaming", false); Focus(); }
     private async void OnRenameKeyDown(object? sender, KeyEventArgs e)
     { if (e.Key == Avalonia.Input.Key.Escape) { CancelRename(); e.Handled = true; } else if (e.Key == Avalonia.Input.Key.Enter) { e.Handled = true; await CommitRename(); } }
     /// <inheritdoc/>
@@ -167,7 +182,17 @@ public partial class TreeNode
     {
         if (e.Key == Avalonia.Input.Key.F2 && !IsRenaming) { e.Handled = BeginRename(); return; }
         if (e.Key == Avalonia.Input.Key.Space && ShowCheckBox && !IsRenaming) { SetCurrentValue(IsCheckedProperty, IsChecked != true); e.Handled = true; return; }
+        // A press puts the focus on the row inside the node, and the tree would only move it to the node on the first Left.
+        if (e.Key == Avalonia.Input.Key.Left && e.KeyModifiers == KeyModifiers.None && IsExpanded && ItemCount > 0 && e.Source is Border { Name: "PART_LayoutRoot" } row && row.TemplatedParent == this)
+        { SetCurrentValue(IsExpandedProperty, false); e.Handled = true; return; }
         base.OnKeyDown(e);
+    }
+    /// <inheritdoc/>
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        // Leaving the page stops a load, so an open node starts it again when the page comes back.
+        if (IsExpanded && LoadError is null) _ = LoadChildren();
     }
     /// <inheritdoc/>
     protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)

@@ -3,7 +3,7 @@
   <docs:Playground Heading="{Binding Heading}" Description="A focused phone preview with touch-sized interaction." Xaml="{Binding Xaml}">
     <docs:Playground.Preview>
       <Grid>
-      <Border IsVisible="{Binding ShowAll}" Width="358" Height="560" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
+      <Border IsVisible="{Binding ShowAll}" docs:Fit.Width="358" Height="560" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
         <Grid RowDefinitions="Auto,*,Auto">
           <mw:TopAppBar Content="Inbox" IsElevated="{Binding IsAppBarElevated}">
             <mw:TopAppBar.NavigationContent><mw:Button Icon="‹" Variant="Text" Shape="Pill" /></mw:TopAppBar.NavigationContent>
@@ -28,7 +28,7 @@
           </mw:BottomNavigation>
         </Grid>
       </Border>
-      <Border IsVisible="{Binding ShowTopAppBar}" Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
+      <Border IsVisible="{Binding ShowTopAppBar}" docs:Fit.Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
         <Grid RowDefinitions="Auto,*">
           <mw:TopAppBar Content="Inbox" IsElevated="{Binding IsAppBarElevated}">
             <mw:TopAppBar.NavigationContent><TextBlock Text="‹" FontSize="28"/></mw:TopAppBar.NavigationContent>
@@ -37,16 +37,16 @@
           <StackPanel Grid.Row="1" Margin="20" Spacing="10"><TextBlock Text="Recent messages" FontWeight="SemiBold"/><Border Height="12" Width="260" HorizontalAlignment="Left" Background="{DynamicResource MillworkBrushOutline}" CornerRadius="6"/><Border Height="12" Width="190" HorizontalAlignment="Left" Background="{DynamicResource MillworkBrushOutline}" CornerRadius="6"/></StackPanel>
         </Grid>
       </Border>
-      <Border IsVisible="{Binding ShowBottomNavigation}" Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
+      <Border IsVisible="{Binding ShowBottomNavigation}" docs:Fit.Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
         <Grid RowDefinitions="*,Auto"><TextBlock Text="Home" FontSize="24" FontWeight="SemiBold" Margin="24"/><mw:BottomNavigation Grid.Row="1" SelectedIndex="{Binding SelectedDestination}"><mw:BottomNavigationItem Icon="⌂" Label="Home"/><mw:BottomNavigationItem Icon="✉" Label="Inbox" Badge="3"/><mw:BottomNavigationItem Icon="☆" Label="Saved"/><mw:BottomNavigationItem Icon="☻" Label="Profile"/></mw:BottomNavigation></Grid>
       </Border>
-      <Border IsVisible="{Binding ShowFloatingActionButton}" Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24">
+      <Border IsVisible="{Binding ShowFloatingActionButton}" docs:Fit.Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24">
         <mw:FloatingActionButton HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="24" Icon="＋" Content="Compose" IsExtended="{Binding IsFabExtended}"/>
       </Border>
-      <Border IsVisible="{Binding ShowSwipeActionRow}" Width="358" Height="300" Padding="16" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24">
+      <Border IsVisible="{Binding ShowSwipeActionRow}" docs:Fit.Width="358" Height="300" Padding="16" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24">
         <mw:SwipeActionRow RevealSide="{Binding RevealSide}" VerticalAlignment="Center"><mw:SwipeActionRow.LeadingActions><TextBlock Text="Read" Margin="18"/></mw:SwipeActionRow.LeadingActions><mw:SwipeActionRow.TrailingActions><TextBlock Text="Delete" Margin="18" Foreground="{DynamicResource MillworkBrushDanger}"/></mw:SwipeActionRow.TrailingActions><StackPanel><TextBlock Text="Design review" FontWeight="SemiBold"/><TextBlock Text="The latest mobile screens are ready." FontSize="12" Foreground="{DynamicResource MillworkBrushForegroundMuted}"/></StackPanel></mw:SwipeActionRow>
       </Border>
-      <Border IsVisible="{Binding ShowPullToRefresh}" Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
+      <Border IsVisible="{Binding ShowPullToRefresh}" docs:Fit.Width="358" Height="300" Background="{DynamicResource MillworkBrushSurface}" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="24" ClipToBounds="True">
         <mw:PullToRefresh IsRefreshing="{Binding IsRefreshing}"><StackPanel Margin="20" Spacing="12"><TextBlock Text="Pull down to refresh" FontWeight="SemiBold"/><TextBlock Text="Three items are up to date." Foreground="{DynamicResource MillworkBrushForegroundMuted}"/></StackPanel></mw:PullToRefresh>
       </Border>
       </Grid>

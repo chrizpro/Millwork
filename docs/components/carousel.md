@@ -65,6 +65,8 @@ removes them.
 
 ## Usage notes
 
+- **To turn swiping off**, for example around a map or a drawing, set `EnableSwipe="False"`. A drag on a slider, a chart, a text field
+  or a row that can be swiped never changes the page.
 - **To keep people on a page**, for example until they accept the terms, set `CanSelectIndex`.
 - **From code**, `MoveNext()`, `MovePrevious()` and `MoveTo()` return false when the page did not change.
 
@@ -79,6 +81,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `AutoPlay` | `bool` | `false` | Moves to the next page on a timer, wrapping at the end. Waits while hovered, focused or pressed, and is off under reduced motion. |
 | `AutoPlayInterval` | `TimeSpan` | `5 s` | Time each page is shown. At least 200 milliseconds. |
 | `CanSelectIndex` | `Func<int, bool>?` | `null` | Decides which pages people can go to. |
+| `EnableSwipe` | `bool` | `true` | Whether dragging a page sideways, with a finger or the mouse, goes to the next one. |
 | `IndicatorMode` | [`PageIndicatorMode`](/csharp/page-indicator-mode) | `Dots` | Presentation used by the page indicator. |
 | `IsLooping` | `bool` | `false` | Wraps swipe and MoveNext/MovePrevious at either end. |
 | `IsPaused` | `bool` | `false` | Holds automatic movement still. Two-way; the pause button toggles it. |

@@ -43,7 +43,7 @@ Shown once the form has been submitted, so it does not appear while the first fi
 | `ErrorsProperty` | `DirectProperty<ValidationSummary, IReadOnlyList<ValidationError>>` | Identifies the `Errors` property. |
 | `FormProperty` | `StyledProperty<Form?>` | Identifies the `Form` property. |
 | `ShowBeforeSubmitProperty` | `StyledProperty<bool>` | Identifies the `ShowBeforeSubmit` property. |
-| `TitleProperty` | `DirectProperty<ValidationSummary, string>` | Identifies the `Title` property. |
+| `TitleProperty` | `StyledProperty<string?>` | Identifies the `Title` property. |
 
 ## Properties
 
@@ -52,7 +52,7 @@ Shown once the form has been submitted, so it does not appear while the first fi
 | `Errors` | `IReadOnlyList<ValidationError>` | The problems listed. Read-only. |
 | `Form` | [`Form`](/csharp/form)`?` | The form to summarize. Defaults to the one this summary sits in. |
 | `ShowBeforeSubmit` | `bool` | Shows problems as they appear rather than only after a submit. |
-| `Title` | `string` | The heading: how many things need fixing. Read-only. |
+| `Title` | `string?` | The heading. Unset, it says how many things need fixing. |
 
 ## See also
 

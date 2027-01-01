@@ -19,7 +19,7 @@ public sealed record ChartDataItem
 
 ::: details Declarations
 ```csharp
-public ChartDataItem(string SeriesId, int Index, string Label, double Value, Point Position);
+public ChartDataItem(string SeriesId, int Index, string Label, double Value, Point Position = default);
 ```
 :::
 
@@ -29,7 +29,7 @@ public ChartDataItem(string SeriesId, int Index, string Label, double Value, Poi
 | --- | --- | --- |
 | `Index` | `int` | The item's position in its series. |
 | `Label` | `string` | The name of the item, usually its category. |
-| `Position` | `Point` | Where the item is drawn, in the chart's coordinates. |
+| `Position` | `Point` | Where the item is drawn, in the chart's coordinates. An item from `DataItemsProvider` can leave it out. |
 | `SeriesId` | `string` | Which series the item belongs to. |
 | `Value` | `double` | The item's number. |
 

@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns:prim="clr-namespace:Millwork.Primitives" xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:mw="clr-namespace:Millwork.Controls">
+                    xmlns:kit="clr-namespace:Millwork" xmlns:adaptive="clr-namespace:Millwork.Adaptive" xmlns:mw="clr-namespace:Millwork.Controls">
 
     <!-- Timeline -->
     <ControlTheme x:Key="{x:Type mw:Timeline}" TargetType="mw:Timeline">
@@ -65,8 +65,8 @@
                             <Border Name="PART_Line" IsVisible="{TemplateBinding ShowConnectors}" Grid.Row="1" Width="2" Margin="0,6,0,0" HorizontalAlignment="Center" CornerRadius="1" Background="{DynamicResource MillworkBrushOutline}" />
                         </Grid>
                         <StackPanel Name="PART_Body" Grid.Column="2" Margin="{TemplateBinding BodyMargin}" Spacing="4">
-                            <ContentPresenter Name="PART_Header" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" FontWeight="SemiBold" IsVisible="False" />
-                            <ContentPresenter Content="{TemplateBinding Content}"
+                            <ContentPresenter Name="PART_Header" TextWrapping="Wrap" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" FontWeight="SemiBold" IsVisible="False" />
+                            <ContentPresenter TextWrapping="Wrap" Content="{TemplateBinding Content}"
                                               ContentTemplate="{TemplateBinding ContentTemplate}"
                                               Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
                         </StackPanel>
@@ -153,6 +153,7 @@
 
     <!-- Tree -->
     <ControlTheme x:Key="{x:Type mw:Tree}" TargetType="mw:Tree">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <ControlTemplate>
@@ -170,11 +171,15 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkTreeChevron" TargetType="ToggleButton">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="^:touch /template/ Border#PART_TouchArea"><Setter Property="IsVisible" Value="True" /></Style>
         <Setter Property="Width" Value="24" />
         <Setter Property="Height" Value="24" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_TouchArea" Background="Transparent" Margin="-4,-10" IsVisible="False" />
                 <Border Background="Transparent" CornerRadius="{DynamicResource MillworkRadiusSm}">
                     <Path Name="PART_Glyph" Data="M 0,0 L 4,4 L 0,8" Stroke="{DynamicResource MillworkBrushForegroundMuted}" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="50%,50%">
                         <Path.Transitions>
@@ -184,12 +189,15 @@
                         </Path.Transitions>
                     </Path>
                 </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:checked /template/ Path#PART_Glyph"><Setter Property="RenderTransform" Value="rotate(90deg)" /></Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:TreeNode}" TargetType="mw:TreeNode">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
         <Setter Property="FontSize" Value="{DynamicResource MillworkFontSizeMd}" />
         <Setter Property="MinHeight" Value="34" />
@@ -199,7 +207,7 @@
             <ControlTemplate>
                 <StackPanel>
                     <Border Name="PART_LayoutRoot"
-                            Focusable="True"
+                            Focusable="True" FocusAdorner="{StaticResource MillworkFocusAdorner}"
                             TemplatedControl.IsTemplateFocusTarget="True"
                             Background="{TemplateBinding Background}"
                             CornerRadius="{TemplateBinding CornerRadius}"
@@ -211,7 +219,7 @@
                                           Margin="4,0"
                                           IsChecked="{TemplateBinding IsExpanded, Mode=TwoWay}" />
                             <ContentPresenter Name="PART_Icon" Grid.Column="1" Content="{TemplateBinding Icon}" Margin="0,0,8,0" VerticalAlignment="Center" Foreground="{DynamicResource MillworkBrushForegroundMuted}" IsVisible="False" />
-                            <mw:CheckBox Name="PART_Check" Grid.Column="2" IsVisible="False" IsThreeState="True" IsChecked="{TemplateBinding IsChecked, Mode=TwoWay}" />
+                            <mw:CheckBox Name="PART_Check" Grid.Column="2" Margin="0,0,8,0" VerticalAlignment="Center" IsVisible="False" IsThreeState="True" IsChecked="{TemplateBinding IsChecked, Mode=TwoWay}" />
                             <mw:TextField Name="PART_Rename" Grid.Column="3" IsVisible="False" />
                             <ContentPresenter Name="PART_HeaderPresenter"
                                               Grid.Column="3"
@@ -222,10 +230,17 @@
                                               Margin="0,0,8,0" />
                         </Grid>
                     </Border>
+                    <Panel Name="PART_LoadFailed" IsVisible="False">
+                        <DockPanel IsVisible="{TemplateBinding IsExpanded}" Margin="{TemplateBinding Indent}">
+                            <mw:Button Name="PART_Retry" DockPanel.Dock="Right" Variant="Text" Size="Small" VerticalAlignment="Top" Content="{Binding $self.(kit:MillworkPreferences.Strings).Retry}" />
+                            <TextBlock Name="PART_LoadError" Text="{TemplateBinding LoadError}" Margin="32,6,8,8" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="{DynamicResource MillworkFontSizeSm}" Foreground="{DynamicResource MillworkBrushDangerText}" AutomationProperties.LiveSetting="Polite" />
+                        </DockPanel>
+                    </Panel>
                     <ItemsPresenter Name="PART_ItemsPresenter" IsVisible="{TemplateBinding IsExpanded}" ItemsPanel="{TemplateBinding ItemsPanel}" />
                 </StackPanel>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^:load-failed /template/ Panel#PART_LoadFailed"><Setter Property="IsVisible" Value="True" /></Style>
 
         <!-- A leaf keeps the chevron's width, so leaves and branches at one level line up. -->
         <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron"><Setter Property="Opacity" Value="0" /><Setter Property="IsHitTestVisible" Value="False" /></Style>
@@ -233,7 +248,6 @@
         <Style Selector="^ /template/ Border#PART_LayoutRoot:pointerover"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
         <Style Selector="^:selected /template/ Border#PART_LayoutRoot"><Setter Property="Background" Value="{DynamicResource MillworkBrushPrimarySubtle}" /></Style>
         <Style Selector="^:selected /template/ ContentPresenter#PART_HeaderPresenter"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushPrimaryText}" /></Style>
-        <Style Selector="^ /template/ Border#PART_LayoutRoot:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource MillworkBrushFocusRing}" /><Setter Property="BorderThickness" Value="2" /></Style>
         <Style Selector="^:disabled"><Setter Property="Foreground" Value="{DynamicResource MillworkBrushDisabledForeground}" /></Style>
         <Style Selector="^:checkable /template/ mw|CheckBox#PART_Check"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:renaming /template/ mw|TextField#PART_Rename"><Setter Property="IsVisible" Value="True" /></Style>
@@ -242,6 +256,8 @@
 
     <!-- PickList -->
     <ControlTheme x:Key="MillworkPickListItem" TargetType="ListBoxItem">
+        <Setter Property="adaptive:MillworkAdaptive.TouchMinHeight" Value="{DynamicResource MillworkTouchTargetMin}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="Padding" Value="10,8" />
         <Setter Property="Margin" Value="4,1" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
@@ -277,6 +293,9 @@
     </ControlTheme>
 
     <ControlTheme x:Key="MillworkPickListButton" TargetType="Button">
+        <Setter Property="ClipToBounds" Value="False" />
+        <Style Selector="^:touch /template/ Border#PART_TouchArea"><Setter Property="IsVisible" Value="True" /></Style>
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="Width" Value="36" />
         <Setter Property="Height" Value="36" />
         <Setter Property="Foreground" Value="{DynamicResource MillworkBrushForeground}" />
@@ -284,9 +303,12 @@
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <ControlTemplate>
+                <Panel>
+                    <Border Name="PART_TouchArea" Background="Transparent" Margin="-4" IsVisible="False" />
                 <Border Name="PART_Root" Background="Transparent" BorderBrush="{DynamicResource MillworkBrushOutline}" BorderThickness="1" CornerRadius="{DynamicResource MillworkRadiusSm}">
                     <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover /template/ Border#PART_Root"><Setter Property="Background" Value="{DynamicResource MillworkBrushHover}" /></Style>
@@ -296,13 +318,14 @@
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type mw:PickList}" TargetType="mw:PickList">
+        <Setter Property="FocusAdorner" Value="{StaticResource MillworkFocusAdorner}" />
         <Setter Property="MinHeight" Value="240" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
-                    <Grid ColumnDefinitions="*,Auto,*,Auto" RowDefinitions="Auto,Auto,*" ColumnSpacing="12">
+                    <Grid Name="PART_Layout" ColumnDefinitions="*,Auto,*,Auto" RowDefinitions="Auto,Auto,*" ColumnSpacing="12">
                         <ContentPresenter Content="{TemplateBinding SourceHeader}" Margin="2,0,0,8" FontSize="{DynamicResource MillworkFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
-                        <ContentPresenter Grid.Column="2" Content="{TemplateBinding TargetHeader}" Margin="2,0,0,8" FontSize="{DynamicResource MillworkFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
+                        <ContentPresenter Name="PART_TargetHeader" Grid.Column="2" Content="{TemplateBinding TargetHeader}" Margin="2,0,0,8" FontSize="{DynamicResource MillworkFontSizeSm}" FontWeight="SemiBold" Foreground="{DynamicResource MillworkBrushForegroundMuted}" />
                         <StackPanel Name="PART_SourceFilters" Grid.Row="1" Spacing="6" Margin="0,0,0,8" IsVisible="False">
                             <mw:TextField Name="PART_SourceSearch" Watermark="Search available" IsClearable="True" AutomationProperties.Name="Search available items" />
                             <Button Name="PART_SelectSource" Theme="{StaticResource MillworkQuietButton}" HorizontalAlignment="Left" Content="Select all" />
@@ -312,7 +335,7 @@
                             <Button Name="PART_SelectTarget" Theme="{StaticResource MillworkQuietButton}" HorizontalAlignment="Left" Content="Select all" />
                         </StackPanel>
                         <ListBox Name="PART_Source" Grid.Row="2" Theme="{StaticResource MillworkPickListList}" ItemsSource="{TemplateBinding SourceItems}" ItemTemplate="{TemplateBinding ItemTemplate}" />
-                        <StackPanel Grid.Row="2" Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+                        <StackPanel Name="PART_Move" Grid.Row="2" Grid.Column="1" Spacing="8" VerticalAlignment="Center">
                             <Button Name="PART_MoveToTarget" FontFamily="{x:Static prim:MillworkSymbols.Font}" Theme="{StaticResource MillworkPickListButton}" Content="›" ToolTip.Tip="Move selected" />
                             <Button Name="PART_MoveAllToTarget" FontFamily="{x:Static prim:MillworkSymbols.Font}" Theme="{StaticResource MillworkPickListButton}" Content="»" ToolTip.Tip="Move all" />
                             <Button Name="PART_MoveToSource" FontFamily="{x:Static prim:MillworkSymbols.Font}" Theme="{StaticResource MillworkPickListButton}" Content="‹" ToolTip.Tip="Remove selected" />
@@ -330,6 +353,14 @@
         <Style Selector="^:filters /template/ StackPanel#PART_SourceFilters"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:filters /template/ StackPanel#PART_TargetFilters"><Setter Property="IsVisible" Value="True" /></Style>
         <Style Selector="^:reorderable /template/ StackPanel#PART_Reorder"><Setter Property="IsVisible" Value="True" /></Style>
+        <!-- Under each other. The arrows turn with the lists. -->
+        <Style Selector="^:stacked /template/ StackPanel#PART_Move"><Setter Property="Grid.Row" Value="3" /><Setter Property="Grid.Column" Value="0" /><Setter Property="Orientation" Value="Horizontal" /><Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="Margin" Value="0,12" /></Style>
+        <Style Selector="^:stacked /template/ StackPanel#PART_Move > Button"><Setter Property="RenderTransform" Value="rotate(90deg)" /></Style>
+        <Style Selector="^:stacked /template/ ContentPresenter#PART_TargetHeader"><Setter Property="Grid.Row" Value="4" /><Setter Property="Grid.Column" Value="0" /></Style>
+        <Style Selector="^:stacked /template/ StackPanel#PART_TargetFilters"><Setter Property="Grid.Row" Value="5" /><Setter Property="Grid.Column" Value="0" /></Style>
+        <Style Selector="^:stacked /template/ ListBox#PART_Target"><Setter Property="Grid.Row" Value="6" /><Setter Property="Grid.Column" Value="0" /><Setter Property="MinHeight" Value="140" /></Style>
+        <Style Selector="^:stacked /template/ ListBox#PART_Source"><Setter Property="MinHeight" Value="140" /></Style>
+        <Style Selector="^:stacked /template/ StackPanel#PART_Reorder"><Setter Property="Grid.Row" Value="7" /><Setter Property="Grid.Column" Value="0" /><Setter Property="Orientation" Value="Horizontal" /><Setter Property="HorizontalAlignment" Value="Center" /><Setter Property="Margin" Value="0,12,0,0" /></Style>
     </ControlTheme>
 
 </ResourceDictionary>

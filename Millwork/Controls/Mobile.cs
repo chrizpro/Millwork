@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 
 namespace Millwork.Controls;
@@ -29,8 +30,28 @@ public partial class TopAppBar : ContentControl
     /// <summary>Creates a <see cref="TopAppBar"/>.</summary>
     public TopAppBar() => UpdateStates();
     /// <inheritdoc/>
-    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) { base.OnPropertyChanged(change); UpdateBarPresentation(change); UpdateStates(); }
-    private void UpdateStates() { PseudoClasses.Set(":elevated", IsElevated); PseudoClasses.Set(":has-navigation", NavigationContent is not null); PseudoClasses.Set(":has-actions", Actions is not null); }
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change) 
+    {
+        base.OnPropertyChanged(change); UpdateBarPresentation(change);
+        if (change.Property == NavigationContentProperty)
+        {
+            if (change.OldValue is Control old) old.PropertyChanged -= OnNavigationChanged;
+            if (change.NewValue is Control now) now.PropertyChanged += OnNavigationChanged;
+        }
+        UpdateStates();
+    }
+    // A back button that is hidden on the first page leaves no gap before the title.
+    private void OnNavigationChanged(object? sender, AvaloniaPropertyChangedEventArgs change)
+    {
+        if (change.Property != IsVisibleProperty) return;
+        UpdateStates();
+        // A binding on the button can settle while the bar is being measured, and the bar would then keep the room it had measured for it.
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            for (var holder = (NavigationContent as Control)?.GetVisualParent<Control>(); holder is not null && holder != this; holder = holder.GetVisualParent<Control>()) holder.InvalidateMeasure();
+        });
+    }
+    private void UpdateStates() { PseudoClasses.Set(":elevated", IsElevated); PseudoClasses.Set(":has-navigation", NavigationContent is not null and not Control { IsVisible: false }); PseudoClasses.Set(":has-actions", Actions is not null); }
 }
 
 /// <summary>A thumb-reachable selector for three to five primary destinations.</summary>
@@ -62,6 +83,18 @@ public partial class BottomNavigation : ListBox
     public bool SelectIndex(int index) { if (index < 0 || index >= ItemCount || CanSelectIndex?.Invoke(index) == false) return false; SetCurrentValue(SelectedIndexProperty, index); return SelectedIndex == index; }
     /// <inheritdoc/>
     protected override Type StyleKeyOverride => typeof(BottomNavigation);
+    /// <inheritdoc/>
+    protected override Control CreateContainerForItemOverride(object? item, int index, object? recycleKey) => new BottomNavigationItem();
+    /// <inheritdoc/>
+    protected override bool NeedsContainerOverride(object? item, int index, out object? recycleKey) => NeedsContainer<BottomNavigationItem>(item, out recycleKey);
+    /// <inheritdoc/>
+    protected override void PrepareContainerForItemOverride(Control container, object? item, int index)
+    {
+        base.PrepareContainerForItemOverride(container, item, index);
+        // A name to start with, for a list of plain names. An ItemContainerTheme that sets Label replaces it.
+        if (container is BottomNavigationItem destination && item is not Control && !destination.IsSet(BottomNavigationItem.LabelProperty))
+            destination.SetCurrentValue(BottomNavigationItem.LabelProperty, item?.ToString());
+    }
 }
 
 /// <summary>One destination in a <see cref="BottomNavigation"/>.</summary>
@@ -144,7 +177,14 @@ public class SwipeActionRow : ContentControl
     /// <inheritdoc/>
     protected override Type StyleKeyOverride => typeof(SwipeActionRow);
     /// <summary>Creates a <see cref="SwipeActionRow"/>.</summary>
-    public SwipeActionRow() => UpdateStates();
+    public SwipeActionRow()
+    {
+        UpdateStates();
+        // Whatever is inside may keep the end of the press to itself.
+        AddHandler(PointerReleasedEvent, (_, _) => EndSwipe(), RoutingStrategies.Bubble, handledEventsToo: true);
+        AddHandler(PointerCaptureLostEvent, (_, e) => { if (ReferenceEquals(e.Source, this)) EndSwipe(); }, RoutingStrategies.Bubble, handledEventsToo: true);
+    }
+    private void EndSwipe() { _start = null; _swiping = false; }
     /// <summary>Uncovers the leading actions.</summary>
     public bool RevealLeading() => Reveal(SwipeRevealSide.Leading);
     /// <summary>Uncovers the trailing actions.</summary>
@@ -162,7 +202,7 @@ public class SwipeActionRow : ContentControl
     /// <inheritdoc/>
     protected override void OnPointerMoved(PointerEventArgs e) { base.OnPointerMoved(e); if (_start is not { } start) return; var delta = e.GetPosition(this) - start; if (!_swiping && Math.Abs(delta.X) > 12 && Math.Abs(delta.X) > Math.Abs(delta.Y)) { _swiping = true; e.Pointer.Capture(this); } if (_swiping) { Reveal(delta.X > 0 ? SwipeRevealSide.Leading : SwipeRevealSide.Trailing); e.Handled = true; } }
     /// <inheritdoc/>
-    protected override void OnPointerReleased(PointerReleasedEventArgs e) { base.OnPointerReleased(e); if (_swiping) e.Handled = true; _start = null; _swiping = false; if (e.Pointer.Captured == this) e.Pointer.Capture(null); }
+    protected override void OnPointerReleased(PointerReleasedEventArgs e) { base.OnPointerReleased(e); if (_swiping) e.Handled = true; EndSwipe(); if (e.Pointer.Captured == this) e.Pointer.Capture(null); }
     private void UpdateStates() { PseudoClasses.Set(":leading", RevealSide == SwipeRevealSide.Leading); PseudoClasses.Set(":trailing", RevealSide == SwipeRevealSide.Trailing); }
 }
 
@@ -188,7 +228,7 @@ public class PullToRefresh : ContentControl
     /// <summary>How far down to pull before letting go refreshes, in device-independent pixels.</summary>
     public double Threshold { get => GetValue(ThresholdProperty); set => SetValue(ThresholdProperty, value); }
     /// <summary>How far the pull has come, from 0 to 1.</summary>
-    public double PullProgress { get => GetValue(PullProgressProperty); private set => SetValue(PullProgressProperty, value); }
+    public double PullProgress { get => GetValue(PullProgressProperty); }
     /// <summary>The command to run when a refresh starts.</summary>
     public ICommand? RefreshCommand { get => GetValue(RefreshCommandProperty); set => SetValue(RefreshCommandProperty, value); }
     /// <summary>What is passed to <see cref="RefreshCommand"/>.</summary>
@@ -197,14 +237,22 @@ public class PullToRefresh : ContentControl
     public event EventHandler? RefreshRequested;
     /// <summary>Raised when a refresh ends.</summary>
     public event EventHandler? RefreshCompleted;
+    /// <summary>Creates a <see cref="PullToRefresh"/>.</summary>
+    public PullToRefresh()
+    {
+        // Whatever is inside may keep the end of the press to itself. Without this, the next move of the mouse would pull.
+        AddHandler(PointerReleasedEvent, (_, _) => EndPull(), RoutingStrategies.Bubble, handledEventsToo: true);
+        AddHandler(PointerCaptureLostEvent, (_, e) => { if (ReferenceEquals(e.Source, this)) EndPull(); }, RoutingStrategies.Bubble, handledEventsToo: true);
+    }
+    private void EndPull() { _start = null; _pulling = false; SetValue(PullProgressProperty, 0d); }
     /// <inheritdoc/>
     protected override Type StyleKeyOverride => typeof(PullToRefresh);
     /// <inheritdoc/>
     protected override void OnPointerPressed(PointerPressedEventArgs e) { base.OnPointerPressed(e); if (!IsRefreshing) { _start = e.GetPosition(this); _pulling = false; } }
     /// <inheritdoc/>
-    protected override void OnPointerMoved(PointerEventArgs e) { base.OnPointerMoved(e); if (_start is not { } start) return; var delta = e.GetPosition(this) - start; if (!_pulling && delta.Y > 12 && delta.Y > Math.Abs(delta.X) && IsAtTop(e.Source as Visual)) { _pulling = true; e.Pointer.Capture(this); } if (_pulling) { PullProgress = Math.Clamp(delta.Y / Math.Max(1, Threshold), 0, 1); e.Handled = true; } }
+    protected override void OnPointerMoved(PointerEventArgs e) { base.OnPointerMoved(e); if (_start is not { } start) return; var delta = e.GetPosition(this) - start; if (!_pulling && delta.Y > 12 && delta.Y > Math.Abs(delta.X) && IsAtTop(e.Source as Visual)) { _pulling = true; e.Pointer.Capture(this); } if (_pulling) { SetValue(PullProgressProperty, Math.Clamp(delta.Y / Math.Max(1, Threshold), 0, 1)); e.Handled = true; } }
     /// <inheritdoc/>
-    protected override void OnPointerReleased(PointerReleasedEventArgs e) { base.OnPointerReleased(e); if (_pulling && PullProgress >= 1) RequestRefresh(); if (_pulling) e.Handled = true; _start = null; _pulling = false; PullProgress = 0; if (e.Pointer.Captured == this) e.Pointer.Capture(null); }
+    protected override void OnPointerReleased(PointerReleasedEventArgs e) { base.OnPointerReleased(e); if (_pulling && PullProgress >= 1) RequestRefresh(); if (_pulling) e.Handled = true; EndPull(); if (e.Pointer.Captured == this) e.Pointer.Capture(null); }
     // A list that is scrolled down still has somewhere to go, so the drag belongs to it.
     private bool IsAtTop(Visual? source) { for (var visual = source; visual is not null && visual != this; visual = visual.GetVisualParent()) if (visual is ScrollViewer { Offset.Y: > 0 }) return false; return true; }
     /// <summary>Starts a refresh as if someone had pulled. Returns false when one is running or the command refuses.</summary>

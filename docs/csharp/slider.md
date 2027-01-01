@@ -110,8 +110,8 @@ Dragging, keys and snapping come from Avalonia's Slider. Millwork adds the label
 | --- | --- | --- |
 | `CancelInteraction()` | `bool` | Abandons a drag and goes back to the value it started from. |
 | `CancelRangeInteraction()` | `bool` | Abandons a range gesture in progress and restores the range it began with. |
-| `Decrease()` | `bool` | Subtracts `SmallChange`. |
-| `Increase()` | `bool` | Adds `SmallChange`. |
+| `Decrease()` | `bool` | Subtracts one step: `SmallChange`, or one tick when the slider snaps and `SmallChange` is not set. |
+| `Increase()` | `bool` | Adds one step: `SmallChange`, or one tick when the slider snaps and `SmallChange` is not set. |
 | `OnValueCommitted(RangeValueCommittedEventArgs)` <span class="millwork-access">protected</span> | `void` | Raises `ValueCommitted`. |
 | `SetSliderValue(double)` | `bool` | Requests a value, clamped and optionally snapped by the control's range model. |
 

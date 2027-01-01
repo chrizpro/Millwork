@@ -15,7 +15,7 @@ public partial class NumericField
     {
         if (AllowMouseWheel && IsFocused && IsSpinEnabled && !IsReadOnly && IsEffectivelyEnabled && e.Delta.Y != 0)
         {
-            SetNumericValue(Value + Math.Sign(e.Delta.Y) * Step);
+            SetNumericValue(StepFrom + Math.Sign(e.Delta.Y) * Step);
             e.Handled = true;
             return;
         }

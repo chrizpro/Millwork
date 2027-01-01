@@ -41,11 +41,14 @@ public partial class DateTimeField
     private Avalonia.Controls.Button? _acceptButton, _cancelButton;
     private Avalonia.Controls.StackPanel? _shortcutsPanel;
     /// <summary>The date being chosen, before it is accepted.</summary>
-    public DateTimeOffset? DraftValue { get => _draftValue; private set => SetAndRaise(DraftValueProperty, ref _draftValue, value); }
+    public DateTimeOffset? DraftValue => _draftValue;
+    private void WriteDraftValue(DateTimeOffset? value) => SetAndRaise(DraftValueProperty, ref _draftValue, value);
     /// <summary>Whether a draft is in progress.</summary>
-    public bool IsEditing { get => _isEditing; private set => SetAndRaise(IsEditingProperty, ref _isEditing, value); }
+    public bool IsEditing => _isEditing;
+    private void WriteIsEditing(bool value) => SetAndRaise(IsEditingProperty, ref _isEditing, value);
     /// <summary>Why the draft cannot be accepted, or <see cref="SelectionValidationReason.None"/>.</summary>
-    public SelectionValidationReason ValidationReason { get => _validationReason; private set => SetAndRaise(ValidationReasonProperty, ref _validationReason, value); }
+    public SelectionValidationReason ValidationReason => _validationReason;
+    private void WriteValidationReason(SelectionValidationReason value) => SetAndRaise(ValidationReasonProperty, ref _validationReason, value);
     /// <summary>One-press choices such as Today or Next week, listed in the picker.</summary>
     public ObservableCollection<PickerShortcut<DateTimeOffset>> Shortcuts { get; } = [];
     /// <summary>Raised when the draft changes.</summary>
@@ -62,14 +65,14 @@ public partial class DateTimeField
     {
         if (IsReadOnly || !IsEffectivelyEnabled) return false;
         if (IsEditing) return true;
-        DraftValue = SelectedDate; IsEditing = true;
+        WriteDraftValue(SelectedDate); WriteIsEditing(true);
         UpdateSessionAppearance(); return true;
     }
     /// <summary>Puts a date in the draft. Returns whether it could be accepted.</summary>
     public bool PreviewValue(DateTimeOffset? value, InputChangeSource source = InputChangeSource.Programmatic)
     {
         if (!BeginEdit()) return false;
-        var previous = DraftValue; DraftValue = value; _draftSource = source;
+        var previous = DraftValue; WriteDraftValue(value); _draftSource = source;
         SetValidation(value is { } candidate ? ValidateDate(candidate) : SelectionValidationReason.None);
         PreviewChanged?.Invoke(this, new(previous, value, source, _draftShortcut));
         SyncDatePicker();
@@ -83,7 +86,7 @@ public partial class DateTimeField
         var candidate = DraftValue;
         if (candidate is { } actual && ValidateDate(actual) != SelectionValidationReason.None) { SetValidation(ValidateDate(actual)); return false; }
         var previous = SelectedDate;
-        IsEditing = false;
+        WriteIsEditing(false);
         SetDate(candidate);
         Accepted?.Invoke(this, new(previous, SelectedDate, _draftSource, _draftShortcut));
         _draftShortcut = null;
@@ -93,7 +96,7 @@ public partial class DateTimeField
     public bool Cancel()
     {
         if (!IsEditing) return false;
-        IsEditing = false; DraftValue = SelectedDate; _draftShortcut = null;
+        WriteIsEditing(false); WriteDraftValue(SelectedDate); _draftShortcut = null;
         SetValidation(SelectedDate is { } candidate ? ValidateDate(candidate) : SelectionValidationReason.None);
         UpdateSessionAppearance(); UpdateEntryText(); SyncDatePicker();
         Canceled?.Invoke(this, EventArgs.Empty); return true;
@@ -105,7 +108,7 @@ public partial class DateTimeField
     private void RejectPick()
     {
         if (!IsEditing || RequireConfirmation || UseTextEntry || PreserveInvalidValue) return;
-        IsEditing = false; DraftValue = SelectedDate; _draftShortcut = null;
+        WriteIsEditing(false); WriteDraftValue(SelectedDate); _draftShortcut = null;
         UpdateSessionAppearance(); UpdateEntryText(); SyncDatePicker();
     }
     /// <summary>Puts a shortcut's date in the draft, and accepts it when the shortcut says so.</summary>
@@ -119,7 +122,7 @@ public partial class DateTimeField
     private void SetValidation(SelectionValidationReason reason)
     {
         var changed = ValidationReason != reason;
-        ValidationReason = reason;
+        WriteValidationReason(reason);
         var message = reason switch
         {
             SelectionValidationReason.None => null,
@@ -201,9 +204,13 @@ public partial class DateTimeField
         else if (TryParseEntry(text, out var value)) PreviewValue(value, InputChangeSource.Text);
         else SetValidation(text.Length < (EffectiveFormat).Length && text.Any(char.IsDigit) ? SelectionValidationReason.Incomplete : SelectionValidationReason.InvalidText);
     }
+    // The day is above twelve, so nobody has to guess which number is the month.
+    private void ShowEntryExample() =>
+        _textEntry!.Watermark = string.Format(CultureInfo.CurrentCulture, MillworkPreferences.GetStrings(this).TypeExample, new DateTime(2026, 12, 31, 14, 30, 0).ToString(EffectiveFormat, CultureInfo.CurrentCulture));
     private void UpdateEntryText()
     {
         if (_textEntry is null) return;
+        ShowEntryExample();
         _updatingText = true;
         try { _textEntry.Text = (IsEditing ? DraftValue : SelectedDate) is { } value ? value.ToString(EffectiveFormat, CultureInfo.CurrentCulture) : ""; }
         finally { _updatingText = false; }
@@ -216,7 +223,7 @@ public partial class DateTimeField
         PseudoClasses.Set(":text-entry", UseTextEntry);
         PseudoClasses.Set(":confirmation", RequireConfirmation || UseTextEntry);
         PseudoClasses.Set(":editing", IsEditing);
-        if (_textEntry is not null) _textEntry.IsReadOnly = IsReadOnly;
+        if (_textEntry is not null) { _textEntry.IsReadOnly = IsReadOnly; ShowEntryExample(); }
         if (_acceptButton is not null) _acceptButton.IsEnabled = IsEditing && ValidationReason == SelectionValidationReason.None && !IsReadOnly;
     }
     /// <summary>Identifies the DisablePast property.</summary>

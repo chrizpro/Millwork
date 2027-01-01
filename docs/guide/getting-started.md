@@ -125,5 +125,6 @@ their phone layout. [The adaptive axis](/guide/adaptive) explains this and how t
 - [API design](/guide/api-design): how properties, methods and events are divided, so you can guess a name and be right.
 - [Extending controls](/guide/extending-controls): change one behavior without copying a control.
 - [Platforms](/guide/platforms): what differs on phones and in the browser.
+- The [seven demo apps](/showcase/), which run in the browser and say how each got its look.
 - The [Fairweather showcase](https://github.com/chrizpro/Millwork/tree/main/showcase): an entire app built
   from the package, with most of the controls and a theme of its own.

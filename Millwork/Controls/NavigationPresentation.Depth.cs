@@ -79,11 +79,39 @@ public partial class Steps
     private Grid? _stepLayout;
     /// <inheritdoc />
     protected override void OnApplyTemplate(TemplateAppliedEventArgs e)
-    { base.OnApplyTemplate(e); _stepLayout = e.NameScope.Find<Grid>("PART_Layout"); UpdateStepLayout(); }
+    { base.OnApplyTemplate(e); _stepLayout = e.NameScope.Find<Grid>("PART_Layout"); _stepList = e.NameScope.Find<Control>("PART_ItemsPresenter"); UpdateStepLayout(); }
+    private Control? _stepList;
+    private bool _stacked;
+    /// <inheritdoc />
+    protected override void OnSizeChanged(SizeChangedEventArgs e)
+    { base.OnSizeChanged(e); if (e.WidthChanged) UpdateStepLayout(); }
+    private bool _down;
+    internal bool GoesDown => IsVertical || (ItemCount > 1 && Bounds.Width > 0 && Bounds.Width / ItemCount < MinStepWidth);
+    private void TurnStep(StepItem step) { if (_down) step.SetCurrentValue(StepItem.IsVerticalProperty, true); else step.ClearValue(StepItem.IsVerticalProperty); }
+    // A vertical list has its content beside it, or under it when there is no room for both.
     private void UpdateStepLayout()
-    { if (_stepLayout is not null) { _stepLayout.ColumnDefinitions = new ColumnDefinitions(IsVertical ? "Auto,*" : "*"); _stepLayout.RowDefinitions = new RowDefinitions(IsVertical ? "*" : "Auto,*"); } }
+    {
+        _down = GoesDown;
+        PseudoClasses.Set(":vertical", _down);
+        foreach (var step in GetRealizedContainers().OfType<StepItem>()) TurnStep(step);
+        ItemsPanelRoot?.InvalidateMeasure();
+        _stacked = _down && Bounds.Width is > 0 and < 480;
+        PseudoClasses.Set(":stacked", _stacked);
+        if (_stepLayout is null) return;
+        _stepLayout.ColumnDefinitions = new ColumnDefinitions(_down && !_stacked ? "Auto,*" : "*");
+        _stepLayout.RowDefinitions = new RowDefinitions(_down && !_stacked ? "*" : "Auto,*");
+        // Long descriptions wrap rather than push the content away.
+        if (_stepList is not null) _stepList.MaxWidth = _down && !_stacked && Bounds.Width > 0 ? Bounds.Width * .6 : double.PositiveInfinity;
+    }
     /// <summary>Identifies the IsVertical property.</summary>
     public static readonly StyledProperty<bool> IsVerticalProperty = AvaloniaProperty.Register<Steps, bool>(nameof(IsVertical), inherits: true);
+    /// <summary>Defines the <see cref="MinStepWidth"/> property.</summary>
+    public static readonly StyledProperty<double> MinStepWidthProperty = AvaloniaProperty.Register<Steps, double>(nameof(MinStepWidth), 110);
+    /// <summary>
+    /// The least room for one step across the top. When there is less, as on a phone, the steps go under each other.
+    /// Set it to 0 to keep them across.
+    /// </summary>
+    public double MinStepWidth { get => GetValue(MinStepWidthProperty); set => SetValue(MinStepWidthProperty, value); }
     /// <summary>Lists the steps down the side in place of across the top.</summary>
     public bool IsVertical { get => GetValue(IsVerticalProperty); set => SetValue(IsVerticalProperty, value); }
 }

@@ -56,6 +56,9 @@ calendar.Minimum = DateTimeOffset.Now;
 calendar.DateFilter = day => day.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday);
 ```
 
+`SelectedDates`, `DisabledDates` and `Markers` can also be bound to a list of your view model. With an `ObservableCollection`, the
+calendar follows every day you add or take away.
+
 The previous button stops at the month of `Minimum`, and the next button at the month of `Maximum`.
 
 ### Markers
@@ -101,17 +104,17 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `CalendarMarker.Date` | `DateTimeOffset` | — | The day the marker belongs to. |
 | `CalendarMarker.Label` | `string?` | `null` | What is on that day. Read by screen readers. |
 | `DateFilter` | `Func<DateTimeOffset, bool>?` | `null` | A rule for the days that can be chosen. Return false for a day that cannot. |
-| `DisabledDates` | `AvaloniaList<DateTimeOffset>` | empty | Days that cannot be chosen. |
+| `DisabledDates` | `IList<DateTimeOffset>` | empty | Days that cannot be chosen. |
 | `DisplayDate` | `DateTimeOffset?` | `null` | Any date in the month on show. Unset shows the chosen day's month, or this month. Binds two-way. |
 | `FirstDayOfWeek` | `DayOfWeek` | culture | The day each week starts on. |
 | `IsReadOnly` | `bool` | `false` | Ignores the pointer and keyboard. |
-| `Markers` | `AvaloniaList<`[`CalendarMarker`](/csharp/calendar-marker)`>` | empty | Days that have something on them. Each shows up to three dots. |
+| `Markers` | `IList<`[`CalendarMarker`](/csharp/calendar-marker)`>` | empty | Days that have something on them. Each shows up to three dots. |
 | `Maximum` | `DateTimeOffset?` | `null` | The latest day that can be chosen. |
 | `Minimum` | `DateTimeOffset?` | `null` | The earliest day that can be chosen. |
 | `RangeEnd` | `DateTimeOffset?` | `null` | The last day of the range. Empty while only the first is chosen. Binds two-way. |
 | `RangeStart` | `DateTimeOffset?` | `null` | The first day of the range. Binds two-way. |
 | `SelectedDate` | `DateTimeOffset?` | `null` | The chosen day in single mode. Binds two-way. |
-| `SelectedDates` | `AvaloniaList<DateTimeOffset>` | empty | The chosen days in multiple mode. |
+| `SelectedDates` | `IList<DateTimeOffset>` | empty | The chosen days in multiple mode. |
 | `SelectionMode` | [`DateSelectionMode`](/csharp/date-selection-mode) | `Single` | `Single`, `Multiple`, `Range` or `None`. |
 | `ShowOutsideDays` | `bool` | `true` | Shows the dimmed days of the neighboring months. |
 | `ShowTodayButton` | `bool` | `false` | Adds a Today button below the days. |

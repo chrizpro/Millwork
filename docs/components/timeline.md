@@ -81,6 +81,7 @@ What the control adds, with the inherited members you are most likely to use. Th
 | `ItemSpacing` | `double` | `26` | Space below each entry except the final entry. |
 | `ItemsSource` | `IEnumerable?` | `null` | The collection to show. Use it instead of writing the items in XAML. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
 | `ItemTemplate` | `IDataTemplate?` | `null` | How each item is drawn. <span class="millwork-from millwork-from--avalonia">(Inherited from [ItemsControl](https://api-docs.avaloniaui.net/docs/T_Avalonia_Controls_ItemsControl))</span> |
+| `MinStepWidth` | `double` | `72` | The least room for one step across the page. With less, the steps go down the page. 0 keeps them across. |
 | `Mode` | [`TimelineMode`](/csharp/timeline-mode) | `Events` | `Events`, a history, or `Stepper`, numbered steps with a current one. |
 | `Orientation` | `Orientation` | `Vertical` | Down the page or across it. Applies to a stepper only. |
 | `ShowConnectors` | `bool` | `true` | Whether lines connect timeline entries. |

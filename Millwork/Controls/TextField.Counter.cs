@@ -22,14 +22,15 @@ public partial class TextField
     public bool ShowCharacterCount { get => GetValue(ShowCharacterCountProperty); set => SetValue(ShowCharacterCountProperty, value); }
 
     /// <summary>The text of the counter, such as "12 / 80".</summary>
-    public string CharacterCountText { get => _characterCountText; private set => SetAndRaise(CharacterCountTextProperty, ref _characterCountText, value); }
+    public string CharacterCountText => _characterCountText;
+    private void WriteCharacterCountText(string value) => SetAndRaise(CharacterCountTextProperty, ref _characterCountText, value);
 
     private void UpdateCounterProperty(AvaloniaPropertyChangedEventArgs change)
     {
         if (change.Property == ShowCharacterCountProperty || change.Property == TextProperty || change.Property == MaxLengthProperty)
         {
             var length = Text?.Length ?? 0;
-            CharacterCountText = MaxLength > 0 ? $"{length} / {MaxLength}" : length.ToString(System.Globalization.CultureInfo.CurrentCulture);
+            WriteCharacterCountText(MaxLength > 0 ? $"{length} / {MaxLength}" : length.ToString(System.Globalization.CultureInfo.CurrentCulture));
             PseudoClasses.Set(":show-count", ShowCharacterCount);
             PseudoClasses.Set(":over-limit", MaxLength > 0 && length >= MaxLength);
         }

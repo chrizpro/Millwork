@@ -46,10 +46,13 @@ Items are TimelineItems, or data with an ItemTemplate. The line stops at the las
 | Name | Type | Description |
 | --- | --- | --- |
 | `AlignmentProperty` | `StyledProperty<TimelineAlignment>` | Identifies the `Alignment` property. |
+| `CanGoBackProperty` | `DirectProperty<Timeline, bool>` | Identifies the `CanGoBack` property. |
+| `CanGoNextProperty` | `DirectProperty<Timeline, bool>` | Identifies the `CanGoNext` property. |
 | `CanMoveToProperty` | `StyledProperty<Func<int, bool>?>` | Identifies the `CanMoveTo` property. |
 | `CurrentIndexProperty` | `StyledProperty<int>` | Identifies the `CurrentIndex` property. |
 | `IsInteractiveProperty` | `StyledProperty<bool>` | Identifies the `IsInteractive` property. |
 | `ItemSpacingProperty` | `StyledProperty<double>` | Identifies the `ItemSpacing` property. |
+| `MinStepWidthProperty` | `StyledProperty<double>` | Identifies the `MinStepWidth` property. |
 | `ModeProperty` | `StyledProperty<TimelineMode>` | Identifies the `Mode` property. |
 | `OrientationProperty` | `StyledProperty<Orientation>` | Identifies the `Orientation` property. |
 | `ShowConnectorsProperty` | `StyledProperty<bool>` | Identifies the `ShowConnectors` property. |
@@ -60,12 +63,13 @@ Items are TimelineItems, or data with an ItemTemplate. The line stops at the las
 | Name | Type | Description |
 | --- | --- | --- |
 | `Alignment` | [`TimelineAlignment`](/csharp/timeline-alignment) | Which side of the line the entries are on. The default is `Right`. |
-| `CanGoBack` | `bool` | True when `Back()` can move to the step before. |
-| `CanGoNext` | `bool` | True when `Next()` can move on to another step. |
+| `CanGoBack` | `bool` | True when `Back()` can move to the step before. Read-only. |
+| `CanGoNext` | `bool` | True when `Next()` can move on to another step. Read-only. |
 | `CanMoveTo` | `Func<int, bool>?` | Optional policy for moving to a step by pressing it or by `MoveTo()`, `Next()` and `Back()`. |
 | `CurrentIndex` | `int` | The step the work has reached, counting from zero. Steps before it show as done and steps after it as upcoming. Minus one means none has started; a number past the last step means all are done. Binds two-way. |
 | `IsInteractive` | `bool` | Lets people press a step to make it current. Off, the stepper only shows progress and the application moves it. |
 | `ItemSpacing` | `double` | Space below each entry except the final entry. The default is `26`. |
+| `MinStepWidth` | `double` | The least room for one step across the page. When there is less, as on a phone, the steps go down the page. Set it to 0 to keep them across. The default is `72`. |
 | `Mode` | [`TimelineMode`](/csharp/timeline-mode) | Events, the default, or Stepper. In stepper mode each entry is a numbered step: the ones before `CurrentIndex` are done, the one at it is current, and the rest are still to come. |
 | `Orientation` | `Orientation` | Lays the steps out down the page, the default, or across it. Only a stepper turns across; a history of events always runs down. |
 | `ShowConnectors` | `bool` | Whether lines connect timeline entries. The default is `true`. |
