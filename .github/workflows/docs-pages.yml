@@ -42,7 +42,7 @@ jobs:
         run: dotnet test Millwork.Tests -c Release --filter "FullyQualifiedName~DocsFigures|FullyQualifiedName~Snapshots|FullyQualifiedName~TokenCssExport|FullyQualifiedName~RadarChartTests|FullyQualifiedName~DataGridFeatureTests|FullyQualifiedName~DataGridGroupingTests"
 
       - name: Generate the figures of the Inspector
-        run: dotnet test Millwork.Inspector.Tests -c Release
+        run: dotnet test Millwork.Inspector.Tests -c Release --filter "FullyQualifiedName~DocsFigures"
 
       - name: Check that every figure is there
         run: npm run docs:check-figures

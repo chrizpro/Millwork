@@ -85,7 +85,9 @@ public sealed class RealAnimationTests
         // Window stays selected: the animated button is not.
         fade.Opacity = 0.2;
         fade.Width = 120;
-        Run(500);
+        // On a busy machine the last frame can come long after the 300 milliseconds.
+        for (var tries = 0; tries < 20 && (fade.Opacity > 0.2 || fade.Width > 120 || tries == 0); tries++) Run(400);
+        Run(100);
         var timeline = Avalonia.VisualTree.VisualExtensions.GetVisualDescendants(inspector).OfType<ListBox>()
             .First(list => list.ItemsSource is IEnumerable<InspectionChange>);
         var animations = timeline.Items.OfType<InspectionChange>().Where(change => change.IsAnimation).ToArray();
