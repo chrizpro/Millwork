@@ -82,7 +82,7 @@ public sealed class Visitor : IDisposable
         Window.KeyPress(gesture.Key, held, PhysicalKey.None, null); Window.KeyRelease(gesture.Key, held, PhysicalKey.None, null); Wait(40);
     }
 
-    public void Save(string path) { Settle(); Window.CaptureRenderedFrame()!.Save(path); }
+    public void Save(string path) { Settle(); using (var captured = Window.CaptureRenderedFrame()!) captured.Save(path); }
     public void Dispose() { Window.Content = null; Window.Close(); Dispatcher.UIThread.RunJobs(); }
 
     /// <summary>Collects what Avalonia warns about: bindings that fail, layout that loops, exceptions it swallowed.</summary>

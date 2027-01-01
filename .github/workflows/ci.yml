@@ -23,9 +23,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - part: figures
+          - part: figures, dark
             project: Millwork.Tests
-            filter: FullyQualifiedName~Millwork.Tests.DocsFigures
+            filter: FullyQualifiedName~Millwork.Tests.DocsFigures&DisplayName~Dark
+          - part: figures, light
+            project: Millwork.Tests
+            filter: FullyQualifiedName~Millwork.Tests.DocsFigures&DisplayName!~Dark
           - part: playground
             project: Millwork.Tests
             filter: FullyQualifiedName~Millwork.Tests.PlaygroundAppTests|FullyQualifiedName~Snapshots
@@ -48,7 +51,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: pictures-${{ matrix.part }}
+          name: pictures-${{ strategy.job-index }}
           path: artifacts/golden-failures/*
           if-no-files-found: ignore
 

@@ -36,7 +36,7 @@ var failed = await session.Dispatch(() =>
             foreach (var step in steps) { var from = Environment.TickCount64; Take(step, window, shell); if (Environment.TickCount64 - from is > 2000 and var took) Console.WriteLine($"{step} took {took} ms."); }
             SkyPainter.IsExact = true; shell.SkyView.Snap(); shell.SkyView.Step(21);
             Settle(window);
-            window.CaptureRenderedFrame()!.Save(Path.Combine(output, $"{page}-{size[0]}{(recipe.Length > 0 ? "-" + recipe.Replace(' ', '-').ToLowerInvariant() : "")}{(scroll is "0" or "full" ? "" : "-" + scroll)}{suffix}.png"));
+            using (var captured = window.CaptureRenderedFrame()!) captured.Save(Path.Combine(output, $"{page}-{size[0]}{(recipe.Length > 0 ? "-" + recipe.Replace(' ', '-').ToLowerInvariant() : "")}{(scroll is "0" or "full" ? "" : "-" + scroll)}{suffix}.png"));
             SkyPainter.IsExact = false; window.Content = null; window.Close();
         }
         catch (Exception problem) { failures++; Console.WriteLine($"{page}: {problem}"); }

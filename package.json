@@ -5,6 +5,7 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:check": "node scripts/sort-docs-api-tables.mjs --check && node scripts/add-component-styling-notes.mjs --check && node scripts/check-component-pages.mjs",
+    "docs:check-figures": "node scripts/check-figures.mjs",
     "docs:build": "npm run docs:check && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "docs:playground": "node scripts/build-playground.mjs",

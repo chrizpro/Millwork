@@ -67,7 +67,7 @@ public sealed class Frame : IDisposable
         while (true)
         {
             using var stream = new MemoryStream();
-            window.CaptureRenderedFrame()!.Save(stream);
+            using (var captured = window.CaptureRenderedFrame()!) captured.Save(stream);
             png = stream.ToArray();
             if ((previous is not null && png.AsSpan().SequenceEqual(previous)) || DateTime.UtcNow > deadline)
             {

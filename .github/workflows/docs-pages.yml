@@ -39,10 +39,13 @@ jobs:
 
       # These tests write the token stylesheet the site imports and every figure the pages embed. CI runs the others.
       - name: Generate tokens and figures
-        run: dotnet test Millwork.Tests -c Release --filter "FullyQualifiedName~Millwork.Tests.DocsFigures|FullyQualifiedName~TokenCssExport"
+        run: dotnet test Millwork.Tests -c Release --filter "FullyQualifiedName~DocsFigures|FullyQualifiedName~Snapshots|FullyQualifiedName~TokenCssExport|FullyQualifiedName~RadarChartTests|FullyQualifiedName~DataGridFeatureTests|FullyQualifiedName~DataGridGroupingTests"
 
       - name: Generate the figures of the Inspector
         run: dotnet test Millwork.Inspector.Tests -c Release
+
+      - name: Check that every figure is there
+        run: npm run docs:check-figures
 
       - name: Publish the playground
         run: npm run docs:playground

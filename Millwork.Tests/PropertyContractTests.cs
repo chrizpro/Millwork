@@ -265,7 +265,7 @@ public class PropertyContractTests
         Settle(window);
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
         using var stream = new MemoryStream();
-        window.CaptureRenderedFrame()!.Save(stream);
+        using (var captured = window.CaptureRenderedFrame()!) captured.Save(stream);
         return stream.ToArray();
     }
 

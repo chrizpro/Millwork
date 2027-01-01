@@ -44,7 +44,7 @@ public class ThemeSwitchTests
         Dispatcher.UIThread.RunJobs(); window.UpdateLayout(); Dispatcher.UIThread.RunJobs();
         AvaloniaHeadlessPlatform.ForceRenderTimerTick();
         using var stream = new MemoryStream();
-        window.CaptureRenderedFrame()!.Save(stream);
+        using (var captured = window.CaptureRenderedFrame()!) captured.Save(stream);
         return stream.ToArray();
     }
 

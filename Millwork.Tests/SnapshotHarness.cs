@@ -103,7 +103,8 @@ public static class SnapshotHarness
     private static byte[] EncodeFrame(Window window)
     {
         using var stream = new MemoryStream();
-        window.CaptureRenderedFrame()!.Save(stream);
+        // Disposed after saving, and not left to the collector, which in a Release build may free it while it is being saved.
+        using (var captured = window.CaptureRenderedFrame()!) captured.Save(stream);
         return stream.ToArray();
     }
 

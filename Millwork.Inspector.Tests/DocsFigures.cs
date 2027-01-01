@@ -117,7 +117,9 @@ public class DocsFigures
     {
         var folder = new DirectoryInfo(AppContext.BaseDirectory);
         while (folder is not null && !File.Exists(Path.Combine(folder.FullName, "docs", "index.md"))) folder = folder.Parent;
-        return Path.Combine(folder!.FullName, "docs", "public", "snapshots", $"inspector-{name}-{theme.ToLowerInvariant()}.png");
+        // Not in the repository, so a fresh copy of it does not have the folder.
+        var snapshots = Directory.CreateDirectory(Path.Combine(folder!.FullName, "docs", "public", "snapshots"));
+        return Path.Combine(snapshots.FullName, $"inspector-{name}-{theme.ToLowerInvariant()}.png");
     }
 
     [AvaloniaTheory, InlineData("Light"), InlineData("Dark")]

@@ -15,7 +15,7 @@ public class LedgerTests
 {
     private static SKBitmap Picture(Control chart, Person person)
     {
-        Person.Settle(); using var stream = new MemoryStream(); person.Window.CaptureRenderedFrame()!.Save(stream); stream.Position = 0; return SKBitmap.Decode(stream);
+        Person.Settle(); using var stream = new MemoryStream(); using (var captured = person.Window.CaptureRenderedFrame()!) captured.Save(stream); stream.Position = 0; return SKBitmap.Decode(stream);
     }
 
     private static bool IsRed(SKBitmap picture, Control on, double x, double y, Person person)
